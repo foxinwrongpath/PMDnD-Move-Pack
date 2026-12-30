@@ -82,6 +82,23 @@
 - **生物对象常用方法**：`status(name)`、`hasStatus(name)`、`hasType(elem)`、`typeMdf(elem)`、`hasMove(name)`、`level(stat)`、`attr(name)`、`mod(name)`、`save(skill)`、`check(skill)`、`saveAdvance(skill)`、`checkAdvance(skill)`、`var(key)`、`acc()`、`eva()`、`maxAction()`、`maxBonusAction()`、`maxReaction()`、`maxMov()`。
 - **`env` 对象**：`env.get(name)`、`env.set(name, layers)`、`env.add(name, delta)`、`env.clear()`、`env.intensity(elem)`、`env.list()`。
 
+## 升环与多环位写法
+
+- **上下文变量**：`ring` 为本次施放环位，`baseRing` 为招式基础环位（`meta.ring`），`upcast = Math.max(0, ring - baseRing)`。`ring === 0` 表示戏法，不能升环。
+- **默认升环规则**：当 `upcast > 0` 且未传 `upcastBonus: false` 时，运行时会给**首次** `damage()` 自动追加 **`+10` 威力**；如果招式自带自定义升环缩放（如「每升一环威力 +15」或分档威力表），**必须**传入 `upcastBonus: false` 避免重复叠加。
+- **线性升环示例**：`const p = power + upcast * 15; damage(t, p, { type: "火", upcastBonus: false })`
+- **分档威力/段数/层数示例**：`const p = (ring >= 5 ? 130 : ring >= 3 ? 110 : 90)`、`const hits = (ring >= 4 ? 2 : 1)`、`if (ring >= 4) status(t, "灼伤", 3)`。
+
+## 常用进阶写法速查
+
+- **多模式/属性切换**：用 `params` 定义 `bool`/`string` 开关（如 `转为特殊`、`双目标`），代码里动态传 `damage(t, p, { type: 切换草 ? "草" : "光耀", def: 转为特殊 ? "特殊" : "物理", modifier: 双目标 ? -1 : 0, upcastBonus: false })`。
+- **联携附伤 / 反伤**：第二段或自身反伤传 `linked: true` 复用同一次攻击掷骰（如 `if (r.hit) damage(caster, 155, { linked: true, type: "一般", modifier: -4 })`）。
+- **攻击方被动（`onBeforeAttack` / `onDealtCrit`）**：一次性优势或免劣势用 `vars` 计数，触发时扣减并调用 `attackAdv(1)` 或 `ignoreDis()`（免疫所有劣势且保留已有优势）。
+- **防御反应（`onAttacked` / `onDamageIncoming`）**：`preventDamage()` 取消攻击/伤害、`modifyDamage(-20)` 减伤、`redirectDamage(ally)` 转移伤害、`hpFloor(1)` 挺住锁血。
+- **延迟效果与人工提醒**：`delay(2, "到期打击", { unit: "round", args: [targets[0]], confirm: true, description: "到期确认" })`（`"到期打击"` 须写在 `functions` 里）；纯人工/剧情效果用 `remind("标题", "说明", { turns: 10, unit: "round" })` 或 `hint("...")`。
+- **自定义状态**：在 `statuses` 数组中声明，`name` **不可**与内置状态（如灼伤/中毒/麻痹/冻伤等）同名；否则不会生效。
+- **多招式复用的复合公式**：如升环威力、斩杀增伤、连击计数等无需新增特化 API，直接写在 `functions`（或全局共享函数库 `.pfn.json`）里即可。
+
 ## 事件列表
 
 | 事件 | 中文名 | 说明 |
