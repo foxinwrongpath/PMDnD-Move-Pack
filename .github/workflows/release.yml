@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Validate & build
+        run: npm run validate && npm run build
+
+      - name: Check packVersion matches tag
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PACK_VERSION=$(node --input-type=module -e "import { readFileSync } from 'node:fs'; process.stdout.write(String(JSON.parse(readFileSync('dist/official-moves.pmove-pack.json', 'utf8')).packVersion ?? ''))")
+          if [ "$TAG_VERSION" != "$PACK_VERSION" ]; then
+            echo "::warning::tag v${TAG_VERSION} 与包内 packVersion ${PACK_VERSION} 不一致，请确认是否更新 src/packs/official/index.ts 的 PACK_META"
+          fi
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: dist/official-*.json
+          fail_on_unmatched_files: true
+          generate_release_notes: true

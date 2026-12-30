@@ -1,0 +1,22 @@
+{
+  "name": "pmdnd-move-pack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PMDnD 独立招式包：《招式手册》批量自动化招式、房规包与共享函数库",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-packs.mjs",
+    "validate": "node scripts/validate-packs.mjs",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run validate && npm run build"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.2",
+    "esbuild": "^0.25.0",
+    "typescript": "^6.0.3"
+  }
+}

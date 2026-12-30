@@ -1,0 +1,93 @@
+# PMDnD-Move-Pack
+
+PMDnD 计算器的**独立招式包**：《招式手册》的批量自动化招式、房规/团内招式包与共享函数库。
+独立维护、自动校验、按需发布——计算器**免重装软件即可更新招式**。
+
+完整规范见 [docs/move-pack-spec.md](docs/move-pack-spec.md)。
+
+## 与主仓库的关系
+
+| | [PMDnD-Calculator](https://github.com/foxinwrongpath/PMDnD-Calculator)（主仓库） | 本仓库 |
+| --- | --- | --- |
+| 职责 | IR 规范、沙箱执行、内核 API、工厂契约、UI 与 `.pmove-pack.json` 导入导出 | 招式数据、参数化定义、共享函数库、版本发布与勘误 |
+| 内容 | 30–50 个最高频核心招式开箱即用（`catalog/commonMoves.ts`） | 完整官方招式包 + 房规示例包 + 共享函数集 |
+
+包里每个招式都是合法的 `MoveProgram`（IR schema 2），通过主仓库同一套 `validateProgram()`
+静态校验与 Acorn AST 沙箱检查，导入计算器招式库时零失败。
+
+## 目录结构
+
+```text
+PMDnD-Move-Pack/
+├── src/
+│   ├── ir.ts                  # MoveProgram IR（vendored 自主仓库，唯一事实来源）
+│   ├── factory.ts             # 参数化招式工厂（vendored）
+│   ├── validate.ts            # 招式程序校验（vendored）
+│   ├── validate-fns.ts        # 共享函数集校验
+│   ├── script-scope.ts        # 脚本作用域约定（内置函数/上下文绑定/保留名）
+│   ├── sandbox-check.ts       # Acorn AST 沙箱安全检查（vendored 校验子集）
+│   ├── builtin-names.ts       # 内置状态名 / 伤害属性名单
+│   ├── pack-types.ts          # .pmove-pack.json / .pfn.json 容器类型
+│   ├── packs/
+│   │   ├── official/          # 官方《招式手册》招式（cantrips/attacks/saves/buffs/env/reactions）
+│   │   └── homebrew-example/  # 房规/团内示例包（演示参数、变量、自定义函数、自定义状态）
+│   └── shared-functions/      # 可复用的跨招式自定义函数（导出为 .pfn.json）
+├── scripts/
+│   ├── build-packs.mjs        # 打包生成 dist/*.pmove-pack.json 与 *.pfn.json
+│   └── validate-packs.mjs     # Schema + AST 安全 + 同名/ID 冲突校验
+├── dist/                      # 构建产物（GitHub Release 附件，不入库）
+└── .github/workflows/
+    ├── ci.yml                 # push / PR 自动校验
+    └── release.yml            # 打 tag（vX.Y.Z）自动构建并发布 Release
+```
+
+## 快速开始
+
+```bash
+npm ci
+npm run check    # = typecheck + validate + build
+```
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm run validate` | 校验全部包：结构、semver、ID 前缀与冲突、脚本语法/沙箱 AST、自定义状态重名 |
+| `npm run build` | 生成 `dist/*.pmove-pack.json` 与 `dist/*.pfn.json` |
+| `npm run typecheck` | `tsc --noEmit` |
+
+## 如何新增招式
+
+1. 选合适的分类文件（`src/packs/official/` 下 cantrips / attacks / saves / buffs / env / reactions）；
+   新分类直接加文件并在该包 `index.ts` 注册。房规包则复制 `homebrew-example/` 自建目录。
+2. 常规招式优先用参数化工厂（`src/factory.ts`）：几行数据配置生成标准 `MoveProgram`，
+   支持按环位缩放威力/段数/层数/击退、命中状态、反伤、联携附伤等。
+3. 特殊招式手写 `MoveProgram`（参考 `homebrew-example`：参数、变量、自定义函数、
+   自定义状态、回合/反应事件）。
+4. **ID 全球稳定**：官方包 `official.<kebab-case-slug>`，房规包 `hb.<author>.<slug>`；
+   发版后只改 `name` 不改 `id`（计算器按 `id` upsert 更新、按 `name`/`originName` 匹配角色招式）。
+5. 本地 `npm run check` 通过后再提交；CI 会在 push / PR 时重复校验。
+
+## 共享函数（.pfn.json）
+
+`src/shared-functions/index.ts` 维护跨招式复用的纯计算函数（升环威力、多段递减威力等），
+构建为 `dist/official-functions.pfn.json`。容器格式：
+
+```json
+{
+  "format": "pmdnd-move-functions",
+  "version": 1,
+  "setName": "PMDnD 官方共享函数集",
+  "setVersion": "1.0.0",
+  "functions": [{ "name": "升环威力", "params": ["base", "ring", "baseRing", "step"], "code": "return ..." }]
+}
+```
+
+## 发布与导入
+
+- 推送 `vX.Y.Z` tag → GitHub Actions 自动校验、构建，并把 `dist/official-*.json` 附到 Release
+  （tag 与包内 `packVersion` 不一致时给出警告）。
+- 用户在计算器「招式库 → 导入 `.pmove-pack.json`」：整包信任确认显示包名与招式数量，
+  确认后按 `id` upsert 写入本地招式库；包内自定义状态自动注册（不覆盖内置状态）。
+
+## License
+
+[AGPL-3.0](LICENSE)（与主仓库一致）

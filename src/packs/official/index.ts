@@ -1,0 +1,29 @@
+/**
+ * PMDnD 官方招式包：依据《招式手册》整理的高频自动化招式集合。
+ * 构建产物：dist/official-moves.pmove-pack.json（Release 附件）。
+ */
+import type { MoveProgram } from '../../ir'
+import type { PackMeta } from '../../pack-types'
+import { ATTACK_MOVES } from './attacks'
+import { BUFF_MOVES } from './buffs'
+import { CANTRIP_MOVES } from './cantrips'
+import { ENV_MOVES } from './env'
+import { REACTION_MOVES } from './reactions'
+import { SAVE_MOVES } from './saves'
+
+export const PACK_META: PackMeta = {
+  packName: 'PMDnD 官方招式包',
+  packVersion: '1.0.0',
+  description: '依据《招式手册》整理的高频自动化招式集合。',
+  fileName: 'official-moves',
+  idPrefix: 'official'
+}
+
+export const PROGRAMS: MoveProgram[] = [
+  ...CANTRIP_MOVES,
+  ...ATTACK_MOVES,
+  ...SAVE_MOVES,
+  ...BUFF_MOVES,
+  ...ENV_MOVES,
+  ...REACTION_MOVES
+]
