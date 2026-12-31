@@ -95,6 +95,7 @@ PMDnD-Move-Pack/
 - `packVersion`：语义化版本号（如 `"1.2.0"`），用于更新比对与 Release tag 对应。
 - `description`：可选，包的适用规则版本/范围说明。
 - `programs`：`MoveProgram[]` 数组（每项 `schema` 必须为 `2`）。
+- **可选地图瞄准声明 `aim`**：方向性或范围招式（如冲刺 `dash`、锥形 `cone`、直线 `line`、圆形 `circle`、矩形 `rect`）可附带 `aim: { shape, range?, width?, angle?, side?, directionParam? }`，主仓库地图会在瞄准/预览时绘制对应形状，并将鼠标选定的方向与落点写入 `ctx.aimDir / ctx.aimPoint / ctx.aimLength`。
 - **向后兼容**：主仓库导入器同时兼容直接传入纯 `MoveProgram[]` JSON 数组。
 
 ---

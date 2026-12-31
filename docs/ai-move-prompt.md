@@ -72,14 +72,16 @@
 ```
 
 - `target.mode` 可选：`manual` / `self` / `allEnemies` / `allAllies` / `all` / `inRange`（此时加 `side: "enemy"|"ally"|"any"`, `range: 米`）。
+- `aim`（可选，用于地图范围预览与鼠标指定方向/落点）：`{ shape: "circle" | "cone" | "line" | "rect" | "dash", range?: 米, width?: 米, angle?: 度, side?: "enemy"|"ally"|"any", directionParam?: 参数名 }`。确认瞄准后，运行时可通过 `ctx.aimDir`（度，0=向右、顺时针）、`ctx.aimPoint`（`{ x, y }` 网格米）、`ctx.aimLength`（米）读取。
 - `vars[].scope`：`caster` / `target` / `battle` / `move`；`lifetime`：`cast` / `turn` / `round` / `encounter` / `permanent`；`initial` 支持 `number` / `boolean` / `string`。
 
 ## 上下文绑定
 
-处理器与自定义函数内可直接使用：`api`、`ctx`、`caster`、`targets`、`target`、`attacker`、`amount`、`moveName`、`statusName`、`power`、`moveType`、`ring`、`baseRing`、`upcast`、`params`、`vars`、`env`。
+处理器与自定义函数内可直接使用：`api`、`ctx`、`caster`、`targets`、`target`、`attacker`、`amount`、`moveName`、`statusName`、`power`、`moveType`、`ring`、`baseRing`、`upcast`、`castStat`、`params`、`vars`、`env`、`zone`。
+- **地图瞄准上下文**：`ctx.aimDir`（方向角，度，0=向右、顺时针）、`ctx.aimPoint`（`{ x, y }` 网格坐标，米）、`ctx.aimLength`（长度/距离，米）；未通过地图瞄准施放时均为 `null`。
 
-- **生物对象推荐属性**：`code`、`name`、`hp`、`tempHP`、`maxHP`、`pp`、`maxPP`、`lv`、`faction`、`species`、`gender`、`size`、`concentrating`、`dead`、`types`、`statuses`、`moves`、`hpRatio`、`x`、`y`、`elevation`、`opportunity`、`action`、`currentAction`、`bonusAction`、`currentBonusAction`、`reaction`、`currentReaction`、`mov`、`currentMov`。
-- **生物对象常用方法**：`status(name)`、`hasStatus(name)`、`hasType(elem)`、`typeMdf(elem)`、`hasMove(name)`、`level(stat)`、`attr(name)`、`mod(name)`、`save(skill)`、`check(skill)`、`saveAdvance(skill)`、`checkAdvance(skill)`、`var(key)`、`acc()`、`eva()`、`maxAction()`、`maxBonusAction()`、`maxReaction()`、`maxMov()`。
+- **生物对象推荐属性**：`code`、`name`、`hp`、`tempHP`、`maxHP`、`pp`、`maxPP`、`lv`、`raceLevel`、`weight`、`totalWeight`、`faction`、`species`、`gender`、`size`、`concentrating`、`dead`、`types`、`statuses`、`moves`、`preparedMoves`、`recentMoves`、`hpRatio`、`x`、`y`、`elevation`、`opportunity`、`action`、`currentAction`、`bonusAction`、`currentBonusAction`、`reaction`、`currentReaction`、`mov`、`currentMov`。
+- **生物对象常用方法**：`status(name)`、`hasStatus(name)`、`hasStatusFrom(name, moveOrCaster)`、`statusMdf(name)`、`hasType(elem)`、`typeMdf(elem)`、`hasMove(name)`、`isPrepared(name)`、`level(stat)`、`attr(name)`、`mod(name)`、`save(skill)`、`check(skill)`、`saveAdvance(skill)`、`checkAdvance(skill)`、`var(key)`、`acc()`、`eva()`、`maxAction()`、`maxBonusAction()`、`maxReaction()`、`maxMov()`。
 - **`env` 对象**：`env.get(name)`、`env.set(name, layers)`、`env.add(name, delta)`、`env.clear()`、`env.intensity(elem)`、`env.list()`。
 
 ## 升环与多环位写法
@@ -112,7 +114,7 @@
 | `onTurnEnd` | 回合结束 | 角色自己的回合结束时。 |
 | `onRoundStart` | 轮开始 | 新一轮开始时（每个角色各触发一次）。 |
 | `onRoundEnd` | 轮结束 | 一轮结束时（每个角色各触发一次）。 |
-| `onBeforeAttack` | 即将发起攻击 | 自身即将发起攻击（掷骰前，攻击方视角）：target 为被攻击者、attacker 为自身。可 attackAdv(n) / attackDis(n) / ignoreDis() / modifyDamage(d) / preventDamage。 |
+| `onBeforeAttack` | 即将发起攻击 | 自身即将发起攻击（掷骰前，攻击方视角）：target 为被攻击者、attacker 为自身。可 attackAdv(n) / attackDis(n) / ignoreDis() / attackModifier(d) / modifyDamage(d) / preventDamage。 |
 | `onDealtCrit` | 造成暴击时 | 自身造成暴击时（攻击方视角，任意非附伤攻击暴击后触发）：target 为被暴击者、attacker 为自身、amount 为伤害量。 |
 | `onAttacked` | 即将被攻击 | 即将被攻击（掷骰前）：target 为被攻击者、attacker 为攻击者。可 preventDamage / attackDis(n) / modifyDamage(d) / redirectDamage(c) / hpFloor(n) / hpFirst。 |
 | `onDamageIncoming` | 即将受到伤害 | 即将受到伤害（掷骰后扣血前）：target、attacker、amount 为最终伤害。可 preventDamage / modifyDamage(d) / redirectDamage(c) / hpFloor(n) / hpFirst。 |
@@ -123,6 +125,10 @@
 | `onStatusExpire` | 状态到期时 | 目标身上某个状态层数归零：target 为该生物，statusName 为状态名。 |
 | `onDeath` | 死亡时 | 有生物死亡时：target 为死亡者，attacker 为伤害来源。 |
 | `onRevive` | 复活时 | 有生物复活时：target 为复活者，attacker 为来源。 |
+| `onConcentrationEnd` | 专注结束时 | 自身专注结束时：target 为失去专注者，ctx.reason（如 voluntary / broken / timeout）。 |
+| `onAnyTurnStart` | 任意生物回合开始时 | 任意生物回合开始时：target 为开始回合者，caster 为本被动持有者。 |
+| `onRest` | 休息结束时 | 短休或长休结算后：ctx.reason（"short" 或 "long"）。 |
+| `onStatusApplied` | 获得状态时 | 目标获得新状态或层数增加时：target 为获得者，ctx.statusName、ctx.amount（增加层数）。 |
 
 ## 内置函数速查
 
@@ -130,22 +136,46 @@
 
 | 函数签名 | 说明 |
 |---|---|
-| `damage(target, amount, opts?)` | 攻击/伤害结算；opts：type、def、attack、aspect、mod、adv、dis、modifier、critThreshold、canCrit、noFumble、ignoreMissPenalty、linked、noAttackRoll、shieldRatio、upcastBonus。返回 { damage, crit, hit, natural, rawRoll, rollPct, modifier, effectiveness, shieldAbsorbed, linked } |
+| `damage(target, amount, opts?)` | 攻击/伤害结算；opts：type、def、attack、aspect、mod、adv、dis、modifier、critThreshold、canCrit、noFumble、ignoreMissPenalty、linked、noAttackRoll、shieldRatio、upcastBonus、hpFirst、hpFloor、tags、naturalFloor、naturalBonus、critRollBonus、noPreAttackReactions。返回 { damage, crit, hit, natural, rawRoll, rollPct, modifier, effectiveness, shieldAbsorbed, linked, tags } |
 | `heal(target, amount, opts?)` | 治疗；opts：power（按威力公式）、type、aspect、attack、mod、modifier |
-| `shield(target, amount, stack?)` | 获得护盾（stack=true 叠加） |
-| `status(target, name, stacks?)` | 施加状态，返回施加后的层数 |
-| `removeStatus(target, name?)` | 移除指定状态；name 省略或 "all" 时清除全部 |
+| `shield(target, amount, stackOrOpts?)` | 获得护盾（传 true 叠加；或传 { stack, power, type, aspect, attack, mod, modifier } 按威力公式计算） |
+| `removeShield(target, amount?)` | 移除护盾（amount 省略时清空全部，返回实际移除量） |
+| `status(target, name, stacks?, opts?)` | 施加状态（自动记录 source；可传 opts.source 覆盖），返回施加后的层数 |
+| `statusDamage(target, power, opts?)` | 按状态面板公式结算一次状态伤害；opts：type、def、aspect、modifier、hpFirst、hpFloor |
+| `tickStatus(target, name, opts?)` | 按状态自带 damageOnTurn 立即结算一次状态伤害（不扣层数、不触发到期） |
+| `statusConvertCheck(target, from, to?, opts?)` | 累积型→持续型转化豁免（默认 DC = 层数+15），失败则移除 from 并施加 to |
+| `statusMdfMod(target, statusName, delta)` | 临时调整目标对某状态的抗性/易伤修正（负=抗性，正=易伤） |
+| `removeStatus(target, name?, stacks?)` | 移除指定状态（传 stacks 仅扣减对应层数）；name 省略或 "all" 时清除全部 |
+| `removeStatusBySource(target, filter, stacks?)` | 按来源 { name?, caster?, move?, ring? } 移除状态 |
+| `removeStatusByTag(target, tag)` | 按状态标签（如 "诅咒"）移除状态 |
+| `restore(target, tier)` | 执行复原术效果（"初等"/"次级"=1，"高等"=2），返回移除数量 |
+| `restoreableStatuses(target, tier)` | 列出目标身上可被对应档位复原术移除的状态 |
+| `grapple(target, by?)` | 施加「擒抱」状态并记录施擒者来源（默认施法者） |
+| `releaseGrapple(target)` | 解除目标的「擒抱」状态 |
+| `grappledBy(target)` | 返回正在擒抱目标的生物代理（未擒抱返回 null） |
 | `cleanse(target)` | 清除目标全部状态 |
 | `resource(target, res, delta)` | 调整行动资源：action / bonusAction（兼容 bonus）/ reaction / mov / pp / hp |
 | `setCooldown(target, moveName, turns)` | 设置目标指定招式的冷却回合数 |
 | `addCooldown(target, moveName, delta)` | 增减目标指定招式的冷却回合数 |
 | `setCharge(target, moveName, value)` | 设置目标指定招式的剩余使用次数 |
 | `addCharge(target, moveName, delta)` | 增减目标指定招式的剩余使用次数 |
+| `grantMove(target, opts)` | 动态授予临时/派生招式（opts：name、ring、power、elemType、psType、costPP、cooldown、maxCharge、chargeAt、program、replace） |
+| `revokeMove(target, nameOrFilter)` | 移除派生招式（字符串名称或 { name?, grantedBy? }） |
+| `restrictMoves(target, opts)` | 限制目标可用招式（opts：allow、deny("all"|string[])、reason、turns） |
+| `clearMoveRestriction(target)` | 解除目标的招式使用限制 |
 | `setType(target, types)` | 临时覆盖目标属性（字符串或字符串数组，如 "水" 或 ["水", "飞行"]） |
 | `addType(target, type)` | 临时为目标追加属性 |
 | `typeMdfMod(target, elem, delta)` | 临时调整目标对某属性/性相的抗性修正（负=抗性，正=易伤） |
+| `stabMod(target, elem, delta)` | 临时调整目标对某属性的属性一致加成（STAB） |
+| `nextAttackMod(target, opts)` | 注入跨招式「下一次攻击」修正（opts：adv、dis、ignoreDis、modifier、naturalFloor、naturalBonus、critThreshold、critRollBonus、noFumble、ignoreMissPenalty、noPreAttackReactions、tags、uses） |
+| `clearNextAttackMod(target)` | 清空目标的「下一次攻击」修正队列 |
+| `setNoOpportunity(target, active)` | 标记/取消目标移动不招致借机攻击 |
+| `fallDamage(target, heightMeters, opts?)` | 按坠落高度（米）结算坠落钝击状态伤害，默认附加「倒地」 |
+| `concentrationDC(target, damage)` | 计算目标因伤害触发的专注豁免 DC |
+| `moveComponents()` | 读取当前招式法术成分 { V, S, M } |
 | `levelMod(target, stat, delta)` | 调整能力变化等级（物攻/物防/特攻/特防/速度/HP/PP） |
 | `levelOf(target, stat)` | 读取能力变化等级 |
+| `levelBaseOf(target, stat)` | 读取能力变化等级基准值 |
 | `attrMod(target, stat, delta)` | 调整固定属性修正（HP/物攻/物防/特攻/特防/速度/PP、命中/闪避/先攻/效应强度或六属性） |
 
 ### 豁免 / 检定 / 专注 / 回合
@@ -186,6 +216,7 @@
 | `attackAdv(layers?)` | 本次攻击掷骰追加优势层数（onBeforeAttack / onAttacked） |
 | `attackDis(layers?)` | 本次攻击掷骰追加劣势层数（onBeforeAttack / onAttacked） |
 | `ignoreDis()` | 本次攻击免疫所有劣势，且保留已有优势（onBeforeAttack / onAttacked） |
+| `attackModifier(delta)` | 本次攻击追加伤害修正乘区 x（onBeforeAttack / onAttacked） |
 | `modifyDamage(delta)` | 增减本次伤害量 |
 | `redirectDamage(target)` | 把本次伤害转移给另一个生物 |
 | `hpFloor(value)` | 本次伤害不会使 HP 低于该值 |
@@ -219,6 +250,7 @@
 | `enemies(of?)` | 返回指定生物（默认施法者）的全部敌方生物代理 |
 | `getCreature(codeOrName)` | 按代码或名称查找生物代理，找不到返回 null |
 | `env.get(name) / env.set(name, layers) / env.add(name, delta) / env.clear() / env.intensity(elem) / env.list()` | 天气/气候/场地/地表层数与元素环境强度 |
+| `zone.create(opts) / zone.list(filter?) / zone.get(idOrName) / zone.remove(idOrName, filter?) / zone.inZone(target, idOrName) / zone.creaturesIn(idOrName, side?)` | 持久区域/光环实体（支持固定坐标或跟随生物 center、半径、回合数、maxPerOwner FIFO 上限） |
 | `moveToken(code, x, y)` | 把棋子移到指定坐标（需开启地图控制） |
 | `shiftToken(code, dx, dy)` | 按偏移移动棋子 |
 | `template(shape, x, y, size, angle?)` | 放置范围模板（circle / cone / rectangle） |
