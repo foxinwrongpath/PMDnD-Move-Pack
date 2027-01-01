@@ -799,10 +799,10 @@
       "source": "冰锤.md",
       "chapter": "第七世代",
       "id": "official.bing-chui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；自定义「冰锤·迟滞1/2/3」（movMdf -2/-4/-6，自动叠 3 层）与「冰锤·目标迟滞」(-3)；2 环体质豁免成功 3 层寒冷（6 环单体 5 层）；3 环起大锤形态参数修正 -2；5/6 环失败额外减速（6 环按寒冷层数动态用 hint）。",
       "existing": false
     },
     {
@@ -832,10 +832,10 @@
       "source": "冲岩.md",
       "chapter": "第七世代",
       "id": "official.chong-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2 环起 noPreAttackReactions；5 环额外移动力参数；6 环 vars 记录护身岩石数量（上限 3）并用 hint 列出三种消耗效果。",
       "existing": false
     },
     {
@@ -909,10 +909,10 @@
       "source": "净化.md",
       "chapter": "第七世代",
       "id": "official.jing-hua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环治疗值；参数「驱散状态」按层数上限 removeStatus（5/10/20）；6 环参数「能力」用 levelMod 恢复负向等级（每 5 点=2 层）；2/3/4/5 环特殊驱散规则用 hint。",
       "existing": false
     },
     {
@@ -1162,10 +1162,10 @@
       "source": "十万马力.md",
       "chapter": "第七世代",
       "id": "official.shi-wan-ma-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3 环 110 / 6 环 140；冲刺路径、落点、附赠跳跃与 6 环任意路径/力量对抗击退用 hint。",
       "existing": false
     },
     {
@@ -1481,10 +1481,10 @@
       "source": "号令.md",
       "chapter": "第七世代",
       "id": "official.hao-ling",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "边界型：令目标以反应重复招式、环位限制与升环说明仅 hint + 魅力豁免记录。",
       "existing": false
     },
     {
@@ -1591,10 +1591,10 @@
       "source": "吸取力量.md",
       "chapter": "第七世代",
       "id": "official.xi-qu-li-liang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "参数选取物攻/特攻；治疗 100 威力按目标该项强化每 5 层 +0.2；力量/智力豁免失败时 levelMod 减半（向下取整 5 倍数）并给自身等量等级。",
       "existing": false
     },
     {
@@ -1877,10 +1877,10 @@
       "source": "嚣张.md",
       "chapter": "第七世代",
       "id": "official.ao-zhang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "按六项（5 项战斗能力）能力变化等级总和计算每高/低 10 层修正 ±0.3；无固定性相（随武器/肢体）。",
       "existing": false
     },
     {
@@ -2176,10 +2176,10 @@
       "source": "多属性攻击.md",
       "chapter": "第七世代",
       "id": "official.duo-shu-xing-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；参数控制属性/施法属性/性相/物攻特攻/冲锋形态/群体攻击；3 环 mental 属性走特攻光束修正 -1；5 环 ignoreMissPenalty；6 环群体消耗附赠动作。",
       "existing": false
     },
     {
@@ -3101,10 +3101,10 @@
       "source": "幽暗场地.md",
       "chapter": "第七世代",
       "id": "official.you-an-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 幽暗场地 5/10 层 + remind 1 分钟；迷宫房间/走廊规则 hint。",
       "existing": false
     },
     {
@@ -3607,10 +3607,10 @@
       "source": "惊爆大头.md",
       "chapter": "第七世代",
       "id": "official.jing-bao-da-tou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；半径 3/6m；自己豁免自动失败（用 isSelf 跳过 save）；4 环非自身失败体质豁免失能 1 回合；6 环其他目标豁免劣势；投掷参数与场景物品自动暴击 hint。",
       "existing": false
     },
     {
@@ -4115,10 +4115,10 @@
       "source": "掷锚.md",
       "chapter": "第七世代",
       "id": "official.zhi-mao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；力量失败 grapple 远程擒抱；「沿锁链冲刺」参数（3 环起 -4 修正、5 环起失败震荡、6 环非主目标豁免优势）；借机/距离条件用 hint。",
       "existing": false
     },
     {
@@ -4458,10 +4458,10 @@
       "source": "暗影之光.md",
       "chapter": "第七世代",
       "id": "official.an-ying-zhi-guang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；3 环光耀属性参数；noPreAttackReactions；4 环月光祝福参数（扣附赠+每环 15 PP，12m 友方 3 层祝福，需 distance）；6 环敌方感知失败 5 层诅咒/恍惚并移除隐形用 hint。",
       "existing": false
     },
     {
@@ -4469,10 +4469,10 @@
       "source": "暗影之骨.md",
       "chapter": "第七世代",
       "id": "official.an-ying-zhi-gu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；敏捷失败 attrMod 物防 -20/-30；2/5 环吸血 25%/50%（6 环对恍惚≥10 目标 100% 且豁免劣势）；6 环感知失败 5 层恍惚。",
       "existing": false
     },
     {
@@ -4491,10 +4491,10 @@
       "source": "暗影偷盗.md",
       "chapter": "第七世代",
       "id": "official.an-ying-tou-dao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；参数偷取能力/层数（5 的倍数、上限 20/30/40）；魅力失败后 levelMod 转移并把自身设为对应量；4 环触及外 -1；6 环先偷后打与瞬移参数。",
       "existing": false
     },
     {
@@ -4711,10 +4711,10 @@
       "source": "极光幕.md",
       "chapter": "第七世代",
       "id": "official.ji-guang-mu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环护盾值 shield；vars.极光护盾 供 onConcentrationEnd 全员 removeShield；4 环距 12m 中心、5 环范围 6m、6 环气温下降减伤 -2/-3 与距离消失用 hint；每短休 1/2 次。",
       "existing": false
     },
     {
@@ -4821,10 +4821,10 @@
       "source": "核心惩罚者.md",
       "chapter": "第七世代",
       "id": "official.he-xin-cheng-fa-zhe",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；半径 2/3/4m；2 环按 >0 能力种类数 +0.5 最多 +2；5 环 ≥2 种豁免劣势、≥3 种攻击优势；4 环「不伤害友方」「驱散友方弱化」参数（10/25 层）。",
       "existing": false
     },
     {
@@ -4898,10 +4898,10 @@
       "source": "棱镜镭射.md",
       "chapter": "第七世代",
       "id": "official.leng-jing-lei-she",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；半径 5/6m；敏捷失败目盲 3 回合、4 环起 5/3 层诅咒；5 环起 env.set 强烈光照 5 层 + remind（5/10 回合）；施放后自身失能 2 回合（6 环不受影响）；6 环强光隐形提示。",
       "existing": false
     },
     {
@@ -4931,10 +4931,10 @@
       "source": "毒丝.md",
       "chapter": "第七世代",
       "id": "official.du-si",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「毒丝·减速」movMdf -2 10 回合（1 分钟）；敏捷失败 5 层中毒；每短休 2 次；施法资源栏（1 附赠）与正文（1 动作）冲突已提示 DM 确认。",
       "existing": false
     },
     {
@@ -5228,10 +5228,10 @@
       "source": "水流裂破.md",
       "chapter": "第七世代",
       "id": "official.shui-liu-lie-po",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；敏捷失败 attrMod 物防 -10/-20/-30（可叠加）；5 环物防等级 ≤-20 时攻击优势与豁免劣势；6 环「目标在触及内」参数额外 +1 优势/劣势。",
       "existing": false
     },
     {
@@ -5393,10 +5393,10 @@
       "source": "泡影的咏叹调.md",
       "chapter": "第七世代",
       "id": "official.pao-ying-de-yong-tan-diao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-13",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；半径 2.5/4m；友方灼伤/严重灼伤直接驱散；参数：友方不受伤（2 环）、友方治疗（3 环，水/感知）、六环不治疗/不伤害；4 环按灼伤层数 +0.2/层最多 +2（严重灼伤记 20）；6 环按全部目标总和最多 +4。",
       "existing": false
     },
     {
