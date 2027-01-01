@@ -70,4 +70,4 @@
 
 - 937 条 `generated` 尚未逐条人工确认，按需抽检后可分批置 `verified`（不影响发版与导入）
 - 部分「按结果动态追加」「需 DM 现场裁定」的细则以 `hint()` 交人工，已在 `manifest.notes` 中逐条记录
-- 主仓库 headless 导入回归（计划中可选步骤）未执行；本仓库已用与主仓库同源的 `validateProgram()` + 沙箱 AST 检查 + API lint 覆盖同等静态路径
+- 主仓库 headless 导入回归（可选步骤）已执行并通过：`PMDnD-Calculator` 中以 `importMovePackJson()` 导入 `dist/official-moves.pmove-pack.json` 首次 added 968 / failed 0，重复导入 updated 968（幂等），无 id/名称冲突；`official-functions.pfn.json` 导入 added 2。
