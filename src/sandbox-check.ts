@@ -9,9 +9,48 @@
  * 招式包仓库只做静态校验；运行时兜底由主仓库执行）。
  */
 import * as acorn from 'acorn'
-import { SHADOW_NAMES } from './script-scope'
 
 const MAX_SOURCE_LENGTH = 20000
+
+/** 以参数形式遮蔽的宿主全局名（vendored 自主仓库 sandbox.ts；script-scope.ts 也引用本名单） */
+export const SHADOW_NAMES = [
+  'globalThis',
+  'window',
+  'self',
+  'top',
+  'parent',
+  'frames',
+  'document',
+  'location',
+  'navigator',
+  'history',
+  'localStorage',
+  'sessionStorage',
+  'indexedDB',
+  'process',
+  'require',
+  'module',
+  'exports',
+  'importScripts',
+  'postMessage',
+  'fetch',
+  'XMLHttpRequest',
+  'WebSocket',
+  'EventSource',
+  'Worker',
+  'SharedWorker',
+  'Function',
+  'setTimeout',
+  'setInterval',
+  'setImmediate',
+  'requestAnimationFrame',
+  'queueMicrotask',
+  'crypto',
+  'performance',
+  'Date',
+  'Reflect',
+  'Proxy'
+] as const
 const IDENTIFIER_RE = /^[\p{L}_][\p{L}\p{N}_]*$/u
 const LOOP_GUARD_NAME = '__loopGuard'
 

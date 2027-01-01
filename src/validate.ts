@@ -166,6 +166,26 @@ export function validateProgram(program: MoveProgram): string[] {
     checkNum('costPP', 'PP 消耗', { min: 0 })
     checkNum('cooldown', '冷却回合', { min: 0, int: true })
     checkNum('maxCharge', '最大使用次数', { min: 0, int: true })
+    if (m.maxChargeByRing !== undefined) {
+      if (m.maxChargeByRing === null || typeof m.maxChargeByRing != 'object' || Array.isArray(m.maxChargeByRing)) {
+        errors.push('招式数值「按环位使用次数」应为对象（如 { "1": 1, "2": 2, "4": 3 }）')
+      } else {
+        const byRing = m.maxChargeByRing as Record<string, unknown>
+        for (const k of Object.keys(byRing)) {
+          const rk = Number(k)
+          if (!Number.isInteger(rk) || rk < 0 || rk > 12 || String(rk) !== k) {
+            errors.push(`招式数值「按环位使用次数」的环位键「${k}」无效（应为 0–12 的整数）`)
+          }
+          const val = byRing[k]
+          if (typeof val != 'number' || !isFinite(val) || !Number.isInteger(val) || val < 0) {
+            errors.push(`招式数值「按环位使用次数」中 ${k} 环的次数应为非负整数`)
+          }
+        }
+      }
+    }
+    if (m.chargeGroup !== undefined && typeof m.chargeGroup != 'string') {
+      errors.push('招式数值「共享次数池」应为字符串')
+    }
     if (m.elemType !== undefined && (typeof m.elemType != 'string' || !damageTypeList.includes(m.elemType))) {
       errors.push(`招式数值「属性」无效：${String(m.elemType)}`)
     }

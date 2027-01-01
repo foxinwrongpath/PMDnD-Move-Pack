@@ -5,6 +5,7 @@
 import type { MoveProgram } from '../../ir'
 import type { PackMeta } from '../../pack-types'
 import { ATTACK_MOVES } from './attacks'
+import { BATCH_00 } from './batches/batch-00'
 import { BUFF_MOVES } from './buffs'
 import { CANTRIP_MOVES } from './cantrips'
 import { ENV_MOVES } from './env'
@@ -25,5 +26,6 @@ export const PROGRAMS: MoveProgram[] = [
   ...SAVE_MOVES,
   ...BUFF_MOVES,
   ...ENV_MOVES,
-  ...REACTION_MOVES
+  ...REACTION_MOVES,
+  ...BATCH_00
 ]

@@ -25,6 +25,7 @@ const warn = (msg) => console.warn(`  ⚠ ${msg}`)
 
 const { validateProgram } = await bundleAndImport(path.join(ROOT, 'src', 'validate.ts'))
 const { validateSharedFunctions } = await bundleAndImport(path.join(ROOT, 'src', 'validate-fns.ts'))
+const { checkProgramApi } = await bundleAndImport(path.join(ROOT, 'src', 'api-lint.ts'))
 
 const globalIds = new Map()
 const fileNames = new Set()
@@ -61,6 +62,7 @@ for (const dir of dirs) {
   for (const p of programs) {
     const label = p?.name ?? '?'
     for (const e of validateProgram(p)) err(`[${label}] ${e}`)
+    for (const e of checkProgramApi(p)) err(`[${label}][API] ${e}`)
     const prefixOk = typeof p.id == 'string' && PREFIX_RE.test(String(meta.idPrefix ?? '')) && p.id.startsWith(`${meta.idPrefix}.`)
     if (!prefixOk) err(`[${label}] id「${p.id}」未使用本包前缀「${meta.idPrefix}.」`)
     if (seenIds.has(p.id)) err(`[${label}] id 重复：${p.id}`)

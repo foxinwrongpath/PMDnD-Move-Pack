@@ -93,3 +93,31 @@ export const damageTypeList: string[] = [
   '光耀',
   '黯蚀'
 ]
+
+/** 六属性名（主仓库 Skill 检定/豁免用） */
+export const ABILITY_NAMES: string[] = ['力量', '敏捷', '体质', '智力', '感知', '魅力']
+
+/** 十八项技能名（抽取自主仓库 DataType.ts Skill.nameList） */
+export const SKILL_NAMES: string[] = [
+  '运动',
+  '体操',
+  '巧手',
+  '隐匿',
+  '专注',
+  '调查',
+  '奥秘',
+  '历史',
+  '自然',
+  '宗教',
+  '察觉',
+  '洞悉',
+  '医药',
+  '求生',
+  '游说',
+  '欺瞒',
+  '威吓',
+  '表演'
+]
+
+/** save() / check() 可用的技能名全集（六属性 + 十八技能） */
+export const CHECK_SKILL_NAMES: ReadonlySet<string> = new Set([...ABILITY_NAMES, ...SKILL_NAMES])

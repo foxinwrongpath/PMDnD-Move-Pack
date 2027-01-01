@@ -3,8 +3,14 @@
  * 与 validate.ts 中 MoveProgram.functions 的规则保持一致（去掉招式上下文部分）。
  */
 import type { SharedFunction } from './pack-types'
-import { FORBIDDEN_PARAM_NAMES, RESERVED_BINDINGS, sharedFnArgNames } from './script-scope'
+import { CONTEXT_BINDINGS, FORBIDDEN_PARAM_NAMES, RESERVED_BINDINGS, TOP_LEVEL_BUILTINS } from './script-scope'
 import { compileSandboxFunction, isValidIdentifier } from './sandbox-check'
+
+/** 共享函数集（.pfn.json）函数的形参名列表：无招式上下文，仅基础绑定 + 函数自身参数 */
+function sharedFnArgNames(fnParams: string[]): string[] {
+  const base = ['ctx', ...TOP_LEVEL_BUILTINS, ...CONTEXT_BINDINGS].filter((n) => !fnParams.includes(n))
+  return [...base, ...fnParams]
+}
 
 export function validateSharedFunctions(functions: SharedFunction[]): string[] {
   const errors: string[] = []

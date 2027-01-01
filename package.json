@@ -12,11 +12,16 @@
     "build": "node scripts/build-packs.mjs",
     "validate": "node scripts/validate-packs.mjs",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run validate && npm run build"
+    "check": "npm run typecheck && npm run validate && npm run build",
+    "parse": "node scripts/parse-moves.mjs",
+    "ids": "node scripts/gen-move-ids.mjs",
+    "lint:api": "node scripts/check-move-api.mjs",
+    "coverage": "node scripts/coverage.mjs"
   },
   "devDependencies": {
     "acorn": "^8.19.2",
     "esbuild": "^0.25.0",
+    "pinyin-pro": "^3.29.5",
     "typescript": "^6.0.3"
   }
 }

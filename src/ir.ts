@@ -72,6 +72,7 @@ export type EventName =
   | 'onBeforeAttack'
   | 'onDealtCrit'
   | 'onAttacked'
+  | 'onAttackRolled'
   | 'onDamageIncoming'
   | 'onDamaged'
   | 'onEnemyCast'
@@ -80,6 +81,10 @@ export type EventName =
   | 'onStatusExpire'
   | 'onDeath'
   | 'onRevive'
+  | 'onConcentrationEnd'
+  | 'onAnyTurnStart'
+  | 'onRest'
+  | 'onStatusApplied'
 
 export const EVENT_LABELS: Record<EventName, string> = {
   cast: '施放时',
@@ -94,6 +99,7 @@ export const EVENT_LABELS: Record<EventName, string> = {
   onBeforeAttack: '即将发起攻击',
   onDealtCrit: '造成暴击时',
   onAttacked: '即将被攻击',
+  onAttackRolled: '攻击掷骰后',
   onDamageIncoming: '即将受到伤害',
   onDamaged: '受到伤害后',
   onEnemyCast: '敌方施放招式时',
@@ -101,7 +107,11 @@ export const EVENT_LABELS: Record<EventName, string> = {
   onLeaveReach: '离开触及范围',
   onStatusExpire: '状态到期时',
   onDeath: '死亡时',
-  onRevive: '复活时'
+  onRevive: '复活时',
+  onConcentrationEnd: '专注结束时',
+  onAnyTurnStart: '任意生物回合开始时',
+  onRest: '休息结束时',
+  onStatusApplied: '获得状态时'
 }
 
 export const TURN_EVENTS: EventName[] = ['onTurnStart', 'onTurnEnd', 'onRoundStart', 'onRoundEnd']
@@ -111,6 +121,7 @@ export type ReactionEvent =
   | 'onBeforeAttack'
   | 'onDealtCrit'
   | 'onAttacked'
+  | 'onAttackRolled'
   | 'onDamageIncoming'
   | 'onDamaged'
   | 'onEnemyCast'
@@ -119,11 +130,16 @@ export type ReactionEvent =
   | 'onStatusExpire'
   | 'onDeath'
   | 'onRevive'
+  | 'onConcentrationEnd'
+  | 'onAnyTurnStart'
+  | 'onRest'
+  | 'onStatusApplied'
 
 export const REACTION_EVENTS: ReactionEvent[] = [
   'onBeforeAttack',
   'onDealtCrit',
   'onAttacked',
+  'onAttackRolled',
   'onDamageIncoming',
   'onDamaged',
   'onEnemyCast',
@@ -131,7 +147,11 @@ export const REACTION_EVENTS: ReactionEvent[] = [
   'onLeaveReach',
   'onStatusExpire',
   'onDeath',
-  'onRevive'
+  'onRevive',
+  'onConcentrationEnd',
+  'onAnyTurnStart',
+  'onRest',
+  'onStatusApplied'
 ]
 
 export type AbilityName = '力量' | '敏捷' | '体质' | '智力' | '感知' | '魅力'
@@ -191,6 +211,10 @@ export interface StatusDef {
   cannotConcentrate?: boolean
   /** 禁止回复 HP / 禁疗（D56） */
   noHeal?: boolean
+  /** 受击时追加的伤害修正乘区（D39） */
+  incomingDamageMod?: number
+  /** 每层状态提供的移动力修正（D6） */
+  movMdfPerStack?: number
 }
 
 export type AssignOp = '=' | '+=' | '-=' | '*='
