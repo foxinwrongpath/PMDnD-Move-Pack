@@ -261,5 +261,60 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.xia-wei-ji-guan-mi-shu-you-ni-xian-jing',
+    name: '下位机关秘术：油腻陷阱',
+    desc: '1 环机关术（PP 30，陷阱周围 3m，持续 1 分钟）：激发时使陷阱周围 3m 地面覆盖油腻（困难地形）；油脂出现时范围内生物敏捷豁免失败倒地；进入或在区域内开始回合也需敏捷豁免；触发时位于陷阱 1.5m 内的生物首次豁免自动失败。',
+    ring: 1,
+    costPP: 30,
+    params: [{ key: '身处陷阱中心内', label: '目标位于陷阱 1.5m 内（首次豁免自动失败）', type: 'bool', default: false }],
+    cast: `
+const centerPt = ctx.aimPoint
+  ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y }
+  : targets.length > 0
+    ? { x: targets[0].x, y: targets[0].y }
+    : { x: caster.x, y: caster.y }
+zone.create({ name: "油腻陷阱", radius: 3, center: centerPt, rounds: 10, maxPerOwner: 5 })
+hint("下位机关秘术：油腻陷阱：半径 3m 区域变为困难地形（油脂不燃烧）；区域内生物出现时敏捷豁免失败倒地；进入或回合开始同样需要敏捷豁免（请 DM 在移动进入时手动结算）。")
+for (const t of targets) {
+  if (!身处陷阱中心内 && save(t, "敏捷").ok) {
+    hint("油腻陷阱：" + t.name + " 敏捷豁免成功，未倒地。")
+  } else {
+    status(t, "倒地", 1)
+    hint("油腻陷阱：" + t.name + " " + (身处陷阱中心内 ? "位于陷阱 1.5m 内 → 首次豁免自动失败" : "敏捷豁免失败") + " → 失足倒地。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.xia-wei-ji-guan-mi-shu-bao-shan-xian-jing',
+    name: '下位机关秘术：爆闪陷阱',
+    desc: '1 环机关术（PP 30，陷阱周围 3m，立即）：激发时陷阱周围 3m 范围内所有生物若未通过体质豁免则陷入 1 回合目盲。',
+    ring: 1,
+    costPP: 30,
+    cast: `
+hint("下位机关秘术：爆闪陷阱：陷阱周围 3m 范围内所有生物（请选中目标）。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    status(t, "目盲", 1)
+    hint("爆闪陷阱：" + t.name + " 体质豁免失败 → 目盲 1 回合。")
+  } else {
+    hint("爆闪陷阱：" + t.name + " 体质豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.chuan-song-men-yue',
+    name: '传送门跃',
+    desc: '制图师动作（每回合一次，冷却 1，6m）：花费 3m 移动力，传送至你或 6m 内持有你冒险者地图匣地图的生物 2m 内能看见且未被占据的空间，最终直线距离不超过 6m。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "mov", -3)
+hint("传送门跃：已消耗 3m 移动力；可传送至你或 6m 内持有你冒险者地图匣地图的生物 2m 内可见且未被占据的空间，最终传送直线距离 ≤6m（请手动移动棋子；每回合一次，冷却 1 回合）。")
+`
   })
 ]

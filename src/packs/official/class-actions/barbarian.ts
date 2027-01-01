@@ -1,4 +1,42 @@
-/** 狂战士 & 原初道途（33 条，待填充） */
+/** PMDnD 官方包 · 狂战士 & 原初道途（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
+import { extra } from '../extras-kit'
 
-export const BARBARIAN_ACTIONS: MoveProgram[] = []
+export const BARBARIAN_ACTIONS: MoveProgram[] = [
+  extra({
+    id: 'official.class.zhuan-xin-chi-zhi',
+    name: '专心炽志',
+    desc: '狂热者动作（每次狂暴 1 次，服用神果可恢复，最多储存 1 次）：某次豁免失败时可重掷该检定并获得等于力量调整值的加值，必须采用重掷结果。',
+    ring: null,
+    metaExtra: { maxCharge: 1 },
+    target: { mode: 'self' },
+    params: [{ key: '豁免属性', label: '本次豁免所用属性', type: 'string', default: '体质' }],
+    cast: `
+const first = save(caster, 豁免属性)
+if (first.ok) {
+  hint("专心炽志：" + 豁免属性 + "豁免原本成功（" + first.total + "），无需重掷。")
+} else {
+  const bonus = Number(caster.mod("力量")) || 0
+  const second = save(caster, 豁免属性)
+  hint("专心炽志：原豁免失败（" + first.total + "）→ 重掷结果 " + second.total + " + 力量调整值 " + bonus + " = " + (second.total + bonus) + "；请与 DC 比较并采用重掷结果（每次狂暴 1 次；服用神果可恢复，最多储存 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.wei-li-tui-dong',
+    name: '伟力推动',
+    desc: '巨人动作（1 附赠动作，触及）：在巨人狂暴期间，选择触及内不超过中型体型的生物，力量豁免（力量 DC）失败则无视体重对其使用范围 6m 的投掷。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+if (targets.length === 0) hint("伟力推动：请选择触及范围内不超过中型体型的 1 个生物。")
+for (const t of targets) {
+  if (!save(t, "力量").ok) {
+    hint("伟力推动：需在巨人狂暴期间；" + t.name + " 力量豁免失败 → 可无视体重对其使用范围 6m 的投掷（请手动结算投掷落点与伤害）。")
+  } else {
+    hint("伟力推动：" + t.name + " 力量豁免成功，未被投掷。")
+  }
+}
+`
+  })
+]

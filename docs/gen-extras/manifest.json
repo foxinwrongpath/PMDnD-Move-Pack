@@ -3652,8 +3652,9 @@
       "id": "official.class.xia-wei-ji-guan-mi-shu-you-ni-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 油腻陷阱 radius3 rounds10 + 目标敏捷豁免失败/参数 1.5m 内自动失败 status 倒地；costPP30。",
+      "batch": "extras-14"
     },
     {
       "name": "下位机关秘术：爆闪陷阱",
@@ -3665,8 +3666,9 @@
       "id": "official.class.xia-wei-ji-guan-mi-shu-bao-shan-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标体质豁免失败 status 目盲 1 回合；costPP30。",
+      "batch": "extras-14"
     },
     {
       "name": "不屈",
@@ -3678,8 +3680,9 @@
       "id": "official.class.bu-qu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 豁免属性：两次 save 取重掷结果并 hint 必须采用；maxCharge1 每短休。",
+      "batch": "extras-14"
     },
     {
       "name": "不死图腾",
@@ -3691,8 +3694,9 @@
       "id": "official.class.bu-si-tu-teng",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 不死图腾就绪；onRest 置 1；onDamageIncoming 友方/自己 HP 将≤0 → hpFloor(1) + shield 最大 HP 叠加 + 置 0；maxCharge1 每长休。",
+      "batch": "extras-14"
     },
     {
       "name": "不死奴仆",
@@ -3704,8 +3708,9 @@
       "id": "official.class.bu-si-nu-pu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "removeShield 获得 HP 存入 vars.仆从HP；onDamageIncoming 由仆从先承受（preventDamage/modifyDamage）；hint 其余规则。",
+      "batch": "extras-14"
     },
     {
       "name": "专心炽志",
@@ -3717,8 +3722,9 @@
       "id": "official.class.zhuan-xin-chi-zhi",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 豁免属性：失败后重掷并 hint 加力量调整值；maxCharge1；恢复规则 hint。",
+      "batch": "extras-14"
     },
     {
       "name": "乱击剑舞",
@@ -3730,8 +3736,9 @@
       "id": "official.class.luan-ji-jian-wu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 近战命中复用武器攻击（诗人激励）；其他资源提示。",
+      "batch": "extras-14"
     },
     {
       "name": "人剑合一",
@@ -3743,8 +3750,9 @@
       "id": "official.class.ren-jian-he-yi",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 兵圣武器普通攻击四项增益（消耗 1 气）。",
+      "batch": "extras-14"
     },
     {
       "name": "众神眷恩",
@@ -3756,8 +3764,9 @@
       "id": "official.class.zhong-shen-juan-en",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 类型/骰子：dice(骰子) 结果 + hint 加到本次掷骰；metaExtra cooldown 1。",
+      "batch": "extras-14"
     },
     {
       "name": "伟力推动",
@@ -3769,8 +3778,9 @@
       "id": "official.class.wei-li-tui-dong",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标力量豁免失败 hint 6m 投掷（巨人狂暴期间）；附赠动作。",
+      "batch": "extras-14"
     },
     {
       "name": "传送门跃",
@@ -3782,8 +3792,9 @@
       "id": "official.class.chuan-song-men-yue",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "resource mov -3 + hint 传送规则；metaExtra cooldown 1。",
+      "batch": "extras-14"
     },
     {
       "name": "借力打力",
@@ -3795,8 +3806,9 @@
       "id": "official.class.jie-li-da-li",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 对抗属性/攻击掷骰总值：check 对比成功 hint 转移攻击目标；反应。",
+      "batch": "extras-14"
     },
     {
       "name": "偷袭",
@@ -3808,8 +3820,9 @@
       "id": "official.class.tou-xi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 游荡者等级：bonus=2+floor(lv/10) → nextAttackMod naturalBonus；metaExtra cooldown 1。",
+      "batch": "extras-14"
     },
     {
       "name": "催眠凝视",
@@ -3821,8 +3834,9 @@
       "id": "official.class.cui-mian-ning-shi",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 方式：目标已有魅惑+失能则刷新 2 回合；否则感知豁免失败 status 魅惑+失能 2 回合。",
+      "batch": "extras-14"
     },
     {
       "name": "元素之怒",
@@ -3834,8 +3848,9 @@
       "id": "official.class.yuan-su-zhi-nu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/等级：p=20+等级加成 → damage 无攻击掷骰（魅力/特防）+ hint 继承攻击掷骰；cooldown 1。",
+      "batch": "extras-14"
     },
     {
       "name": "元素亲和",
@@ -3847,8 +3862,9 @@
       "id": "official.class.yuan-su-qin-he",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 匹配/术法点抗性/抗性属性：按魅力调整值计算 bonus → nextAttackMod naturalBonus；抗性 typeMdfMod -1 + remind 1h；maxCharge1 每长休。",
+      "batch": "extras-14"
     },
     {
       "name": "元素佑体",
@@ -3860,8 +3876,9 @@
       "id": "official.class.yuan-su-you-ti",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性1/属性2：setType 单/双属性 + 状态 元素佑体 10 回合；hint 限 1-2 不同属性。",
+      "batch": "extras-14"
     },
     {
       "name": "元素凝身：冰冻拳",
@@ -3873,8 +3890,9 @@
       "id": "official.class.yuan-su-ning-shen-bing-dong-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 power85 冰物理钝击 attack；命中体质豁免失败 status 冻伤 2；costPP30。",
+      "batch": "extras-14"
     },
     {
       "name": "元素凝身：双倍奉还",
@@ -3886,8 +3904,9 @@
       "id": "official.class.yuan-su-ning-shen-shuang-bei-feng-huan",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 奉还伤害；状态「双倍奉还」；onDamageIncoming 记录物理伤害；onTurnStart/失能移除；onStatusExpire 计算额外威力 floor(记录/(最大HP×0.25%)) 并 hint 立即攻击。",
+      "batch": "extras-14"
     },
     {
       "name": "元素凝身：圣剑",
@@ -3899,8 +3918,9 @@
       "id": "official.class.yuan-su-ning-shen-sheng-jian",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 形态/强制解封；状态「圣剑解封」「圣剑·剑阵」；剑气 modifier -2 / 剑阵 modifier -1 + 标记；单体 adv 取决于解封 + ignoreMissPenalty；onDamaged 移除解封。",
+      "batch": "extras-14"
     },
     {
       "name": "元素凝身：圣剑：普通攻击",
