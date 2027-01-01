@@ -4212,8 +4212,9 @@
       "id": "official.class.yuan-su-ci-fu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「元素赐福」状态 3 回合；onDamaged 空中受击 concentrationDC 取 DC + save 体质 失败移除；maxCharge2 每长休。",
+      "batch": "extras-16"
     },
     {
       "name": "光耀之魂",
@@ -4225,8 +4226,9 @@
       "id": "official.class.guang-yao-zhi-hun",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod naturalBonus 魅力调整值；metaExtra cooldown1/maxCharge1 每长休。",
+      "batch": "extras-16"
     },
     {
       "name": "创造幻影护符",
@@ -4238,8 +4240,9 @@
       "id": "official.class.chuang-zao-huan-ying-hu-fu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 创造/销毁；自定义「幻影护符」状态 + hint 结界延伸规则。",
+      "batch": "extras-16"
     },
     {
       "name": "制作甜甜圈",
@@ -4251,8 +4254,9 @@
       "id": "official.class.zhi-zuo-tian-tian-quan",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3 hint：消耗 30PP 与风味制作甜甜圈；costPP30。",
+      "batch": "extras-16"
     },
     {
       "name": "剑刃风暴",
@@ -4264,8 +4268,9 @@
       "id": "official.class.jian-ren-feng-bao",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 威力/属性/性相：对每个目标独立 damage 攻击掷骰；hint。",
+      "batch": "extras-16"
     },
     {
       "name": "剑歌",
@@ -4277,8 +4282,9 @@
       "id": "official.class.jian-ge",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「剑歌」状态 10 回合（movMdf+2/underAttackMdf-2/敏捷检定+1）+ hint 条件与等级加成；maxCharge2 每长休。",
+      "batch": "extras-16"
     },
     {
       "name": "剑歌：沉郁",
@@ -4290,8 +4296,9 @@
       "id": "official.class.jian-ge-chen-yu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/群体治疗/额外层数：heal 70/95/120 威力 + modifier（-2 群体 或 +1.5×额外层数），可治疗 3m 内友方。",
+      "batch": "extras-16"
     },
     {
       "name": "剑歌：激昂",
@@ -4303,8 +4310,9 @@
       "id": "official.class.jian-ge-ji-ang",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/额外层数：hint 计算额外 70/95/120 威力与 modifier +1.5×额外层数。",
+      "batch": "extras-16"
     },
     {
       "name": "动作如潮",
@@ -4316,8 +4324,9 @@
       "id": "official.class.dong-zuo-ru-chao",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "resource action +1 + hint；maxCharge1 每短休。",
+      "batch": "extras-16"
     },
     {
       "name": "协同舞步",
@@ -4329,8 +4338,9 @@
       "id": "official.class.xie-tong-wu-bu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + status「协同舞步」给自身与目标 + onConcentrationEnd 按来源清理；hint 跟随移动规则。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：反击",
@@ -4342,8 +4352,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-fan-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 卓越骰：nextAttackMod naturalBonus + hint 立即借机攻击；消耗反应与卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：恐吓攻击",
@@ -4355,8 +4366,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-kong-he-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败 status 恐慌 1；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：扰乱打击",
@@ -4368,8 +4380,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-rao-luan-da-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "status「被扰乱打击」underAttackMdf +2 1 回合；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：指挥官奇袭",
@@ -4381,8 +4394,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-zhi-hui-guan-qi-xi",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标队友 nextAttackMod naturalBonus + resource reaction -1 + hint；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：挑衅攻击",
@@ -4394,8 +4408,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-tiao-xin-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标智力豁免失败 status「被挑衅」3 回合；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：推绊攻击",
@@ -4407,8 +4422,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-tui-ban-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标力量豁免失败 push 3 + 参数 倒地可选 status 倒地；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：格挡",
@@ -4420,8 +4436,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-ge-dang",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 卓越骰：hint 减少值 = 敏捷调整值 + 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：横扫攻击",
@@ -4433,8 +4450,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-heng-sao-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod tags 横扫攻击 + hint 90° 扇形；参数 卓越骰。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：灵动攻击",
@@ -4446,8 +4464,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-ling-dong-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 卓越骰/模式：自身 setNoOpportunity + nextAttackMod naturalBonus；队友 resource reaction -1 + nextAttackMod + hint。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：灵巧步法",
@@ -4459,8 +4478,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-ling-qiao-bu-fa",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "setNoOpportunity true + resource mov +maxMov + hint 撤离与疾走。",
+      "batch": "extras-16"
     },
     {
       "name": "卓越战技：突刺攻击",

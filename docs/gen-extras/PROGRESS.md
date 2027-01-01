@@ -32,9 +32,11 @@
 
 | extras-15 | misc.ts、barbarian.ts、sorcerer.ts | 20 | 元素凝身 18 条、元素战刃、元素狂怒 | 已生成、校验通过 |
 
+| extras-16 | warlock.ts、rogue-ranger.ts、wizard.ts、bard-fighter.ts、monk.ts | 20 | 元素赐福、光耀之魂、创造幻影护符、制作甜甜圈、剑刃风暴、剑歌、沉郁、激昂、动作如潮、协同舞步、卓越战技 10 条 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：300 / 700（generated 300）
-- 待生成：400
+- 已覆盖：320 / 700（generated 320）
+- 待生成：380
 - 排除：0

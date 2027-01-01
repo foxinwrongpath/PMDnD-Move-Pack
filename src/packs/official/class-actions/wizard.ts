@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 法师 & 奥术传承（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const WIZARD_ACTIONS: MoveProgram[] = [
   extra({
@@ -57,6 +57,77 @@ for (const t of targets) {
     hint("催眠凝视（" + 方式 + "）：" + t.name + " 感知豁免成功，不受影响。")
   }
 }
+`
+  }),
+  extra({
+    id: 'official.class.jian-ge',
+    name: '剑歌',
+    desc: '剑咏者动作（每长休 2 次，1 分钟）：消耗 1 剑歌充能进入 10 回合剑歌状态：回避与专注豁免 +2（50 级 +3、90 级 +4）、体操检定优势、+2m 移动力；需未穿中甲/重甲且未持盾、单手使用指定武器、不双手攻击；期间可获沉郁/激昂/间奏。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（50 级 +3 / 90 级 +2 详见规则）', type: 'number', default: 1 }],
+    statuses: [
+      st('剑歌', {
+        lossOnTurn: 1,
+        movMdf: 2,
+        underAttackMdf: -2,
+        abilityCheckMdf: { 敏捷: 1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const bonus = lv >= 90 ? 4 : lv >= 50 ? 3 : 2
+status(caster, "剑歌", 10)
+hint("剑歌：进入 10 回合剑歌状态：回避与专注豁免 +" + bonus + "（状态已按基础回避 +2 近似，差额请手动调整）、体操检定优势、移动力 +2m。持续条件：未着装中甲/重甲且未使用盾牌、单手使用匕首/长剑/刺剑/弯刀/短剑/镰刀之一、不双手使用武器攻击；状态下可每回合选择获得沉郁/激昂/间奏之一，附赠动作可消耗触发奏剑歌。")
+`
+  }),
+  extra({
+    id: 'official.class.jian-ge-chen-yu',
+    name: '剑歌：沉郁',
+    desc: '剑咏者动作（1 附赠动作，消耗 1 沉郁）：对自身进行 70 威力治疗（智力；50 级 95、90 级 120）；可选治疗 3m 内所有友方但修正 -2；额外消耗沉郁/间奏每层修正 +1.5。',
+    ring: null,
+    power: 70,
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级', type: 'number', default: 1 },
+      { key: '群体治疗', label: '治疗自身周围 3m 内所有友方', type: 'bool', default: false },
+      { key: '额外层数', label: '额外消耗的沉郁或间奏层数', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 120 : lv >= 50 ? 95 : 70
+const extra = Math.max(0, Math.floor(Number(额外层数) || 0))
+const mod = (群体治疗 ? -2 : 0) + extra * 1.5
+heal(caster, p, { power: true, modifier: mod })
+if (群体治疗) {
+  for (const c of allCreatures()) {
+    if (c.code !== caster.code && isAlly(caster, c) && distance(caster, c) <= 3) heal(c, p, { power: true, modifier: mod })
+  }
+}
+hint("剑歌：沉郁：消耗 1 层沉郁（额外 " + extra + " 层），治疗威力 " + p + "（修正 " + mod + "）" + (群体治疗 ? "，并治疗 3m 内所有友方" : "") + "；触发后获得撤离至回合结束。")
+`
+  }),
+  extra({
+    id: 'official.class.jian-ge-ji-ang',
+    name: '剑歌：激昂',
+    desc: '剑咏者动作（1 附赠动作，消耗 1 激昂）：本回合下一次攻击额外造成 70 威力无属性特殊伤害（智力；50 级 95、90 级 120）；额外消耗激昂/间奏每层修正 +1.5。',
+    ring: null,
+    power: 70,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级', type: 'number', default: 1 },
+      { key: '额外层数', label: '额外消耗的激昂或间奏层数', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 120 : lv >= 50 ? 95 : 70
+const extra = Math.max(0, Math.floor(Number(额外层数) || 0))
+const mod = extra * 1.5
+hint("剑歌：激昂：消耗 1 层激昂（额外 " + extra + " 层），本回合下一次攻击额外造成 " + p + " 威力无属性特殊伤害（智力；修正 +" + mod + "；不继承攻击动作 -1 修正；攻击类型须为可获取沉郁的类型）；请手动追加，触发后获得撤离至回合结束。")
 `
   })
 ]

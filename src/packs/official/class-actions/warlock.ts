@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 契术师 & 契约宗主（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const WARLOCK_ACTIONS: MoveProgram[] = [
   extra({
@@ -51,5 +51,76 @@ for (const t of targets) {
   hint("元素之怒：对 " + t.name + " 追加 " + p + " 威力" + 属性 + "属性特殊伤害（魅力；应继承本次攻击掷骰最终值，请 DM 按该攻击骰结果手动核对；每回合一次）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.yuan-su-ci-fu',
+    name: '元素赐福',
+    desc: '神柱巨人动作（1 附赠动作，每长休 2 次，持续 3 回合）：获得飞行能力，以 0.5 倍基础移动力消耗飞行（离地最多 3m）并可悬浮；空中受击需专注豁免，失败被击落；状态结束仍在空中或失能则坠落。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    statuses: [st('元素赐福', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "元素赐福", 3)
+hint("元素赐福：获得 3 回合飞行能力（0.5 倍基础移动力消耗，离地最多 3m，可悬浮）；空中受击时需进行等同上伤害专注 DC 的专注豁免，失败被击落至脚下最近未被占据地面（不解除状态）；状态结束仍在空中或陷入失能则坠落。")
+`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && caster.hasStatus("元素赐福")) {
+  const dc = concentrationDC(caster, Number(amount) || 0)
+  const sv = save(caster, "体质", { dc: dc })
+  if (!sv.ok) {
+    removeStatus(caster, "元素赐福")
+    hint("元素赐福：空中受击专注豁免失败（" + sv.total + " < DC " + dc + "）→ 被击落至脚下最近未占据地面（请手动移动棋子）。")
+  } else {
+    hint("元素赐福：空中受击专注豁免成功（" + sv.total + " ≥ DC " + dc + "），未被击落。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.guang-yao-zhi-hun',
+    name: '光耀之魂',
+    desc: '至高之界动作（每长休可使用 = 魅力调整值，至少 1 次，冷却 1 回合）：使用光耀或火属性招式/法术造成伤害时，将魅力调整值再次加到该攻击对其中一个目标的攻击掷骰上。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休', cooldown: 1 },
+    target: { mode: 'self' },
+    cast: `
+const cha = Math.max(0, Number(caster.mod("魅力")) || 0)
+nextAttackMod(caster, { naturalBonus: cha, uses: 1 })
+hint("光耀之魂：若本次攻击为光耀或火属性招式/法术，可将魅力调整值 +" + cha + " 再次加到对其中一个目标的攻击掷骰上（已注入下一次攻击；每长休可用总次数 max(1, 魅力调整值) = " + Math.max(1, cha) + " 次；每回合一次）。")
+`
+  }),
+  extra({
+    id: 'official.class.chuang-zao-huan-ying-hu-fu',
+    name: '创造幻影护符',
+    desc: '魔能祈唤（1 附赠动作，3m）：在自身周围 3m 内未占据空间或友方背包中生成 1 个与你的护符完全一致的幻影护符（结界延伸，重合不叠加；专注同步强化）；同时只能存在 1 个；可 1 附赠动作主动销毁。',
+    ring: null,
+    params: [{ key: '模式', label: '创造 / 销毁', type: 'string', default: '创造' }],
+    statuses: [st('幻影护符', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+if (String(模式) === "销毁") {
+  removeStatus(caster, "幻影护符")
+  hint("创造幻影护符：已使用 1 附赠动作主动销毁幻影护符。")
+} else if (caster.hasStatus("幻影护符")) {
+  hint("创造幻影护符：同时只能存在 1 个幻影护符，创造新的会销毁旧的（请先销毁）。")
+} else {
+  status(caster, "幻影护符", 1)
+  hint("创造幻影护符：消耗 1 附赠动作，在 3m 内未占据空间或友方背包生成幻影护符（与你的护符一致；结界视为延伸，重合不叠加；专注同步强化；同时只能存在 1 个）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-zuo-tian-tian-quan',
+    name: '制作甜甜圈',
+    desc: '顽皮魔神动作（1 动作，30PP）：消耗一种风味制作对应效果的甜甜圈，变到自身或触及内可见生物嘴里令其效果生效；60 级 3m，100 级 6m。',
+    ring: null,
+    costPP: 30,
+    params: [{ key: '风味', label: '使用的一种风味', type: 'string', default: '风味' }],
+    cast: `hint("制作甜甜圈：消耗 1 动作与 30PP 及一种「" + 风味 + "」风味，制作对应效果的甜甜圈并使其在自身/触及内可见生物（60 级 3m、100 级 6m）嘴里生效；具体风味效果请 DM 结算。")`
   })
 ]
