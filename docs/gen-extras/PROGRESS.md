@@ -64,9 +64,11 @@
 
 | extras-31 | rogue-ranger.ts、artificer.ts、warlock.ts、misc.ts、cleric-paladin.ts、barbarian.ts、bard-fighter.ts、sorcerer.ts | 20 | 肮脏技巧 3 条、能力变化模块、自然守护、自然行者 2 条、自然馈赠灵药、至圣斩、至高韧性、荒野领主、蓄力重击、融身入影、诗人激励、语出惊人、读心暗示术、赐命之源、赐福打击、超魔法 2 条 | 已生成、校验通过 |
 
+| extras-32 | sorcerer.ts、monk.ts、artificer.ts、misc.ts、rogue-ranger.ts | 20 | 超魔法 5 条、轻身坠、辅助打击模块、闪电发射器、防护场、醉人之拳、醉拳技巧、醉汉机运、锋锐剑影、随战指导 5 条、鉴识之眼、险境求生 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：620 / 700（generated 620）
-- 待生成：80
+- 已覆盖：640 / 700（generated 640）
+- 待生成：60
 - 排除：0

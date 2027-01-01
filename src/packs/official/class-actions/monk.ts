@@ -860,6 +860,20 @@ hint("真气驻拳：消耗 1 点气，本回合徒手普通攻击（不含视�
 if (ctx.aimPoint) teleportToFree(caster, ctx.aimPoint.x, ctx.aimPoint.y, { noOpportunity: true })
 hint("秘法冲锋：当你使用动作如潮时，可同时获得迷踪步效应 → 传送至至多 6m 内一个你能看见且未被占据的位置（已按瞄准点传送；若未瞄准请手动移动棋子）；冷却 2 回合（用后需等到下下回合才能再次使用）。")
 `
+  }),
+  extra({
+    id: 'official.class.qing-shen-zhui',
+    name: '轻身坠',
+    desc: '武斗家动作（1 反应，自身）：当你将承受坠地伤害时，使计算伤害时坠落高度视作减半（降到 3m 及以下不受坠地伤害），且本次伤害获得 -2 修正。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '坠落高度', label: '实际坠落高度（米）', type: 'number', default: 6 }],
+    cast: `
+resource(caster, "reaction", -1)
+const h = Math.max(0, Number(坠落高度) || 0)
+const halfH = h / 2
+hint("轻身坠：消耗 1 反应，本次计算坠地伤害时坠落高度视作减半（" + h + "m → " + halfH + "m；降低到 3m 及以下即可不受坠落伤害），且本次坠地伤害获得 -2 修正。")
+`
   })
 ]
 

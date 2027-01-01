@@ -494,5 +494,68 @@ const r = Math.max(0, Math.floor(Number(环位) || 0))
 const cost = r === 0 ? 1 : r
 hint("超魔法：孪生法术：消耗 " + cost + " 点术法点（" + (r === 0 ? "戏法按 1 点" : "等于法术环阶") + "），在施法距离内额外指定另一个目标（要求该法术以一个或多个生物为目标且施法距离非自身）。")
 `
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-yan-xiao-fa-shu',
+    name: '超魔法：延效法术',
+    desc: '术士动作（1 术法点）：若法术会施加有时间限制的效果，可使其时间限制翻倍，但最多延长到 1 天（如 10 回合→20 回合；持续到短休→持续到长休；持续到长休仍为持续到长休）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '原持续回合', label: '原效果持续回合数（0 表示不换算，仅提示规则）', type: 'number', default: 0 }],
+    cast: `
+const base = Math.max(0, Math.floor(Number(原持续回合) || 0))
+const doubled = Math.min(1440, base * 2)
+if (base > 0) hint("超魔法：延效法术：消耗 1 术法点 → 时间限制翻倍（" + base + " 回合 → " + doubled + " 回合；最多延长到 1 天 = 1440 回合；「持续到短休」翻倍为「持续到长休」，「持续到长休」仍为「持续到长休」）。")
+else hint("超魔法：延效法术：消耗 1 术法点 → 该法术施加的有时间限制效果时间限制翻倍（最多延长到 1 天；持续到短休→持续到长休；持续到长休仍不变）。")
+`
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-shun-fa-fa-shu',
+    name: '超魔法：瞬发法术',
+    desc: '术士动作：使用等于法术环阶一半（向上取整；戏法按 1 点）的术法点，使本来需要 1 个动作施放的法术改为只用 1 个附赠动作施放。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '法术环位（0 = 戏法）', type: 'number', default: 0 }],
+    cast: `
+const r = Math.max(0, Math.floor(Number(环位) || 0))
+const cost = r === 0 ? 1 : Math.ceil(r / 2)
+hint("超魔法：瞬发法术：消耗 " + cost + " 点术法点（" + (r === 0 ? "戏法按 1 点" : "环阶一半向上取整") + "）→ 该法术改为只用 1 个附赠动作施放（原本需要 1 个动作）。")
+`
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-jing-miao-fa-shu',
+    name: '超魔法：精妙法术',
+    desc: '术士动作（环阶 -2 的术法点，戏法与 1/2 环按 1 点）：该法术本次不需要言语（V）与姿势（S）成分，也无需消耗 PP，且期间若有攻击掷骰所有攻击原始掷骰至少为 5；以声音为载体起效的法术仍不能避免该部分 V 成分。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '法术环位（0 = 戏法）', type: 'number', default: 1 }],
+    cast: `
+const r = Math.max(0, Math.floor(Number(环位) || 0))
+const cost = Math.max(1, r - 2)
+nextAttackMod(caster, { naturalFloor: 5, uses: 99, tags: ["精妙法术"] })
+hint("超魔法：精妙法术：消耗 " + cost + " 点术法点（环阶 -2，最低 1 点）→ 本次法术无需 V/S 成分且无需消耗 PP；期间若有攻击掷骰，所有攻击原始掷骰至少为 5（已注入下一次攻击）；若法术以声音为载体起效，仍不能避免该部分 V 成分。")
+`
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-jin-shen-fa-shu',
+    name: '超魔法：谨慎法术',
+    desc: '术士动作（1 术法点）：使该法术无视你选择的任意个目标（如队友），这些目标不会受到该法术影响与伤害。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '规避目标', label: '被法术无视的目标名称（描述）', type: 'string', default: '' }],
+    cast: `hint("超魔法：谨慎法术：消耗 1 术法点 → 该法术无视你选择的任意个目标（" + String(规避目标 || "所选目标") + "）：这些目标不会成为法术目标，也不会受到其影响与伤害（请手动从范围效果中排除）。") `
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-yuan-cheng-fa-shu',
+    name: '超魔法：远程法术',
+    desc: '术士动作（1 术法点）：使该法术射程增加 50% 远，并且至少变为 6m 远（包括近战法术）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '原射程', label: '法术原射程（米）', type: 'number', default: 6 }],
+    cast: `
+const base = Math.max(0, Number(原射程) || 0)
+const range = Math.max(6, Math.floor(base * 1.5))
+hint("超魔法：远程法术：消耗 1 术法点 → 该法术射程增加 50% 且至少 6m（原 " + base + "m → " + range + "m；含近战法术）。")
+`
   })
 ]

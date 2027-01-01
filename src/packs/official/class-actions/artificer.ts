@@ -1005,5 +1005,60 @@ for (const t of targets) {
   hint("自然馈赠灵药：消耗 1 动作、90PP、1 粗制药水与 1 有属性探测盐 → " + t.name + " 获得「" + elem + "」属性一致加成 +20，持续 10 分钟（已追加 STAB 修正）；药水制作后 10 分钟内有效，砸中生物生效且最多影响 1 个生物。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.fu-zhu-da-ji-mo-kuai',
+    name: '辅助打击模块',
+    desc: '奇械师动作（1 反应，1.5m，每短休 2 次）：当你周围 1.5m 内的友方单位（含你自己）进行攻击时，使该次攻击获得攻击掷骰 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "reaction", -1)
+if (targets.length === 0) hint("辅助打击模块：请选择 1.5m 内正在发动攻击的友方单位（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { naturalBonus: 2, uses: 1, tags: ["辅助打击模块"] })
+  hint("辅助打击模块：消耗 1 反应（每短休 2 次），使 " + t.name + " 该次攻击获得攻击掷骰 +2（已注入下一次攻击；若为当前攻击请手动 +2）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shan-dian-fa-she-qi',
+    name: '闪电发射器',
+    desc: '装甲师动作（1 攻击动作，18m）：用胸部或装甲拳头上的宝石节点作为奥能装甲自带简易远程武器进行主手普通攻击，造成 80 威力电特殊伤害（任意属性，智力；60 级 100、90 级 110）。',
+    ring: null,
+    power: 80,
+    elemType: '电',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（60 级 100 / 90 级 110）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "attackAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 110 : lv >= 60 ? 100 : 80
+if (targets.length === 0) hint("闪电发射器：请选择 18m 射程内的目标。")
+for (const t of targets) {
+  damage(t, p, { type: "电", def: "特防", attack: "智力", upcastBonus: false })
+  hint("闪电发射器：使用 1 攻击动作进行主手普通攻击（18m 射程，受威胁），" + t.name + " 受到 " + p + " 威力电特殊伤害（任意属性，智力）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.fang-hu-chang',
+    name: '防护场',
+    desc: '装甲师动作（1 附赠动作，每短休 1 次起阶梯）：给予自身 90 威力护盾（任意属性，智力）；脱下装甲则失去该护盾；50 级起每短休 2 次且 100 威力，90 级起 3 次且 110 威力。',
+    ring: null,
+    power: 90,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（50 级 2 次/100；90 级 3 次/110）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 110 : lv >= 50 ? 100 : 90
+const times = lv >= 90 ? 3 : lv >= 50 ? 2 : 1
+shield(caster, p, { power: true, attack: "智力" })
+hint("防护场：消耗 1 附赠动作，给予自身 " + p + " 威力护盾（任意属性，智力）；每短休 " + times + " 次；脱下装甲将失去这部分护盾。")
+`
   })
 ]

@@ -1028,5 +1028,181 @@ for (const t of targets) {
   hint("荒野领主：在偏爱地形中消耗 1 附赠动作进行协助（协助范围 12m），" + t.name + " 获得 80 威力护盾（任选属性一致加成，魅力）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.zui-ren-zhi-quan',
+    name: '醉人之拳',
+    desc: '醉拳宗动作（1 攻击动作 + 1 点气，触及）：对一个触及范围内目标发动一次主手徒手普通攻击；目标体质豁免（感知 DC）失败则获得 5 回合醉酒。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '徒手威力', label: '徒手攻击威力（自行填写）', type: 'number', default: 0 }],
+    statuses: [st('醉酒', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+resource(caster, "attackAction", -1)
+const p = Math.max(0, Number(徒手威力) || 0)
+if (targets.length === 0) hint("醉人之拳：消耗 1 攻击动作与 1 点气，请选择触及范围内一个目标。")
+for (const t of targets) {
+  if (p > 0) damage(t, p, { type: "无属性", aspect: "钝击", upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    status(t, "醉酒", 5)
+    hint("醉人之拳：" + t.name + " 受到主手徒手普通攻击" + (p > 0 ? "（威力 " + p + "）" : "（请在「徒手威力」填写威力）") + "，体质豁免（感知 DC）失败 → 获得 5 回合醉酒。")
+  } else {
+    hint("醉人之拳：" + t.name + " 体质豁免（感知 DC）成功，未醉酒。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zui-quan-ji-qiao',
+    name: '醉拳技巧',
+    desc: '醉拳宗动作（1 附赠动作 + 1 点气，触及）：对一个触及内目标发动两次副手徒手普通攻击，并获得撤离效果与本回合 +2m 移动力（不计入 1 倍移动力）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '徒手威力', label: '徒手攻击威力（自行填写）', type: 'number', default: 0 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+setNoOpportunity(caster, true)
+resource(caster, "mov", 2)
+const p = Math.max(0, Number(徒手威力) || 0)
+if (targets.length === 0) hint("醉拳技巧：消耗 1 附赠动作与 1 点气，请选择触及范围内一个目标。")
+for (const t of targets) {
+  let hits = 0
+  if (p > 0) {
+    for (let i = 0; i < 2; i++) {
+      const r = damage(t, p, { type: "无属性", aspect: "钝击", upcastBonus: false })
+      if (r.hit) hits += 1
+    }
+  }
+  hint("醉拳技巧：消耗 1 附赠动作与 1 点气，对 " + t.name + " 发动两次副手徒手普通攻击" + (p > 0 ? "（威力 " + p + "，命中 " + hits + " 次）" : "（请在「徒手威力」填写威力）") + "；获得撤离效果且本回合 +2m 移动力（不触发借机攻击已设置，已追加 2m 移动力）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zui-han-ji-yun',
+    name: '醉汉机运',
+    desc: '醉拳宗动作（2 点气）：当你进行一次攻击掷骰、技术检定或豁免检定时具有劣势时，可消耗 2 点气抵消所有的劣势。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '类型', label: '攻击 / 技术检定 / 豁免', type: 'string', default: '攻击' }],
+    cast: `
+nextAttackMod(caster, { ignoreDis: true, uses: 1, tags: ["醉汉机运"] })
+hint("醉汉机运：消耗 2 点气 → 本次" + String(类型) + "抵消所有劣势（攻击已注入免劣势；若为技术检定/豁免请手动忽略所有劣势层数）。")
+`
+  }),
+  extra({
+    id: 'official.class.feng-rui-jian-ying',
+    name: '锋锐剑影',
+    desc: '兵圣宗动作（1 附赠动作）：消耗至多 floor(敏捷调整值/2) 点气，进入 1 分钟「锋锐剑影」状态：使用兵圣武器进行武器攻击的攻击掷骰获得等于消耗气点数×2 的加值；再次使用会提前结束前一次的加值。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '气点', label: '本次消耗的气点数', type: 'number', default: 1 }],
+    statuses: [st('锋锐剑影', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+const maxGas = Math.max(0, Math.floor((Number(caster.mod("敏捷")) || 0) / 2))
+const want = Math.max(0, Math.floor(Number(气点) || 0))
+const useGas = Math.min(want, maxGas)
+const bonus = useGas * 2
+if (bonus > 0) {
+  attrMod(caster, "命中", bonus)
+  remind("锋锐剑影（1 分钟）", caster.name + " 消耗 " + useGas + " 点气进入锋锐剑影：兵圣武器攻击掷骰 +" + bonus + "，持续 1 分钟；再次使用会提前结束前一次加值，到期请移除。", { turns: 10, unit: "round", targets: [caster] })
+}
+status(caster, "锋锐剑影", 10)
+hint("锋锐剑影：消耗 1 附赠动作与 " + useGas + " 点气（至多 floor(敏捷调整值/2) = " + maxGas + "）→ 进入 1 分钟锋锐剑影：兵圣武器攻击掷骰 +" + bonus + "（已追加命中；再次使用前一次加值提前消失）。")
+`
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-gang-meng',
+    name: '随战指导：刚猛',
+    desc: '教练动作（1 反应或 1 附赠动作 + 1 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得刚猛：-2 劣势与伤害修正 +0.5（20/30 级强化迅捷后改为 -1 劣势）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' },
+      { key: '强化迅捷', label: '已选择强化迅捷（劣势改为 -1）', type: 'bool', default: false }
+    ],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+const dis = 强化迅捷 ? 1 : 2
+if (targets.length === 0) hint("随战指导：刚猛：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { dis: dis, modifier: 0.5, uses: 1, tags: ["刚猛"] })
+  hint("随战指导：刚猛：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 1 指导充能，" + t.name + " 本次/下次攻击获得 -" + dis + " 劣势与伤害修正 +0.5（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-zhen-gang-meng',
+    name: '随战指导：真·刚猛',
+    desc: '教练动作（1 反应或 1 附赠动作 + 4 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得真·刚猛：-1 劣势与伤害修正 +1.5。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("随战指导：真·刚猛：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { dis: 1, modifier: 1.5, uses: 1, tags: ["真·刚猛"] })
+  hint("随战指导：真·刚猛：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 4 指导充能，" + t.name + " 本次/下次攻击获得 -1 劣势与伤害修正 +1.5（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-zhen-xun-jie',
+    name: '随战指导：真·迅捷',
+    desc: '教练动作（1 反应或 1 附赠动作 + 4 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得真·迅捷：+3 优势与伤害修正 -0.5。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("随战指导：真·迅捷：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 3, modifier: -0.5, uses: 1, tags: ["真·迅捷"] })
+  hint("随战指导：真·迅捷：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 4 指导充能，" + t.name + " 本次/下次攻击获得 +3 优势与伤害修正 -0.5（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-chao-gang-meng',
+    name: '随战指导：超·刚猛',
+    desc: '教练动作（1 反应或 1 附赠动作 + 2 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得超·刚猛：-1 劣势与伤害修正 +1。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("随战指导：超·刚猛：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { dis: 1, modifier: 1, uses: 1, tags: ["超·刚猛"] })
+  hint("随战指导：超·刚猛：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 2 指导充能，" + t.name + " 本次/下次攻击获得 -1 劣势与伤害修正 +1（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-chao-xun-jie',
+    name: '随战指导：超·迅捷',
+    desc: '教练动作（1 反应或 1 附赠动作 + 2 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得超·迅捷：+2 优势与伤害修正 -0.5。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("随战指导：超·迅捷：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 2, modifier: -0.5, uses: 1, tags: ["超·迅捷"] })
+  hint("随战指导：超·迅捷：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 2 指导充能，" + t.name + " 本次/下次攻击获得 +2 优势与伤害修正 -0.5（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
   })
 ]

@@ -8692,8 +8692,9 @@
       "id": "official.class.chao-mo-fa-yan-xiao-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1术法点；参数原持续回合 → min(1440, ×2) hint。",
+      "batch": "extras-32"
     },
     {
       "name": "超魔法：瞬发法术",
@@ -8705,8 +8706,9 @@
       "id": "official.class.chao-mo-fa-shun-fa-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ceil(ring/2)（戏法1）术法点 hint。",
+      "batch": "extras-32"
     },
     {
       "name": "超魔法：精妙法术",
@@ -8718,8 +8720,9 @@
       "id": "official.class.chao-mo-fa-jing-miao-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "max(1, ring-2)术法点；nextAttackMod naturalFloor5 + hint。",
+      "batch": "extras-32"
     },
     {
       "name": "超魔法：谨慎法术",
@@ -8731,8 +8734,9 @@
       "id": "official.class.chao-mo-fa-jin-shen-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1术法点；参数规避目标 hint。",
+      "batch": "extras-32"
     },
     {
       "name": "超魔法：远程法术",
@@ -8744,8 +8748,9 @@
       "id": "official.class.chao-mo-fa-yuan-cheng-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1术法点；参数原射程 → max(6, floor×1.5) hint。",
+      "batch": "extras-32"
     },
     {
       "name": "轻身坠",
@@ -8757,8 +8762,9 @@
       "id": "official.class.qing-shen-zhui",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；坠落高度减半与伤害修正-2 hint。",
+      "batch": "extras-32"
     },
     {
       "name": "辅助打击模块",
@@ -8770,8 +8776,9 @@
       "id": "official.class.fu-zhu-da-ji-mo-kuai",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休2次反应；nextAttackMod naturalBonus+2。",
+      "batch": "extras-32"
     },
     {
       "name": "醉人之拳",
@@ -8783,8 +8790,9 @@
       "id": "official.class.zui-ren-zhi-quan",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "攻击动作+1气；主手徒手 damage + 体质豁免失败 status醉酒5。",
+      "batch": "extras-32"
     },
     {
       "name": "醉拳技巧",
@@ -8796,8 +8804,9 @@
       "id": "official.class.zui-quan-ji-qiao",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+1气；两次 damage + setNoOpportunity + mov+2。",
+      "batch": "extras-32"
     },
     {
       "name": "醉汉机运",
@@ -8809,8 +8818,9 @@
       "id": "official.class.zui-han-ji-yun",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod ignoreDis + hint 抵消劣势。",
+      "batch": "extras-32"
     },
     {
       "name": "鉴识之眼",
@@ -8822,8 +8832,9 @@
       "id": "official.class.jian-shi-zhi-yan",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；check 察觉/调查或感知对抗智力/敏捷，失败 status战术洞悉1 并 removeStatus隐形。",
+      "batch": "extras-32"
     },
     {
       "name": "锋锐剑影",
@@ -8835,8 +8846,9 @@
       "id": "official.class.feng-rui-jian-ying",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；气点上限 floor(敏捷/2)，attrMod 命中 +2×气点，remind 1分钟。",
+      "batch": "extras-32"
     },
     {
       "name": "闪电发射器",
@@ -8848,8 +8860,9 @@
       "id": "official.class.shan-dian-fa-she-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "攻击动作；damage 80/100/110 电特殊(智力) 18m。",
+      "batch": "extras-32"
     },
     {
       "name": "防护场",
@@ -8861,8 +8874,9 @@
       "id": "official.class.fang-hu-chang",
       "file": "class-actions/artificer.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每短休；shield 90/100/110 威力 智力。",
+      "batch": "extras-32"
     },
     {
       "name": "险境求生",
@@ -8874,8 +8888,9 @@
       "id": "official.class.xian-jing-qiu-sheng",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数等级；heal 50/65/80 威力 感知。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：刚猛",
@@ -8887,8 +8902,9 @@
       "id": "official.class.sui-zhan-zhi-dao-gang-meng",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod dis2/1 + modifier0.5。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：真·刚猛",
@@ -8900,8 +8916,9 @@
       "id": "official.class.sui-zhan-zhi-dao-zhen-gang-meng",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod dis1 + modifier1.5。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：真·迅捷",
@@ -8913,8 +8930,9 @@
       "id": "official.class.sui-zhan-zhi-dao-zhen-xun-jie",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod adv3 + modifier-0.5。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：超·刚猛",
@@ -8926,8 +8944,9 @@
       "id": "official.class.sui-zhan-zhi-dao-chao-gang-meng",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod dis1 + modifier1。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：超·迅捷",
@@ -8939,8 +8958,9 @@
       "id": "official.class.sui-zhan-zhi-dao-chao-xun-jie",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod adv2 + modifier-0.5。",
+      "batch": "extras-32"
     },
     {
       "name": "随战指导：迅捷",

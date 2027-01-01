@@ -1023,5 +1023,61 @@ for (const t of targets) {
   hint("肮脏技巧：调转手腕：消耗 1 附赠动作作为 1 动作，发动一次主手武器普通攻击（伤害修正 -2，需灵巧标签；不能是视为武器攻击的招式）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.jian-shi-zhi-yan',
+    name: '鉴识之眼',
+    desc: '调查员动作（1 附赠动作，自身）：可进行察觉检定侦测隐藏生物/物体，或调查检定破译线索；也可侦查周围 6m（90 级 12m）内所有可见环境与敌方目标获取信息，所有目标（含躲藏/隐形，只要在视野内）进行智力或敏捷对抗（对抗你的感知），失败获得 1 层「战术洞悉」且躲藏/隐形解除。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '模式', label: '察觉 / 调查 / 侦查', type: 'string', default: '侦查' },
+      { key: '等级', label: '角色等级（90 级范围 12m）', type: 'number', default: 1 }
+    ],
+    statuses: [st('战术洞悉', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const mode = String(模式)
+if (mode === "察觉" || mode === "调查") {
+  const ck = check(caster, mode === "察觉" ? "察觉" : "调查")
+  hint("鉴识之眼：" + (mode === "察觉" ? "察觉检定侦测隐藏的生物或物体" : "调查检定揭示和破译线索") + "（感知/智力检定结果 " + ck.total + "）。")
+} else {
+  const rad = lv >= 90 ? 12 : 6
+  const mine = check(caster, "感知")
+  if (targets.length === 0) hint("鉴识之眼：请选择周围 " + rad + "m 内可见的敌方目标。")
+  for (const t of targets) {
+    const iq = check(t, "智力")
+    const dq = check(t, "敏捷")
+    const theirs = Math.max(iq.total, dq.total)
+    if (mine.total >= theirs) {
+      status(t, "战术洞悉", 1)
+      removeStatus(t, "隐形")
+      hint("鉴识之眼：侦查 " + rad + "m 内目标，" + t.name + " 智力/敏捷对抗失败（对方自选最高 " + theirs + " < 你的感知 " + mine.total + "）→ 获得 1 层「战术洞悉」，且躲藏与隐形状态被解除。")
+    } else {
+      hint("鉴识之眼：侦查 " + rad + "m 内目标，" + t.name + " 对抗成功（" + theirs + " ≥ 你的感知 " + mine.total + "），未获得战术洞悉。")
+    }
+  }
+  hint("鉴识之眼：侦查周围 " + rad + "m 内所有可见环境与敌方目标，可向 DM 获取目标信息（属性、能力值、行为逻辑等）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.xian-jing-qiu-sheng',
+    name: '险境求生',
+    desc: '危地踏行者动作（6m）：战斗中当使用猎人技巧时，可选择自身周围 6m 内一名友方（可自己）给予 50 威力治疗（任意属性，感知；70 级 65、110 级 80）；此外被你的猎人技巧攻击命中或被施加猎人印记的生物，直到其下下回合开始无法从撤离动作中获得收益。',
+    ring: null,
+    power: 50,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70 级 65 / 110 级 80）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 110 ? 80 : lv >= 70 ? 65 : 50
+if (targets.length === 0) hint("险境求生：请选择自身周围 6m 内一名友方单位（可以是自己）。")
+for (const t of targets) {
+  heal(t, p, { power: true, attack: "感知" })
+  hint("险境求生：战斗中你使用猎人技巧时，可选择 6m 内友方 " + t.name + " 给予 " + p + " 威力治疗（任意属性，感知）；被你的猎人技巧攻击命中或被施加猎人印记的生物，直到其下下回合开始无法从撤离动作中获得收益。")
+}
+`
   })
 ]
