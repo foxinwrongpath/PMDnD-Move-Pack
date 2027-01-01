@@ -564,6 +564,66 @@ if (mode === "迷离" || mode === "恍惚") {
     metaExtra: { maxCharge: 3, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `hint("战意充能：每短休获得 3 点战意充能（未用完不累加，也是上限；请查看次数面板）。") `
+  }),
+  extra({
+    id: 'official.class.zhan-yi-hui-qi',
+    name: '战意：回气',
+    desc: '士族领袖动作（1 附赠动作，每短休 1 次，自身）：给予自己 100 威力治疗（50 级 125/90 级 150；任意属性，体质）；也可改为护盾（修正 +1，计算属性改为物防）；使用后恢复 1 点战意充能。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '物理',
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（50/90 提升威力）', type: 'number', default: 1 },
+      { key: '模式', label: '治疗 / 护盾', type: 'string', default: '治疗' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 150 : lv >= 50 ? 125 : 100
+if (String(模式) === "护盾") shield(caster, p, { power: true, modifier: 1 })
+else heal(caster, p, { power: true })
+hint("战意：回气：" + (String(模式) === "护盾" ? "获得 " : "获得 ") + p + " 威力" + (String(模式) === "护盾" ? "护盾（修正 +1，计算属性物防）" : "治疗（任意属性，体质）") + "；同时恢复 1 点战意充能（不超上限）；每短休 1 次。")
+`
+  }),
+  extra({
+    id: 'official.class.zhan-yi-hu-dun',
+    name: '战意：护盾',
+    desc: '士族领袖动作（1 附赠动作 + 1 战意充能，12m）：给予 12m 内最多 3 个能看见/听见你的友方（可自己）100 威力护盾（70 级 125/100 级 150；任意属性，魅力）；100 级起每个获得护盾者同时获高等复原术效果。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '物理',
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 150 : lv >= 70 ? 125 : 100
+if (targets.length === 0) hint("战意：护盾：请选择 12m 内至多 3 个能看见或听见你的友方（可自己）。")
+let n = 0
+for (const t of targets) {
+  if (n >= 3) break
+  if (t.code !== caster.code && !isAlly(caster, t)) continue
+  shield(t, p, { power: true })
+  if (lv >= 100) restore(t, "高等")
+  n++
+  hint("战意：护盾：" + t.name + " 获得 " + p + " 威力护盾（任意属性，魅力" + (lv >= 100 ? "；并获高等复原术效果" : "") + "）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhan-yi-gu-wu',
+    name: '战意：鼓舞',
+    desc: '士族领袖动作（1 附赠动作 + 1 战意充能，3m，本回合）：使自身或 3m 内一名友方本回合发动的所有武器攻击（含视为武器攻击的招式/法术）具有优势。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("战意：鼓舞：请选择自己或 3m 内一名友方。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, uses: 99, tags: ["武器攻击"] })
+  hint("战意：鼓舞：" + t.name + " 本回合所有武器攻击（含视为武器攻击的招式/法术）具有优势（已注入后续攻击优势）。")
+}
+`
   })
 ]
 

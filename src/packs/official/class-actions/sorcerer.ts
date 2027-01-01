@@ -142,5 +142,24 @@ for (const t of targets) {
   hint("律令之壁：" + t.name + " 获得具有 " + n + " 颗 d" + faces + " 的屏障（消耗 " + n + " 点术法点）；即将受伤时可消耗 1 颗骰将其结果作为本次伤害的命中减值后重算（暴击不适用）；持续至目标完成长休。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.niu-qu-xing-yun',
+    name: '扭曲幸运',
+    desc: '狂野魔法动作（1 反应，1 术法点）：可见生物进行攻击掷骰/技术检定/豁免时，掷 1d4 作为加值或减值加入结果；可额外消耗至多 2 术法点，每点再增加一次 1d4。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '模式', label: '+ / -', type: 'string', default: '+' },
+      { key: '额外术法点', label: '额外消耗的术法点（0–2）', type: 'number', default: 0 }
+    ],
+    cast: `
+const extra = Math.max(0, Math.min(2, Math.floor(Number(额外术法点) || 0)))
+const n = 1 + extra
+let total = 0
+for (let i = 0; i < n; i++) total += Number(dice("1d4")) || 0
+const delta = String(模式) === "-" ? -total : total
+hint("扭曲幸运：消耗 1 反应与 " + n + " 点术法点，掷 " + n + "d4 = " + total + " → 请将该次检定结果 " + (delta >= 0 ? "+" + delta : delta) + "（可在看到掷骰结果后、生效前声明）。")
+`
   })
 ]

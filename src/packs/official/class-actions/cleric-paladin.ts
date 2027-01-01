@@ -535,5 +535,24 @@ hint("引导神力：黎明曙光：驱散 6m 内源自魔法的黑暗；全身�
     metaExtra: { maxCharge: 3, chargeAt: '每长休' },
     target: { mode: 'self' },
     cast: `hint("战争祭祀充能：每长休获得 3 点（50 级 4、80 级 5、110 级 6），未用不累加；使用武器或徒手攻击后，可用 1 附赠动作与 1 充能再发动一次武器/徒手普通攻击。") `
+  }),
+  extra({
+    id: 'official.class.yi-zhi-yuan-su',
+    name: '抑制元素',
+    desc: '自然领域动作（1 反应）：你或 6m 内生物即将受到草/水/火/电/冰/毒/酸伤害时，使该生物在整次攻击期间获得其中一种属性的 +2 抗性；若为其他非无属性伤害则改为 +1 抗性。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '属性', label: '所选抗性属性', type: 'string', default: '火' },
+      { key: '同类', label: '伤害属于七种元素之一（+2）；否则 +1', type: 'bool', default: true }
+    ],
+    cast: `
+const delta = 同类 ? -2 : -1
+if (targets.length === 0) hint("抑制元素：请选择你或 6m 内即将受到对应属性伤害的生物。")
+for (const t of targets) {
+  typeMdfMod(t, 属性, delta)
+  hint("抑制元素：" + t.name + " 在本次攻击期间获得「" + 属性 + "」属性 +" + Math.abs(delta) + " 抗性（已施加类型修正；请在此次攻击后手动清除）。")
+}
+`
   })
 ]

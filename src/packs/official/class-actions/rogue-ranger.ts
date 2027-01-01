@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 游荡者/游荡者范型 & 游侠/游侠范型（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra, st } from '../extras-kit'
+import { extra, st, stA } from '../extras-kit'
 
 export const ROGUE_RANGER_ACTIONS: MoveProgram[] = [
   extra({
@@ -204,6 +204,217 @@ if (String(模式) === "疾走躲藏撤离") {
     }
   }
 }
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-jie-ji-gong-sha',
+    name: '技巧：借机攻杀',
+    desc: '猎人动作（1 附赠动作，自身，1 回合）：进入施加掩护状态，使触及内其他友方获得接受掩护状态（离开触及即结束）；若期间成功进行一次掩护（攻击效果转移），可立即以 1 反应作为 1 动作对攻击方发动武器/徒手攻击。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("技巧：借机攻杀：消耗 1 附赠动作进入施加掩护状态，当前触及内其他友方获得接受掩护状态至你下回合开始（离开触及立即结束）；若期间成功进行掩护（攻击效果转移），可立即用 1 反应作为 1 动作对攻击方发动一次武器/徒手攻击（含视为武器/徒手攻击的招式）。") `
+  }),
+  extra({
+    id: 'official.class.ji-qiao-xing-yao-xing-tai',
+    name: '技巧：星耀形态',
+    desc: '星辰求索者动作（1 附赠动作 + 1 星耀充能，每长休 2 次，自身，10 分钟）：进入星耀形态（2m 明亮/4m 微光），可选三星座增益；可附赠切换星座；进入/切换后可免费使用固定 1 环曳光弹（额外伤害修正 -3，总 -4）；110 级回合开始可免费变更星座。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '星座', label: '星辰求索者星座', type: 'string', default: '弓箭手' }],
+    statuses: [st('星耀形态', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+status(caster, "星耀形态", 1)
+hint("技巧：星耀形态：消耗 1 附赠动作与 1 星耀充能，进入 10 分钟星耀形态（2m 明亮/4m 微光；当前星座：" + 星座 + "）；可用 1 附赠动作切换星座；进入/切换后可免费使用固定 1 环曳光弹（伤害修正总计 -4）；110 级回合开始可免费变更星座；解除/失能/死亡/再次使用提前结束。")
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-ji-bao-cu-sheng',
+    name: '技巧：棘雹簇生',
+    desc: '游侠动作（1 附赠动作）：下一次远程攻击命中时，除正常威力外，主目标及周围 1.5m 内所有生物敏捷豁免，失败受 40 威力物理穿刺伤害（自选属性；60 级 55、100 级 70）。',
+    ring: null,
+    power: 40,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'self' },
+    params: [
+      { key: '属性', label: '选择的伤害属性', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（60/100 提升威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 70 : lv >= 60 ? 55 : 40
+nextAttackMod(caster, { tags: ["棘雹簇生"], uses: 1 })
+hint("技巧：棘雹簇生：消耗 1 附赠动作；下一次远程攻击命中时对主目标及周围 1.5m 内所有生物触发敏捷豁免，失败受 " + p + " 威力「" + 属性 + "」物理穿刺伤害（不继承攻击动作 -1 修正；请手动结算）。")
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-qi-xi-zhi-ren',
+    name: '技巧：气息之刃',
+    desc: '气息纵者动作（冷却 1 回合）：攻击命中目标后使其获得 2 层气息（70 级 3、110 级 4；上限 10）；气息状态每回合开始受 25 威力气息属性特殊伤害（70 级 50、110 级 75）；攻击带气息目标时每层伤害修正 +0.1（至多 +1），可消耗气息获得优势/命中减值无效/暴击阈值 -1。',
+    ring: null,
+    power: 25,
+    elemType: '无属性',
+    psType: '特殊',
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'manual' },
+    params: [
+      { key: '属性', label: '你的气息属性', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（70/110 提升层数与威力）', type: 'number', default: 1 }
+    ],
+    statuses: [
+      stA('气息', {
+        stack: 1,
+        lossOnTurn: 0,
+        maxStack: 10,
+        damageOnTurn: { power: 25, elemType: '无属性' },
+        tags: ['负面']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const layers = lv >= 110 ? 4 : lv >= 70 ? 3 : 2
+for (const t of targets) {
+  const cur = Number(t.status("气息")) || 0
+  const add = Math.max(0, Math.min(10 - cur, layers))
+  if (add > 0) status(t, "气息", add)
+  const mod = Math.min(1, cur * 0.1)
+  hint("技巧：气息之刃：" + t.name + " 获得 " + add + " 层「气息」（当前 " + (cur + add) + "/10）；攻击其每层伤害修正 +0.1 至多 +1（本次约 +" + mod.toFixed(1) + "）；每回合开始受 " + (lv >= 110 ? 75 : lv >= 70 ? 50 : 25) + " 威力气息属性特殊伤害（原始掷骰 10）；可消耗气息获优势/命中无效/暴击阈值 -1。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-lie-ren-yin-ji',
+    name: '技巧：猎人印记',
+    desc: '游侠动作（1 附赠动作，12m）：指定目标获得猎人印记（至目标死亡，可随时解除，同时最多 1 个；60 级 2 个/100 级 3 个）；你攻击其 +1（60 级 +2/100 级 +3），其攻击你 -1（-2/-3）；宿敌翻倍。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（60/100 强化）', type: 'number', default: 1 }],
+    statuses: [st('猎人印记', { lossOnTurn: 0, underAttackMdf: 1, onAttackMdf: -1, tags: ['状态'] })],
+    cast: `
+const lv = Number(等级) || 0
+const bonus = lv >= 100 ? 3 : lv >= 60 ? 2 : 1
+for (const t of targets) {
+  status(t, "猎人印记", 1)
+  hint("技巧：猎人印记：" + t.name + " 获得猎人印记（至死亡；同时最多 " + (lv >= 100 ? 3 : lv >= 60 ? 2 : 1) + " 个）；你攻击其 +" + bonus + "、其攻击你 -" + bonus + "（宿敌翻倍；请手动调整）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-po-mie-hu-dun',
+    name: '技巧：破灭护盾',
+    desc: '猎人动作（1 附赠动作）：充能下一次攻击；命中带护盾目标时每 1 点伤害消耗护盾 2 点 HP（溢出伤害不转移，与类似效果取最高）；对魔法屏障进行关键属性对抗检定（DC = 创造者施法关键属性检定 + 屏障环位），成功破坏。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `nextAttackMod(caster, { tags: ["破灭护盾"], uses: 1 })
+hint("技巧：破灭护盾：消耗 1 附赠动作，充能下一次攻击：命中带护盾目标时每 1 点伤害消耗 2 点护盾 HP（溢出伤害不转移，与类似效果取最高）；对魔法屏障用本次攻击关键属性对抗（对方施法关键属性检定 + 屏障环位），成功破坏。")`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-fan-teng-lang-yong',
+    name: '技巧：翻腾浪涌',
+    desc: '集群牧者动作（1 附赠动作 + 1 翻腾浪涌充能，每长休 3 次，自身，10 回合）：每回合获得 3m 可飞行移动力；集群助力推距 +0.5m 且目标力量豁免劣势；可结束状态使额外 +1.5m 且豁免成功也推动 2m；失能提前结束。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    statuses: [st('翻腾浪涌', { lossOnTurn: 1, movMdf: 3, tags: ['增益'] })],
+    cast: `
+status(caster, "翻腾浪涌", 10)
+hint("技巧：翻腾浪涌：消耗 1 附赠动作与 1 翻腾浪涌充能，进入 10 回合状态：每回合获得 3m 可飞行移动力（已附加 movMdf +3），集群助力推距额外 +0.5m 且目标力量豁免劣势；可结束状态使再额外 +1.5m 且豁免成功也推动 2m；失能提前结束。")
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-xu-wu-qi-xi',
+    name: '技巧：虚无气息',
+    desc: '幽域追踪者动作（自身，1 回合）：若从上回合结束至本回合结束未豁免、未造成/受到伤害且未迫使豁免，则本回合结束时获得隐形至下下回合开始并不耗移动力移动至多 2m；攻击或施法显形。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("技巧：虚无气息：若从上回合结束到本回合结束未进行任何豁免、未造成/受到伤害、未迫使任何目标豁免 → 本回合结束时可获得持续到下下回合开始的隐形，并不消耗移动力移动至多 2m；攻击或施法时立即显形（请手动处理）。")`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-you-bu-da-ji',
+    name: '技巧：诱捕打击',
+    desc: '游侠动作（1 附赠动作）：攻击命中后令目标力量豁免，失败受魔法藤蔓束缚 1 回合（大型及以上优势）；束缚目标每回合开始受 20 威力物理穿刺伤害并可再力量豁免解除（60 级 35、100 级 50）。',
+    ring: null,
+    power: 20,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [
+      { key: '属性', label: '选择的自选属性', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（60/100 提升威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 50 : lv >= 60 ? 35 : 20
+for (const t of targets) {
+  if (!save(t, "力量").ok) {
+    status(t, "束缚", 1)
+    hint("技巧：诱捕打击：" + t.name + " 力量豁免失败 → 被魔法藤蔓束缚 1 回合（大型及以上豁免优势）；每回合开始受 " + p + " 威力「" + 属性 + "」物理穿刺伤害并可再力量豁免解除（队友可协助）。")
+  } else {
+    hint("技巧：诱捕打击：" + t.name + " 力量豁免成功，藤蔓立即枯萎。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-zhui-lie-yin-ji',
+    name: '技巧：追猎印记',
+    desc: '猎人动作（1 附赠动作，12m）：同猎人印记，并额外无视目标躲藏/隐形（可用附赠动 location 告知队友）、对目标所有攻击优势且目标对你攻击劣势、有路径即可自动寻路命中并无视掩护；最多同时 1 个；110 级攻击命中减值无效。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（60/100 强化加成）', type: 'number', default: 1 }],
+    statuses: [st('追猎印记', { lossOnTurn: 0, underAttackMdf: 2, onAttackMdf: -2, tags: ['状态'] })],
+    cast: `
+const lv = Number(等级) || 0
+const bonus = lv >= 100 ? 3 : lv >= 60 ? 2 : 1
+for (const t of targets) {
+  status(t, "追猎印记", 1)
+  hint("技巧：追猎印记：" + t.name + " 获得追猎印记（同时最多 1 个；你攻击其 +" + bonus + " 且具有优势，其攻击你 -" + bonus + " 且具有劣势；你可无视其躲藏/隐形与掩护，远程轨迹攻击可自动寻路命中；110 级命中减值无效）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-lin-jie-da-ji',
+    name: '技巧：邻接打击',
+    desc: '猎人动作（1 附赠动作，L3）：进行攻击后，将附赠动作作为 1 攻击动作，对目标 1.5m 内且在射程内的另一生物发动一次主手武器攻击或徒手打击（含视为武器/徒手攻击的招式）。',
+    ring: null,
+    params: [
+      { key: '威力', label: '该次主手武器/徒手攻击威力', type: 'number', default: 50 },
+      { key: '属性', label: '伤害属性', type: 'string', default: '无属性' },
+      { key: '性相', label: '伤害性相', type: 'string', default: '钝击' }
+    ],
+    cast: `
+const p = Math.max(0, Number(威力) || 0)
+for (const t of targets) damage(t, p, { type: 属性, aspect: 性相, upcastBonus: false })
+hint("技巧：邻接打击：以 1 附赠动作作为 1 攻击动作，对目标 1.5m 内且在射程内的另一生物发动主手武器/徒手攻击（威力 " + p + " " + 属性 + " " + 性相 + "；请确认射程与目标条件）。")
+`
+  }),
+  extra({
+    id: 'official.class.ji-qiao-ji-qun-zhu-li',
+    name: '技巧：集群助力',
+    desc: '集群牧者动作（12m，立即）：完整攻击命中后对目标追加 20 威力无属性物理穿刺伤害（感知；70 级 30、110 级 40）；目标力量豁免（感知 DC）失败可被水平推动至多 1.5m（110 级 2m），并可推动你或 3m 内友方 1.5m；70 级可令失败目标倒地；110 级回避 +2 可叠加 1 回合。',
+    ring: null,
+    power: 20,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/110 提升威力与效果）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 110 ? 40 : lv >= 70 ? 30 : 20
+const dist = lv >= 110 ? 2 : 1.5
+for (const t of targets) {
+  damage(t, p, { type: "无属性", aspect: "穿刺", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "力量").ok) {
+    push(t, dist)
+    if (lv >= 70) status(t, "倒地", 1)
+    hint("技巧：集群助力：" + t.name + " 力量豁免失败 → 被向选定方向水平推动至多 " + dist + "m（不招致借机）" + (lv >= 70 ? "并倒地" : "") + "。")
+  } else {
+    hint("技巧：集群助力：" + t.name + " 受到 " + p + " 威力无属性物理穿刺伤害，力量豁免成功未被推动。")
+  }
+}
+if (lv >= 110) attrMod(caster, "闪避", 2)
+hint("集群助力：可同时让集群推动你或 3m 内一名友方 1.5m（不招致借机）；110 级回避 +2（可叠加 1 回合，已追加 2 点闪避请手动到期移除）。")
 `
   })
 ]

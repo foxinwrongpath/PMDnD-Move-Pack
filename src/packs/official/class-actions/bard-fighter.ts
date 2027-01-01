@@ -146,5 +146,39 @@ if (d > 0) nextAttackMod(caster, { naturalBonus: d, uses: 1 })
 status(caster, "守御剑舞·回避", 1)
 hint("守御剑舞：消耗 1 诗人激励；本回合近战武器命中时攻击掷骰 +" + d + "（已注入下一次攻击），直到你下回合开始回避 +5（已附加 1 回合状态）。")
 `
+  }),
+  extra({
+    id: 'official.class.zhan-dou-ji-li',
+    name: '战斗激励',
+    desc: '勇气学院动作（1 附赠动作，每长休 3 充能，12m）：指定 12m 内能听见你声音的非自身生物获得强度 1 的战斗激励（50 级 2/100 级 3）：攻击 +1d8（技术/豁免 +1d6）或升级骰；且 3 回合内下一次攻击原始掷骰至少为 10（50 级命中减值无效，100 级暴击阈值 -1）。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    params: [{ key: '等级', label: '角色等级（50/100 提升强度与骰子）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const die = lv >= 100 ? "1d12" : lv >= 50 ? "1d10" : "1d8"
+const skDie = lv >= 100 ? "1d10" : lv >= 50 ? "1d8" : "1d6"
+if (targets.length === 0) hint("战斗激励：请选择 12m 内能听见你声音的一名其他生物。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  const val = Number(dice(die)) || 0
+  hint("战斗激励：" + t.name + " 获得强度 " + (lv >= 100 ? 3 : lv >= 50 ? 2 : 1) + " 的战斗激励（攻击掷骰 +" + die + " = " + val + "，或技术/豁免 +" + skDie + "；请手动选用）；3 回合内下一次攻击原始掷骰至少为 10" + (lv >= 50 ? "且命中减值无效" : "") + (lv >= 100 ? "、暴击阈值 -1" : "") + "（即使激励已消耗）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.rao-shen-zhi-ci',
+    name: '扰神之词',
+    desc: '雄辩学院动作（1 反应 + 1 诗人激励，12m）：指定 12m 内即将迫使另一目标豁免的生物，掷诗人激励骰（豁免数值），使本次豁免 DC 减少该值，且该生物下一次豁免检定数值减少该值。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '激励骰', label: '诗人激励骰（如 1d6 / 1d8）', type: 'string', default: '1d6' }],
+    cast: `
+const v = Number(dice(激励骰)) || 0
+if (targets.length === 0) hint("扰神之词：请选择 12m 内即将令他人豁免的生物。")
+for (const t of targets) {
+  hint("扰神之词：掷 " + 激励骰 + " = " + v + " → 本次豁免 DC -" + v + "；" + t.name + " 下一次豁免检定数值 -" + v + "（请手动调整；视为诗人激励类加成）。")
+}
+`
   })
 ]

@@ -6172,8 +6172,9 @@
       "id": "official.class.zhan-yi-hui-qi",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/模式：heal 100/125/150 或 shield modifier+1 + hint 恢复1战意充能；maxCharge1 每短休。",
+      "batch": "extras-23"
     },
     {
       "name": "战意：护盾",
@@ -6185,8 +6186,9 @@
       "id": "official.class.zhan-yi-hu-dun",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：shield 100/125/150 最多3友方；100级 restore 高等；power100。",
+      "batch": "extras-23"
     },
     {
       "name": "战意：鼓舞",
@@ -6198,8 +6200,9 @@
       "id": "official.class.zhan-yi-gu-wu",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod adv 1 uses99 tags 武器攻击 + hint。",
+      "batch": "extras-23"
     },
     {
       "name": "战斗激励",
@@ -6211,8 +6214,9 @@
       "id": "official.class.zhan-dou-ji-li",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：dice d8/d10/d12 计算值 + hint 强度/原始掷骰保底；maxCharge3 每长休。",
+      "batch": "extras-23"
     },
     {
       "name": "战斗风格：守护",
@@ -6224,8 +6228,9 @@
       "id": "official.class.zhan-dou-feng-ge-shou-hu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 反应/持盾/攻击劣势/掩护。",
+      "batch": "extras-23"
     },
     {
       "name": "扭曲幸运",
@@ -6237,8 +6242,9 @@
       "id": "official.class.niu-qu-xing-yun",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/额外术法点：多次 dice 1d4 求和 + hint 加减结果。",
+      "batch": "extras-23"
     },
     {
       "name": "扰神之词",
@@ -6250,8 +6256,9 @@
       "id": "official.class.rao-shen-zhi-ci",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 激励骰：dice(激励骰) 得 v + hint DC 与下一次豁免减少 v。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：借机攻杀",
@@ -6263,8 +6270,9 @@
       "id": "official.class.ji-qiao-jie-ji-gong-sha",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 掩护状态与反应反击。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：星耀形态",
@@ -6276,8 +6284,9 @@
       "id": "official.class.ji-qiao-xing-yao-xing-tai",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「星耀形态」状态 + hint 星座与曳光弹；maxCharge2 每长休。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：棘雹簇生",
@@ -6289,8 +6298,9 @@
       "id": "official.class.ji-qiao-ji-bao-cu-sheng",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 属性/等级：nextAttackMod tags + hint 溅射 40/55/70 物理穿刺；power40。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：气息之刃",
@@ -6302,8 +6312,9 @@
       "id": "official.class.ji-qiao-qi-xi-zhi-ren",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义累积「气息」状态（damageOnTurn 25 无属性，maxStack10）+ status 叠加 2/3/4 层 + hint；power25 cooldown1。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：猎人印记",
@@ -6315,8 +6326,9 @@
       "id": "official.class.ji-qiao-lie-ren-yin-ji",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「猎人印记」状态（underAttackMdf+1/onAttackMdf-1）+ hint 等级加成；无次数。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：破灭护盾",
@@ -6328,8 +6340,9 @@
       "id": "official.class.ji-qiao-po-mie-hu-dun",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod tags 破灭护盾 + hint 护盾 2 倍消耗与屏障对抗。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：翻腾浪涌",
@@ -6341,8 +6354,9 @@
       "id": "official.class.ji-qiao-fan-teng-lang-yong",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「翻腾浪涌」状态 movMdf +3 10 回合 + hint；maxCharge3 每长休。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：虚无气息",
@@ -6354,8 +6368,9 @@
       "id": "official.class.ji-qiao-xu-wu-qi-xi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 隐形条件与移动规则。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：诱捕打击",
@@ -6367,8 +6382,9 @@
       "id": "official.class.ji-qiao-you-bu-da-ji",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 属性/等级：力量豁免失败 status 束缚 1 + hint 每回合 20/35/50 伤害；power20。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：追猎印记",
@@ -6380,8 +6396,9 @@
       "id": "official.class.ji-qiao-zhui-lie-yin-ji",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「追猎印记」状态（underAttackMdf+2/onAttackMdf-2）+ hint 追猎额外规则；power? 无。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：邻接打击",
@@ -6393,8 +6410,9 @@
       "id": "official.class.ji-qiao-lin-jie-da-ji",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 威力/属性/性相：damage + hint 邻接攻击条件。",
+      "batch": "extras-23"
     },
     {
       "name": "技巧：集群助力",
@@ -6406,8 +6424,9 @@
       "id": "official.class.ji-qiao-ji-qun-zhu-li",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 等级：damage p(20/30/40) 无属性穿刺（感知/物防 noAttackRoll）；力量失败 push 1.5/2 并 70级倒地；hint 友方移动与 110 级闪避。",
+      "batch": "extras-23"
     },
     {
       "name": "抑制元素",
@@ -6419,8 +6438,9 @@
       "id": "official.class.yi-zhi-yuan-su",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 属性/同类：typeMdfMod -2/-1 + hint；reaction。",
+      "batch": "extras-23"
     },
     {
       "name": "投射守御",
