@@ -651,6 +651,18 @@ for (const t of targets) {
   hint("振奋之潮：获得 1 战意充能；" + t.name + " 立刻以反应发动一次借机攻击" + (额外战意 ? "（额外消耗 1 战意充能：优势 + 伤害修正 +0.5 已注入）" : "") + "。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.ji-zhi-chuan-ci',
+    name: '极致穿刺',
+    desc: '重盾近卫动作（每短休 2 次）：进行只指定一个目标的武器攻击时，可同时攻击面前 1m 宽 3m 远范围内所有目标；触及内目标不会因骑枪特性获得劣势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { tags: ["极致穿刺"], uses: 1 })
+hint("极致穿刺：本次只能指定一个目标的武器攻击同时攻击你面前 1m 宽 3m 远范围内所有目标；对触及内目标不因骑枪特性获得劣势（请按范围选中目标）。")
+`
   })
 ]
 

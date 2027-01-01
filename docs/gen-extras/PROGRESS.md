@@ -50,9 +50,11 @@
 
 | extras-24 | wizard.ts、artificer.ts、cleric-paladin.ts、monk.ts、misc.ts、rogue-ranger.ts、barbarian.ts、bard-fighter.ts、sorcerer.ts、warlock.ts | 20 | 投射守御、抗性灵药、护卫灵光、拨挡攻击、指导充能、指引之风、振奋之潮、振奋魔法 2 条、推击剑舞、操控混沌、收割者、收束未来、无尽咒缚、无属性探测盐计数、无常反冲、时间租赁、星座交错、星罗棋布、星耀形态：差不多娃娃座 | 已生成、校验通过 |
 
+| extras-25 | wizard.ts、misc.ts、artificer.ts、sorcerer.ts、rogue-ranger.ts、monk.ts、bard-fighter.ts、barbarian.ts | 20 | 星辰指引、显灵体、暗影一击、暗影技艺 5 条、暗影步、术式改进 3 条、术法点、机械之心 2 条、极效潜行、极致穿刺、构颂史诗充能、树界降诞 2 条 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：480 / 700（generated 480）
-- 待生成：220
+- 已覆盖：500 / 700（generated 500）
+- 待生成：200
 - 排除：0

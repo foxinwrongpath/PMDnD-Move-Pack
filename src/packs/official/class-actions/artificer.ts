@@ -779,5 +779,103 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.shu-shi-gai-jin-shou-wei-ke-wen',
+    name: '术式改进：守卫刻纹',
+    desc: '机关道动作（3 环，1 动作，PP 180，触及）：刻画符文（调查 DC = 法术豁免 DC 可发现）；可选爆炸符文（半径 4m 内敏捷豁免失败受 170 威力酸/冰/火/电/力场特殊伤害，成功 -2；升环每环 +10）或法术符文（储备 3 环或以下法术，触发时施放）。',
+    ring: 3,
+    power: 170,
+    elemType: '无属性',
+    psType: '特殊',
+    costPP: 180,
+    params: [
+      { key: '模式', label: '爆炸符文 / 法术符文', type: 'string', default: '爆炸符文' },
+      { key: '属性', label: '爆炸符文伤害属性（酸/冰/火/电/力场）', type: 'string', default: '力场' }
+    ],
+    cast: `
+if (String(模式) === "法术符文") {
+  hint("术式改进：守卫刻纹（法术符文）：储备一个 3 环或以下已准备法术；触发符文时对其目标/区域中心（触发者）施放（请手动记录储备法术与触发条件；消耗 180PP）。")
+} else {
+  if (targets.length === 0) hint("术式改进：守卫刻纹（爆炸符文）：请选择半径 4m 范围内所有生物。")
+  for (const t of targets) {
+    const sv = save(t, "敏捷")
+    damage(t, 170, { type: 属性, def: "特防", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })
+    hint("术式改进：守卫刻纹（爆炸符文）：" + t.name + " 敏捷豁免" + (sv.ok ? "成功，伤害修正 -2" : "失败，受 170 威力" + 属性 + "特殊伤害") + "（符文近乎隐形；触发条件由你设定；4 环起每环威力 +10）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.shu-shi-gai-jin-jing-jie-jian-zhen',
+    name: '术式改进：警戒箭阵',
+    desc: '机关道动作（1 动作，PP 60，触及，8 小时）：创造魔法箭矢守卫 6m 半径区域；生物每回合首次进入或在区域内开始回合时一箭射向它，敏捷豁免（施法属性 DC）失败受 90 威力特殊穿刺伤害；箭矢摧毁后减少，4 箭耗尽法术终止；可指定排除生物。',
+    ring: null,
+    power: 90,
+    elemType: '无属性',
+    psType: '特殊',
+    costPP: 60,
+    params: [{ key: '属性', label: '魔法箭矢属性（须拥有 ≥30 STAB 的属性）', type: 'string', default: '无属性' }],
+    cast: `
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "警戒箭阵", radius: 6, center: centerPt, rounds: 4800, maxPerOwner: 1 })
+hint("术式改进：警戒箭阵：在 6m 半径区域布置 4 支魔法箭矢（属性：" + 属性 + "，持续 8 小时）；生物每回合首次进入或在区域内开始回合时，箭矢射向它，敏捷豁免（施法属性 DC）失败受 90 威力特殊穿刺伤害（加成属性法术属性；请手动记录 4 箭消耗；可指定排除生物）。")
+`
+  }),
+  extra({
+    id: 'official.class.shu-shi-gai-jin-fang-hu-fa-zhen',
+    name: '术式改进：防护法阵',
+    desc: '机关道动作（1 动作，PP 180，2m，1 小时）：创造 2m 半径 4m 高正能量柱；选择天界/元素/精类/邪魔/不死/迷宫幻影受影响：不能以非魔法手段进入，传送进入需魅力豁免，其攻击劣势，区域内目标不受其魅惑/恐慌/附身；也可反向阻止离开。',
+    ring: null,
+    costPP: 180,
+    params: [
+      { key: '类型', label: '受影响生物类型（可多选）', type: 'string', default: '不死生物' },
+      { key: '反向', label: '反向（阻止离开而非进入）', type: 'bool', default: false }
+    ],
+    cast: `
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "防护法阵", radius: 2, center: centerPt, rounds: 600, maxPerOwner: 1 })
+hint("术式改进：防护法阵：在 2m 半径 4m 高柱状区域布置防护法阵（1 小时）；受影响类型：「" + 类型 + "」（" + (反向 ? "反向：阻止离开" : "阻止进入") + "）；该类生物不能以非魔法手段进出，传送/位面进入需魅力豁免；其对区域内生物攻击劣势；区域内目标不受其魅惑/恐慌/附身。")
+`
+  }),
+  extra({
+    id: 'official.class.ji-xie-zhi-xin-neng-li-bian-hua',
+    name: '机械之心：能力变化',
+    desc: '奇械师动作（1 附赠动作，3m）：选择 3m 内一名单位（可自己），给予物攻/物防/特攻/特防之一 +25 或 -25；非自愿目标魅力豁免（智力 DC）成功则不受影响。',
+    ring: null,
+    params: [
+      { key: '能力', label: '物攻 / 物防 / 特攻 / 特防', type: 'string', default: '物攻' },
+      { key: '数值', label: '+25 或 -25', type: 'number', default: 25 }
+    ],
+    cast: `
+if (targets.length === 0) hint("机械之心：能力变化：请选择 3m 内一名单位（可以为自己）。")
+for (const t of targets) {
+  const willing = t.code === caster.code || isAlly(caster, t)
+  if (willing || !save(t, "魅力").ok) {
+    attrMod(t, 能力, Number(数值) || 25)
+    hint("机械之心：能力变化：" + t.name + " 的「" + 能力 + "」" + (Number(数值) >= 0 ? "+" : "") + (Number(数值) || 25) + "（已追加）。")
+  } else {
+    hint("机械之心：能力变化：" + t.name + " 魅力豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ji-xie-zhi-xin-fu-zhu-da-ji',
+    name: '机械之心：辅助打击',
+    desc: '奇械师动作（每回合三次，3m）：自己或 3m 内友方攻击时，使该次攻击额外造成 30 威力无属性物理穿刺或特殊伤害（智力，自选物攻物理/特攻特殊；继承攻击优劣势、修正与加成，但用你的参数计算）。',
+    ring: null,
+    power: 30,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [{ key: '物理', label: '物攻物理穿刺（否则特攻特殊）', type: 'bool', default: true }],
+    cast: `
+for (const t of targets) {
+  if (物理) damage(t, 30, { type: "无属性", aspect: "穿刺", attack: "智力", def: "物防", noAttackRoll: true, upcastBonus: false })
+  else damage(t, 30, { type: "无属性", attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  hint("机械之心：辅助打击：" + t.name + " 额外受到 30 威力无属性" + (物理 ? "物理穿刺" : "特殊") + "伤害（智力；每回合最多三次；继承本次攻击的优劣势/修正/加成但用你的参数计算，请手动核对）。")
+}
+`
   })
 ]

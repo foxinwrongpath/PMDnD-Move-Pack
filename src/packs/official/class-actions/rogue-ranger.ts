@@ -464,5 +464,18 @@ for (const t of targets) {
   hint("星耀形态：差不多娃娃座：" + t.name + " 额外获得 " + p + " 威力治疗（光耀，感知；视为该次治疗的一部分并继承增益/减益；曳光弹可改为等量治疗并令目标下一次受击劣势 1 回合）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.ji-xiao-qian-xing',
+    name: '极效潜行',
+    desc: '盗贼动作（1 附赠动作，每短休 1 次，自身，10 回合）：进入隐形状态 10 回合；期间发动攻击或施放法术则隐形终止；受到伤害不终止；90 级每短休 2 次。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('极效潜行', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "极效潜行", 10)
+hint("极效潜行：消耗 1 附赠动作进入隐形状态 10 回合；攻击或施法时隐形终止；受到伤害不会终止（90 级每短休 2 次）。")
+`
   })
 ]

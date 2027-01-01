@@ -169,5 +169,14 @@ hint("扭曲幸运：消耗 1 反应与 " + n + " 点术法点，掷 " + n + "d4
     ring: null,
     target: { mode: 'self' },
     cast: `hint("操控混沌：附近 3m 内有生物使用了 1 个法术时，可消耗 1 反应立即触发一次狂野魔法浪涌效果（请 DM 手动掷表结算）。") `
+  }),
+  extra({
+    id: 'official.class.shu-fa-dian',
+    name: '术法点',
+    desc: '术士动作（每长休 2 点，不累加；20 级起，每 10 级 +1）：每长休获得术法点，也是术法点上限。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `hint("术法点：20 级起每长休获得 2 点（每 10 级 +1；未用不累加，也是上限；请查看次数面板）。") `
   })
 ]

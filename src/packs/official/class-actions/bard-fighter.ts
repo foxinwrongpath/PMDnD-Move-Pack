@@ -197,5 +197,18 @@ for (const t of targets) {
   hint("推击剑舞：消耗 1 诗人激励；本回合近战武器命中 " + t.name + " 时攻击掷骰 +" + d + "（已注入），并将 " + t.name + " 沿远离你的方向推离至多 3m；之后可消耗等量移动力移动到目标触及内未占据位置（不招致借机攻击）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.gou-song-shi-shi-chong-neng',
+    name: '构颂史诗充能',
+    desc: '构史学院动作（每长休 1 充能，上限 = 魅力调整值至少 1）：使用诗人激励时可附加史诗风格（投 d20 决定）；只有成功赋予风格效果才消耗次数。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `
+const cha = Math.max(1, Number(caster.mod("魅力")) || 0)
+const d = randInt(1, 20)
+hint("构颂史诗充能：每长休获得 " + cha + " 点（上限同 = 魅力调整值至少 1）；使用诗人激励时可投 d20 = " + d + " 决定附加的史诗风格；仅成功赋予风格时才消耗次数。")
+`
   })
 ]

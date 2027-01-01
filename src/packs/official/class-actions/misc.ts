@@ -574,5 +574,156 @@ for (const t of targets) {
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `hint("指导充能：每短休获得指导充能 = 教练等级 ÷10 向下取整（上限同数量；未用不累加）。") `
+  }),
+  extra({
+    id: 'official.class.xian-ling-ti',
+    name: '显灵体',
+    desc: '散打宗动作：从光耀/黯蚀/超能力中选择一种，使以攻击动作或附赠动作发动的徒手普通攻击额外造成 20 威力该属性特殊伤害（物攻，格斗，感知）；每回合可更换属性（攻击中途不可）。',
+    ring: null,
+    power: 20,
+    elemType: '无属性',
+    psType: '物理',
+    params: [{ key: '属性', label: '光耀 / 黯蚀 / 超能力', type: 'string', default: '光耀' }],
+    cast: `hint("显灵体：选择属性「" + 属性 + "」；本回合以攻击动作或附赠动作发动的徒手普通攻击额外造成 20 威力该属性特殊伤害（物攻，格斗，感知）；每回合可更换属性（请手动追加）。") `
+  }),
+  extra({
+    id: 'official.class.an-ying-yi-ji',
+    name: '暗影一击',
+    desc: '暗影宗动作（1 攻击动作，3 气，6m）：处于躲藏或隐形时，对 6m 内生物不消耗移动力传送到其近身并以主手徒手/武器普通攻击，额外造成 140 威力超能力特殊伤害（物攻，格斗，感知）；躲藏/隐形优势生效。',
+    ring: null,
+    power: 140,
+    elemType: '超能力',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("暗影一击：请选择 6m 范围内目标（需处于躲藏或隐形状态）。")
+for (const t of targets) {
+  damage(t, 140, { type: "超能力", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  hint("暗影一击：不消耗移动力传送至 " + t.name + " 近身并进行主手徒手/武器普通攻击（躲藏/隐形优势生效），额外造成 140 威力超能力特殊伤害（物攻/格斗/感知；不继承攻击动作 -1 修正；消耗 1 攻击动作与 3 点气）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.an-ying-ji-yi-yun-wu-shu',
+    name: '暗影技艺：云雾术',
+    desc: '暗影宗动作（1 反应，1 点气，PP 30，自身，专注 1 小时）：即将受击前以自身为中心释放云雾术（半径 4m 重度遮蔽）；可选择不保持专注（持续至下下回合开始）。',
+    ring: 1,
+    costPP: 30,
+    params: [{ key: '不保持专注', label: '不保持专注（持续至下下回合开始）', type: 'bool', default: false }],
+    target: { mode: 'self' },
+    cast: `
+const rounds = 不保持专注 ? 2 : 600
+if (!不保持专注) concentrate(caster)
+zone.create({ name: "云雾术", radius: 4, center: { x: caster.x, y: caster.y }, rounds: rounds, maxPerOwner: 1 })
+hint("暗影技艺：云雾术：以自身为中心半径 4m 球状浓雾（重度遮蔽）" + (不保持专注 ? "，不保持专注持续 2 回合。" : "，保持专注至多 1 小时。") + "（消耗 1 反应、1 气与 30PP）")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) zone.remove("云雾术", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.an-ying-ji-yi-chen-mo-shu',
+    name: '暗影技艺：沉默术',
+    desc: '暗影宗动作（2 环，1 动作，1 气，12m，专注 10 分钟）：半径 4m 区域无声；区域内生物/物件获得力场 +1 抗性，生物耳聋，无法施放言语成分法术。',
+    ring: 2,
+    costPP: 0,
+    statuses: [st('沉默术·耳聋', { lossOnTurn: 1, typeMdf: { 力场: -1 }, tags: ['负面'] })],
+    cast: `
+concentrate(caster)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "沉默术", radius: 4, center: centerPt, rounds: 100, maxPerOwner: 1 })
+for (const t of targets) {
+  if (inCircle(t, centerPt.x, centerPt.y, 4)) status(t, "沉默术·耳聋", 10)
+}
+hint("暗影技艺：沉默术：以指定点为中心半径 4m 球状区域无声；区域内生物/物件获得力场 +1 抗性、生物耳聋、无法施放言语成分法术（请手动处理范围与耳聋）。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  zone.remove("沉默术", { caster: caster.code })
+  for (const c of allCreatures()) removeStatusBySource(c, { caster: caster.code, move: "暗影技艺：沉默术" })
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.an-ying-ji-yi-xing-dong-wu-zong',
+    name: '暗影技艺：行动无踪',
+    desc: '暗影宗动作（2 环，1 动作，2 气，自身，专注 1 小时）：自身 6m 内选定若干生物隐匿检定 +10，且不能被魔法以外手段追踪。',
+    ring: 2,
+    costPP: 0,
+    target: { mode: 'manual' },
+    statuses: [st('行动无踪', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+concentrate(caster)
+for (const t of targets) {
+  if (t.code === caster.code || (isAlly(caster, t) && distance(caster, t) <= 6)) status(t, "行动无踪", 1)
+}
+hint("暗影技艺：行动无踪：指定自身 6m 内若干生物（含自己）隐匿检定 +10，且不能被魔法以外手段追踪（已附加状态；专注至多 1 小时）。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  for (const c of allCreatures()) removeStatusBySource(c, { caster: caster.code, move: "暗影技艺：行动无踪" })
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.an-ying-ji-yi-hei-an-shu',
+    name: '暗影技艺：黑暗术',
+    desc: '暗影宗动作（2 环，1 动作，2 气，12m，专注 10 分钟）：半径 3m 魔法黑暗（黑暗视觉无法看穿，非魔法光无法照明）；可跟随物件移动。',
+    ring: 2,
+    costPP: 0,
+    cast: `
+concentrate(caster)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "黑暗术", radius: 3, center: centerPt, rounds: 100, maxPerOwner: 1 })
+hint("暗影技艺：黑暗术：以指定点为中心半径 3m 球状魔法黑暗（黑暗视觉无法看穿，非魔法光无法照明；可放在物件上跟随移动；区域内 2 环或更低环阶光源法术被解除）。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) zone.remove("黑暗术", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.an-ying-ji-yi-hei-an-shi-jue',
+    name: '暗影技艺：黑暗视觉',
+    desc: '暗影宗动作（2 环，1 动作，2 气，触及，8 小时）：触碰一个自愿生物，使其获得 12m 黑暗视觉。',
+    ring: 2,
+    costPP: 0,
+    statuses: [st('黑暗视觉', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+for (const t of targets) {
+  status(t, "黑暗视觉", 1)
+  hint("暗影技艺：黑暗视觉：" + t.name + " 获得 12m 黑暗视觉，持续 8 小时（需自愿）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.an-ying-bu',
+    name: '暗影步',
+    desc: '暗影宗动作（1 附赠动作，3 气，12m）：处于轻度或重度遮蔽时，传送到 12m 内可见的微光或黑暗区域；随后本回合下一次近战攻击获得优势。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { adv: 1, uses: 1 })
+hint("暗影步：消耗 1 附赠动作与 3 点气，传送至 12m 内可见且处于微光/黑暗的区域（请手动移动棋子）；随后本回合下一次近战攻击获得优势（已注入）。")
+`
   })
 ]

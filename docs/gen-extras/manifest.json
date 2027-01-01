@@ -6732,8 +6732,9 @@
       "id": "official.class.xing-chen-zhi-yin",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/附赠施放：魅力豁免（情报 DC）失败移除隐形/躲藏 + status 曳光弹 1 回合；110 级动作豁免劣势。",
+      "batch": "extras-25"
     },
     {
       "name": "显灵体",
@@ -6745,8 +6746,9 @@
       "id": "official.class.xian-ling-ti",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power20 无属性 物理；参数 属性：hint 额外 20 威力特殊（物攻/格斗/感知）徒手攻击。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影一击",
@@ -6758,8 +6760,9 @@
       "id": "official.class.an-ying-yi-ji",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring null cost0；damage 140 超能力特殊（物攻/特防）+ hint 传送与主手攻击。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影技艺：云雾术",
@@ -6771,8 +6774,9 @@
       "id": "official.class.an-ying-ji-yi-yun-wu-shu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 costPP30；参数 不保持专注：zone.create 半径4 rounds 2/600 + concentrate/清理。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影技艺：沉默术",
@@ -6784,8 +6788,9 @@
       "id": "official.class.an-ying-ji-yi-chen-mo-shu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP0；zone.create 沉默术 半径4 rounds100 + status 沉默术·耳聋 10 给目标 + onConcentrationEnd 清理 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影技艺：行动无踪",
@@ -6797,8 +6802,9 @@
       "id": "official.class.an-ying-ji-yi-xing-dong-wu-zong",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP0；status 行动无踪 给 6m 内友方 + concentrate/清理 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影技艺：黑暗术",
@@ -6810,8 +6816,9 @@
       "id": "official.class.an-ying-ji-yi-hei-an-shu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP0；zone.create 黑暗术 半径3 rounds100 + concentrate/清理 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影技艺：黑暗视觉",
@@ -6823,8 +6830,9 @@
       "id": "official.class.an-ying-ji-yi-hei-an-shi-jue",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP0；status 黑暗视觉 给目标 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "暗影步",
@@ -6836,8 +6844,9 @@
       "id": "official.class.an-ying-bu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod adv 1 uses 1 + hint 传送。",
+      "batch": "extras-25"
     },
     {
       "name": "术式改进：守卫刻纹",
@@ -6849,8 +6858,9 @@
       "id": "official.class.shu-shi-gai-jin-shou-wei-ke-wen",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring3 power170 costPP180；参数 模式/属性：爆炸符文 targets 敏捷豁免 damage 170 属性特殊 modifier -2；法术符文 hint。",
+      "batch": "extras-25"
     },
     {
       "name": "术式改进：警戒箭阵",
@@ -6862,8 +6872,9 @@
       "id": "official.class.shu-shi-gai-jin-jing-jie-jian-zhen",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP60 power90 无属性特殊；zone.create 警戒箭阵 半径6 rounds4800 + hint 4 箭规则。",
+      "batch": "extras-25"
     },
     {
       "name": "术式改进：防护法阵",
@@ -6875,8 +6886,9 @@
       "id": "official.class.shu-shi-gai-jin-fang-hu-fa-zhen",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP180；zone.create 防护法阵 半径2 rounds600 + hint 类型/反向规则。",
+      "batch": "extras-25"
     },
     {
       "name": "术法点",
@@ -6888,8 +6900,9 @@
       "id": "official.class.shu-fa-dian",
       "file": "class-actions/sorcerer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge2 每长休；hint 术法点数量。",
+      "batch": "extras-25"
     },
     {
       "name": "机械之心：能力变化",
@@ -6901,8 +6914,9 @@
       "id": "official.class.ji-xie-zhi-xin-neng-li-bian-hua",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 能力/数值：attrMod ±25（非自愿魅力豁免）+ hint。",
+      "batch": "extras-25"
     },
     {
       "name": "机械之心：辅助打击",
@@ -6914,8 +6928,9 @@
       "id": "official.class.ji-xie-zhi-xin-fu-zhu-da-ji",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power30 无属性 物理；参数 物理：damage 30 无属性（物攻/物防或特攻/特防，智力）noAttackRoll + hint 每回合三次。",
+      "batch": "extras-25"
     },
     {
       "name": "极效潜行",
@@ -6927,8 +6942,9 @@
       "id": "official.class.ji-xiao-qian-xing",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「极效潜行」状态 10 回合 + hint；maxCharge1 每短休。",
+      "batch": "extras-25"
     },
     {
       "name": "极致穿刺",
@@ -6940,8 +6956,9 @@
       "id": "official.class.ji-zhi-chuan-ci",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge2 每短休；nextAttackMod tags 极致穿刺 + hint 1m×3m 范围与骑枪劣势。",
+      "batch": "extras-25"
     },
     {
       "name": "构颂史诗充能",
@@ -6953,8 +6970,9 @@
       "id": "official.class.gou-song-shi-shi-chong-neng",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "randInt d20 + Cha 调整值计算上限 + hint；maxCharge1 每长休。",
+      "batch": "extras-25"
     },
     {
       "name": "树界降诞：初级",
@@ -6966,8 +6984,9 @@
       "id": "official.class.shu-jie-jiang-dan-chu-ji",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP60；env.set 青草场地 5 + remind 10 回合 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "树界降诞：高级",
@@ -6979,8 +6998,9 @@
       "id": "official.class.shu-jie-jiang-dan-gao-ji",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring5 costPP150；env.set 青草场地 10 + remind 10 回合 + hint。",
+      "batch": "extras-25"
     },
     {
       "name": "校零",

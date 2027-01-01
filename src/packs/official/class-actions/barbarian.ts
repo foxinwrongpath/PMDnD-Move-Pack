@@ -205,5 +205,31 @@ for (const t of targets) {
 }
 hint("无常反冲模式：" + 模式 + "（若选择范围则对自身触及范围内所有目标结算）。")
 `
+  }),
+  extra({
+    id: 'official.class.shu-jie-jiang-dan-chu-ji',
+    name: '树界降诞：初级',
+    desc: '世界树动作（2 环，1 动作，60PP，自身）：激活狂暴时额外消耗 1 动作与 60PP，同时施放 2 环青草场地（30m/5 层/1 分钟）。',
+    ring: 2,
+    costPP: 60,
+    target: { mode: 'self' },
+    cast: `
+env.set("青草场地", 5)
+remind("树界降诞：初级·青草场地（1 分钟）", "30m 范围内（迷宫整层）获得 5 层青草场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("树界降诞：初级：激活狂暴时额外消耗 1 动作与 60PP，同时施放 2 环青草场地（30m 内 5 层，持续 1 分钟）。")
+`
+  }),
+  extra({
+    id: 'official.class.shu-jie-jiang-dan-gao-ji',
+    name: '树界降诞：高级',
+    desc: '世界树动作（5 环，1 动作，150PP，自身）：激活狂暴时额外消耗 1 动作与 150PP，同时施放 5 环青草场地（30m/10 层/1 分钟）。',
+    ring: 5,
+    costPP: 150,
+    target: { mode: 'self' },
+    cast: `
+env.set("青草场地", 10)
+remind("树界降诞：高级·青草场地（1 分钟）", "30m 范围内（迷宫整层）获得 10 层青草场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("树界降诞：高级：激活狂暴时额外消耗 1 动作与 150PP，同时施放 5 环青草场地（30m 内 10 层，持续 1 分钟）。")
+`
   })
 ]

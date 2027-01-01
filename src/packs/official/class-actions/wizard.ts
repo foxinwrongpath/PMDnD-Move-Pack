@@ -382,5 +382,32 @@ if (String(类型) === "攻击") {
     metaExtra: { maxCharge: 3, chargeAt: '每短休' },
     target: { mode: 'manual' },
     cast: `hint("星座交错：拥有星座效果时，当自己的 d20 原始掷骰不为 7，可消耗 1 次令其改为 7（每短休 3 次）。") `
+  }),
+  extra({
+    id: 'official.class.xing-chen-zhi-yin',
+    name: '星辰指引',
+    desc: '占星者动作（1 动作，自身，6m；90 级 12m；110 级可附赠）：搜索附近躲藏/隐形生物，其魅力豁免（智力 DC，DM 暗骰）失败则躲藏与隐形效果消失并获 1 回合曳光弹；110 级用动作时目标豁免劣势。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（90/110 强化）', type: 'number', default: 1 },
+      { key: '附赠施放', label: '110 级使用附赠动作施放（动作施放则豁免劣势）', type: 'bool', default: false }
+    ],
+    statuses: [st('曳光弹', { lossOnTurn: 1, underAttackMdf: 2, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const svOpts = {}
+if (lv >= 110 && !附赠施放) svOpts.dis = 1
+hint("星辰指引：搜索你周围 " + (lv >= 90 ? "12m" : "6m") + " 内躲藏或隐形的生物（请选中目标）。")
+for (const t of targets) {
+  if (!save(t, "魅力", svOpts).ok) {
+    removeStatus(t, "隐形")
+    status(t, "曳光弹", 1)
+    hint("星辰指引：" + t.name + " 魅力豁免失败 → 躲藏与隐形效果消失，并获得 1 回合曳光弹。")
+  } else {
+    hint("星辰指引：" + t.name + " 魅力豁免成功。")
+  }
+}
+`
   })
 ]
