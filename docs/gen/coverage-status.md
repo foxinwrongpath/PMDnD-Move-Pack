@@ -2,8 +2,8 @@
 
 - 手册招式总数：971
 - manifest 条目：971
-- 状态分布：pending 637 / generated 300 / verified 31 / excluded 3
-- 包内招式：350（其中 official.*：331）
+- 状态分布：pending 617 / generated 320 / verified 31 / excluded 3
+- 包内招式：370（其中 official.*：351）
 
 ## 错误
 无。

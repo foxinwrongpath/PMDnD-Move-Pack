@@ -667,22 +667,24 @@
       "source": "冰冻伏特.md",
       "chapter": "第五世代",
       "id": "official.bing-dong-fu-te",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注蓄力：concentrate + 寒电蓄力状态 + 4/6 环 shield(130/175 冰·体质) 并 vars 记录，onConcentrationEnd 移除护盾并清状态；15 PP/环（costPPCustom，costPP=45）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "冰冻伏特：攻击",
       "source": "冰冻伏特：攻击.md",
       "chapter": "第五世代",
       "id": "official.bing-dong-fu-te-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "两段伤害（冰+电各 90→120 / 70→120 钝击）各自 ignoreMissPenalty；命中后体质豁免分支 5/10 层寒冷+麻痹（5 环成功也 5+5）；15 PP/环（costPPCustom）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "冰冻光束",
@@ -722,10 +724,10 @@
       "source": "冰封世界.md",
       "chapter": "第五世代",
       "id": "official.bing-feng-shi-jie",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set(冰封世界, 2) 天气 + 保持专注参数；体质豁免失败伤害并施加自定义「冰封寒滞」(movMdf -2, 1 回合)，成功 -2；4/5/6 环层数增长与寒冷/冻结用 hint。",
       "existing": false
     },
     {
@@ -744,10 +746,10 @@
       "source": "冰息.md",
       "chapter": "第五世代",
       "id": "official.bing-xi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表 1–6 环；敏捷豁免失败伤害、成功 -2；3 环起体质豁免失败 3 层寒冷（6 环 5 层）；6 环「寒流模式」参数改为体质豁免 -2 劣势失败 10 层寒冷 + 寒冷转冻结 DC25；5 环暴击用 hint；手册「+2 优势」为豁免类招式，用 hint 交 DM。",
       "existing": false
     },
     {
@@ -766,10 +768,10 @@
       "source": "冰柱坠击.md",
       "chapter": "第五世代",
       "id": "official.bing-zhu-zhui-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；感知失败 3/5 层畏缩、畏缩目标 +0.5；4 环体质失败 2 层流血；6 环「施法属性」参数：力量=额外力量豁免失败倒地+束缚 10 回合，敏捷=四连击各 -6 修正并在结束时统一豁免叠层。",
       "existing": false
     },
     {
@@ -942,10 +944,10 @@
       "source": "击落.md",
       "chapter": "第五世代",
       "id": "official.ji-luo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷豁免失败伤害并击落：高空用 fallDamage + 5 环昏迷；2 环起漂浮/近地也倒地；3 环浮空目标豁免劣势并 ignoreMissPenalty；6 环成功也受伤 -2 且不被击落、失败即使不在高空也倒地；因他方浮空参数免疫击落。",
       "existing": false
     },
     {
@@ -1074,10 +1076,10 @@
       "source": "力量平分.md",
       "chapter": "第五世代",
       "id": "official.li-liang-ping-fen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "levelOf 求和后向下取整并按 5 的倍数取整，levelMod 双向调整；非自愿目标魅力豁免成功则失败；按 5 倍数向自身基准的差异写 hint。",
       "existing": false
     },
     {
@@ -1250,10 +1252,10 @@
       "source": "单纯光束.md",
       "chapter": "第五世代",
       "id": "official.dan-chun-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "魅力豁免失败施加自定义「单纯」状态 10 回合（1 分钟）；能力变化幅度 +10 只能 hint 交 DM 手动追加。",
       "existing": false
     },
     {
@@ -1404,10 +1406,10 @@
       "source": "古老之歌.md",
       "chapter": "第五世代",
       "id": "official.gu-lao-zhi-ge",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "周边 3m 敌我混合：敌方感知豁免失败 70→150 超能力特殊 + 瞌睡（3 环 5 层/成功 2 层），成功 -2；友方 removeStatus 驱散 5 种状态 5/10 层；5 环追加魅惑 2 回合；6 环特殊魅惑用 hint；meta 属性按正文取超能力。",
       "existing": false
     },
     {
@@ -1525,10 +1527,10 @@
       "source": "同步干扰.md",
       "chapter": "第五世代",
       "id": "official.tong-bu-gan-rao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "按 caster.types 与目标 types 求交判断共享属性；4–6 环威力表；6 环属性完全一致 +1 修正且豁免劣势、属性不同不伤害；5 环魅力失败可转移负面状态用 hint。",
       "existing": false
     },
     {
@@ -1888,10 +1890,10 @@
       "source": "回声.md",
       "chapter": "第五世代",
       "id": "official.hui-sheng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「叠加次数」参数 0–4 → 半径 6+3n m、修正 +0.5n；感知豁免失败伤害、成功 -2。",
       "existing": false
     },
     {
@@ -1998,10 +2000,10 @@
       "source": "圣剑.md",
       "chapter": "第五世代",
       "id": "official.sheng-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表 + naturalFloor 5；3 环起满 HP 给自定义「圣剑解封」；4/5 环「剑气形态」「剑阵形态」参数改变修正（-2/-1）；2 环预备与 6 环护盾判定用 hint。",
       "existing": false
     },
     {
@@ -2009,10 +2011,10 @@
       "source": "圣剑：普通攻击.md",
       "chapter": "第五世代",
       "id": "official.sheng-jian-pu-tong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "2–6 环威力表格斗物理挥砍；视为近战徒手/武器普通攻击写入描述。",
       "existing": false
     },
     {
@@ -2253,10 +2255,10 @@
       "source": "大声咆哮.md",
       "chapter": "第五世代",
       "id": "official.da-sheng-pao-xiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "范围 3/4/6m；感知豁免失败伤害并 attrMod 特攻 -20/-30；智力≤4 读取 t.attr 判断；6 环成功/低智力改为伤害 -2 + 特攻 -15；3 环额外感知失败 3 层恍惚；2/6 环友方通过/免疫参数。",
       "existing": false
     },
     {
@@ -2430,10 +2432,10 @@
       "source": "奇妙空间.md",
       "chapter": "第五世代",
       "id": "official.qi-miao-kong-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「奇妙空间」状态 3+环位 回合，施加给范围内目标（非自愿魅力豁免成功跳过）；物防/特防互换计算仅能 hint 交 DM；每短休 1 次。",
       "existing": false
     },
     {
@@ -2815,10 +2817,10 @@
       "source": "山岚摔.md",
       "chapter": "第五世代",
       "id": "official.shan-lan-shuai",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环 + adv:2；2 环力量失败 grapple；3 环暴击体质失败昏迷 1 回合；4 环 rawRoll≥10+环位直接擒抱；5 环对已擒抱目标 critThreshold 18；6 环暴击额外力量调整值 hint。",
       "existing": false
     },
     {
@@ -3013,10 +3015,10 @@
       "source": "巴投.md",
       "chapter": "第五世代",
       "id": "official.ba-tou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "附赠动作；自定义「巴投」状态 1 回合 + hint 说明临时武器投掷全部增益（优势/翻倍/格斗属性/击退倒地等）。",
       "existing": false
     },
     {
@@ -3134,10 +3136,10 @@
       "source": "广域防守.md",
       "chapter": "第五世代",
       "id": "official.guang-yu-fang-shou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "attrMod 物防全队 +35/+55 或单体 +45/+65；4 环范围 6m；每短休 1 次（5 环 2 次）。",
       "existing": false
     },
     {
@@ -3145,10 +3147,10 @@
       "source": "延后.md",
       "chapter": "第五世代",
       "id": "official.yan-hou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "反应类战斗开始先攻 -1d10：魅力豁免判定 + hint 手动扣先攻；升环 DC+1。",
       "existing": false
     },
     {
@@ -3398,10 +3400,10 @@
       "source": "快速防守.md",
       "chapter": "第五世代",
       "id": "official.kuai-su-fang-shou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-16",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "shield 70→110 + 反应提示；3 环附加自定义「快速防守·庇佑」状态（六属性豁免 +1）；4 环「额外修正」+2 并取消庇佑；5 环「位移」参数 +1 修正并提示 12m/位移上限。",
       "existing": false
     },
     {
