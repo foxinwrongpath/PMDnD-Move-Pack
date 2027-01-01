@@ -18,10 +18,10 @@
       "source": "V 热焰（V热焰）.md",
       "chapter": "第五世代",
       "id": "official.v-re-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2 环 ignoreMissPenalty；全力一击参数（优势/修正 +1/naturalFloor 10，双防 -70）；5 环双防低于 -45 参数与力竭提示；眩晕判定参数（concentrationDC 体质豁免、目标劣势时自身也判定）；将目标打至 0 则不施加双防下降。",
       "existing": false
     },
     {
@@ -128,10 +128,10 @@
       "source": "下盘踢.md",
       "chapter": "第五世代",
       "id": "official.xia-pan-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1/3/5 环威力表；3 环施法属性参数 + 攻击动作提示；敏捷失败倒地，无论成功与否都获得「踉跄」2/3 回合；5 环已有踉跄目标豁免劣势；自定义踉跄状态（abilitySaveMdf 敏捷 -1）。",
       "existing": false
     },
     {
@@ -227,10 +227,10 @@
       "source": "交换场地.md",
       "chapter": "第五世代",
       "id": "official.jiao-huan-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "边界型：位置交换需手动移动棋子；反应交换限制友方/6 环敌方 +1 优势与魅力豁免用 hint。",
       "existing": false
     },
     {
@@ -238,10 +238,10 @@
       "source": "交错火焰.md",
       "chapter": "第五世代",
       "id": "official.jiao-cuo-huo-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；强化来源参数（无/交错闪电/电属性招式）决定半径与修正（6 环更强）；3 环主目标 2 层灼伤（强化时全部失败目标 4 层灼伤+麻痹）；4 环强化时 ignoreMissPenalty + 豁免劣势；6 环 naturalFloor 2 / 强化时优势 + naturalFloor 10；5 环属性相克下限提示。",
       "existing": false
     },
     {
@@ -249,10 +249,10 @@
       "source": "交错闪电.md",
       "chapter": "第五世代",
       "id": "official.jiao-cuo-shan-dian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；强化来源参数（无/交错火焰/火属性招式）；范围/修正同交错火焰；3 环主目标 2 层麻痹（强化时 4 层灼伤+麻痹）；4 环强化时 ignoreMissPenalty + 豁免劣势；6 环 naturalFloor 2 / 强化时优势 + naturalFloor 10；5 环提示。",
       "existing": false
     },
     {
@@ -304,10 +304,10 @@
       "source": "伏特替换.md",
       "chapter": "第五世代",
       "id": "official.fu-te-ti-huan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；4 环敏捷失败 3 层麻痹；5 环自定义「伏特替换·撤离」状态（noOpportunity 2 回合）；6 环反应反击参数修正 -4；移动/跳跃/冷却用 hint。",
       "existing": false
     },
     {
@@ -436,10 +436,10 @@
       "source": "元素誓约.md",
       "chapter": "第五世代",
       "id": "official.yuan-su-shi-yue",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4 环固定 125；参数属性（水/火/草）与转化已有地形（修正 +1）；敏捷失败受伤、成功 -2；env.set 对应誓约场 5 层 + remind 5 回合；彩虹/湿地/火海组合规则提示。",
       "existing": false
     },
     {
@@ -8925,10 +8925,10 @@
       "source": "跺脚.md",
       "chapter": "第七世代",
       "id": "official.duo-jiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2 环 70 / 4 环 90；参数「有大失败」决定修正 +2/优势或劣势；4 环有大失败时范围 6m 且受伤目标敏捷失败倒地。",
       "existing": false
     },
     {
@@ -9079,10 +9079,10 @@
       "source": "迎头一击.md",
       "chapter": "第七世代",
       "id": "official.ying-tou-yi-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3 环 135；敏捷豁免失败受伤、成功修正 -2；额外感知豁免失败震慑 1 回合（每长休每目标一次提示）；借机攻击与普通攻击判定用 hint。",
       "existing": false
     },
     {
@@ -9157,10 +9157,10 @@
       "source": "速度互换.md",
       "chapter": "第七世代",
       "id": "official.su-du-hu-huan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "边界型：下一轮先攻互换、非自愿目标魅力豁免、每短休次数=环位与升环规则仅 hint；maxCharge 1 近似。",
       "existing": false
     },
     {
@@ -9355,10 +9355,10 @@
       "source": "钢拳双击.md",
       "chapter": "第七世代",
       "id": "official.gang-quan-shuang-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表 ×2 次；4 环回旋参数（附赠 + 6m 移动力，修正 -1）；6 环额外移动参数；体质豁免失败按命中次数给共振 2/3 层；6 环单一目标双中改为震荡 1 回合。",
       "existing": false
     },
     {
@@ -9663,10 +9663,10 @@
       "source": "陷阱甲壳.md",
       "chapter": "第七世代",
       "id": "official.xian-jing-jia-qiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力值；形态参数：地雷（zone.create 持续 10 回合，maxPerOwner 1/3）/ 反应引爆 / 地雷引爆；4 环友方自动豁免成功且伤害 -2、甲壳上敌方自动失败（参数）；6 环隐形探测提示。",
       "existing": false
     },
     {
@@ -9696,10 +9696,10 @@
       "source": "集沙.md",
       "chapter": "第七世代",
       "id": "official.ji-sha",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环治疗值；env.get(沙尘暴) 判定 5 层阈值（4 环起每 5 层 +1 至多 +2）；6 环附赠动作施放参数 -2、消耗沙尘暴参数 env.add 负值 + 每层 +0.4；有主沙尘暴对抗提示。",
       "existing": false
     },
     {
@@ -9894,10 +9894,10 @@
       "source": "青草场地.md",
       "chapter": "第七世代",
       "id": "official.qing-cao-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 青草场地 5/10 层 + remind 1 分钟；迷宫房间/走廊规则 hint。",
       "existing": false
     },
     {
@@ -10348,10 +10348,10 @@
       "source": "鳞片噪音.md",
       "chapter": "第七世代",
       "id": "official.lin-pian-zao-yin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；3 环龙属性/不影响友方参数；4 环施法属性参数与物理切换（attack 物攻）；5 环失败改震慑 1 回合；每次使用 attrMod 物防 -45；6 环按受伤目标数 shield(85 龙/体质, 修正至多 +4)。",
       "existing": false
     },
     {
@@ -10359,22 +10359,24 @@
       "source": "鸟嘴加农炮.md",
       "chapter": "第七世代",
       "id": "official.niao-zui-jia-nong-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "costPPCustom（每环位 15 PP → costPP 15）；专注 + 自定义「鸟嘴加热」状态；vars 记录灼伤层数与专注标记；onAttacked 触及内攻击者体质失败给灼伤；2/4/6 环效果提示。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "鸟嘴加农炮：发射",
       "source": "鸟嘴加农炮：发射.md",
       "chapter": "第七世代",
       "id": "official.niao-zui-jia-nong-pao-fa-she",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "costPPCustom（每环位 15 PP → costPP 15）；1–6 环威力表；2 环火属性参数；体质失败 2/3/5 层灼伤；4 环攻击动作提示；6 环爆开参数全部目标修正 -2。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "鸣雷风暴",
@@ -10414,10 +10416,10 @@
       "source": "麻麻刺刺.md",
       "chapter": "第七世代",
       "id": "official.ma-ma-ci-ci",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；对畏缩/麻痹目标各 +0.5；感知失败 3/5 层畏缩、3 环起体质失败 3/5 层麻痹；6 环反应反击参数修正 -6，-2 减伤与同 PP 消耗用 hint。",
       "existing": false
     },
     {
@@ -10524,10 +10526,10 @@
       "source": "龙之场地.md",
       "chapter": "第七世代",
       "id": "official.long-zhi-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 龙之场地 5/10 层 + remind 1 分钟；迷宫房间/走廊规则 hint。",
       "existing": false
     },
     {
@@ -10678,10 +10680,10 @@
       "source": "龙锤.md",
       "chapter": "第七世代",
       "id": "official.long-chui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-15",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3 环 135 / 6 环 175；身体倾倒参数改为范围攻击（敏捷失败受伤、成功 -2）并自身倒地；6 环额外感知失败震慑 1 回合、敏捷检定 DC12+环位成功下一回合免移动力站起。",
       "existing": false
     },
     {

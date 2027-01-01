@@ -20,6 +20,7 @@ import { BATCH_11 } from './batches/batch-11'
 import { BATCH_12 } from './batches/batch-12'
 import { BATCH_13 } from './batches/batch-13'
 import { BATCH_14 } from './batches/batch-14'
+import { BATCH_15 } from './batches/batch-15'
 import { BUFF_MOVES } from './buffs'
 import { CANTRIP_MOVES } from './cantrips'
 import { ENV_MOVES } from './env'
@@ -55,5 +56,6 @@ export const PROGRAMS: MoveProgram[] = [
   ...BATCH_11,
   ...BATCH_12,
   ...BATCH_13,
-  ...BATCH_14
+  ...BATCH_14,
+  ...BATCH_15
 ]
