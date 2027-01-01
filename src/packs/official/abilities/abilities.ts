@@ -3387,5 +3387,385 @@ if (target.code === caster.code && Number(vars.诱爆暴击) === 1) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.fu-dian',
+    name: '负电',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：发动一次电属性攻击时，使本次攻击获得优势，但伤害修正 -0.5。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("负电：发动电属性攻击时可消耗 1 反应：本次攻击获得优势、伤害修正 -0.5（每短休 2 次；攻击时会自动施加）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackAdv(1)
+attackModifier(-0.5)
+hint("负电：已为本次攻击施加优势与伤害修正 -0.5；请确认本次为电属性攻击并消耗 1 反应与 1 次次数（每短休 2 次；若非电属性请 DM 忽略）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.chao-xing-yun',
+    name: '超幸运',
+    desc: '宝可梦特性（每短休 1 次）：使一次攻击的所有攻击掷骰获得优势，或一次技术检定/豁免检定获得优势（须在掷骰结果宣布前决定）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '类型', label: '攻击 / 技术检定 / 豁免', type: 'string', default: '攻击' }],
+    statuses: [
+      st('超幸运·技术优势', { lossOnTurn: 1, abilityCheckMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] }),
+      st('超幸运·豁免优势', { lossOnTurn: 1, abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+if (String(类型) === "技术检定") {
+  status(caster, "超幸运·技术优势", 1)
+  hint("超幸运：下一次技术检定获得优势（已附加 1 回合状态；使用后请手动移除；每短休 1 次）。")
+} else if (String(类型) === "豁免") {
+  status(caster, "超幸运·豁免优势", 1)
+  hint("超幸运：下一次豁免检定获得优势（已附加 1 回合状态；使用后请手动移除；每短休 1 次）。")
+} else {
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("超幸运：本次攻击的所有攻击掷骰获得优势（已注入后续攻击优势；请在结果宣布前使用，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.chao-ji-fa-she-qi',
+    name: '超级发射器',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：本回合内下一个投射物/飞行物/射线类招式射程增加 50%（可与其它增程效应叠加）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("超级发射器：本回合内下一个投射物、飞行物或射线类招式射程 +50%（请手动调整射程；每短休 1 次）。")`
+  }),
+  extra({
+    id: 'official.ability.yue-yue-yu-tao',
+    name: '跃跃欲逃',
+    desc: '宝可梦特性（每短休 1 次）：1 附赠动作获得撤离效果；每场战斗一次受击后 HP≤50% 时可获得疾走/撤离/回避效果与 1 回合回避 +10，但进入恐慌 2 回合（所有敌方）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '撤离 / 受击爆发', type: 'string', default: '撤离' }],
+    statuses: [
+      st('跃跃欲逃·撤离', { lossOnTurn: 1, noOpportunity: true, tags: ['增益'] }),
+      st('跃跃欲逃·回避', { lossOnTurn: 1, underAttackMdf: -10, tags: ['增益'] })
+    ],
+    cast: `
+if (String(模式) !== "受击爆发") {
+  status(caster, "跃跃欲逃·撤离", 1)
+  hint("跃跃欲逃（撤离）：使用 1 附赠动作获得撤离效果，本回合移动不招致借机攻击（每短休 1 次）。")
+} else if (caster.hpRatio > 0.5) {
+  hint("跃跃欲逃（受击爆发）：当前 HP 高于 50%，不满足触发条件。")
+} else if (caster.hasStatus("跃跃欲逃·回避")) {
+  hint("跃跃欲逃（受击爆发）：本场战斗已使用过（先攻检定后恢复次数）。")
+} else {
+  status(caster, "跃跃欲逃·回避", 1)
+  status(caster, "恐慌", 2)
+  hint("跃跃欲逃（受击爆发）：获得疾走/撤离/回避动作效果与 1 回合回避 +10；同时陷入恐慌 2 回合（对象所有敌方）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.gen-feng',
+    name: '跟风',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内可见生物的某项能力变化等级要被提升时，自己获得相同提升（幅度至多 +25）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [
+      { key: '能力', label: '物攻 / 物防 / 特攻 / 特防 / 速度', type: 'string', default: '物攻' },
+      { key: '提升值', label: '目标即将获得的提升幅度', type: 'number', default: 25 }
+    ],
+    cast: `
+const amt = Math.max(0, Math.min(25, Number(提升值) || 0))
+if (targets.length === 0) hint("跟风：请选择 12m 内可见的、即将获得能力等级提升的生物，并填写「提升值」。")
+for (const t of targets) {
+  if (amt > 0) {
+    levelMod(caster, 能力, amt)
+    hint("跟风：" + t.name + " 的「" + 能力 + "」即将提升 → 你获得等量提升 +" + amt + "（上限 +25；请消耗 1 反应与 1 次次数）。")
+  } else {
+    hint("跟风：请填写目标即将获得的提升幅度（1–25）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.pan-shan',
+    name: '蹒跚',
+    desc: '宝可梦特性：每有 4 层困惑获得回避 +1（混乱视为 20 层困惑）；每短休 1 次可使自己获得 10 层困惑。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+status(caster, "困惑", 10)
+const layers = (Number(caster.status("困惑")) || 0) + (caster.hasStatus("混乱") ? 20 : 0)
+hint("蹒跚：已获得 10 层困惑；当前累计 " + layers + " 层（混乱按 20 层计）→ 每 4 层回避 +1，当前回避 +" + Math.floor(layers / 4) + "（请手动核对/调整闪避）。")
+`
+  }),
+  extra({
+    id: 'official.ability.ruan-ruo',
+    name: '软弱',
+    desc: '宝可梦特性（冷却 1 回合）：每回合一次，受击后若 HP ≤ 一半，本回合或下回合获得疾走/撤离/回避之一效果，但同时获得可叠加的物攻与特攻 -15。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    params: [{ key: '动作', label: '疾走 / 撤离 / 回避', type: 'string', default: '撤离' }],
+    cast: `
+if (caster.hpRatio > 0.5) {
+  hint("软弱：当前 HP 高于 50%，不满足触发条件。")
+} else {
+  attrMod(caster, "物攻", -15)
+  attrMod(caster, "特攻", -15)
+  hint("软弱：HP ≤ 50% → 获得「" + 动作 + "」动作效果（请手动处理）；同时获得可叠加的物攻与特攻 -15（已自动追加）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.da-mo-mo-shi',
+    name: '达摩模式',
+    desc: '宝可梦特性（1 附赠动作）：回合开始 HP≤一半且未失能时可进入达摩模式（可选伤害结算时物攻/特攻互换）；回合开始 HP>一半时可退出。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '进入 / 退出', type: 'string', default: '进入' },
+      { key: '交换攻击', label: '进入时可选：物攻/特攻在伤害结算时互换', type: 'bool', default: false }
+    ],
+    statuses: [
+      st('达摩模式', { lossOnTurn: 0, tags: ['状态'] }),
+      st('达摩模式·换攻', { lossOnTurn: 0, tags: ['状态'] })
+    ],
+    cast: `
+if (String(模式) === "退出") {
+  removeStatus(caster, "达摩模式")
+  removeStatus(caster, "达摩模式·换攻")
+  hint("达摩模式：已退出普通模式（HP 需高于一半且未失能；请在回合开始时用附赠动作操作）。")
+} else if (caster.hpRatio > 0.5) {
+  hint("达摩模式：当前 HP 高于一半，无法进入。")
+} else if (caster.hasStatus("达摩模式")) {
+  hint("达摩模式：已处于达摩模式。")
+} else {
+  status(caster, "达摩模式", 1)
+  if (交换攻击) status(caster, "达摩模式·换攻", 1)
+  hint("达摩模式：进入形态。" + (交换攻击 ? "已选择伤害结算时物攻与特攻互换（请手动互换；直到退出不能更改）。" : "伤害结算仍使用原物攻/特攻。") + "HP>一半且未失能时可在回合开始用 1 附赠动作退出。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.guo-l',
+    name: '过滤',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到攻击时，使本次攻击期间由属性克制带来的伤害修正至多为 0；若未造成伤害则消耗反应但不消耗次数。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("过滤：受到攻击时可消耗 1 反应，使本次攻击期间属性克制伤害修正至多为 0（每短休 1 次；未造成伤害不消耗次数；被攻击时会自动提示）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code) {
+  hint("过滤：本次攻击若来自属性克制且伤害修正 >0，则视为至多 0（请 DM 手动调整本次伤害修正；未造成伤害不消耗次数）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.yuan-ge',
+    name: '远隔',
+    desc: '宝可梦特性（每短休 2 次）：使一个原本触及范围的攻击攻击范围增加一倍且至少变为 3m，且不受受威胁状态影响。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { ignoreMissPenalty: true, uses: 1 })
+hint("远隔：本次攻击范围翻倍且至少 3m，且不受受威胁状态影响（已注入忽略命中减值 1 次；请手动调整攻击距离）。")
+`
+  }),
+  extra({
+    id: 'official.ability.mi-ren-zhi-qu',
+    name: '迷人之躯',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到触及内生物物理/特殊伤害时，令其感知豁免（任意属性 DC 自选），失败则被魅惑 1 回合。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("迷人之躯：请选择对你造成伤害的、触及范围内的生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "魅惑", 1)
+    hint("迷人之躯：" + t.name + " 感知豁免失败 → 被魅惑 1 回合（请消耗 1 反应与 1 次次数）。")
+  } else {
+    hint("迷人之躯：" + t.name + " 感知豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.tao-pao',
+    name: '逃跑',
+    desc: '宝可梦特性（每短休 1 次）：1 附赠动作获得撤离效果；每场战斗一次受击后 HP≤50% 时可获得疾走/撤离/回避效果与 1 回合回避 +10，但进入恐慌 2 回合（所有敌方）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '撤离 / 受击爆发', type: 'string', default: '撤离' }],
+    statuses: [
+      st('逃跑·撤离', { lossOnTurn: 1, noOpportunity: true, tags: ['增益'] }),
+      st('逃跑·回避', { lossOnTurn: 1, underAttackMdf: -10, tags: ['增益'] })
+    ],
+    cast: `
+if (String(模式) !== "受击爆发") {
+  status(caster, "逃跑·撤离", 1)
+  hint("逃跑（撤离）：使用 1 附赠动作获得撤离效果，本回合移动不招致借机攻击（每短休 1 次）。")
+} else if (caster.hpRatio > 0.5) {
+  hint("逃跑（受击爆发）：当前 HP 高于 50%，不满足触发条件。")
+} else if (caster.hasStatus("逃跑·回避")) {
+  hint("逃跑（受击爆发）：本场战斗已使用过（先攻检定后恢复次数）。")
+} else {
+  status(caster, "逃跑·回避", 1)
+  status(caster, "恐慌", 2)
+  hint("逃跑（受击爆发）：获得疾走/撤离/回避动作效果与 1 回合回避 +10；同时陷入恐慌 2 回合（对象所有敌方）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.yu-shui-ning-gu',
+    name: '遇水凝固',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到任意水属性伤害时，自己获得物防 +35。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("遇水凝固：受到任意水属性伤害后可消耗 1 反应获得物防 +35（每短休 1 次；受伤时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "水") {
+  attrMod(caster, "物防", 35)
+  hint("遇水凝固：受到水属性伤害 → 物防 +35（已自动追加；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.bi-lei-zhen',
+    name: '避雷针',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内生物即将使用电属性伤害招式/法术时，将目标或区域中心改为你（需攻击者能攻击到你，否则不消耗次数）；受击后 1 分钟内下一个电属性一致加成动作/招式伤害修正 +1、效应强度 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("避雷针：12m 内生物即将使用造成电属性伤害的招式/法术时，可消耗 1 反应将目标（或范围中心）改为你，攻击者必须能攻击到你否则不消耗次数；受到该攻击后 1 分钟内下一个电属性一致加成的动作/招式获得伤害修正 +1、效应强度 +2。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "电") {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["电属性"] })
+  remind("避雷针·强化（1 分钟）", "下一个电属性一致加成的动作或招式伤害修正 +1（已注入下一次攻击）、效应强度 +2（请手动应用）。", { turns: 10, unit: "round" })
+  hint("避雷针：你受到了电属性伤害 → 1 分钟内下一个电属性一致加成的动作/招式伤害修正 +1、效应强度 +2（已注入下一次攻击修正）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.cai-mi',
+    name: '采蜜',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 2 环甜甜香气：6m 内敌方感知豁免失败则敏捷检定/豁免劣势、受击原始掷骰至少 10，持续 1 分钟；完整攻击后可再豁免解除。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    statuses: [
+      st('采蜜·香', { lossOnTurn: 1, abilityCheckMdf: { 敏捷: -1 }, abilitySaveMdf: { 敏捷: -1 }, tags: ['负面'] })
+    ],
+    cast: `
+hint("采蜜：自身周围 6m 内所有敌方生物（请选中目标）。")
+for (const t of targets) {
+  if (isAlly(caster, t)) continue
+  if (!save(t, "感知").ok) {
+    status(t, "采蜜·香", 10)
+    hint("采蜜：" + t.name + " 感知豁免失败 → 敏捷检定与豁免劣势、受击原始掷骰至少 10，持续 1 分钟（已附加状态；完整攻击后可再感知豁免解除，请手动处理）。")
+  } else {
+    hint("采蜜：" + t.name + " 感知豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.jin-shu-fang-hu',
+    name: '金属防护',
+    desc: '宝可梦特性（每短休 2 次）：当自己的某项能力变化等级要被其他生物降低时，使这次效果无效化。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("金属防护（被动）：每短休 2 次，当你的某项能力变化等级要被其他生物降低时，使该次效果无效化（请 DM 在降低时手动消耗次数并撤销）。")`
+  }),
+  extra({
+    id: 'official.ability.gang-zhi-yi-zhi',
+    name: '钢之意志',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：使你或触及内一个友方，本回合或下回合内下一个钢属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("钢之意志：请选择自己或触及范围内的一个友方。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, uses: 1, tags: ["钢属性"] })
+  hint("钢之意志：" + t.name + " 本回合内（其回合中）或下回合内的下一个钢属性攻击获得优势（已注入 1 次下一次攻击优势）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.gang-neng-li-zhe',
+    name: '钢能力者',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：使自己本回合内下一个钢属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { adv: 1, uses: 1, tags: ["钢属性"] })
+hint("钢能力者：本回合内下一个钢属性攻击获得优势（已注入 1 次下一次攻击优势）。")
+`
+  }),
+  extra({
+    id: 'official.ability.tie-ci',
+    name: '铁刺',
+    desc: '宝可梦特性（被动，冷却 1 回合）：每回合一次，受到触及范围内生物的近战物理攻击后，攻击者受到 25 威力钢属性物理穿刺状态伤害。',
+    ring: null,
+    power: 25,
+    elemType: '钢',
+    psType: '物理',
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    cast: `hint("铁刺（被动）：每回合一次，受到触及范围内生物的近战物理攻击后，攻击者受到 25 威力钢属性物理穿刺状态伤害（已挂在受到伤害后的处理器）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && attacker && attacker.code && distance(caster, attacker) <= 1.5 && ctx.damageDef === "物防") {
+  statusDamage(attacker, 25, { type: "钢", aspect: "穿刺" })
+  hint("铁刺：" + attacker.name + " 近战物理攻击命中你 → 受到 25 威力钢属性物理穿刺状态伤害。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.tie-quan',
+    name: '铁拳',
+    desc: '宝可梦特性（每短休 2 次）：进行一次徒手攻击时，使该次攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("铁拳：进行徒手攻击时可使其获得优势（每短休 2 次；攻击时会自动施加）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackAdv(1)
+hint("铁拳：已为本次攻击施加 1 层优势；请确认本次为徒手攻击并消耗 1 次次数（每短休 2 次；若非徒手攻击请 DM 忽略）。")
+`
+      }
+    ]
   })
 ]

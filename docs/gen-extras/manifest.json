@@ -2532,8 +2532,9 @@
       "id": "official.ability.fu-dian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackAdv(1)+attackModifier(-0.5)+hint 电属性确认；maxCharge 2 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "超幸运",
@@ -2545,8 +2546,9 @@
       "id": "official.ability.chao-xing-yun",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 类型：攻击 nextAttackMod adv 1 uses 99；技术检定/豁免 自定义状态 abilityCheckMdf/abilitySaveMdf 全+1 1 回合；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "超级发射器",
@@ -2558,8 +2560,9 @@
       "id": "official.ability.chao-ji-fa-she-qi",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 射程 +50% 手动；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "跃跃欲逃",
@@ -2571,8 +2574,9 @@
       "id": "official.ability.yue-yue-yu-tao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同危险回避模板：自定义 跃跃欲逃·撤离(noOpportunity)/跃跃欲逃·回避(underAttackMdf -10) + 恐慌2；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "跟风",
@@ -2584,8 +2588,9 @@
       "id": "official.ability.gen-feng",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同复制模板：参数 能力/提升值 levelMod +25 上限；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "蹒跚",
@@ -2597,8 +2602,9 @@
       "id": "official.ability.pan-shan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "status 困惑 10 层 + 计算层数（混乱按20）每4层回避+1 并 hint 手动调整；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "软弱",
@@ -2610,8 +2616,9 @@
       "id": "official.ability.ruan-ruo",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "HP≤0.5 时 attrMod 物攻/特攻 -15 + 参数动作 hint；metaExtra cooldown 1。",
+      "batch": "extras-10"
     },
     {
       "name": "达摩模式",
@@ -2623,8 +2630,9 @@
       "id": "official.ability.da-mo-mo-shi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/交换攻击；自定义 达摩模式/达摩模式·换攻 状态 + hint（伤害结算互换交 DM）；无次数。",
+      "batch": "extras-10"
     },
     {
       "name": "过滤",
@@ -2636,8 +2644,9 @@
       "id": "official.ability.guo-l",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked hint 属性克制修正至多0；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "远隔",
@@ -2649,8 +2658,9 @@
       "id": "official.ability.yuan-ge",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod ignoreMissPenalty uses 1 + hint 范围翻倍至少3m；maxCharge 2 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "迷人之躯",
@@ -2662,8 +2672,9 @@
       "id": "official.ability.mi-ren-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败 status 魅惑 1 回合；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "逃跑",
@@ -2675,8 +2686,9 @@
       "id": "official.ability.tao-pao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同跃跃欲逃模板（逃跑·撤离/逃跑·回避 状态）。",
+      "batch": "extras-10"
     },
     {
       "name": "遇水凝固",
@@ -2688,8 +2700,9 @@
       "id": "official.ability.yu-shui-ning-gu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged ctx.damageType===\"水\" → attrMod 物防 +35；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "避雷针",
@@ -2701,8 +2714,9 @@
       "id": "official.ability.bi-lei-zhen",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同引水/引火模板：onDamaged 电伤害 nextAttackMod 电属性 modifier+1 + remind 10 回合；maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "采蜜",
@@ -2714,8 +2728,9 @@
       "id": "official.ability.cai-mi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同甘露之蜜模板：6m 感知豁免失败附「采蜜·香」状态 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "金属防护",
@@ -2727,8 +2742,9 @@
       "id": "official.ability.jin-shu-fang-hu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 每短休 2 次能力等级降低无效化。",
+      "batch": "extras-10"
     },
     {
       "name": "钢之意志",
@@ -2740,8 +2756,9 @@
       "id": "official.ability.gang-zhi-yi-zhi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 nextAttackMod adv 1 tags 钢属性；maxCharge 2 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "钢能力者",
@@ -2753,8 +2770,9 @@
       "id": "official.ability.gang-neng-li-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自身 nextAttackMod adv 1 tags 钢属性；maxCharge 2 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "铁刺",
@@ -2766,8 +2784,9 @@
       "id": "official.ability.tie-ci",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者物理攻击 → statusDamage 25 钢穿刺；metaExtra cooldown 1。",
+      "batch": "extras-10"
     },
     {
       "name": "铁拳",
@@ -2779,8 +2798,9 @@
       "id": "official.ability.tie-quan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackAdv(1) + hint 徒手确认；maxCharge 2 每短休。",
+      "batch": "extras-10"
     },
     {
       "name": "锋锐",
