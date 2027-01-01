@@ -701,5 +701,367 @@ if (target.code === caster.code && (!attacker || !attacker.code || attacker.code
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.fu-zhi',
+    name: '复制',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内可见生物的一项能力变化等级即将提升时，使自己获得相同提升（幅度至多 +25）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [
+      { key: '能力', label: '物攻 / 物防 / 特攻 / 特防 / 速度', type: 'string', default: '物攻' },
+      { key: '提升值', label: '目标即将获得的提升幅度', type: 'number', default: 25 }
+    ],
+    cast: `
+const amt = Math.max(0, Math.min(25, Number(提升值) || 0))
+if (targets.length === 0) hint("复制：请选择 12m 内可见的、即将获得能力等级提升的生物，并填写「提升值」。")
+for (const t of targets) {
+  if (amt > 0) {
+    levelMod(caster, 能力, amt)
+    hint("复制：" + t.name + " 的「" + 能力 + "」即将提升 → 你获得等量提升 +" + amt + "（上限 +25；请消耗 1 反应与 1 次次数）。")
+  } else {
+    hint("复制：请填写目标即将获得的提升幅度（1–25）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.duo-shu-xing',
+    name: '多属性',
+    desc: '宝可梦特性（1 附赠动作）：使用一种石板，将自己的属性变为该石板的属性；影响属性一致加成与抗性，不影响种族能力和初始戏法。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '属性', label: '石板对应属性', type: 'string', default: '一般' }],
+    cast: `
+setType(caster, 属性)
+hint("多属性：已将自身属性设为「" + 属性 + "」；属性影响属性一致加成与抗性，不影响种族能力与初始戏法。")
+`
+  }),
+  extra({
+    id: 'official.ability.tian-en',
+    name: '天恩',
+    desc: '宝可梦特性（每长休 1 次）：当一个生物受到你的动作或招式影响时，使其期间进行的第一次豁免获得劣势（须在掷骰前决定）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    statuses: [
+      st('天恩·首次豁免劣势', {
+        lossOnTurn: 0,
+        abilitySaveMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 },
+        tags: ['负面']
+      })
+    ],
+    cast: `
+for (const t of targets) {
+  status(t, "天恩·首次豁免劣势", 1)
+  hint("天恩：" + t.name + " 受到你的动作或招式影响期间，第一次豁免获得劣势（已附加六属性豁免劣势状态；请在其第一次豁免后手动移除；每长休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.tai-jing-bian-xing',
+    name: '太晶变形',
+    desc: '宝可梦特性（被动）：进入战斗时，在投掷先攻检定后，你进入你的太晶形态。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("太晶变形（被动）：进入战斗、投掷先攻检定后进入你的太晶形态（太晶属性与具体效果请按角色太晶设置由 DM 手动处理）。")`
+  }),
+  extra({
+    id: 'official.ability.tai-jing-jia-qiao',
+    name: '太晶甲壳',
+    desc: '宝可梦特性（1 反应）：每当你在 HP 全满时受到攻击，使该次攻击来自属性克制（含性相克制）的伤害修正直接变成 -1。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("太晶甲壳：HP 全满时受到攻击可消耗 1 反应，使该次攻击来自属性克制（含性相）的伤害修正直接变成 -1（被攻击时会自动近似施加修正）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (caster.hp >= caster.maxHP) {
+  attackModifier(-1)
+  hint("太晶甲壳：HP 全满时受击 → 若本次攻击为属性/性相克制，伤害修正直接变为 -1（已追加 -1 近似；请 DM 按实际原修正调整并消耗 1 反应）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.tai-yang-zhi-li',
+    name: '太阳之力',
+    desc: '宝可梦特性（1 附赠动作，每短休 3 次）：在 ≥5 层强烈光照下，对自己造成 100 威力无属性特殊状态伤害，且接下来 1 分钟内下一次攻击获得 +1 优势。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '特殊',
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+if ((Number(env.get("强烈光照")) || 0) < 5) {
+  hint("太阳之力：当前强烈光照不足 5 层，无法使用。")
+} else if (caster.hasStatus("太阳之力·强化")) {
+  hint("太阳之力：已处于强化状态，请先消耗下一次攻击优势。")
+} else {
+  statusDamage(caster, 100, { type: "无属性", def: "特防" })
+  nextAttackMod(caster, { adv: 1, uses: 1 })
+  hint("太阳之力：强烈光照 ≥5 层 → 自身受到 100 威力无属性特殊状态伤害，且接下来 1 分钟内下一次攻击获得 +1 优势（已注入 1 次下一次攻击优势）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.kua-ke-chong-neng',
+    name: '夸克充能',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：在 ≥5 层电气场地上，选择物攻/物防/特攻/特防之一获得 +25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '能力', label: '物攻 / 物防 / 特攻 / 特防', type: 'string', default: '物攻' }],
+    cast: `
+if ((Number(env.get("电气场地")) || 0) < 5) {
+  hint("夸克充能：当前电气场地不足 5 层，无法使用。")
+} else {
+  attrMod(caster, 能力, 25)
+  hint("夸克充能：电气场地 ≥5 层 → " + 能力 + " +25（已自动追加）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.n-wang-de-wei-yan',
+    name: '女王的威严',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：自己或 6m 内可见队友即将受到 6m 内可见生物攻击时，令攻击者感知豁免（任意属性 DC 自选），失败则本次攻击获得劣势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("女王的威严：请选择 6m 内即将发动攻击的 1 名生物（攻击者）。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    nextAttackMod(t, { dis: 1, uses: 1 })
+    hint("女王的威严：" + t.name + " 感知豁免失败 → 其本次攻击获得劣势（已注入下一次攻击劣势；请消耗 1 反应与 1 次次数）。")
+  } else {
+    hint("女王的威严：" + t.name + " 感知豁免成功，攻击不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.hao-sheng',
+    name: '好胜',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当自己某项能力变化等级被其他生物降低后，自己获得特攻 +35。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+attrMod(caster, "特攻", 35)
+hint("好胜：某项能力变化等级被其他生物降低后，可消耗 1 反应使你获得特攻 +35（已自动追加；每短休 1 次）。")
+`
+  }),
+  extra({
+    id: 'official.ability.yao-jing-pi-fu',
+    name: '妖精皮肤',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：进入 1 分钟「妖精皮肤」状态；原本使用某属性属性一致加成的动作改为使用妖精属性一致加成，且其中造成的所有伤害属性变为妖精属性；原先不使用属性一致加成的动作不受影响。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('妖精皮肤', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "妖精皮肤", 10)
+hint("妖精皮肤：进入 1 分钟「妖精皮肤」状态。期间原本使用某属性属性一致加成的动作改为使用妖精属性一致加成，且其中造成的所有伤害属性变为妖精属性；原先不使用属性一致加成的动作不受影响。")
+`
+  }),
+  extra({
+    id: 'official.ability.shi-yuan-zhi-hai',
+    name: '始源之海',
+    desc: '宝可梦特性（1 附赠动作，每长休 1 次，120PP）：施放 4 环求雨；露天/迷宫内 60m 获得 10 层下雨，否则 10 层光照不足，持续 1 分钟。',
+    ring: null,
+    costPP: 120,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '露天或迷宫', label: '当前为露天环境或不可思议迷宫（否则改为光照不足）', type: 'bool', default: true }],
+    cast: `
+if (露天或迷宫) {
+  env.set("下雨", 10)
+  log("始源之海：60m 范围内（迷宫整层）获得 10 层下雨，持续 1 分钟。")
+} else {
+  env.set("光照不足", 10)
+  log("始源之海：60m 范围内（迷宫整层）获得 10 层光照不足，持续 1 分钟。")
+}
+remind("始源之海·求雨（1 分钟）", "下雨 / 光照不足 10 层持续 1 分钟（10 回合），到期请手动移除。", { turns: 10, unit: "round" })
+hint("始源之海：使用 1 附赠动作与 120PP 施放 4 环求雨（60m 或整层范围）。")
+`
+  }),
+  extra({
+    id: 'official.ability.wei-he',
+    name: '威吓',
+    desc: '宝可梦特性（每短休 1 次）：选择 6m 内能看见你或听见你的生物，令其感知豁免（任意属性 DC 自选），失败则物攻 -25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("威吓：请选择 6m 内能看见你或听见你的生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    attrMod(t, "物攻", -25)
+    hint("威吓：" + t.name + " 感知豁免失败 → 物攻 -25。")
+  } else {
+    hint("威吓：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.bao-zi',
+    name: '孢子',
+    desc: '宝可梦特性（1 反应，每短休 3 次）：受到触及范围内生物的攻击后，令其体质豁免（任意属性 DC 自选），失败则其随机获得 5 层麻痹/中毒/瞌睡（d3 决定）。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    cast: `hint("孢子：受到触及范围内生物的攻击后，可消耗 1 反应令其体质豁免，失败则随机获得 5 层麻痹/中毒/瞌睡（d3；每短休 3 次，受击后自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
+  if (!save(attacker, "体质").ok) {
+    const r = randInt(1, 3)
+    const nm = r === 1 ? "麻痹" : r === 2 ? "中毒" : "瞌睡"
+    status(attacker, nm, 5)
+    hint("孢子：" + attacker.name + " 体质豁免失败 → 随机获得 5 层「" + nm + "」（d3 = " + r + "）；请消耗 1 反应与 1 次次数（每短休 3 次）。")
+  } else {
+    hint("孢子：" + attacker.name + " 体质豁免成功，不受影响。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.wei-jia',
+    name: '尾甲',
+    desc: '宝可梦特性（1 反应，每场战斗 1 次）：战斗开始时、先攻检定前，恐吓 12m 内可见的一名生物，使其先攻检定 -3。',
+    ring: null,
+    metaExtra: { maxCharge: 1 },
+    cast: `
+if (targets.length === 0) hint("尾甲：请选择 12m 内可见的 1 名生物。")
+for (const t of targets) {
+  attrMod(t, "先攻", -3)
+  hint("尾甲：战斗开始时（先攻检定前）消耗 1 反应恐吓 " + t.name + " → 其先攻检定 -3（已自动追加先攻修正；每场战斗一次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.gan-zao-pi-fu',
+    name: '干燥皮肤',
+    desc: '宝可梦特性（被动）：≥5 层湿度上升时，大自然的回合开始获得 25 威力状态治疗；≥5 层湿度下降时，受到 25 威力无属性物理穿刺状态伤害。',
+    ring: null,
+    power: 25,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'self' },
+    cast: `hint("干燥皮肤（被动）：每个自然回合开始时检查环境气候：≥5 层湿度上升 → 获得 25 威力状态治疗；≥5 层湿度下降 → 受到 25 威力无属性物理穿刺状态伤害（已挂在轮开始处理器）。")`,
+    handlers: [
+      {
+        on: 'onRoundStart',
+        code: `
+const up = Number(env.get("湿度上升")) || 0
+const down = Number(env.get("湿度下降")) || 0
+if (up >= 5) {
+  heal(caster, 25, { power: true })
+  log("干燥皮肤：湿度上升 ≥5 层 → 获得 25 威力状态治疗。")
+} else if (down >= 5) {
+  statusDamage(caster, 25, { type: "无属性", aspect: "穿刺" })
+  log("干燥皮肤：湿度下降 ≥5 层 → 受到 25 威力无属性物理穿刺状态伤害。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.huan-ying-fang-shou',
+    name: '幻影防守',
+    desc: '宝可梦特性（1 反应）：每当你在 HP 全满时受到攻击，使该次攻击获得伤害修正 -0.5。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("幻影防守：HP 全满时受到攻击可消耗 1 反应，使该次攻击获得伤害修正 -0.5（被攻击时会自动近似施加）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (caster.hp >= caster.maxHP) {
+  attackModifier(-0.5)
+  hint("幻影防守：HP 全满时受击 → 本次攻击获得伤害修正 -0.5（已施加；请确认并消耗 1 反应）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.pang-ke-yao-gun',
+    name: '庞克摇滚',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：本回合内你的下一个含言语（V）成分的攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { adv: 1, uses: 1, tags: ["言语成分"] })
+hint("庞克摇滚：本回合内下一个含言语（V）成分的攻击获得优势（已注入 1 次下一次攻击优势；若下一次攻击不含 V 成分请 DM 调整）。")
+`
+  }),
+  extra({
+    id: 'official.ability.yi-shou-ti-sheng',
+    name: '异兽提升',
+    desc: '宝可梦特性（每短休 2 次）：当你将一个生物的 HP 降到 0，你获得可叠加的物攻/特攻/物防/特防 +25（自选一项）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    params: [{ key: '能力', label: '物攻 / 特攻 / 物防 / 特防', type: 'string', default: '物攻' }],
+    cast: `hint("异兽提升：当你将任意生物 HP 降至 0 时，可选择物攻/特攻/物防/特防之一获得 +25（可叠加；每短休 2 次；击杀时会自动追加所选能力）。")`,
+    handlers: [
+      {
+        on: 'onDeath',
+        code: `
+if (attacker && attacker.code === caster.code) {
+  attrMod(caster, 能力, 25)
+  hint("异兽提升：你将 " + target.name + " 的 HP 降至 0 → " + 能力 + " +25（可叠加；请确认并扣除 1 次次数，每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.yin-shui',
+    name: '引水',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内生物即将使用水属性伤害招式/法术时，将目标或区域中心改为你（需攻击者能攻击到你，否则不消耗次数）；受击后 1 分钟内下一次水属性一致加成动作/招式伤害修正 +1、效应强度 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("引水：12m 内生物即将使用造成水属性伤害的招式/法术时，可消耗 1 反应将目标（或范围效应中心）改为你，攻击者必须能攻击到你否则发动失败不消耗次数；受到该攻击后 1 分钟内下一个水属性一致加成的动作/招式获得伤害修正 +1、效应强度 +2（受击后会自动注入修正）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "水") {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["水属性"] })
+  remind("引水·强化（1 分钟）", "下一个水属性一致加成的动作或招式伤害修正 +1（已注入下一次攻击）、效应强度 +2（请手动应用）。", { turns: 10, unit: "round" })
+  hint("引水：你受到了水属性伤害 → 1 分钟内下一个水属性一致加成的动作/招式伤害修正 +1、效应强度 +2（已注入下一次攻击修正）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.yin-huo',
+    name: '引火',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内生物即将使用火属性伤害招式/法术时，将目标或区域中心改为你（需攻击者能攻击到你，否则不消耗次数）；受击后 1 分钟内下一次火属性一致加成动作/招式伤害修正 +1、效应强度 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("引火：12m 内生物即将使用造成火属性伤害的招式/法术时，可消耗 1 反应将目标（或范围效应中心）改为你，攻击者必须能攻击到你否则发动失败不消耗次数；受到该攻击后 1 分钟内下一个火属性一致加成的动作/招式获得伤害修正 +1、效应强度 +2（受击后会自动注入修正）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "火") {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["火属性"] })
+  remind("引火·强化（1 分钟）", "下一个火属性一致加成的动作或招式伤害修正 +1（已注入下一次攻击）、效应强度 +2（请手动应用）。", { turns: 10, unit: "round" })
+  hint("引火：你受到了火属性伤害 → 1 分钟内下一个火属性一致加成的动作/招式伤害修正 +1、效应强度 +2（已注入下一次攻击修正）。")
+}
+`
+      }
+    ]
   })
 ]

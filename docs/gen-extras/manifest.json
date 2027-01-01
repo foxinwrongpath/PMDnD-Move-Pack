@@ -572,8 +572,9 @@
       "id": "official.ability.fu-zhi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "levelMod 复制目标即将获得的提升（参数 能力/提升值，上限 +25）；maxCharge 1 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "多属性",
@@ -585,8 +586,9 @@
       "id": "official.ability.duo-shu-xing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "setType(caster, 属性) 改属性；hint 说明不影响种族能力与初始戏法。",
+      "batch": "extras-03"
     },
     {
       "name": "天恩",
@@ -598,8 +600,9 @@
       "id": "official.ability.tian-en",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附「天恩·首次豁免劣势」全属性 abilitySaveMdf -1 状态（第一次豁免后手动移除）；maxCharge 1 每长休。",
+      "batch": "extras-03"
     },
     {
       "name": "太晶变形",
@@ -611,8 +614,9 @@
       "id": "official.ability.tai-jing-bian-xing",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3 被动：hint 提示进入战斗先攻后进入太晶形态。",
+      "batch": "extras-03"
     },
     {
       "name": "太晶甲壳",
@@ -624,8 +628,9 @@
       "id": "official.ability.tai-jing-jia-qiao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked HP 全满时 attackModifier(-1) + hint 请 DM 按原修正调整；无次数元数据（按反应手动）。",
+      "batch": "extras-03"
     },
     {
       "name": "太阳之力",
@@ -637,8 +642,9 @@
       "id": "official.ability.tai-yang-zhi-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 强烈光照≥5；statusDamage 100 无属性特防 + nextAttackMod adv 1；maxCharge 3 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "夸克充能",
@@ -650,8 +656,9 @@
       "id": "official.ability.kua-ke-chong-neng",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 电气场地≥5 → attrMod 能力 +25；maxCharge 1 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "女王的威严",
@@ -663,8 +670,9 @@
       "id": "official.ability.n-wang-de-wei-yan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数目标为攻击者；感知豁免失败 nextAttackMod dis 1；maxCharge 2 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "好胜",
@@ -676,8 +684,9 @@
       "id": "official.ability.hao-sheng",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "attrMod 特攻 +35；maxCharge 1 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "妖精皮肤",
@@ -689,8 +698,9 @@
       "id": "official.ability.yao-jing-pi-fu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「妖精皮肤」状态 10 回合 + hint（STAB/属性转换由 DM 手动）；maxCharge 1 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "始源之海",
@@ -702,8 +712,9 @@
       "id": "official.ability.shi-yuan-zhi-hai",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP 120；参数露天或迷宫 → env.set 下雨/光照不足 10 层 + remind 10 回合；maxCharge 1 每长休。",
+      "batch": "extras-03"
     },
     {
       "name": "威吓",
@@ -715,8 +726,9 @@
       "id": "official.ability.wei-he",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6m 目标感知豁免失败 attrMod 物攻 -25；maxCharge 1 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "孢子",
@@ -728,8 +740,9 @@
       "id": "official.ability.bao-zi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者体质豁免失败 randInt d3 随机 5 层麻痹/中毒/瞌睡；maxCharge 3 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "尾甲",
@@ -741,8 +754,9 @@
       "id": "official.ability.wei-jia",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "attrMod 先攻 -3 并提示战斗开始前使用；maxCharge 1（每场战斗）。",
+      "batch": "extras-03"
     },
     {
       "name": "干燥皮肤",
@@ -754,8 +768,9 @@
       "id": "official.ability.gan-zao-pi-fu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onRoundStart 检查湿度上升/下降 ≥5 → heal 25 或 statusDamage 25 无属性穿刺。",
+      "batch": "extras-03"
     },
     {
       "name": "幻影防守",
@@ -767,8 +782,9 @@
       "id": "official.ability.huan-ying-fang-shou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked HP 全满时 attackModifier(-0.5) + hint。",
+      "batch": "extras-03"
     },
     {
       "name": "庞克摇滚",
@@ -780,8 +796,9 @@
       "id": "official.ability.pang-ke-yao-gun",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod adv 1 tags 言语成分；maxCharge 2 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "异兽提升",
@@ -793,8 +810,9 @@
       "id": "official.ability.yi-shou-ti-sheng",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDeath 击杀时 attrMod 所选能力 +25；L3 但实现为事件钩子；maxCharge 2 每短休。",
+      "batch": "extras-03"
     },
     {
       "name": "引水",
@@ -806,8 +824,9 @@
       "id": "official.ability.yin-shui",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged ctx.damageType===\"水\" 时 nextAttackMod 水属性 modifier+1 + remind 1 分钟；hint 转移目标规则。",
+      "batch": "extras-03"
     },
     {
       "name": "引火",
@@ -819,8 +838,9 @@
       "id": "official.ability.yin-huo",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged ctx.damageType===\"火\" 时 nextAttackMod 火属性 modifier+1 + remind 1 分钟；hint 转移目标规则。",
+      "batch": "extras-03"
     },
     {
       "name": "引爆",
