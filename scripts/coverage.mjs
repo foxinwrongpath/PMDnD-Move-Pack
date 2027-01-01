@@ -16,6 +16,11 @@ const ROOT = process.cwd()
 const GEN_DIR = path.join(ROOT, 'docs', 'gen')
 const strict = process.argv.includes('--strict')
 
+// 手册解析歧义的人工覆盖（key 为招式名）：解析器按正文抓到的属性与手册「类型」栏冲突时以人工裁定为准
+const MANUAL_OVERRIDES = {
+  阳春风暴: { elemType: '妖精' }
+}
+
 const parsed = JSON.parse(await readFile(path.join(GEN_DIR, 'parsed.json'), 'utf8'))
 const manifestFile = JSON.parse(await readFile(path.join(GEN_DIR, 'manifest.json'), 'utf8'))
 const manifest = manifestFile.moves ?? manifestFile
@@ -95,7 +100,7 @@ for (const m of manifest) {
   if (prog.name !== m.name) {
     err(`「${m.name}」的 program.name 为「${prog.name}」，与 manifest 不一致`)
   }
-  const src = parsed.moves[m.name]
+  const src = Object.assign({}, parsed.moves[m.name], MANUAL_OVERRIDES[m.name] || {})
   if (src) {
     const meta = prog.meta ?? {}
     const issues = []

@@ -46,6 +46,11 @@ import { BATCH_37 } from './batches/batch-37'
 import { BATCH_38 } from './batches/batch-38'
 import { BATCH_39 } from './batches/batch-39'
 import { BATCH_40 } from './batches/batch-40'
+import { BATCH_41 } from './batches/batch-41'
+import { BATCH_42 } from './batches/batch-42'
+import { BATCH_43 } from './batches/batch-43'
+import { BATCH_44 } from './batches/batch-44'
+import { BATCH_45 } from './batches/batch-45'
 import { BUFF_MOVES } from './buffs'
 import { CANTRIP_MOVES } from './cantrips'
 import { ENV_MOVES } from './env'
@@ -107,5 +112,10 @@ export const PROGRAMS: MoveProgram[] = [
   ...BATCH_37,
   ...BATCH_38,
   ...BATCH_39,
-  ...BATCH_40
+  ...BATCH_40,
+  ...BATCH_41,
+  ...BATCH_42,
+  ...BATCH_43,
+  ...BATCH_44,
+  ...BATCH_45
 ]
