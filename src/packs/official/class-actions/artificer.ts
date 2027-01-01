@@ -663,5 +663,64 @@ const maxTraps = Math.max(1, Math.floor(Number(caster.mod("智力")) || 1))
 zone.create({ name: "机关陷阱", radius: 0.5, center: centerPt, maxPerOwner: maxTraps })
 hint("布置机关：消耗 1 动作与 30PP 在 1m×1m 未占据空间布置「" + 陷阱 + "」（触发方式：" + 触发方式 + "）；盟友自动知晓、敌方不可见；同时最多布置 " + maxTraps + " 个（超出拆除最早的）；触发时中心 1.5m 内生物相关豁免劣势；50 级起可选上位陷阱 90PP，90 级起大师陷阱 180PP。")
 `
+  }),
+  extra({
+    id: 'official.class.gui-ling',
+    name: '归零',
+    desc: '钟表匠动作（1 附赠动作）：使校零中记录的单位回到记录位置（不愿者魅力豁免智力 DC 成功则不被返回且记录保留）；成功返回清除记录；可选择超载手表在当前位置与记录位置各造成半径 3m 的 200 威力力场物理/特殊伤害（不伤自己与被记录对象；双范围受两次伤害；敏捷失败修正 +1 且 3 回合敏捷/回避 -4、移动力 -3m）；超载后手表损坏需长休维修。',
+    ring: null,
+    power: 200,
+    elemType: '力场',
+    psType: '物理',
+    params: [
+      { key: '模式', label: '返回 / 超载爆炸 / 返回并超载', type: 'string', default: '返回并超载' },
+      { key: '属性', label: '超载伤害属性（智力）', type: 'string', default: '无属性' },
+      { key: '物理', label: '力场物理（否则特殊）', type: 'bool', default: true }
+    ],
+    statuses: [st('归零·超载', { lossOnTurn: 1, movMdf: -3, tags: ['负面'] })],
+    cast: `
+const mode = String(模式)
+if (targets.length === 0) hint("归零：请选择被校零记录的单位（及超载范围内目标）。")
+if (mode !== "超载爆炸") {
+  for (const t of targets) {
+    if (!save(t, "魅力").ok) hint("归零：" + t.name + " 魅力豁免失败 → 被返回校零记录的位置（记录清空；请手动移动棋子）。")
+    else hint("归零：" + t.name + " 魅力豁免成功，不被返回（记录位置保留）。")
+  }
+}
+if (mode !== "返回") {
+  for (const t of targets) {
+    const sv = save(t, "敏捷")
+    const mod = (sv.ok ? 0 : 1)
+    damage(t, 200, { type: 属性, attack: "智力", def: 物理 ? "物防" : "特防", noAttackRoll: true, modifier: mod, upcastBonus: false })
+    if (!sv.ok) {
+      attrMod(t, "敏捷", -4)
+      attrMod(t, "闪避", -4)
+      status(t, "归零·超载", 3)
+      hint("归零（超载）：" + t.name + " 敏捷豁免失败 → 伤害修正 +1，3 回合内敏捷 -4、回避 -4、移动力 -3m（已附加状态）。")
+    }
+  }
+  hint("归零（超载）：在当前位置与记录位置各造成半径 3m 的 200 威力力场" + (物理 ? "物理" : "特殊") + "伤害（不伤自己与被记录对象；同时处于两范围会受两次独立伤害）；手表超载损坏，需花费完整长休自由活动维修。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhan-chang-ji-xing-yao-shui',
+    name: '战场即兴药水',
+    desc: '战地药剂师动作（1 动作，30PP）：用药水材料调配；若为有属性探测盐则获得属性手雷：对 12m 内目标造成 105 威力探测盐属性特殊伤害（50 级 135、90 级 165；智力），可保存 10 回合或交给队友；否则按制作药水效果。',
+    ring: null,
+    costPP: 30,
+    params: [
+      { key: '探测盐属性', label: '探测盐属性（伤害属性）', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（50/90 提升威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 165 : lv >= 50 ? 135 : 105
+if (targets.length === 0) hint("战场即兴药水：请选择 12m 内可见的目标（使用有属性探测盐时成为属性手雷，造成 " + p + " 威力伤害；否则按制作药水效果）。")
+for (const t of targets) {
+  damage(t, p, { type: 探测盐属性, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  hint("战场即兴药水：属性手雷对 " + t.name + " 造成 " + p + " 威力" + 探测盐属性 + "属性特殊伤害（智力；消耗 30PP；可保存 10 回合、交给队友）。")
+}
+`
   })
 ]

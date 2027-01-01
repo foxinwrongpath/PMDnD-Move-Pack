@@ -263,5 +263,14 @@ for (const t of targets) {
     costPP: 0,
     target: { mode: 'self' },
     cast: `hint("幻象掌控：易容术：消耗 1 动作或附赠动作（PP 0）改变自身与衣物/护甲/武器的外观，持续 1 小时（主动解除用 1 动作）；身高可 ±20%（至多 20cm）、体态可胖瘦匀称但不能改变身体形状；物理触摸无法识破，需 1 动作调查对抗你的法术豁免 DC。") `
+  }),
+  extra({
+    id: 'official.class.e-zuo-ju-da-wang-ba',
+    name: '恶作剧大王吧',
+    desc: '顽皮魔神动作（每短休 1 次，1 附赠动作，PP 0）：不消耗 PP 使用迷踪步，不会被法术反制打断，传送上限变为 12m；本招式有 2 回合冷却。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休', cooldown: 2 },
+    target: { mode: 'self' },
+    cast: `hint("恶作剧大王吧：消耗 1 附赠动作（每短休 1 次，不消耗 PP）使用迷踪步：传送至至多 12m 内一个可见且未被占据的位置；不会被法术反制打断；该迷踪步有 2 回合冷却（请手动移动棋子）。") `
   })
 ]

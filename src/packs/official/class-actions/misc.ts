@@ -540,5 +540,22 @@ for (const t of targets) {
     ring: null,
     target: { mode: 'self' },
     cast: `hint("幽影斗篷：处于重度遮蔽状态时可使用 1 动作或 1 附赠动作，进入持续至长休的隐形状态；攻击或施法时立即显形（请手动添加/移除隐形状态）。")`
+  }),
+  extra({
+    id: 'official.class.ji-jiu-shu',
+    name: '急救术',
+    desc: '医师动作：协助濒死生物时医药检定获得优势；检定成功则其额外获得一次来自你的 30 威力治疗（任意属性，感知）。',
+    ring: null,
+    power: 30,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("急救术：请选择濒死生物。")
+for (const t of targets) {
+  heal(t, 30, { power: true })
+  hint("急救术：协助濒死生物时医药检定获得优势；检定成功 → " + t.name + " 额外获得 30 威力治疗（任意属性，感知；已结算）。")
+}
+`
   })
 ]

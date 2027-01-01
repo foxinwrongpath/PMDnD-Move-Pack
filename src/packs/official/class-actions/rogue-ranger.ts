@@ -160,5 +160,50 @@ for (const t of targets) {
   hint("差不多娃娃座：曳光弹：" + t.name + " 获得 80 威力治疗并进入 1 回合「曳光弹·疗」（受到的下一次攻击具有劣势，而后效果消失；消耗 30PP）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.xin-ling-chuan-song',
+    name: '心灵传送',
+    desc: '波导之刃动作（1 附赠动作，消耗 1 波导骰）：将波导之刃投掷到至多 2×波导骰结果米处可见未占据空间，不消耗移动力传送至该位置（不招致借机），波导之刃消失。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '波导骰', label: '本次消耗的波导骰结果', type: 'number', default: 4 }],
+    cast: `
+const d = Math.max(0, Number(波导骰) || 0)
+hint("心灵传送：消耗 1 附赠动作与 1 波导骰（" + d + "）→ 可传送至至多 " + d * 2 + "m 内一处可见未占据空间（不消耗移动力、不招致借机攻击；请手动移动棋子；波导之刃消失）。")
+`
+  }),
+  extra({
+    id: 'official.class.kuai-shou',
+    name: '快手',
+    desc: '盗贼动作（冷却 1 回合）：敏捷近战偷袭后，目标力量或敏捷豁免（敏捷 DC）失败：缴械一件物品，或使其下一次攻击获得优势 1 回合（二选一）；40 级缴械后可把物品移开至多 3m；90 级豁免劣势；60 级每回合一次可免费使用疾走/躲藏/撤离之一。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    params: [
+      { key: '模式', label: '缴械 / 下一次攻击优势 / 疾走躲藏撤离', type: 'string', default: '缴械' },
+      { key: '等级', label: '角色等级（40/60/90 解锁强化）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (String(模式) === "疾走躲藏撤离") {
+  if (lv < 60) hint("快手：60 级起才可每回合一次免费使用疾走、躲藏、撤离之一。")
+  else hint("快手：每回合一次，可不消耗任何资源使用疾走、躲藏和撤离中的一个（请手动处理）。")
+} else if (targets.length === 0) {
+  hint("快手：请选择被你敏捷近战偷袭的目标。")
+} else {
+  for (const t of targets) {
+    const svOpts = {}
+    if (lv >= 90) svOpts.dis = 1
+    if (String(模式) === "下一次攻击优势") {
+      nextAttackMod(t, { dis: 1, uses: 1 })
+      hint("快手：" + t.name + " 获得 1 回合「受到的下一次攻击具有优势」（已注入下一次攻击劣势为目标的近似；请确认目标豁免结果）。")
+    } else if (!save(t, "敏捷", svOpts).ok) {
+      hint("快手：" + t.name + " 豁免失败 → 缴械其一件物品（" + (lv >= 40 ? "并可将该物品移开至多 3m。" : "40 级起可移动被缴械物品至多 3m。") + "）")
+    } else {
+      hint("快手：" + t.name + " 豁免成功，可选择改为让其下一次攻击具有优势（请手动）。")
+    }
+  }
+}
+`
   })
 ]

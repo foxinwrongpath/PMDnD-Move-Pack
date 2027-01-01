@@ -432,5 +432,108 @@ for (const t of targets) {
 }
 hint("附赠动作指令：①每魅惑期一次使植物生长给予果实；②每魅惑期一次在 6m 内长出困难地形植物 10 回合；③指定目标力量豁免失败束缚 1 回合；④指定目标感知豁免失败目盲 1 回合。可免费消耗 1 引导神力充能重置次数。")
 `
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-zi-ran-zhi-nu',
+    name: '引导神力：自然之怒',
+    desc: '古贤之誓动作（1 动作，1 引导神力充能，6m，1 分钟）：进入自然之怒状态；期间可 1 动作令 6m 内可见生物力量豁免（魅力 DC），失败陷入至多 10 回合束缚（每回合开始可再豁免）；70 级可束缚 1.5m 内所有敌人；100 级可用附赠动作束缚 1 个目标 1 回合。',
+    ring: null,
+    params: [{ key: '等级', label: '角色等级（70/100 解锁强化）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("引导神力：自然之怒：进入 1 分钟状态；使用 1 动作时请选择 6m 内可见的 1 个生物（70 级起含其 1.5m 内敌人）。")
+for (const t of targets) {
+  if (!save(t, "力量").ok) {
+    status(t, "束缚", lv >= 100 ? 1 : 10)
+    hint("引导神力：自然之怒：" + t.name + " 力量豁免失败 → 陷入束缚" + (lv >= 100 ? " 1 回合" : "至多 10 回合") + "（每回合开始可再力量豁免，队友可协助；70 级起 1.5m 内所有敌人；100 级附赠动作 1 回合）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-du-xin',
+    name: '引导神力：读心',
+    desc: '知识领域动作（1 动作，1 引导神力充能）：获得通晓语言与动物交谈效果、专注豁免优势至下一长休；可选 12m 内可见生物感知豁免（智力 DC）失败则 1 分钟内可阅读其表层思想；被读心生物对你攻击劣势；每短休可对其施放无需 PP 与专注的暗示术（豁免自动失败）。',
+    ring: null,
+    params: [{ key: '等级', label: '角色等级（60 级强化）', type: 'number', default: 1 }],
+    statuses: [st('读心', { lossOnTurn: 1, onAttackMdf: -2, tags: ['负面'] })],
+    cast: `
+hint("引导神力：读心：获得通晓语言与动物交谈效果、专注豁免优势，直到下一次长休结束；最多同时阅读智力调整值（至少 1）个生物的表层思想（每回合可用 1 动作再读一个）。")
+if (targets.length === 0) hint("引导神力：读心：可选择一个 12m 内可见生物作为首个读心目标。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "读心", 10)
+    hint("引导神力：读心：" + t.name + " 感知豁免失败 → 1 分钟内可阅读其表层思想；其对你的攻击具有劣势（已附状态）；每短休可对其施放一次无需 PP/专注的暗示术（其豁免直接失败）。")
+  } else {
+    hint("引导神力：读心：" + t.name + " 感知豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-qu-san-bu-si-sheng-wu',
+    name: '引导神力：驱散不死生物',
+    desc: '牧师动作（1 动作，1 引导神力充能，自身）：6m 内可见/可听的不死生物与迷宫幻影感知豁免（施法属性 DC），失败被驱散 10 回合（须尽力远离、无法反应）；50 级起失败还受 150 威力光耀特殊伤害（100 级 200，原始掷骰至少 10）。',
+    ring: null,
+    params: [{ key: '等级', label: '角色等级（50/100 提升威力）', type: 'number', default: 1 }],
+    statuses: [st('驱散不死·被驱散', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("引导神力：驱散不死生物：请选择 6m 内可见圣徽或听到祷言的不死生物/迷宫幻影。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "驱散不死·被驱散", 10)
+    if (lv >= 50) damage(t, lv >= 100 ? 200 : 150, { type: "光耀", def: "特防", noAttackRoll: true, naturalFloor: 10, upcastBonus: false })
+    hint("引导神力：驱散不死生物：" + t.name + " 被驱散 10 回合（须花速度远离、无法主动靠近你 6m 内、无法反应；受到任何伤害解除）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-qu-san-bu-jie',
+    name: '引导神力：驱散不洁',
+    desc: '奉献之誓动作（1 动作，1 引导神力充能，自身）：6m 内可见/可听的不死生物、迷宫幻影或邪魔感知豁免（魅力 DC），失败被驱散 10 回合（同驱散不死生物）。',
+    ring: null,
+    statuses: [st('驱散不洁·被驱散', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("引导神力：驱散不洁：请选择 6m 内可见圣徽或听到祷言的不死生物/迷宫幻影/邪魔。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "驱散不洁·被驱散", 10)
+    hint("引导神力：驱散不洁：" + t.name + " 被驱散 10 回合（须花速度远离、无法主动靠近你 6m 内、无法反应；受到任何伤害解除）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-li-ming-shu-guang',
+    name: '引导神力：黎明曙光',
+    desc: '光明领域动作（1 动作，1 引导神力充能，自身）：驱散 6m 内魔法黑暗并对 6m 内所有敌人造成 50 威力光耀特殊伤害（光耀，施法属性；40/70/100 级 65/80/95；100 级范围 12m）；体质豁免失败则本次攻击掷骰直接暴击（原始掷骰 20）；全身掩护者不受影响。',
+    ring: null,
+    power: 50,
+    elemType: '光耀',
+    psType: '特殊',
+    params: [{ key: '等级', label: '角色等级（40/70/100 提升威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 95 : lv >= 70 ? 80 : lv >= 40 ? 65 : 50
+if (targets.length === 0) hint("引导神力：黎明曙光：请选择 6m（100 级 12m）内所有敌人。")
+for (const t of targets) {
+  if (isAlly(caster, t)) continue
+  const sv = save(t, "体质")
+  damage(t, p, { type: "光耀", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!sv.ok) hint("引导神力：黎明曙光：" + t.name + " 体质豁免失败 → 本次攻击掷骰视为原始骰 20（暴击），请手动按暴击结算。")
+}
+hint("引导神力：黎明曙光：驱散 6m 内源自魔法的黑暗；全身掩护者不受影响。")
+`
+  }),
+  extra({
+    id: 'official.class.zhan-zheng-ji-si-chong-neng',
+    name: '战争祭祀充能',
+    desc: '战争领域动作（每长休 3 充能，不累加；50/80/110 级 4/5/6 点）：使用武器或徒手攻击后，可用 1 附赠动作与 1 充能，将该附赠动作作为 1 个攻击动作再发动一次武器或徒手普通攻击。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `hint("战争祭祀充能：每长休获得 3 点（50 级 4、80 级 5、110 级 6），未用不累加；使用武器或徒手攻击后，可用 1 附赠动作与 1 充能再发动一次武器/徒手普通攻击。") `
   })
 ]

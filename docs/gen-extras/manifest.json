@@ -5892,8 +5892,9 @@
       "id": "official.class.yin-dao-shen-li-zi-ran-zhi-nu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标力量豁免失败 status 束缚 10/1 回合 + hint 每回合再豁免与等级效果。",
+      "batch": "extras-22"
     },
     {
       "name": "引导神力：读心",
@@ -5905,8 +5906,9 @@
       "id": "official.class.yin-dao-shen-li-du-xin",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败附「读心」onAttackMdf -2 10 回合 + hint 读心/暗示规则。",
+      "batch": "extras-22"
     },
     {
       "name": "引导神力：驱散不死生物",
@@ -5918,8 +5920,9 @@
       "id": "official.class.yin-dao-shen-li-qu-san-bu-si-sheng-wu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败附「驱散不死·被驱散」10 回合；50 级起追加 damage 150/200 光耀特殊 naturalFloor10。",
+      "batch": "extras-22"
     },
     {
       "name": "引导神力：驱散不洁",
@@ -5931,8 +5934,9 @@
       "id": "official.class.yin-dao-shen-li-qu-san-bu-jie",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败附「驱散不洁·被驱散」10 回合 + hint。",
+      "batch": "extras-22"
     },
     {
       "name": "引导神力：黎明曙光",
@@ -5944,8 +5948,9 @@
       "id": "official.class.yin-dao-shen-li-li-ming-shu-guang",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring L1 power50 光耀特殊；目标体质豁免 damage 50/65/80/95 noAttackRoll；失败 hint 手动暴击；hint 驱散黑暗。",
+      "batch": "extras-22"
     },
     {
       "name": "强效治疗",
@@ -5957,8 +5962,9 @@
       "id": "official.class.qiang-xiao-zhi-liao",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 环位：计算消耗术法点 max(1,floor(环/2)) + hint 治疗/护盾掷骰优势；cooldown1。",
+      "batch": "extras-22"
     },
     {
       "name": "归复平衡",
@@ -5970,8 +5976,9 @@
       "id": "official.class.gui-fu-ping-heng",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 类型：hint 减少 1 层优/劣势；maxCharge1 每长休。",
+      "batch": "extras-22"
     },
     {
       "name": "归零",
@@ -5983,8 +5990,9 @@
       "id": "official.class.gui-ling",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/属性/物理：返回 魅力豁免；超载 damage 200 力场（智力）modifier 敏捷失败 +1 + attrMod 敏捷/闪避 -4 + 自定义「归零·超载」movMdf -3 3 回合。",
+      "batch": "extras-22"
     },
     {
       "name": "影之殉难",
@@ -5996,8 +6004,9 @@
       "id": "official.class.ying-zhi-xun-nan",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 幻象传送与 d20≥11 规则。",
+      "batch": "extras-22"
     },
     {
       "name": "影之殉难：互换",
@@ -6009,8 +6018,9 @@
       "id": "official.class.ying-zhi-xun-nan-hu-huan",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：cast hint 幻象与自愿目标换位（含范围）；maxCharge1 每短休。",
+      "batch": "extras-22"
     },
     {
       "name": "律令之壁",
@@ -6022,8 +6032,9 @@
       "id": "official.class.l-ling-zhi-bi",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 消耗术法点/等级：计算骰数 n 与面数 d6/d8 + hint 屏障规则。",
+      "batch": "extras-22"
     },
     {
       "name": "心如止水",
@@ -6035,8 +6046,9 @@
       "id": "official.class.xin-ru-zhi-shui",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式：removeStatus 魅惑/恐慌 或 迷离/恍惚 20 层。",
+      "batch": "extras-22"
     },
     {
       "name": "心灵传送",
@@ -6048,8 +6060,9 @@
       "id": "official.class.xin-ling-chuan-song",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：参数 波导骰：hint 传送距离 2×骰值（≤上限），不耗移动力不招致借机。",
+      "batch": "extras-22"
     },
     {
       "name": "快手",
@@ -6061,8 +6074,9 @@
       "id": "official.class.kuai-shou",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/等级：敏捷豁免失败缴械或 nextAttackMod dis 1；hint 40/60/90 级强化；cooldown1。",
+      "batch": "extras-22"
     },
     {
       "name": "急救术",
@@ -6074,8 +6088,9 @@
       "id": "official.class.ji-jiu-shu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power30；heal 30 威力 + hint 医药优势与濒死协助。",
+      "batch": "extras-22"
     },
     {
       "name": "恶作剧大王吧",
@@ -6087,8 +6102,9 @@
       "id": "official.class.e-zuo-ju-da-wang-ba",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge1 每短休 / cooldown2 / PP0；hint 迷踪步 12m 不可被反制。",
+      "batch": "extras-22"
     },
     {
       "name": "惧怖收割",
@@ -6100,8 +6116,9 @@
       "id": "official.class.ju-bu-shou-ge",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power130 黯蚀特殊；参数 反应自爆：damage 130 暗蚀特殊（敏捷失败 -2 或反应额外 -2），失败再感知豁免恐慌1；hint 豁免劣势。",
+      "batch": "extras-22"
     },
     {
       "name": "战争祭祀充能",
@@ -6113,8 +6130,9 @@
       "id": "official.class.zhan-zheng-ji-si-chong-neng",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge3 每长休；hint 战争祭司充能规则。",
+      "batch": "extras-22"
     },
     {
       "name": "战场即兴药水",
@@ -6126,8 +6144,9 @@
       "id": "official.class.zhan-chang-ji-xing-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：costPP30；参数 探测盐属性/等级：damage 105/135/165 对应属性特殊（智力/特防）+ hint。",
+      "batch": "extras-22"
     },
     {
       "name": "战意充能",
@@ -6139,8 +6158,9 @@
       "id": "official.class.zhan-yi-chong-neng",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge3 每短休；hint 每短休 3 点上限。",
+      "batch": "extras-22"
     },
     {
       "name": "战意：回气",

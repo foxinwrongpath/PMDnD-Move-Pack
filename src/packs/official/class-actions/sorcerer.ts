@@ -98,5 +98,49 @@ if (target.code === caster.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.qiang-xiao-zhi-liao',
+    name: '强效治疗',
+    desc: '神圣之魂动作（每回合一次，冷却 1，触及）：当自己或触及内盟友使用有攻击掷骰的治疗/护盾招式时，可消耗该招式环阶一半的术法点（至少 1）令本次治疗/护盾攻击掷骰获得优势。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '该治疗/护盾招式的环位（戏法为 0）', type: 'number', default: 0 }],
+    cast: `
+const r = Math.max(0, Math.floor(Number(环位) || 0))
+const cost = Math.max(1, Math.floor(r / 2))
+hint("强效治疗：消耗 " + cost + " 点术法点（环位 " + r + " 的一半向下取整至少 1），令本次治疗/护盾招式的攻击掷骰获得优势（每回合一次；请手动应用优势）。")
+`
+  }),
+  extra({
+    id: 'official.class.gui-fu-ping-heng',
+    name: '归复平衡',
+    desc: '时械术法动作（1 反应，每长休可用 = 魅力调整值至少 1 次；60 级短休恢复；110 级无限）：12m 内可见生物即将带优/劣势检定（属性检定/豁免/攻击）时，使该次检定减少 1 层优势或劣势影响。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    params: [{ key: '类型', label: '优势 / 劣势', type: 'string', default: '优势' }],
+    cast: `
+const cha = Math.max(1, Number(caster.mod("魅力")) || 0)
+hint("归复平衡：使 12m 内可见生物本次「" + 类型 + "」检定减少 1 层影响（请手动减少对应优/劣势层数）；每长休可用 = 魅力调整值（至少 1，当前 " + cha + " 次）；60 级短休恢复；110 级无限制。")
+`
+  }),
+  extra({
+    id: 'official.class.l-ling-zhi-bi',
+    name: '律令之壁',
+    desc: '时械术法动作（1 动作或附赠动作，至多 5 术法点）：创造环绕你或 6m 内可见生物的屏障；消耗 X 点获得 X 颗 d6（110 级 d8）骰，受守护生物即将受伤时可消耗 1 颗骰作为伤害命中减值后重算；持续至目标完成长休。',
+    ring: null,
+    params: [
+      { key: '消耗术法点', label: '消耗的术法点数（1–5）', type: 'number', default: 1 },
+      { key: '等级', label: '角色等级（110 级 d8）', type: 'number', default: 1 }
+    ],
+    cast: `
+const n = Math.max(1, Math.min(5, Math.floor(Number(消耗术法点) || 1)))
+const faces = (Number(等级) || 0) >= 110 ? 8 : 6
+if (targets.length === 0) hint("律令之壁：请选择你或 6m 内可见的一个生物。")
+for (const t of targets) {
+  hint("律令之壁：" + t.name + " 获得具有 " + n + " 颗 d" + faces + " 的屏障（消耗 " + n + " 点术法点）；即将受伤时可消耗 1 颗骰将其结果作为本次伤害的命中减值后重算（暴击不适用）；持续至目标完成长休。")
+}
+`
   })
 ]

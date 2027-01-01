@@ -44,9 +44,11 @@
 
 | extras-21 | cleric-paladin.ts | 20 | 引导神力充能 2 条 + 引导神力选项 18 条（仇敌誓言…自然之域） | 已生成、校验通过 |
 
+| extras-22 | cleric-paladin.ts、sorcerer.ts、artificer.ts、monk.ts、rogue-ranger.ts、misc.ts、warlock.ts、wizard.ts | 20 | 引导神力 5 条 + 战争祭祀充能、强效治疗、归复平衡、律令之壁、归零、影之殉难 2 条、心如止水、心灵传送、快手、急救术、恶作剧大王吧、惧怖收割、战场即兴药水、战意充能 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：420 / 700（generated 420）
-- 待生成：280
+- 已覆盖：440 / 700（generated 440）
+- 待生成：260
 - 排除：0

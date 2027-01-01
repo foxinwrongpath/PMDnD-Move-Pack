@@ -520,6 +520,50 @@ for (const t of targets) {
     ring: null,
     target: { mode: 'manual' },
     cast: `hint("巅峰战斗风格：巅峰守护：消耗 1 反应或 3m 移动力（必须持用盾牌）：使该生物对目标的所有攻击掷骰获得 +2 劣势（请手动施加）；直到你下回合开始，你对该目标视为拥有掩护。") `
+  }),
+  extra({
+    id: 'official.class.ying-zhi-xun-nan',
+    name: '影之殉难',
+    desc: '回影骑士动作（1 反应，6m）：若 6m 内可见生物（可自己）被指定为非范围攻击目标且你通过回影显现创造的幻象存在，可在攻击掷骰前令幻象传送至目标触及内未占据空间；目标须 d20 ≥11 才能命中，否则命中幻象；不与镜影术等叠加；幻象已在目标触及内时可自动生效。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `hint("影之殉难：消耗 1 反应（幻象已在目标触及内时可不消耗反应自动生效），令回影幻象传送至即将受非范围攻击的目标触及内未占据空间；攻击方须掷 d20 ≥11 才能命中目标，否则命中幻象（请手动处理；不与影子分身/镜影术/替身叠加，取幻象数量最多者）。") `
+  }),
+  extra({
+    id: 'official.class.ying-zhi-xun-nan-hu-huan',
+    name: '影之殉难：互换',
+    desc: '回影骑士动作（1 反应，每短休 1 次）：传送幻象时可选择与自愿目标直接交换位置（即使攻击为范围效应也可），传送后重新判定目标是否受攻击影响。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("影之殉难：互换：传送幻象时可消耗该效果将幻象与自愿目标直接交换位置（即使攻击为范围效应亦可）；传送后重新判定幻象与目标是否受该攻击影响（请手动处理位置与结算）。") `
+  }),
+  extra({
+    id: 'official.class.xin-ru-zhi-shui',
+    name: '心如止水',
+    desc: '武斗家动作（1 动作，自身）：驱散一个影响你的魅惑或恐慌状态，或驱散 20 层迷离或 20 层恍惚；即使在魅惑/恐慌无法控制行动时仍可使用。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '魅惑 / 恐慌 / 迷离 / 恍惚', type: 'string', default: '魅惑' }],
+    cast: `
+const mode = String(模式)
+if (mode === "迷离" || mode === "恍惚") {
+  removeStatus(caster, mode, 20)
+  hint("心如止水：消耗 1 动作驱散 20 层「" + mode + "」（即使处于魅惑/恐慌也可使用）。")
+} else {
+  removeStatus(caster, mode)
+  hint("心如止水：消耗 1 动作驱散「" + mode + "」状态（即使处于魅惑/恐慌也可使用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhan-yi-chong-neng',
+    name: '战意充能',
+    desc: '士族领袖动作（每短休 3 充能，不累加）：每短休获得 3 点战意充能，也是充能上限。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("战意充能：每短休获得 3 点战意充能（未用完不累加，也是上限；请查看次数面板）。") `
   })
 ]
 
