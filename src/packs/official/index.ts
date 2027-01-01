@@ -8,6 +8,9 @@ import { ATTACK_MOVES } from './attacks'
 import { BATCH_00 } from './batches/batch-00'
 import { BATCH_01 } from './batches/batch-01'
 import { BATCH_02 } from './batches/batch-02'
+import { BATCH_03 } from './batches/batch-03'
+import { BATCH_04 } from './batches/batch-04'
+import { BATCH_05 } from './batches/batch-05'
 import { BUFF_MOVES } from './buffs'
 import { CANTRIP_MOVES } from './cantrips'
 import { ENV_MOVES } from './env'
@@ -31,5 +34,8 @@ export const PROGRAMS: MoveProgram[] = [
   ...REACTION_MOVES,
   ...BATCH_00,
   ...BATCH_01,
-  ...BATCH_02
+  ...BATCH_02,
+  ...BATCH_03,
+  ...BATCH_04,
+  ...BATCH_05
 ]

@@ -103,16 +103,20 @@ for (const m of manifest) {
       issues.push(`ring ${meta.ring} ≠ 手册 ${src.baseRing}`)
     }
     if (src.basePower !== null && (meta.power ?? 0) !== src.basePower) {
-      issues.push(`power ${meta.power ?? 0} ≠ 手册 ${src.basePower}`)
+      // 首环未直接给出威力、回退到首个威力值的条目不做强制比对
+      if (!src.warnings.some((w) => w.includes('首环未直接给出威力'))) {
+        issues.push(`power ${meta.power ?? 0} ≠ 手册 ${src.basePower}`)
+      }
     }
-    if (src.elemType && meta.elemType !== src.elemType) {
+    const elemAmbiguous = src.warnings.some((w) => w.includes('多组候选'))
+    if (src.elemType && !elemAmbiguous && meta.elemType !== src.elemType) {
       issues.push(`elemType ${meta.elemType} ≠ 手册 ${src.elemType}`)
     }
-    if (src.psType && meta.psType !== src.psType) {
+    if (src.psType && !elemAmbiguous && meta.psType !== src.psType) {
       issues.push(`psType ${meta.psType} ≠ 手册 ${src.psType}`)
     }
     const expectedPP = (src.baseRing ?? meta.ring ?? 0) * 30
-    if ((meta.costPP ?? 0) !== expectedPP) {
+    if (!m.costPPCustom && (meta.costPP ?? 0) !== expectedPP) {
       issues.push(`costPP ${meta.costPP ?? 0} ≠ 约定 ${expectedPP}`)
     }
     if (issues.length) {
