@@ -48,9 +48,11 @@
 
 | extras-23 | monk.ts、bard-fighter.ts、misc.ts、sorcerer.ts、rogue-ranger.ts、cleric-paladin.ts | 20 | 战意 3 条、战斗激励、战斗风格：守护、扭曲幸运、扰神之词、游侠技巧 12 条、抑制元素 | 已生成、校验通过 |
 
+| extras-24 | wizard.ts、artificer.ts、cleric-paladin.ts、monk.ts、misc.ts、rogue-ranger.ts、barbarian.ts、bard-fighter.ts、sorcerer.ts、warlock.ts | 20 | 投射守御、抗性灵药、护卫灵光、拨挡攻击、指导充能、指引之风、振奋之潮、振奋魔法 2 条、推击剑舞、操控混沌、收割者、收束未来、无尽咒缚、无属性探测盐计数、无常反冲、时间租赁、星座交错、星罗棋布、星耀形态：差不多娃娃座 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：460 / 700（generated 460）
-- 待生成：240
+- 已覆盖：480 / 700（generated 480）
+- 待生成：220
 - 排除：0

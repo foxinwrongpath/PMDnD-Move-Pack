@@ -554,5 +554,42 @@ for (const t of targets) {
   hint("抑制元素：" + t.name + " 在本次攻击期间获得「" + 属性 + "」属性 +" + Math.abs(delta) + " 抗性（已施加类型修正；请在此次攻击后手动清除）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.hu-wei-ling-guang',
+    name: '护卫灵光',
+    desc: '救赎之誓动作（1 反应，3m）：3m 内生物即将获得疾病/高等复原可移除负面状态/能力弱化/移动命中回避削弱时，由你代替其获得该状态（专注招式目标改为你；群体且你也受影响时你承受两次）；可在目标豁免前或失败后转移。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '状态', label: '即将获得的负面效果名称', type: 'string', default: '负面状态' },
+      { key: '豁免前转移', label: '在目标豁免前转移（由你豁免）', type: 'bool', default: true }
+    ],
+    cast: `
+if (targets.length === 0) hint("护卫灵光：请选择 3m 内即将获得负面效果的目标（需你意识清醒）。")
+for (const t of targets) {
+  hint("护卫灵光：消耗 1 反应，由你代替 " + t.name + " 获得「" + 状态 + "」（" + (豁免前转移 ? "豁免前转移：改为由你进行相关豁免" : "豁免失败后转移：你直接获得对应效果且不能再次豁免") + "；专注类招式目标改为你；群体且你也受影响时你承受两次；请手动转移状态）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shou-ge-zhe',
+    name: '收割者',
+    desc: '死亡领域动作（每长休可使用 = 感知调整值至少 1 次）：受到你黯蚀伤害的目标魅力豁免（感知 DC）失败则 1 回合内无法受到任何治疗。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    statuses: [st('收割者·禁疗', { lossOnTurn: 1, noHeal: true, tags: ['负面'] })],
+    cast: `
+const wis = Math.max(1, Number(caster.mod("感知")) || 0)
+if (targets.length === 0) hint("收割者：请选择受到你黯蚀伤害的目标。")
+for (const t of targets) {
+  if (!save(t, "魅力").ok) {
+    status(t, "收割者·禁疗", 1)
+    hint("收割者：" + t.name + " 魅力豁免失败 → 1 回合内无法受到任何治疗（已附加禁疗状态；每长休可用次数 = 感知调整值，至少 1，当前 " + wis + " 次）。")
+  } else {
+    hint("收割者：" + t.name + " 魅力豁免成功。")
+  }
+}
+`
   })
 ]

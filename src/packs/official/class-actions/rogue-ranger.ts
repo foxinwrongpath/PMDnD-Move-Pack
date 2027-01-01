@@ -416,5 +416,53 @@ for (const t of targets) {
 if (lv >= 110) attrMod(caster, "闪避", 2)
 hint("集群助力：可同时让集群推动你或 3m 内一名友方 1.5m（不招致借机）；110 级回避 +2（可叠加 1 回合，已追加 2 点闪避请手动到期移除）。")
 `
+  }),
+  extra({
+    id: 'official.class.zhi-yin-zhi-feng',
+    name: '指引之风',
+    desc: '风语旅者动作（冷却 1 回合，12m）：每回合各一次：攻击命中某目标时额外造成 40 威力飞行物理挥砍伤害（70 级 50/110 级 60）；武器攻击原始掷骰 ≤5 时可改攻原目标周围 1.5m 内（70 级 3m/110 级 6m）且在攻击范围内的另一敌人并重掷攻击骰；70 级起 ≥6 层起风/气压上升时可无视阻挡与掩护。',
+    ring: null,
+    power: 40,
+    elemType: '飞行',
+    psType: '物理',
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（70/110 提升威力与范围）', type: 'number', default: 1 },
+      { key: '模式', label: '附伤 / 改道', type: 'string', default: '附伤' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 110 ? 60 : lv >= 70 ? 50 : 40
+if (String(模式) === "改道") {
+  hint("指引之风（改道）：当武器攻击原始掷骰 ≤5 时，可改攻原目标周围 " + (lv >= 110 ? 6 : lv >= 70 ? 3 : 1.5) + "m 内且在攻击范围内的另一敌人并重掷攻击骰（必须采用新结果）；70 级起 ≥6 层起风/气压上升时远程飞行轨迹攻击可无视阻挡与掩护（请手动处理）。")
+} else {
+  if (targets.length === 0) hint("指引之风（附伤）：请选择攻击命中的目标。")
+  for (const t of targets) {
+    damage(t, p, { type: "飞行", aspect: "挥砍", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+    hint("指引之风：" + t.name + " 额外受到 " + p + " 威力飞行物理挥砍伤害（感知；不继承攻击动作 -1 修正）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.xing-yao-xing-tai-cha-bu-duo-wa-wa-zuo',
+    name: '星耀形态：差不多娃娃座',
+    desc: '星辰求索者动作（6m，立即）：施展 ≥1 环恢复 HP 的招式/法术（不含吸取）时，可对你或 6m 内另一生物额外造成 60 威力治疗（110 级 80；光耀，感知）；曳光弹可将伤害改为等量治疗且附加效果改为目标 1 回合内下一次攻击具有劣势。',
+    ring: null,
+    power: 60,
+    elemType: '光耀',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（110 级提升治疗威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 110 ? 80 : 60
+if (targets.length === 0) hint("星耀形态：差不多娃娃座：请选择你或 6m 内另一生物。")
+for (const t of targets) {
+  heal(t, p, { power: true })
+  hint("星耀形态：差不多娃娃座：" + t.name + " 额外获得 " + p + " 威力治疗（光耀，感知；视为该次治疗的一部分并继承增益/减益；曳光弹可改为等量治疗并令目标下一次受击劣势 1 回合）。")
+}
+`
   })
 ]

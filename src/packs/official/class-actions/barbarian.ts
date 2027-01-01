@@ -136,5 +136,74 @@ status(caster, "巨人狂暴", 10)
 nextAttackMod(caster, { adv: 1, uses: 99 })
 hint("巨人狂暴：进入 1 分钟狂暴（力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注）；体型至少大型/身高 3m/触及 2.5m；10/30/60/120 级每长休 2/3/4/5 次；60 级起投掷攻击攻击掷骰额外 +力量调整值；可通过迫使敌人豁免或附赠动作延长。")
 `
+  }),
+  extra({
+    id: 'official.class.zhen-fen-mo-fa-hui-fu',
+    name: '振奋魔法：恢复',
+    desc: '狂野魔法动作（1 动作或 1 附赠动作，每短休 3 次，触及，1 分钟）：使自身或一名近身队友恢复 60 PP（100 级 90 PP）；可消耗 1 附赠动作与 1 次狂暴使用次数重置恩惠与恢复的使用次数。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    params: [
+      { key: '等级', label: '角色等级（100 级 90 PP）', type: 'number', default: 1 },
+      { key: '模式', label: '恢复 / 重置', type: 'string', default: '恢复' }
+    ],
+    cast: `
+if (String(模式) === "重置") {
+  hint("振奋魔法（重置）：消耗 1 附赠动作与 1 次狂暴使用次数，重置「振奋魔法：恩惠」与「振奋魔法：恢复」的使用次数。")
+} else {
+  const lv = Number(等级) || 0
+  const p = lv >= 100 ? 90 : 60
+  if (targets.length === 0) hint("振奋魔法：恢复：请选择自身或触及范围内的一名队友。")
+  for (const t of targets) {
+    resource(t, "pp", p)
+    hint("振奋魔法：恢复：" + t.name + " 恢复 " + p + " PP（消耗 1 动作或附赠动作；每短休 3 次）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhen-fen-mo-fa-en-hui',
+    name: '振奋魔法：恩惠',
+    desc: '狂野魔法动作（1 动作或 1 附赠动作，每短休 1 次，触及，10 回合）：使自身或近身队友攻击掷骰、技术检定、豁免检定额外 +2；同时最多 1 个生物持有；可附赠+1 狂暴次数重置恩惠与恢复。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    statuses: [
+      st('振奋魔法·恩惠', {
+        lossOnTurn: 1,
+        onAttackMdf: 2,
+        abilityCheckMdf: { 力量: 2, 敏捷: 2, 体质: 2, 智力: 2, 感知: 2, 魅力: 2 },
+        abilitySaveMdf: { 力量: 2, 敏捷: 2, 体质: 2, 智力: 2, 感知: 2, 魅力: 2 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+if (targets.length === 0) hint("振奋魔法：恩惠：请选择自身或触及范围内的一名队友（同时最多 1 个生物持有）。")
+for (const t of targets) {
+  status(t, "振奋魔法·恩惠", 10)
+  hint("振奋魔法：恩惠：" + t.name + " 接下来的 10 回合攻击掷骰、技术检定与豁免检定 +2（已附加状态；同时最多 1 个生物持有；可附赠 + 1 狂暴次数重置）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.wu-chang-fan-chong',
+    name: '无常反冲',
+    desc: '狂野魔法动作（1 反应）：狂暴时受伤或豁免失败后，可重骰狂野浪潮并尝试触发新魔法效应；受到特殊伤害时，可对攻击者（或可选对自身触及内所有目标）造成 70 威力无属性特殊伤害（物攻，力量）。',
+    ring: null,
+    power: 70,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [
+      { key: '属性', label: '伤害属性（任意属性）', type: 'string', default: '无属性' },
+      { key: '模式', label: '单体 / 范围', type: 'string', default: '单体' }
+    ],
+    cast: `
+if (targets.length === 0) hint("无常反冲：请选择攻击者（范围模式请选择你触及范围内所有目标）。")
+for (const t of targets) {
+  damage(t, 70, { type: 属性, attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  hint("无常反冲：" + t.name + " 受到 70 威力" + 属性 + "属性特殊伤害（物攻，力量）；亦可选择重骰狂野浪潮并触发新魔法效应。")
+}
+hint("无常反冲模式：" + 模式 + "（若选择范围则对自身触及范围内所有目标结算）。")
+`
   })
 ]

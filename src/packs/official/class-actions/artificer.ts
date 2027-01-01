@@ -722,5 +722,62 @@ for (const t of targets) {
   hint("战场即兴药水：属性手雷对 " + t.name + " 造成 " + p + " 威力" + 探测盐属性 + "属性特殊伤害（智力；消耗 30PP；可保存 10 回合、交给队友）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.kang-xing-ling-yao',
+    name: '抗性灵药',
+    desc: '战地药剂师动作（1 动作，30PP，12m，1 分钟，冷却 1）：用探测盐制作抗性/易伤灵药，给予目标探测盐属性 +1 抗性或 +1 易伤 1 分钟；同属性抗性与易伤抵消，重复只延长时间。',
+    ring: null,
+    costPP: 30,
+    metaExtra: { cooldown: 1 },
+    params: [
+      { key: '属性', label: '探测盐属性', type: 'string', default: '无属性' },
+      { key: '模式', label: '抗性 / 易伤', type: 'string', default: '抗性' }
+    ],
+    cast: `
+if (targets.length === 0) hint("抗性灵药：请选择 12m 内可见的目标（最多影响 1 个生物）。")
+for (const t of targets) {
+  const delta = String(模式) === "易伤" ? 1 : -1
+  typeMdfMod(t, 属性, delta)
+  remind("抗性灵药（1 分钟）", t.name + " 获得「" + 属性 + "」属性 " + (delta > 0 ? "+1 易伤" : "+1 抗性") + "，持续 1 分钟；同属性抗性与易伤抵消，到期请手动移除。", { turns: 10, unit: "round" })
+  hint("抗性灵药：" + t.name + " 获得「" + 属性 + "」+" + Math.abs(delta) + (delta > 0 ? " 易伤" : " 抗性") + "，持续 1 分钟。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.wu-shu-xing-tan-ce-yan-ji-shu',
+    name: '无属性探测盐计数',
+    desc: '战地药剂师动作（被动，10 份）：无属性探测盐计数，初始上限 10 份。',
+    ring: null,
+    metaExtra: { maxCharge: 10 },
+    target: { mode: 'self' },
+    cast: `hint("无属性探测盐计数：当前可持有的无属性探测盐最多 10 份（请查看次数面板；获得/消耗请手动记录）。") `
+  }),
+  extra({
+    id: 'official.class.shi-jian-zu-lin',
+    name: '时间租赁',
+    desc: '钟表匠动作（1 附赠动作，60PP，触及，1 回合）：使一个触及单位获得 3 回合时间租赁；其下回合开始获得你移动力 0.5 倍、敏捷豁免优势、回避 +3，你失去 0.5 倍移动力且敏捷豁免劣势、回避 -3 至下回合；可用 1 附赠动作 +60PP 对 12m 内时间租赁目标再次触发；90 级回避最多 6，给到 6 时可改为目标立刻获得并立即使用 1 攻击动作并免费触发一次变速齿轮。',
+    ring: null,
+    costPP: 60,
+    params: [
+      { key: '模式', label: '给予 / 再次触发', type: 'string', default: '给予' },
+      { key: '给予回避', label: '给予的回避数值（90 级最多 6）', type: 'number', default: 3 },
+      { key: '等级', label: '角色等级（90 级强化）', type: 'number', default: 1 }
+    ],
+    statuses: [st('时间租赁', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+const lv = Number(等级) || 0
+const evade = Math.max(1, Math.min(lv >= 90 ? 6 : 3, Math.floor(Number(给予回避) || 3)))
+const half = Math.floor(Number(caster.maxMov()) * 0.5)
+if (targets.length === 0) hint("时间租赁：请选择目标（首次为触及范围，再次触发为 12m 内拥有时间租赁者）。")
+for (const t of targets) {
+  status(t, "时间租赁", 3)
+  if (String(模式) === "再次触发") {
+    hint("时间租赁（再次触发）：消耗 1 附赠动作与 60PP，" + t.name + " 获得 0.5 倍你的移动力（" + half + "m）、敏捷豁免优势、回避 +" + evade + "（每单位每回合最多一次）。")
+  } else {
+    hint("时间租赁：" + t.name + " 获得 3 回合时间租赁；其下回合开始额外获得 " + half + "m 移动力、敏捷豁免优势、回避 +" + evade + "；你失去 " + half + " 移动力且直到下回合敏捷豁免劣势、回避 -" + evade + "（最多一名目标拥有来自你的时间租赁）。" + (lv >= 90 && evade >= 6 ? "已给到回避 6：可选择改为目标立刻获得并使用 1 个攻击动作，并免费触发一次变速齿轮。" : ""))
+  }
+}
+`
   })
 ]

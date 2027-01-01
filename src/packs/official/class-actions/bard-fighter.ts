@@ -180,5 +180,22 @@ for (const t of targets) {
   hint("扰神之词：掷 " + 激励骰 + " = " + v + " → 本次豁免 DC -" + v + "；" + t.name + " 下一次豁免检定数值 -" + v + "（请手动调整；视为诗人激励类加成）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.tui-ji-jian-wu',
+    name: '推击剑舞',
+    desc: '剑舞学院动作：消耗 1 诗人激励，本回合近战武器攻击命中时攻击掷骰获得该激励提升，并将目标沿远离你的方向推离至多 3m；之后可消耗等量移动力移动到目标触及内任一未占据位置，不招致借机攻击。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '诗人激励加值', label: '本次诗人激励骰加值', type: 'number', default: 0 }],
+    cast: `
+const d = Math.max(0, Number(诗人激励加值) || 0)
+if (d > 0) nextAttackMod(caster, { naturalBonus: d, uses: 1 })
+if (targets.length === 0) hint("推击剑舞：请选择被近战武器攻击命中的目标（或仅记录激励加值）。")
+for (const t of targets) {
+  push(t, 3)
+  hint("推击剑舞：消耗 1 诗人激励；本回合近战武器命中 " + t.name + " 时攻击掷骰 +" + d + "（已注入），并将 " + t.name + " 沿远离你的方向推离至多 3m；之后可消耗等量移动力移动到目标触及内未占据位置（不招致借机攻击）。")
+}
+`
   })
 ]

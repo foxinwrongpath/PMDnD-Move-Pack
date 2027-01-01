@@ -6452,8 +6452,9 @@
       "id": "official.class.tou-she-shou-yu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 伤害量：hint 护盾吸收转移规则。",
+      "batch": "extras-24"
     },
     {
       "name": "抗性灵药",
@@ -6465,8 +6466,9 @@
       "id": "official.class.kang-xing-ling-yao",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/模式：typeMdfMod -1/+1 + remind 10 回合；costPP30 / cooldown1。",
+      "batch": "extras-24"
     },
     {
       "name": "护卫灵光",
@@ -6478,8 +6480,9 @@
       "id": "official.class.hu-wei-ling-guang",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 状态/豁免前转移：hint 代替承受/转目标规则。",
+      "batch": "extras-24"
     },
     {
       "name": "拨挡攻击",
@@ -6491,8 +6494,9 @@
       "id": "official.class.bo-dang-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 计算敏捷调整值并说明降低攻击掷骰与重算伤害。",
+      "batch": "extras-24"
     },
     {
       "name": "指导充能",
@@ -6504,8 +6508,9 @@
       "id": "official.class.zhi-dao-chong-neng",
       "file": "class-actions/misc.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge1 每短休；hint 指导充能 = 教练等级/10。",
+      "batch": "extras-24"
     },
     {
       "name": "指引之风",
@@ -6517,8 +6522,9 @@
       "id": "official.class.zhi-yin-zhi-feng",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/模式：damage p(40/50/60) 飞行挥砍（感知）或 hint 改道；power40 / cooldown1。",
+      "batch": "extras-24"
     },
     {
       "name": "振奋之潮",
@@ -6530,8 +6536,9 @@
       "id": "official.class.zhen-fen-zhi-chao",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 额外战意：目标 resource reaction -1 + 可选 nextAttackMod adv 1/modifier 0.5 + hint。",
+      "batch": "extras-24"
     },
     {
       "name": "振奋魔法：恢复",
@@ -6543,8 +6550,9 @@
       "id": "official.class.zhen-fen-mo-fa-hui-fu",
       "file": "class-actions/barbarian.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：参数 等级/模式：resource pp +60/90 或 hint 重置；maxCharge3 每短休。",
+      "batch": "extras-24"
     },
     {
       "name": "振奋魔法：恩惠",
@@ -6556,8 +6564,9 @@
       "id": "official.class.zhen-fen-mo-fa-en-hui",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「振奋魔法·恩惠」状态（onAttackMdf+2/能力检定与豁免+2）10 回合 + hint；maxCharge1 每短休。",
+      "batch": "extras-24"
     },
     {
       "name": "推击剑舞",
@@ -6569,8 +6578,9 @@
       "id": "official.class.tui-ji-jian-wu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 诗人激励加值：nextAttackMod naturalBonus + push 3m + hint 移动；消耗诗人激励。",
+      "batch": "extras-24"
     },
     {
       "name": "操控混沌",
@@ -6582,8 +6592,9 @@
       "id": "official.class.cao-kong-hun-dun",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 反应触发狂野魔法浪涌。",
+      "batch": "extras-24"
     },
     {
       "name": "收割者",
@@ -6595,8 +6606,9 @@
       "id": "official.class.shou-ge-zhe",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「收割者·禁疗」noHeal 1 回合；目标魅力豁免失败附加 + hint 次数；maxCharge1 每长休。",
+      "batch": "extras-24"
     },
     {
       "name": "收束未来",
@@ -6608,8 +6620,9 @@
       "id": "official.class.shou-shu-wei-lai",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 类型/结果：hint 跳过掷骰决定结果/攻击原骰1 + 力竭。",
+      "batch": "extras-24"
     },
     {
       "name": "无尽咒缚",
@@ -6621,8 +6634,9 @@
       "id": "official.class.wu-jin-zhou-fu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 转移咒剑诅咒。",
+      "batch": "extras-24"
     },
     {
       "name": "无属性探测盐计数",
@@ -6634,8 +6648,9 @@
       "id": "official.class.wu-shu-xing-tan-ce-yan-ji-shu",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：meta maxCharge10；hint 计数。",
+      "batch": "extras-24"
     },
     {
       "name": "无常反冲",
@@ -6647,8 +6662,9 @@
       "id": "official.class.wu-chang-fan-chong",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/模式：damage 70 对应属性特殊（物攻/特防）noAttackRoll + hint 狂野浪潮。",
+      "batch": "extras-24"
     },
     {
       "name": "时间租赁",
@@ -6660,8 +6676,9 @@
       "id": "official.class.shi-jian-zu-lin",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「时间租赁」状态 3 回合；参数 模式/给予回避/等级；resource mov -halfMov + hint 效果与 90 级强化；costPP60。",
+      "batch": "extras-24"
     },
     {
       "name": "星座交错",
@@ -6673,8 +6690,9 @@
       "id": "official.class.xing-zuo-jiao-cuo",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge3 每短休；hint 改原始 d20 为 7。",
+      "batch": "extras-24"
     },
     {
       "name": "星罗棋布",
@@ -6686,8 +6704,9 @@
       "id": "official.class.xing-luo-qi-bu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 消耗PP/自愿：计算 pp 与 dist；目标魅力豁免或自愿 → hint 传送；每 15PP 1m 最多 12m。",
+      "batch": "extras-24"
     },
     {
       "name": "星耀形态：差不多娃娃座",
@@ -6699,8 +6718,9 @@
       "id": "official.class.xing-yao-xing-tai-cha-bu-duo-wa-wa-zuo",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：heal p(60/80) 威力 + hint 曳光弹治疗转化；power60 光耀。",
+      "batch": "extras-24"
     },
     {
       "name": "星辰指引",

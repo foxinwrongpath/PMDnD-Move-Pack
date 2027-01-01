@@ -343,5 +343,44 @@ for (const t of targets) {
 }
 hint("惧怖收割：" + (反应自爆 ? "仆从被击倒以 1 反应自爆，范围 1.5m。" : "消耗 1 附赠动作令仆从自爆，范围 3m；敏捷失败者还需感知豁免，失败恐慌 1 回合。"))
 `
+  }),
+  extra({
+    id: 'official.class.tou-she-shou-yu',
+    name: '投射守御',
+    desc: '防护学派动作（1 反应，6m）：6m 内可见生物受到攻击伤害且伤害 ≤ 你当前护盾量时，用你的护盾替目标吸收该伤害（不被任何减免）；若你与目标同为该攻击目标，先为他人抵挡再为你抵挡。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '伤害量', label: '本次攻击伤害量', type: 'number', default: 0 }],
+    cast: `
+const d = Math.max(0, Number(伤害量) || 0)
+hint("投射守御：若 6m 内可见目标所受攻击伤害 " + d + " ≤ 你当前护盾量，可消耗 1 反应用你的护盾代为吸收（该转移伤害不被任何减免；若你与目标同为该攻击目标，先替目标抵挡再为你抵挡；请手动移除你的护盾并抵消目标伤害）。")
+`
+  }),
+  extra({
+    id: 'official.class.shou-shu-wei-lai',
+    name: '收束未来',
+    desc: '时间魔法动作（1 反应，12m）：你或 12m 内可见生物进行技术检定/豁免时，跳过掷骰直接令其骰出恰好成功的最低骰值或低 1 点；进行攻击掷骰时直接令原始骰为 1；使用后获得 1 级力竭（仅长休消除），仅力竭 <1 时可用。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '类型', label: '技术检定 / 豁免 / 攻击', type: 'string', default: '豁免' },
+      { key: '结果', label: '成功 / 失败1', type: 'string', default: '成功' }
+    ],
+    cast: `
+if (String(类型) === "攻击") {
+  hint("收束未来：跳过本次攻击掷骰，直接令其原始骰为 1（请手动处理）；使用后你获得 1 级力竭（仅长休消除）。")
+} else {
+  hint("收束未来：跳过本次" + 类型 + "掷骰，直接令骰值为「" + (String(结果) === "失败1" ? "恰好成功的最低骰值 - 1" : "恰好成功的最低骰值") + "」（请与 DC 比较手动确定骰值）；使用后你获得 1 级力竭（仅长休消除）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.xing-zuo-jiao-cuo',
+    name: '星座交错',
+    desc: '占星者动作（每短休 3 次）：拥有星座效果的角色自己的一次 d20 掷骰原始值 ≠7 时，可将其改为 7。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    cast: `hint("星座交错：拥有星座效果时，当自己的 d20 原始掷骰不为 7，可消耗 1 次令其改为 7（每短休 3 次）。") `
   })
 ]

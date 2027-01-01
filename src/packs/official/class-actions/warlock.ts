@@ -272,5 +272,42 @@ for (const t of targets) {
     metaExtra: { maxCharge: 1, chargeAt: '每短休', cooldown: 2 },
     target: { mode: 'self' },
     cast: `hint("恶作剧大王吧：消耗 1 附赠动作（每短休 1 次，不消耗 PP）使用迷踪步：传送至至多 12m 内一个可见且未被占据的位置；不会被法术反制打断；该迷踪步有 2 回合冷却（请手动移动棋子）。") `
+  }),
+  extra({
+    id: 'official.class.wu-jin-zhou-fu',
+    name: '无尽咒缚',
+    desc: '咒剑动作（1 反应）：当你攻击一个生物后其 HP 不高于 0（包括原本即为 0）时，可将来自你的咒剑诅咒转移给 12m 内可见的另一生物。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("无尽咒缚：请选择 12m 内可见的、接收咒剑诅咒的新目标。")
+for (const t of targets) {
+  hint("无尽咒缚：消耗 1 反应，将来自你的咒剑诅咒从 HP ≤0 的受击生物转移给 " + t.name + "（请手动移除原目标身上的咒剑诅咒并给新目标添加）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.xing-luo-qi-bu',
+    name: '星罗棋布',
+    desc: '契术师动作（1 动作）：处于你的护符结界区域内时，将结界内一名角色传送到结界内另一处未占据空间（可跨越非结界区，不能空中/地下）；非自愿目标魅力豁免成功则不被传送；每消耗 15PP 移动 1m，最多 12m；不能移动自己或持有护符/幻影护符的角色。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '消耗PP', label: '消耗的 PP（须为 15 的倍数，最多 180）', type: 'number', default: 15 },
+      { key: '自愿', label: '目标自愿（否则魅力豁免）', type: 'bool', default: true }
+    ],
+    cast: `
+const pp = Math.max(15, Math.min(180, Math.floor(Number(消耗PP) / 15) * 15))
+const dist = Math.min(12, Math.floor(pp / 15))
+if (targets.length === 0) hint("星罗棋布：请选择结界区域内要传送的角色（不能是你自己或持有护符者）。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  if (自愿 || !save(t, "魅力").ok) {
+    hint("星罗棋布：" + t.name + " 被传送至护符结界区域内另一处未占据空间（消耗 " + pp + " PP，可移动至多 " + dist + "m；不能传送至空中/地下；请手动移动棋子）。")
+  } else {
+    hint("星罗棋布：" + t.name + " 魅力豁免成功，未被传送。")
+  }
+}
+`
   })
 ]

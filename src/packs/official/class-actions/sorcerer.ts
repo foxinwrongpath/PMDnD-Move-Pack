@@ -161,5 +161,13 @@ for (let i = 0; i < n; i++) total += Number(dice("1d4")) || 0
 const delta = String(模式) === "-" ? -total : total
 hint("扭曲幸运：消耗 1 反应与 " + n + " 点术法点，掷 " + n + "d4 = " + total + " → 请将该次检定结果 " + (delta >= 0 ? "+" + delta : delta) + "（可在看到掷骰结果后、生效前声明）。")
 `
+  }),
+  extra({
+    id: 'official.class.cao-kong-hun-dun',
+    name: '操控混沌',
+    desc: '狂野魔法动作（1 反应）：附近 3m 内有生物使用法术时，立即触发一次狂野魔法浪涌效果。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("操控混沌：附近 3m 内有生物使用了 1 个法术时，可消耗 1 反应立即触发一次狂野魔法浪涌效果（请 DM 手动掷表结算）。") `
   })
 ]

@@ -565,5 +565,14 @@ for (const t of targets) {
     ring: null,
     target: { mode: 'manual' },
     cast: `hint("战斗风格：守护：消耗 1 反应（须持用盾牌）：使该生物对本次目标的所有攻击掷骰具有劣势（请手动施加）；直到你下回合开始，你对该目标视为拥有掩护。") `
+  }),
+  extra({
+    id: 'official.class.zhi-dao-chong-neng',
+    name: '指导充能',
+    desc: '教练动作（每短休 1 充能，上限 1）：每短休获得指导充能数 = 教练等级 ÷10 向下取整。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("指导充能：每短休获得指导充能 = 教练等级 ÷10 向下取整（上限同数量；未用不累加）。") `
   })
 ]

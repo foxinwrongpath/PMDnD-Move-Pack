@@ -624,6 +624,33 @@ for (const t of targets) {
   hint("战意：鼓舞：" + t.name + " 本回合所有武器攻击（含视为武器攻击的招式/法术）具有优势（已注入后续攻击优势）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.bo-dang-gong-ji',
+    name: '拨挡攻击',
+    desc: '武斗家动作（1 反应，消耗 1 气，自身）：某次攻击即将对你造成伤害时，降低其攻击掷骰，降低值 = 敏捷调整值后重算伤害；降低后 ≤0 则不受伤害；可与反射闪避同一反应触发（分别耗气）。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+const dex = Number(caster.mod("敏捷")) || 0
+hint("拨挡攻击：消耗 1 反应与 1 点气，本次攻击掷骰降低 " + dex + "（敏捷调整值）；若降低后 ≤0 则你不受伤害（请手动重算；可与反射闪避同一反应触发，分别耗气）。")
+`
+  }),
+  extra({
+    id: 'official.class.zhen-fen-zhi-chao',
+    name: '振奋之潮',
+    desc: '士族领袖动作（12m）：使用动作如潮时获得 1 战意充能，并可使 12m 内一名友方（非自己）立刻以反应发动借机攻击；可额外消耗 1 战意充能让其攻击具有优势且伤害修正 +0.5。',
+    ring: null,
+    params: [{ key: '额外战意', label: '额外消耗 1 战意充能（优势 + 修正 +0.5）', type: 'bool', default: false }],
+    cast: `
+if (targets.length === 0) hint("振奋之潮：请选择 12m 内能看见或听见你的 1 名友方（不能是自己）。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  resource(t, "reaction", -1)
+  if (额外战意) nextAttackMod(t, { adv: 1, modifier: 0.5, uses: 1 })
+  hint("振奋之潮：获得 1 战意充能；" + t.name + " 立刻以反应发动一次借机攻击" + (额外战意 ? "（额外消耗 1 战意充能：优势 + 伤害修正 +0.5 已注入）" : "") + "。")
+}
+`
   })
 ]
 
