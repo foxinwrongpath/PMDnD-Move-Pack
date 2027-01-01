@@ -370,10 +370,10 @@
       "source": "借力摔.md",
       "chapter": "第二世代",
       "id": "official.jie-li-shuai",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "运动对抗近似；投掷/临时武器提示；onAttacked 反应提示。",
       "existing": false
     },
     {
@@ -480,10 +480,10 @@
       "source": "光合作用.md",
       "chapter": "第二世代",
       "id": "official.guang-he-zuo-yong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "heal power + 光照修正；2 环附赠动作、6 环消耗移动力参数；3/5 环弱化提示。",
       "existing": false
     },
     {
@@ -524,10 +524,10 @@
       "source": "光愈.md",
       "chapter": "第二世代",
       "id": "official.guang-yu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环群体治疗；光照修正；3 环追加参数；6 环附赠/专注参数（光愈·持续自定义状态）。",
       "existing": false
     },
     {
@@ -601,10 +601,10 @@
       "source": "再来一次.md",
       "chapter": "第二世代",
       "id": "official.zai-lai-yi-ci",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "魅力豁免（DC 升环+1）+ restrictMoves 限制 1 回合；指定招式参数。",
       "existing": false
     },
     {
@@ -656,10 +656,10 @@
       "source": "冰冻之风.md",
       "chapter": "第二世代",
       "id": "official.bing-dong-zhi-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "0 环：体质豁免失败 35 伤害 + 自定义减速状态（-3m）。",
       "existing": false
     },
     {
@@ -821,10 +821,10 @@
       "source": "冰雹.md",
       "chapter": "第二世代",
       "id": "official.bing-bao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 冰雹/光照不足 + remind；每短休次数随环成长。",
       "existing": false
     },
     {
@@ -1184,10 +1184,10 @@
       "source": "十字劈.md",
       "chapter": "第二世代",
       "id": "official.shi-zi-pi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "模式参数：单体 115 优势 / 锥形 145 劣势。",
       "existing": false
     },
     {
@@ -1261,10 +1261,10 @@
       "source": "原始之力.md",
       "chapter": "第二世代",
       "id": "official.yuan-shi-zhi-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；技术检定 DC 99 用 vars 记录可累计 -20（6 环）；四维+35 与移动力状态；干燥/范围参数。",
       "existing": false
     },
     {
@@ -1426,10 +1426,10 @@
       "source": "可怕面孔.md",
       "chapter": "第二世代",
       "id": "official.ke-pa-mian-kong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "感知豁免升环 DC+1；恍惚/5 环恐慌分支。",
       "existing": false
     },
     {
@@ -1514,10 +1514,10 @@
       "source": "同命.md",
       "chapter": "第二世代",
       "id": "official.tong-ming",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2 环反应；伤害类型参数（物理穿刺/特殊）；升环威力与诅咒层数；onAttacked 提示。",
       "existing": false
     },
     {
@@ -1734,10 +1734,10 @@
       "source": "喝牛奶（喝羊奶）.md",
       "chapter": "第二世代",
       "id": "official.he-niu-nai-he-yang-nai",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "边界型：产奶/饮用/保质期仅 hint + remind。",
       "existing": false
     },
     {
@@ -1932,10 +1932,10 @@
       "source": "围攻.md",
       "chapter": "第二世代",
       "id": "official.wei-gong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3/6 环；6 环暂缓伤害与围攻次数修正参数；借机围攻提示。",
       "existing": false
     },
     {
@@ -2319,10 +2319,10 @@
       "source": "大晴天.md",
       "chapter": "第二世代",
       "id": "official.da-qing-tian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 暴晒/强烈光照 + remind；每短休次数。",
       "existing": false
     },
     {
@@ -2375,10 +2375,10 @@
       "source": "天使之吻.md",
       "chapter": "第二世代",
       "id": "official.tian-shi-zhi-wen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "感知豁免劣势 + 升环 DC+1；迷离/5 环魅惑分支。",
       "existing": false
     },
     {
@@ -10071,10 +10071,10 @@
       "source": "飞膝踢.md",
       "chapter": "第一世代",
       "id": "official.fei-xi-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "rollAttackNatural 预掷共用自然骰；低骰（≤4/6 环 ≤3）反伤/2 环检定免除/4 环仍伤目标/5 环触及内仅大失败；6 环超会心。",
       "existing": false
     },
     {
@@ -10104,10 +10104,10 @@
       "source": "骨头回力镖.md",
       "chapter": "第一世代",
       "id": "official.gu-tou-hui-li-biao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "多目标修正 -4/-2；5 环减速自定义状态；回程用 remind+hint。",
       "existing": false
     },
     {
@@ -10170,10 +10170,10 @@
       "source": "高速星星.md",
       "chapter": "第一世代",
       "id": "official.gao-su-xing-xing",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环星数表；naturalFloor 5 共用自然骰；3 环星光浸染自定义状态；5 环按目标分配；6 环曳光。",
       "existing": false
     },
     {
@@ -10181,10 +10181,10 @@
       "source": "高速移动.md",
       "chapter": "第一世代",
       "id": "official.gao-su-yi-dong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4 档自定义移动力状态（+4/+6/+8/+8无借机）；重复施放刷新；回避/疾走提示。",
       "existing": false
     },
     {
@@ -10434,10 +10434,10 @@
       "source": "黑夜魔影.md",
       "chapter": "第一世代",
       "id": "official.hei-ye-mo-ying",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环；反应 onEnemyCast 提示 + 手动 cast；恐慌/恍惚；4/6 环提示。",
       "existing": false
     },
     {
@@ -10467,10 +10467,10 @@
       "source": "黑雾.md",
       "chapter": "第一世代",
       "id": "official.hei-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-09",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4 环每短休 2 次；levelMod 向 baseline 回归（±70）实现黑雾重置。",
       "existing": false
     },
     {
