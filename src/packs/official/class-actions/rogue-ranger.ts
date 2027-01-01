@@ -123,5 +123,42 @@ hint("宇宙预兆：凶兆：投 d4 = " + v + " → 请将 6m 内可见生物�
 const v = Number(dice("1d4")) || 0
 hint("宇宙预兆：吉兆：投 d4 = " + v + " → 请将 6m 内可见生物本次攻击掷骰/技术检定/豁免检定结果加上 " + v + "（消耗 1 反应与 1 次，每短休 3 次）。")
 `
+  }),
+  extra({
+    id: 'official.class.su-di-ke-xing',
+    name: '宿敌克星',
+    desc: '游侠动作（冷却 3 回合）：攻击宿敌时，可令本次攻击伤害修正 +0.5 或获得 +1 优势。',
+    ring: null,
+    metaExtra: { cooldown: 3 },
+    target: { mode: 'self' },
+    params: [{ key: '效果', label: '伤害修正 / 优势', type: 'string', default: '伤害修正' }],
+    cast: `
+if (String(效果) === "优势") {
+  nextAttackMod(caster, { adv: 1, uses: 1 })
+  hint("宿敌克星：对宿敌的本次攻击获得 +1 优势（已注入下一次攻击；冷却 3 回合）。")
+} else {
+  nextAttackMod(caster, { modifier: 0.5, uses: 1 })
+  hint("宿敌克星：对宿敌的本次攻击伤害修正 +0.5（已注入下一次攻击；冷却 3 回合）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.cha-bu-duo-wa-wa-zuo-ye-guang-dan',
+    name: '差不多娃娃座：曳光弹',
+    desc: '星辰求索者动作（1 攻击动作或 1 附赠动作当攻击动作，PP 30，12m，1 轮）：对目标进行一次远程治疗，命中时获得 80 威力治疗并进入 1 回合「曳光弹·疗」状态（受到的下一次攻击具有劣势，而后消失）。',
+    ring: 1,
+    power: 80,
+    elemType: '光耀',
+    psType: '物理',
+    costPP: 30,
+    target: { mode: 'manual' },
+    statuses: [st('曳光弹·疗', { lossOnTurn: 1, underAttackMdf: -2, tags: ['增益'] })],
+    cast: `
+for (const t of targets) {
+  heal(t, 80, { power: true })
+  status(t, "曳光弹·疗", 1)
+  hint("差不多娃娃座：曳光弹：" + t.name + " 获得 80 威力治疗并进入 1 回合「曳光弹·疗」（受到的下一次攻击具有劣势，而后效果消失；消耗 30PP）。")
+}
+`
   })
 ]

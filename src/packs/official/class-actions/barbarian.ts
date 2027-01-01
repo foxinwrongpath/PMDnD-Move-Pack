@@ -97,5 +97,44 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.ju-ren-zhi-ti',
+    name: '巨人之踢',
+    desc: '巨人动作（1 附赠动作，触及）：在巨人狂暴期间，对触及内一个目标造成 50 威力无属性物理钝击伤害（力量），并尝试推撞（可移动两倍于推撞体重限制的目标）。',
+    ring: null,
+    power: 50,
+    elemType: '无属性',
+    psType: '物理',
+    cast: `
+for (const t of targets) {
+  damage(t, 50, { type: "无属性", aspect: "钝击", attack: "力量", def: "物防", noAttackRoll: true, upcastBonus: false })
+  hint("巨人之踢：" + t.name + " 受到 50 威力无属性物理钝击伤害（力量；需在巨人狂暴期间）；可尝试推撞（体重限制为推撞的两倍，请手动处理位移）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ju-ren-kuang-bao',
+    name: '巨人狂暴',
+    desc: '巨人动作（1 附赠动作，每长休 3 次，自身，1 分钟）：进入巨人狂暴：力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放以智/感/魅为施法属性的招式与专注；期间体型变大（至少大型、身高 3m、触及 2.5m）；满足特定条件可延长。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（10/30/60/120 提升次数与效果）', type: 'number', default: 1 }],
+    statuses: [
+      st('巨人狂暴', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1 },
+        abilityCheckMdf: { 力量: 1 },
+        typeMdf: { 钝击: -1, 挥砍: -1, 穿刺: -1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+status(caster, "巨人狂暴", 10)
+nextAttackMod(caster, { adv: 1, uses: 99 })
+hint("巨人狂暴：进入 1 分钟狂暴（力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注）；体型至少大型/身高 3m/触及 2.5m；10/30/60/120 级每长休 2/3/4/5 次；60 级起投掷攻击攻击掷骰额外 +力量调整值；可通过迫使敌人豁免或附赠动作延长。")
+`
   })
 ]

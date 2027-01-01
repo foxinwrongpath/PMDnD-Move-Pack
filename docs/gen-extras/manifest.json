@@ -5332,8 +5332,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-ji-su",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「实验性灵药·疾速」movMdf +2 600 回合并 hint 90级 +3；costPP60。",
+      "batch": "extras-20"
     },
     {
       "name": "实验性灵药：飞行",
@@ -5345,8 +5346,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-fei-xing",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「实验性灵药·飞行」状态 600 回合 + 90级 attrMod 先攻+3；hint 飞行；costPP60。",
+      "batch": "extras-20"
     },
     {
       "name": "宿敌克星",
@@ -5358,8 +5360,9 @@
       "id": "official.class.su-di-ke-xing",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 效果：nextAttackMod modifier +0.5 或 adv 1；metaExtra cooldown3。",
+      "batch": "extras-20"
     },
     {
       "name": "属性崩解灵药",
@@ -5371,8 +5374,9 @@
       "id": "official.class.shu-xing-beng-jie-ling-yao",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「属性崩解」状态标记 + hint 克制修正固定0 10分钟；costPP180 / maxCharge1 每短休。",
+      "batch": "extras-20"
     },
     {
       "name": "属性手雷",
@@ -5384,8 +5388,9 @@
       "id": "official.class.shu-xing-shou-lei",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 探测盐属性/等级：damage 105/135/165 对应属性特殊（智力/特防）+ hint；costPP30。",
+      "batch": "extras-20"
     },
     {
       "name": "属性探测",
@@ -5397,8 +5402,9 @@
       "id": "official.class.shu-xing-tan-ce",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性：hint 消耗附赠动作与探测盐使盐获得该属性 10 分钟。",
+      "batch": "extras-20"
     },
     {
       "name": "巅峰战斗风格：巅峰守护",
@@ -5410,8 +5416,9 @@
       "id": "official.class.dian-feng-zhan-dou-feng-ge-dian-feng-shou-hu",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 反应/3m 移动力 + 持盾 + 攻击掷骰 +2 劣势 + 掩护。",
+      "batch": "extras-20"
     },
     {
       "name": "巨人之踢",
@@ -5423,8 +5430,9 @@
       "id": "official.class.ju-ren-zhi-ti",
       "file": "class-actions/barbarian.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 50 无属性钝击（力量/物防 noAttackRoll）+ hint 推撞；L1。",
+      "batch": "extras-20"
     },
     {
       "name": "巨人狂暴",
@@ -5436,8 +5444,9 @@
       "id": "official.class.ju-ren-kuang-bao",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「巨人狂暴」状态（力量豁免/检定+1、钝击/挥砍/穿刺 -1）+ nextAttackMod adv uses99 + hint；maxCharge3 每长休。",
+      "batch": "extras-20"
     },
     {
       "name": "巫咒盔甲",
@@ -5449,8 +5458,9 @@
       "id": "official.class.wu-zhou-kui-jia",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled 被咒剑诅咒目标命中时 hint 可反应 -2；cast hint。",
+      "batch": "extras-20"
     },
     {
       "name": "差不多娃娃座：曳光弹",
@@ -5462,8 +5472,9 @@
       "id": "official.class.cha-bu-duo-wa-wa-zuo-ye-guang-dan",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 power80 光耀 costPP30；heal 80 威力 + 自定义「曳光弹·疗」underAttackMdf -2 1 回合。",
+      "batch": "extras-20"
     },
     {
       "name": "布置机关",
@@ -5475,8 +5486,9 @@
       "id": "official.class.bu-zhi-ji-guan",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 机关陷阱 radius0.5 maxPerOwner 智力调整值 + hint 全套规则；costPP30 / maxCharge1。",
+      "batch": "extras-20"
     },
     {
       "name": "幻影化形",
@@ -5488,8 +5500,9 @@
       "id": "official.class.huan-ying-hua-xing",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 与幻影换位；maxCharge1 每短休。",
+      "batch": "extras-20"
     },
     {
       "name": "幻影狂袭",
@@ -5501,8 +5514,9 @@
       "id": "official.class.huan-ying-kuang-xi",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/物理/消耗幻影骰/等级：damage 20/30/35 对应属性（魅力，物防/特防）+ hint 位移与多次消耗；power20。",
+      "batch": "extras-20"
     },
     {
       "name": "幻影迷踪",
@@ -5514,8 +5528,9 @@
       "id": "official.class.huan-ying-mi-zong",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 次级幻影隐藏隐形与攻击来源；maxCharge1 每短休。",
+      "batch": "extras-20"
     },
     {
       "name": "幻影迷踪：识破隐形",
@@ -5527,8 +5542,9 @@
       "id": "official.class.huan-ying-mi-zong-shi-po-yin-xing",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring2 costPP0 超能力；自定义「幻影迷踪·识破隐形」状态 600 回合 + hint；maxCharge1 每短休。",
+      "batch": "extras-20"
     },
     {
       "name": "幻象掌控：易容术",
@@ -5540,8 +5556,9 @@
       "id": "official.class.huan-xiang-zhang-kong-yi-rong-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP0；cast hint 易容术规则 1 小时。",
+      "batch": "extras-20"
     },
     {
       "name": "幽影斗篷",
@@ -5553,8 +5570,9 @@
       "id": "official.class.you-ying-dou-peng",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint 重度遮蔽下隐形至长休。",
+      "batch": "extras-20"
     },
     {
       "name": "序列意识",
@@ -5566,8 +5584,9 @@
       "id": "official.class.xu-lie-yi-shi",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 选项；自定义「序列意识」状态 10 回合 + hint 全部规则；maxCharge1 每长休。",
+      "batch": "extras-20"
     },
     {
       "name": "异界光翼",
@@ -5579,8 +5598,9 @@
       "id": "official.class.yi-jie-guang-yi",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + 自定义「异界光翼」状态 + onConcentrationEnd 移除与坠落提示；hint 飞行/高度。",
+      "batch": "extras-20"
     },
     {
       "name": "引导神力充能（圣武士）",

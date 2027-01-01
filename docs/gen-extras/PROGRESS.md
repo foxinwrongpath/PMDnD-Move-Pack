@@ -40,9 +40,11 @@
 
 | extras-19 | monk.ts、cleric-paladin.ts、misc.ts、wizard.ts、barbarian.ts、rogue-ranger.ts、bard-fighter.ts、warlock.ts、artificer.ts | 20 | 奥术射击 6 条、奥法之书/技艺/暂滞/守御之歌/守御剑舞/守御闪光/宗主之命、威慑之姿、宇宙预兆 2 条、实验性灵药 4 条 | 已生成、校验通过 |
 
+| extras-20 | artificer.ts、rogue-ranger.ts、wizard.ts、warlock.ts、misc.ts、barbarian.ts、sorcerer.ts、monk.ts | 20 | 实验性灵药 2 条、宿敌克星、属性崩解/手雷/探测、巅峰守护、巨人之踢/巨人狂暴、巫咒盔甲、曳光弹（疗）、布置机关、幻影/幻象 5 条、幽影斗篷、序列意识、异界光翼 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：380 / 700（generated 380）
-- 待生成：320
+- 已覆盖：400 / 700（generated 400）
+- 待生成：300
 - 排除：0

@@ -532,5 +532,13 @@ for (const t of targets) {
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `hint("奥法技艺：消耗 1 附赠动作（每短休 1 次），使用一件原本需要 1 个动作才能使用的魔法装备效果（请手动结算该装备效果）。")`
+  }),
+  extra({
+    id: 'official.class.you-ying-dou-peng',
+    name: '幽影斗篷',
+    desc: '暗影宗动作（1 动作或 1 附赠动作，自身）：处于重度遮蔽状态时，进入持续至长休的隐形状态；攻击或施法时立即显形。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("幽影斗篷：处于重度遮蔽状态时可使用 1 动作或 1 附赠动作，进入持续至长休的隐形状态；攻击或施法时立即显形（请手动添加/移除隐形状态）。")`
   })
 ]

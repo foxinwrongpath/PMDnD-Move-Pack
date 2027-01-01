@@ -210,5 +210,58 @@ const texts = {
 }
 hint("宗主之命（" + 模式 + "）：d4 = " + d + " → " + texts[d] + "；完成获得 1 颗幻影骰（若上回合也完成则为 2 颗），持续到你下回合开始；幻影骰最多 5 颗，长/短休及战斗开始/结束时清空。")
 `
+  }),
+  extra({
+    id: 'official.class.wu-zhou-kui-jia',
+    name: '巫咒盔甲',
+    desc: '咒剑动作（1 反应）：被咒剑诅咒目标的一次攻击命中你时，使该次攻击掷骰获得 -2 劣势。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("巫咒盔甲：当被你咒剑诅咒的目标的攻击命中你时，可消耗 1 反应使该次攻击掷骰获得 -2 劣势（请手动调整命中与伤害）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && attacker && attacker.hasStatus("咒剑诅咒") && ctx.hit) {
+  hint("巫咒盔甲：被咒剑诅咒目标命中 → 可消耗 1 反应使该次攻击掷骰获得 -2 劣势（请 DM 手动改为未命中或调整伤害）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.huan-ying-kuang-xi',
+    name: '幻影狂袭',
+    desc: '幻影霸者动作（1 附赠动作）：持有幻影骰时消耗等量移动力位移至多 3m（不招致借机、可穿生物不可穿障碍），对触及内一名敌人造成 20 威力任意属性物理穿刺/特殊伤害（STAB，魅力；60 级 30、100 级 35）；可追加消耗幻影骰重复至多 5 颗，第 5 颗时移动无限制并攻击周围 3m 所有敌人。',
+    ring: null,
+    power: 20,
+    elemType: '无属性',
+    psType: '物理',
+    params: [
+      { key: '属性', label: '选用的伤害属性（须拥有 ≥30 STAB）', type: 'string', default: '一般' },
+      { key: '物理', label: '物理穿刺（否则特殊）', type: 'bool', default: true },
+      { key: '消耗幻影骰', label: '本次狂袭消耗的幻影骰数（1–5）', type: 'number', default: 1 },
+      { key: '等级', label: '角色等级（60 级 30 / 100 级 35）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 35 : lv >= 60 ? 30 : 20
+const n = Math.max(1, Math.min(5, Math.floor(Number(消耗幻影骰) || 1)))
+if (targets.length === 0) hint("幻影狂袭：请选择位移后触及范围内的 1 名敌人（若移动后无可攻击目标则不能移动）。")
+for (const t of targets) {
+  if (物理) damage(t, p, { type: 属性, aspect: "穿刺", attack: "魅力", def: "物防", noAttackRoll: true, upcastBonus: false })
+  else damage(t, p, { type: 属性, attack: "魅力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  hint("幻影狂袭：" + t.name + " 受到 " + p + " 威力" + 属性 + "属性" + (物理 ? "物理穿刺" : "特殊") + "伤害（魅力；消耗 " + n + " 颗幻影骰，位移至多 " + n * 3 + "m 不招致借机；请手动移动；若消耗 5 颗则最后移动无限制并攻击周围 3m 所有敌人）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.huan-xiang-zhang-kong-yi-rong-shu',
+    name: '幻象掌控：易容术',
+    desc: '幻影霸者动作（PP 0，自身，1 小时）：改变自身及衣物/护甲/武器的外观（身高 ±20% 至多 20cm、体态可改、不可改变身体形状）；物理检查无法识破，需 1 动作调查检定对抗法术豁免 DC。',
+    ring: null,
+    costPP: 0,
+    target: { mode: 'self' },
+    cast: `hint("幻象掌控：易容术：消耗 1 动作或附赠动作（PP 0）改变自身与衣物/护甲/武器的外观，持续 1 小时（主动解除用 1 动作）；身高可 ±20%（至多 20cm）、体态可胖瘦匀称但不能改变身体形状；物理触摸无法识破，需 1 动作调查对抗你的法术豁免 DC。") `
   })
 ]

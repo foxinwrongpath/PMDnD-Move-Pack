@@ -287,5 +287,39 @@ if (使用间奏) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.huan-ying-hua-xing',
+    name: '幻影化形',
+    desc: '幻术学派动作（1 反应，每短休 1 次）：被攻击命中前，消耗等量移动力与 6m 内由你召唤的未被识破幻影互换位置（传送）；若击中幻影则幻影消散；自己回合可用 1 附赠动作进行；每次进入隐形 +1 次（最多持 1）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("幻影化形：每短休 1 次；被攻击命中前可用 1 反应消耗等量移动力与 6m 内未被识破的自身幻影互换位置（视为传送，击中幻影则幻影消散）；自己回合可用 1 附赠动作进行；每次进入隐形额外 +1 次（最多持有 1 次）。请手动处理位置互换。")`
+  }),
+  extra({
+    id: 'official.class.huan-ying-mi-zong',
+    name: '幻影迷踪',
+    desc: '幻术学派动作（每短休 1 次）：进入隐形时可免费对自身位置使用次级幻影隐藏进入隐形；隐形时攻击可从幻影处发出（目标须同时处于你与幻影攻击范围）；攻击从幻影发出且未被识破时可不解除隐形；每次进入隐形 +1 次（最多 1）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("幻影迷踪：进入隐形时可免费对自身位置使用次级幻影隐藏进入隐形的事实；隐形时攻击可从幻影处发出（目标须同时在二者攻击范围）；每短休 1 次，攻击从尚未被识破的次级幻影发出时可不解除隐形；每次进入隐形额外 +1 次（最多持有 1 次）。") `
+  }),
+  extra({
+    id: 'official.class.huan-ying-mi-zong-shi-po-yin-xing',
+    name: '幻影迷踪：识破隐形',
+    desc: '幻术学派动作（2 环，1 动作，PP 0，自身，1 小时）：看见隐形生物与物件如同正常可见，并看见反转位面的半透明生物与物件。',
+    ring: 2,
+    elemType: '超能力',
+    psType: '物理',
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('幻影迷踪·识破隐形', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+status(caster, "幻影迷踪·识破隐形", 600)
+hint("幻影迷踪：识破隐形：1 小时内能看见隐形生物与物件（如正常可见），并看见反转位面的半透明生物与物件（消耗每短休 1 次；PP 0）。")
+`
   })
 ]

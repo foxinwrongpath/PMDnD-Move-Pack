@@ -560,5 +560,108 @@ for (const t of targets) {
   hint("实验性灵药：灵巧：" + t.name + " 接下来 1 分钟回避 +2（已附加状态；" + (lv >= 90 ? "90 级起应改为 +3 并持续 1 小时，请手动调整。" : "90 级起改为 +3 且持续 1 小时。") + "）")
 }
 `
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-ji-su',
+    name: '实验性灵药：疾速',
+    desc: '炼金师动作（60PP，1 小时）：目标移动力 +2m；90 级起改为 +3m。',
+    ring: null,
+    costPP: 60,
+    params: [{ key: '等级', label: '角色等级（90 级 +3m）', type: 'number', default: 1 }],
+    statuses: [st('实验性灵药·疾速', { lossOnTurn: 1, movMdf: 2, tags: ['增益'] })],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("实验性灵药：疾速：请选择饮用灵药的目标。")
+for (const t of targets) {
+  status(t, "实验性灵药·疾速", 600)
+  hint("实验性灵药：疾速：" + t.name + " 接下来 1 小时移动力 +2m（已附加状态 600 回合；" + (lv >= 90 ? "90 级起应改为 +3m，请手动调整。" : "90 级起改为 +3m。") + "）")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-fei-xing',
+    name: '实验性灵药：飞行',
+    desc: '炼金师动作（60PP，1 小时）：目标获得飞行能力；90 级起额外获得先攻 +3。',
+    ring: null,
+    costPP: 60,
+    params: [{ key: '等级', label: '角色等级（90 级首攻 +3）', type: 'number', default: 1 }],
+    statuses: [st('实验性灵药·飞行', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("实验性灵药：飞行：请选择饮用灵药的目标。")
+for (const t of targets) {
+  status(t, "实验性灵药·飞行", 600)
+  if (lv >= 90) attrMod(t, "先攻", 3)
+  hint("实验性灵药：飞行：" + t.name + " 接下来 1 小时获得飞行能力（请手动标记飞行；" + (lv >= 90 ? "已追加先攻 +3。" : "90 级起额外获得先攻 +3。") + "）")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shu-xing-beng-jie-ling-yao',
+    name: '属性崩解灵药',
+    desc: '战地药剂师动作（1 动作，每短休 1 次，180PP，12m，10 分钟）：制作并投掷属性崩解灵药，使一个目标受到攻击时属性克制伤害修正固定为 0，持续 10 分钟。',
+    ring: null,
+    costPP: 180,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    statuses: [st('属性崩解', { lossOnTurn: 0, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("属性崩解灵药：请选择 12m 内可见的目标（最多影响 1 个生物）。")
+for (const t of targets) {
+  status(t, "属性崩解", 1)
+  hint("属性崩解灵药：" + t.name + " 受到攻击时属性相克伤害修正固定为 0，持续 10 分钟（已附加状态；制作需 180PP、1 粗制药水与 3 无属性探测盐，药水有效期 10 分钟）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shu-xing-shou-lei',
+    name: '属性手雷',
+    desc: '战地药剂师动作（1 动作，30PP，12m）：用有属性探测盐调配属性手雷，投掷视为对目标造成 105 威力探测盐属性特殊伤害（50 级 135、90 级 165；智力）；可保存 10 回合并交给队友。',
+    ring: null,
+    power: 105,
+    elemType: '无属性',
+    psType: '特殊',
+    costPP: 30,
+    params: [
+      { key: '探测盐属性', label: '探测盐属性（伤害属性）', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（50/90 提升威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 165 : lv >= 50 ? 135 : 105
+for (const t of targets) {
+  damage(t, p, { type: 探测盐属性, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+}
+hint("属性手雷：对目标造成 " + p + " 威力" + 探测盐属性 + "属性特殊伤害（智力；消耗 30PP；手雷可保存 10 回合，可交给队友）。")
+`
+  }),
+  extra({
+    id: 'official.class.shu-xing-tan-ce',
+    name: '属性探测',
+    desc: '战地药剂师动作（1 附赠动作，至多 3 份无属性探测盐）：指定触及内宝可梦或环境，使探测盐获得其属性（22 种之一），10 分钟后失效。',
+    ring: null,
+    params: [{ key: '属性', label: '探测盐获得的属性', type: 'string', default: '无属性' }],
+    cast: `hint("属性探测：消耗 1 附赠动作与至多 3 份无属性探测盐，指定触及范围内宝可梦或环境 → 本动作中使用的探测盐获得「" + 属性 + "」属性（22 种属性之一），10 分钟后失效回到无属性。") `
+  }),
+  extra({
+    id: 'official.class.bu-zhi-ji-guan',
+    name: '布置机关',
+    desc: '机关道动作（1 动作，30PP）：在触及内未占据空间布置 1m×1m 魔法陷阱，盟友自动知晓、敌方不可见；可设自动（1.5m 内有生物经过触发）或手动（附赠/反应激发）；周围 1.5m 内生物相关豁免劣势；同时最多布置智力调整值个；50 级可选上位陷阱（90PP），90 级可选大师陷阱（180PP）。',
+    ring: null,
+    costPP: 30,
+    metaExtra: { maxCharge: 1 },
+    params: [
+      { key: '陷阱', label: '布置的陷阱名', type: 'string', default: '异常陷阱' },
+      { key: '触发方式', label: '自动 / 手动', type: 'string', default: '手动' }
+    ],
+    cast: `
+const centerPt = ctx.aimPoint
+  ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y }
+  : targets.length > 0
+    ? { x: targets[0].x, y: targets[0].y }
+    : { x: caster.x, y: caster.y }
+const maxTraps = Math.max(1, Math.floor(Number(caster.mod("智力")) || 1))
+zone.create({ name: "机关陷阱", radius: 0.5, center: centerPt, maxPerOwner: maxTraps })
+hint("布置机关：消耗 1 动作与 30PP 在 1m×1m 未占据空间布置「" + 陷阱 + "」（触发方式：" + 触发方式 + "）；盟友自动知晓、敌方不可见；同时最多布置 " + maxTraps + " 个（超出拆除最早的）；触发时中心 1.5m 内生物相关豁免劣势；50 级起可选上位陷阱 90PP，90 级起大师陷阱 180PP。")
+`
   })
 ]

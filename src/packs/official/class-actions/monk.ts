@@ -512,6 +512,14 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.dian-feng-zhan-dou-feng-ge-dian-feng-shou-hu',
+    name: '巅峰战斗风格：巅峰守护',
+    desc: '冠军勇士动作（1 反应或 3m 移动力，触及）：你看见的生物攻击你身边触及内除你外的目标时，迫使该攻击对该目标的所有攻击掷骰获得 +2 劣势；须持用盾牌；直到你下回合开始你对该目标视为拥有掩护。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `hint("巅峰战斗风格：巅峰守护：消耗 1 反应或 3m 移动力（必须持用盾牌）：使该生物对目标的所有攻击掷骰获得 +2 劣势（请手动施加）；直到你下回合开始，你对该目标视为拥有掩护。") `
   })
 ]
 

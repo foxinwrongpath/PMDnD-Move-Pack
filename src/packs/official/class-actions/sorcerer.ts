@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 术士 & 术法起源（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const SORCERER_ACTIONS: MoveProgram[] = [
   extra({
@@ -60,5 +60,43 @@ for (const t of targets) {
   hint("元素狂怒：对 " + t.name + " 造成 80 威力" + 属性 + "属性特殊伤害（施法属性）；若力量豁免失败则推开至多 4m（已处理）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.xu-lie-yi-shi',
+    name: '序列意识',
+    desc: '时械术法动作（1 附赠动作，每长休 1 次，1 分钟）：对你具有优势的攻击获得 -1 劣势；你具有劣势的攻击获得 +1 优势；d20 掷出 ≤9 视为 10；进入时可选择翻倍衰减或停止衰减；每回合可用附赠动作切换；可消耗 6 术法点获得一次使用次数。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '选项', label: '不触发 / 翻倍衰减 / 停止衰减', type: 'string', default: '不触发' }],
+    statuses: [st('序列意识', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "序列意识", 10)
+hint("序列意识：进入 1 分钟状态：对你具有优势的攻击获得 -1 劣势；你具有劣势的攻击获得 +1 优势；d20 掷出 ≤9 视为 10。当前附加选项：「" + 选项 + "」（每回合可用 1 附赠动作切换；可消耗 6 术法点获得一次使用次数，不超过上限；请手动应用掷骰规则与衰减变化）。")
+`
+  }),
+  extra({
+    id: 'official.class.yi-jie-guang-yi',
+    name: '异界光翼',
+    desc: '神圣之魂动作（1 附赠动作，自身，专注 10 分钟）：获得飞行能力；可用 1 附赠动作对自己使用飞行术（0.5 倍移动力消耗）；战斗中常规飞行最多离地 3m（视作高空生物），终止时仍在空中则坠落。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('异界光翼', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+concentrate(caster)
+status(caster, "异界光翼", 1)
+hint("异界光翼：获得飞行能力（专注至多 10 分钟；可用 1 附赠动作免费对自己使用飞行术，0.5 倍移动力消耗）；战斗中常规飞行最多离地 3m（视作高空生物）；专注结束仍在空中则坠落。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  removeStatus(caster, "异界光翼")
+  hint("异界光翼：专注结束，飞行终止；若你仍在空中则坠落（请手动处理）。")
+}
+`
+      }
+    ]
   })
 ]
