@@ -153,5 +153,104 @@ if (target.code === caster.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.fen-zhong-zhi-li',
+    name: '坟冢之力',
+    desc: '死灵学派动作：自身 12m 内（不含迷宫幻影）有生物 HP 降至 0 时，可选择获得 150 威力状态治疗或状态护盾；每个生物每战限一次；选护盾且无仆从可免费将其转化为仆从。',
+    ring: null,
+    power: 150,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '治疗 / 护盾', type: 'string', default: '治疗' }],
+    cast: `
+if (String(模式) === "护盾") {
+  shield(caster, 150, { power: true })
+  hint("坟冢之力：获得 150 威力状态护盾（若没有不死奴仆的仆从，可免费将其转化为仆从）。")
+} else {
+  heal(caster, 150, { power: true })
+  hint("坟冢之力：获得 150 威力状态治疗。")
+}
+`,
+    handlers: [
+      {
+        on: 'onDeath',
+        code: `
+if (distance(caster, target) <= 12) {
+  hint("坟冢之力：" + target.name + " 在 12m 内 HP 降至 0 → 可选择获得 150 威力状态治疗或护盾（每个生物每场战斗限一次；请通过本条目选择模式结算）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.tian-yan-tong',
+    name: '天眼通',
+    desc: '预言学派动作（1 动作，每长休 1 次）：选择一种持续到长休的效应：12m 黑暗视觉；看到 2m 内视线中的隐形生物/物件；读懂绝大部分语言。陷入失能时结束。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '黑暗视觉 / 识破隐形 / 通晓语言', type: 'string', default: '黑暗视觉' }],
+    statuses: [st('天眼通', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+status(caster, "天眼通", 1)
+hint("天眼通：选择「" + 模式 + "」持续至长休（黑暗视觉 12m / 2m 内视线中隐形 / 通晓绝大部分语言）；陷入失能时结束。")
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-hui-xiang',
+    name: '奥术回想',
+    desc: '法师动作（1 附赠动作，每长休 30 充能，每 10 级 +30）：消耗 1–180 点充能，每消耗 1 点恢复 1 点 PP。',
+    ring: null,
+    metaExtra: { maxCharge: 30, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '消耗充能数量', label: '消耗奥术回想充能点数（1–180）', type: 'number', default: 1 }],
+    cast: `
+const n = Math.max(0, Math.min(180, Math.floor(Number(消耗充能数量) || 0)))
+if (n <= 0) hint("奥术回想：请输入 1–180 点消耗充能数量。")
+else {
+  resource(caster, "pp", n)
+  hint("奥术回想：消耗 1 附赠动作与 " + n + " 点奥术回想充能 → 恢复 " + n + " 点 PP（每长休 30 点，每 10 级 +30）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-hui-xiang-fen-zhong-zhi-li',
+    name: '奥术回想：坟冢之力',
+    desc: '死灵学派动作（1 附赠动作，每长休 60 充能）：使用奥术回想恢复 PP 时，获得等同于恢复 PP 量的状态护盾（威力 30 状态护盾）；若无仆从可免费转化为不死奴仆。',
+    ring: null,
+    power: 30,
+    elemType: '无属性',
+    psType: '物理',
+    metaExtra: { maxCharge: 60, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '消耗充能数量', label: '消耗奥术回想充能点数（1–180）', type: 'number', default: 1 }],
+    cast: `
+const n = Math.max(0, Math.min(180, Math.floor(Number(消耗充能数量) || 0)))
+if (n <= 0) hint("奥术回想：坟冢之力：请输入 1–180 点消耗充能数量。")
+else {
+  resource(caster, "pp", n)
+  shield(caster, n, {})
+  hint("奥术回想：坟冢之力：消耗 " + n + " 点充能 → 恢复 " + n + " 点 PP 并获得 " + n + " 威力状态护盾；若没有不死奴仆的仆从，可免费将其转化为仆从。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-shou-yu',
+    name: '奥术守御',
+    desc: '防护学派动作：施展 1 环或更高防护系法术时，可选择给予自己威力 = 20 + 10×环阶的护盾（1 环 30 … 6 环 80；智力）。',
+    ring: null,
+    power: 30,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'self' },
+    params: [{ key: '法术环位', label: '施放的防护系法术环阶（1–6）', type: 'number', default: 1 }],
+    cast: `
+const r = Math.max(1, Math.min(6, Math.floor(Number(法术环位) || 1)))
+const p = 20 + 10 * r
+shield(caster, p, { power: true })
+hint("奥术守御：施放 " + r + " 环防护系法术 → 给予自己 " + p + " 威力护盾（20 + 10×" + r + "；智力）。")
+`
   })
 ]

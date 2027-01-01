@@ -332,6 +332,54 @@ hint("回影现身：意识转移至幻象，持续 10 分钟（200 回合）；
 status(caster, "坚强防守·回避", 1)
 hint("坚强防守：消耗 1 附赠动作与 1 气，获得回避动作效果（攻击掷骰劣势、敏捷豁免优势；已附加 1 回合状态）。")
 `
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-fang-zhu-she-ji',
+    name: '奥术射击：放逐射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 60 威力超能力特殊伤害（物攻；70 级 70、100 级 80）；目标魅力豁免（优势）失败则被放逐 1 回合（失能、移动力 0），下下回合开始回到原位。',
+    ring: null,
+    power: 60,
+    elemType: '超能力',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    statuses: [st('放逐', { lossOnTurn: 1, cannotMove: true, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+for (const t of targets) {
+  damage(t, p, { type: "超能力", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "魅力", { adv: 1 }).ok) {
+    status(t, "失能", 1)
+    status(t, "放逐", 1)
+    hint("奥术射击：放逐射击：" + t.name + " 魅力豁免失败 → 被放逐至宝可梦梦境世界 1 回合（失能、移动力 0），下下回合开始回到原位或最近未被占据位置。")
+  }
+}
+hint("奥术射击：放逐射击：本次远程武器攻击追加 " + p + " 威力超能力特殊伤害（物攻；消耗 1 魔箭充能；目标豁免具有优势）。")
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-qi-zha-she-ji',
+    name: '奥术射击：欺诈射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 60 威力超能力特殊伤害（物攻；70 级 70、100 级 80）；目标感知豁免失败则使你选择的 6m 内一名友方（可自己）魅惑目标 1 回合。',
+    ring: null,
+    power: 60,
+    elemType: '超能力',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+for (const t of targets) {
+  damage(t, p, { type: "超能力", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "感知").ok) {
+    status(t, "魅惑", 1)
+    hint("奥术射击：欺诈射击：" + t.name + " 感知豁免失败 → 被你选择的 6m 内一名友方（可以是你自己）魅惑 1 回合。")
+  }
+}
+hint("奥术射击：欺诈射击：本次远程武器攻击追加 " + p + " 威力超能力特殊伤害（物攻；消耗 1 魔箭充能）。")
+`
   })
 ]
 

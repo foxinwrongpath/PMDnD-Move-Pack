@@ -35,5 +35,22 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.ao-shu-hui-xiang-shen-sheng-ling-yu-zhi-shi-ling-yu',
+    name: '奥术回想（神圣领域：知识领域）',
+    desc: '知识领域动作（1 附赠动作，每长休 30 充能，每 10 级 +30）：消耗 1–180 点奥术回想充能，每消耗 1 点恢复 1 点 PP。',
+    ring: null,
+    metaExtra: { maxCharge: 30, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '消耗充能数量', label: '消耗奥术回想充能点数（1–180）', type: 'number', default: 1 }],
+    cast: `
+const n = Math.max(0, Math.min(180, Math.floor(Number(消耗充能数量) || 0)))
+if (n <= 0) hint("奥术回想：请输入 1–180 点消耗充能数量。")
+else {
+  resource(caster, "pp", n)
+  hint("奥术回想：消耗 1 附赠动作与 " + n + " 点奥术回想充能 → 恢复 " + n + " 点 PP（每长休 30 点，每 10 级 +30）。")
+}
+`
   })
 ]

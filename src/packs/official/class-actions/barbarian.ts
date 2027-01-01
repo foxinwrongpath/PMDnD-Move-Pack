@@ -49,5 +49,30 @@ for (const t of targets) {
     psType: '特殊',
     params: [{ key: '属性', label: '岩石 / 冰 / 钢 / 电 / 龙 / 一般', type: 'string', default: '岩石' }],
     cast: `hint("元素战刃：巨人狂暴期间，你的武器攻击（含可发动的招式与法术）每个攻击掷骰额外造成 30 威力" + 属性 + "属性特殊伤害（物攻，武器攻击加值；属性一致加成与伤害属性相同；每次可选属性；请手动为每次攻击追加）。")`
+  }),
+  extra({
+    id: 'official.class.jian-ren-kuang-bao',
+    name: '坚韧狂暴',
+    desc: '狂战士动作（每短休 1 次）：一个攻击掷骰使你的 HP 降至 0 或以下且未即时死亡时，可将 HP 回到 1 而不是被击倒。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("坚韧狂暴：当一个攻击掷骰使你的 HP 降到不高于 0 且未即时死亡时，可让 HP 回到 1 而不是被击倒（每短休 1 次；濒死时会自动设置 HP 下限）。")`,
+    handlers: [
+      {
+        on: 'onDamageIncoming',
+        code: `
+if (target.code === caster.code) {
+  const curHp = Number(target.hp) || 0
+  const dmg = Number(amount) || 0
+  const maxHp = Number(target.maxHP) || 0
+  if (curHp - dmg <= 0 && dmg < curHp + maxHp) {
+    hpFloor(1)
+    hint("坚韧狂暴：本次伤害将使你的 HP 降至 0 或以下 → 已设定 HP 下限为 1（请确认并消耗 1 次次数，每短休 1 次；即时死亡不适用）。")
+  }
+}
+`
+      }
+    ]
   })
 ]

@@ -2,8 +2,8 @@
 
 - 源条目总数：700
 - manifest 条目：700
-- 状态分布：pending 360 / generated 340 / verified 0 / excluded 0
-- 包内 official.ability.* / official.class.*：340
+- 状态分布：pending 340 / generated 360 / verified 0 / excluded 0
+- 包内 official.ability.* / official.class.*：360
 
 ## 错误
 无。

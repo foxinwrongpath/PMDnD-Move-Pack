@@ -353,5 +353,145 @@ const val = Number(dice(die)) || 0
 const delta = String(模式) === "-" ? -val : val
 hint("回退指针：掷 " + die + " = " + val + " → 请将该次 12m 内单位的 d20 掷骰结果 " + (delta >= 0 ? "+" + delta : delta) + "（消耗 1 反应与 30PP；同一目标最多受一次本特性效果）。")
 `
+  }),
+  extra({
+    id: 'official.class.fu-yuan-yao-ji',
+    name: '复原药剂',
+    desc: '炼金师动作（每短休 2 次）：制作药水时可选附带威力 60 护盾（物防/特防自选，智力）或高等复原术效果（二选一触发）。',
+    ring: null,
+    power: 60,
+    elemType: '无属性',
+    psType: '物理',
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    params: [{ key: '模式', label: '护盾-物防 / 护盾-特防 / 高等复原', type: 'string', default: '护盾-物防' }],
+    cast: `
+if (targets.length === 0) hint("复原药剂：请选择使用药剂的目标。")
+for (const t of targets) {
+  if (String(模式).includes("高等复原")) {
+    const n = restore(t, "高等")
+    hint("复原药剂：" + t.name + " 受到高等复原术效应（已移除 " + n + " 项；请核对模式与充能消耗）。")
+  } else {
+    shield(t, 60, { power: true })
+    hint("复原药剂：" + t.name + " 获得 60 威力护盾（" + (String(模式).includes("特防") ? "特防" : "物防") + "；智力；已按威力公式结算）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.da-shi-ji-guan-mi-shu-shuang-chong-xian-jing',
+    name: '大师机关秘术：双重陷阱',
+    desc: '3 环机关术（PP 180，陷阱周围 3m，立即）：将解锁的上位与下位陷阱各一个（不能相同）布置在同一被占据空间，激发时按顺序触发两者效果。',
+    ring: 3,
+    costPP: 180,
+    params: [
+      { key: '陷阱1', label: '上位陷阱名', type: 'string', default: '异常陷阱' },
+      { key: '陷阱2', label: '下位陷阱名', type: 'string', default: '爆闪陷阱' }
+    ],
+    cast: `hint("大师机关秘术：双重陷阱：在同一被占据空间布置「" + 陷阱1 + "」与「" + 陷阱2 + "」（不能相同；消耗 180PP）；被触发时按布置顺序依次结算两个陷阱的效果。")`
+  }),
+  extra({
+    id: 'official.class.da-shi-ji-guan-mi-shu-qiang-li-xian-jing',
+    name: '大师机关秘术：强力陷阱',
+    desc: '3 环机关术（PP 180，陷阱周围 3m，立即）：选择解锁的上位或下位陷阱布置；该陷阱整个范围内的所有生物对相关豁免具有劣势（不仅周围 1.5m）。',
+    ring: 3,
+    costPP: 180,
+    params: [{ key: '陷阱', label: '选择的陷阱名', type: 'string', default: '异常陷阱' }],
+    cast: `hint("大师机关秘术：强力陷阱：布置「" + 陷阱 + "」（消耗 180PP）；该陷阱整个范围内所有生物对相关豁免具有劣势（不限于周围 1.5m；请 DM 手动施加豁免劣势）。") `
+  }),
+  extra({
+    id: 'official.class.da-shi-ji-guan-mi-shu-jing-mi-xian-jing',
+    name: '大师机关秘术：精密陷阱',
+    desc: '3 环机关术（PP 180，立即）：选择解锁的上位或下位陷阱布置；其影响范围可自由选择 1m×1m 至半径 6m。',
+    ring: 3,
+    costPP: 180,
+    params: [
+      { key: '陷阱', label: '选择的陷阱名', type: 'string', default: '异常陷阱' },
+      { key: '范围', label: '影响范围描述（1m×1m 至半径 6m）', type: 'string', default: '半径 3m' }
+    ],
+    cast: `hint("大师机关秘术：精密陷阱：布置「" + 陷阱 + "」（消耗 180PP）；影响范围自选为「" + 范围 + "」（可在 1m×1m 至半径 6m 间自由选择）。")`
+  }),
+  extra({
+    id: 'official.class.da-shi-ji-guan-mi-shu-chang-xiao-xian-jing',
+    name: '大师机关秘术：长效陷阱',
+    desc: '3 环机关术（PP 180，立即）：选择解锁的上位或下位陷阱布置；该陷阱可被触发 3 次。',
+    ring: 3,
+    costPP: 180,
+    params: [{ key: '陷阱', label: '选择的陷阱名', type: 'string', default: '异常陷阱' }],
+    cast: `hint("大师机关秘术：长效陷阱：布置「" + 陷阱 + "」（消耗 180PP）；该陷阱可被触发 3 次（请手动记录剩余触发次数）。")`
+  }),
+  extra({
+    id: 'official.class.qi-xie-shi-zhu-fa-guang-yao-wu-qi',
+    name: '奇械师注法：光耀武器',
+    desc: '奇械师注法（3 充能，每长休恢复；需同调近战武器）：附赠动作使武器发出 6m 明亮光照/12m 微光或熄灭；被近战攻击命中后可以 1 反应消耗 1 充能使攻击者体质豁免（施法 DC），失败目盲 1 回合。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    params: [{ key: '模式', label: '发光 / 熄灭 / 受击反光', type: 'string', default: '受击反光' }],
+    cast: `
+if (String(模式) === "发光" || String(模式) === "熄灭") {
+  hint("奇械师注法：光耀武器：使用 1 附赠动作" + (String(模式) === "发光" ? "使武器发出 6m 明亮光照与 12m 微光光照。" : "熄灭武器的光芒。"))
+} else if (targets.length === 0) hint("奇械师注法：光耀武器：受击反光时请选择命中你的近战攻击者。")
+else {
+  for (const t of targets) {
+    if (!save(t, "体质").ok) {
+      status(t, "目盲", 1)
+      hint("奇械师注法：光耀武器：" + t.name + " 体质豁免失败 → 目盲 1 回合（请消耗 1 反应与 1 充能；每长休 3 充能）。")
+    } else {
+      hint("奇械师注法：光耀武器：" + t.name + " 体质豁免成功。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.qi-xie-shi-zhu-fa-si-wei-di-shi',
+    name: '奇械师注法：思维砥石',
+    desc: '奇械师注法（3 充能，每长休恢复；需同调护符/服装/披风）：穿戴者专注豁免失败时，可以 1 反应消耗 1 充能将结果改为成功。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `hint("奇械师注法：思维砥石：当穿戴者在一次专注豁免中失败时，可消耗 1 反应与 1 充能，将结果改为成功（每长休 3 充能）。")`
+  }),
+  extra({
+    id: 'official.class.qi-xie-shi-zhu-fa-chi-li-zhi-dun',
+    name: '奇械师注法：斥力之盾',
+    desc: '奇械师注法（3 充能，每长休恢复；需同调盾牌）：被近战攻击命中后 1 反应消耗 1 充能，攻击者力量豁免（施法 DC）失败则击退至多 6m 或倒地（自选），成功也可击退至多 3m；同调时可用 1 附赠动作主动触发。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    params: [{ key: '效果', label: '击退 / 倒地（失败时）', type: 'string', default: '击退' }],
+    cast: `
+if (targets.length === 0) hint("奇械师注法：斥力之盾：请选择近战攻击者（或主动触发的触及范围内单位）。")
+for (const t of targets) {
+  if (!save(t, "力量").ok) {
+    if (String(效果) === "倒地") status(t, "倒地", 1)
+    else push(t, 6)
+    hint("奇械师注法：斥力之盾：" + t.name + " 力量豁免失败 → " + (String(效果) === "倒地" ? "倒地" : "被击退至多 6m") + "（请消耗 1 充能；每长休 3 充能）。")
+  } else {
+    push(t, 3)
+    hint("奇械师注法：斥力之盾：" + t.name + " 力量豁免成功 → 仍可击退至多 3m（请消耗 1 充能）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.qi-xie-shi-zhu-fa-mo-fa-li-liang-kui-jia',
+    name: '奇械师注法：魔法力量盔甲',
+    desc: '奇械师注法（4 充能，每长休恢复；需同调护甲）：力量技术检定/力量豁免可消耗 1 充能获 +智力调整值；将被击倒/束缚时可 1 反应 +1 充能避免；60 级起受击可 1 反应 +1 充能使攻击劣势。',
+    ring: null,
+    metaExtra: { maxCharge: 4, chargeAt: '每长休' },
+    params: [
+      { key: '模式', label: '力量强化 / 避免控制 / 攻击劣势', type: 'string', default: '力量强化' },
+      { key: '等级', label: '角色等级（60 级起开放攻击劣势）', type: 'number', default: 1 }
+    ],
+    cast: `
+if (String(模式) === "避免控制") {
+  hint("奇械师注法：魔法力量盔甲：消耗 1 反应与 1 充能，避免被击倒或束缚（请手动撤销该状态；每长休 4 充能）。")
+} else if (String(模式) === "攻击劣势") {
+  if ((Number(等级) || 0) < 60) hint("奇械师注法：魔法力量盔甲：60 级起才可在即将受到攻击时消耗 1 充能使攻击劣势。")
+  else hint("奇械师注法：魔法力量盔甲：消耗 1 反应与 1 充能，使即将到来的攻击获得劣势（请手动处理；每长休 4 充能）。")
+} else {
+  const bonus = Number(caster.mod("智力")) || 0
+  hint("奇械师注法：魔法力量盔甲：本次力量技术检定或力量豁免 +" + bonus + "（智力调整值；请手动加到掷骰；消耗 1 充能，每长休 4 充能）。")
+}
+`
   })
 ]

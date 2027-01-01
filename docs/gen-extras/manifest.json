@@ -4772,8 +4772,9 @@
       "id": "official.class.jian-ren-kuang-bao",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming HP 将≤0 且非即死时 hpFloor(1) + hint；maxCharge1 每短休。",
+      "batch": "extras-18"
     },
     {
       "name": "坟冢之力",
@@ -4785,8 +4786,9 @@
       "id": "official.class.fen-zhong-zhi-li",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast 参数 模式 治疗/护盾：heal/shield 150 威力；onDeath 12m 内 hint 触发；power 150。",
+      "batch": "extras-18"
     },
     {
       "name": "复原药剂",
@@ -4798,8 +4800,9 @@
       "id": "official.class.fu-yuan-yao-ji",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式：restore 高等 或 shield 60 威力；maxCharge2 每短休。",
+      "batch": "extras-18"
     },
     {
       "name": "大师机关秘术：双重陷阱",
@@ -4811,8 +4814,9 @@
       "id": "official.class.da-shi-ji-guan-mi-shu-shuang-chong-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 陷阱1/陷阱2; hint 顺序触发；costPP180 / ring3。",
+      "batch": "extras-18"
     },
     {
       "name": "大师机关秘术：强力陷阱",
@@ -4824,8 +4828,9 @@
       "id": "official.class.da-shi-ji-guan-mi-shu-qiang-li-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 陷阱; hint 全范围豁免劣势；costPP180 / ring3。",
+      "batch": "extras-18"
     },
     {
       "name": "大师机关秘术：精密陷阱",
@@ -4837,8 +4842,9 @@
       "id": "official.class.da-shi-ji-guan-mi-shu-jing-mi-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：参数 陷阱/范围; hint 1m×1m–半径6m；costPP180 / ring3。",
+      "batch": "extras-18"
     },
     {
       "name": "大师机关秘术：长效陷阱",
@@ -4850,8 +4856,9 @@
       "id": "official.class.da-shi-ji-guan-mi-shu-chang-xiao-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 陷阱; hint 可触发 3 次；costPP180 / ring3。",
+      "batch": "extras-18"
     },
     {
       "name": "天河星图：曳光弹",
@@ -4863,8 +4870,9 @@
       "id": "official.class.tian-he-xing-tu-ye-guang-dan",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 power80 光耀特殊 costPP30；参数 物理/等级；伤害命中后敏捷豁免失败附「曳光弹」underAttackMdf +2 1 回合；110 级豁免劣势。",
+      "batch": "extras-18"
     },
     {
       "name": "天眼通",
@@ -4876,8 +4884,9 @@
       "id": "official.class.tian-yan-tong",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 黑暗视觉/识破隐形/通晓语言；自定义「天眼通」状态 + hint；maxCharge1 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奇械师注法：光耀武器",
@@ -4889,8 +4898,9 @@
       "id": "official.class.qi-xie-shi-zhu-fa-guang-yao-wu-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式：受击反光时目标体质豁免失败 status 目盲 1；maxCharge3 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奇械师注法：思维砥石",
@@ -4902,8 +4912,9 @@
       "id": "official.class.qi-xie-shi-zhu-fa-si-wei-di-shi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 专注豁免失败改成功；maxCharge3 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奇械师注法：斥力之盾",
@@ -4915,8 +4926,9 @@
       "id": "official.class.qi-xie-shi-zhu-fa-chi-li-zhi-dun",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 效果 击退/倒地：力量豁免失败 push 6 或倒地，成功 push 3；maxCharge3 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奇械师注法：魔法力量盔甲",
@@ -4928,8 +4940,9 @@
       "id": "official.class.qi-xie-shi-zhu-fa-mo-fa-li-liang-kui-jia",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/等级：力量强化提示 +智力调整值；避免控制/攻击劣势(60级) hint；maxCharge4 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奇袭",
@@ -4941,8 +4954,9 @@
       "id": "official.class.qi-xi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 偷袭条件：感知豁免 adv/dis 视条件；失败 hint 打断动作；hint 3m 位移挡光束。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术回想",
@@ -4954,8 +4968,9 @@
       "id": "official.class.ao-shu-hui-xiang",
       "file": "class-actions/wizard.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 消耗充能数量：resource pp +n；maxCharge30 每长休；L3。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术回想（神圣领域：知识领域）",
@@ -4967,8 +4982,9 @@
       "id": "official.class.ao-shu-hui-xiang-shen-sheng-ling-yu-zhi-shi-ling-yu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同奥术回想模板；maxCharge30 每长休；L3。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术回想：坟冢之力",
@@ -4980,8 +4996,9 @@
       "id": "official.class.ao-shu-hui-xiang-fen-zhong-zhi-li",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 消耗充能数量：resource pp +n + shield n；maxCharge60 每长休。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术守御",
@@ -4993,8 +5010,9 @@
       "id": "official.class.ao-shu-shou-yu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 法术环位：护盾 20+10×环位 power:true；power30。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术射击：放逐射击",
@@ -5006,8 +5024,9 @@
       "id": "official.class.ao-shu-she-ji-fang-zhu-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：伤害 p 超能力特殊（物攻/特防）；魅力豁免（优势）失败 status 失能+放逐(cannotMove) 1 回合 + hint。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术射击：欺诈射击",
@@ -5019,8 +5038,9 @@
       "id": "official.class.ao-shu-she-ji-qi-zha-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：伤害 p 超能力特殊（物攻/特防）；感知豁免失败 status 魅惑 1 回合 + hint。",
+      "batch": "extras-18"
     },
     {
       "name": "奥术射击：爆裂射击",

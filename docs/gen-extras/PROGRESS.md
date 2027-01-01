@@ -36,9 +36,11 @@
 
 | extras-17 | monk.ts、bard-fighter.ts、wizard.ts、artificer.ts、warlock.ts、cleric-paladin.ts | 20 | 卓越战技 6 条、反射闪避、反魅惑、变换身形、变速齿轮、史诗风格 2 条、咒剑诅咒、唤醒心灵、回影显现/现身、回气、回退指针、圣疗、坚强防守 | 已生成、校验通过 |
 
+| extras-18 | barbarian.ts、wizard.ts、artificer.ts、rogue-ranger.ts、cleric-paladin.ts、monk.ts | 20 | 坚韧狂暴、坟冢之力、复原药剂、大师机关秘术 4 条、曳光弹、天眼通、奇械师注法 4 条、奇袭、奥术回想 3 条、奥术守御、奥术射击 2 条 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：340 / 700（generated 340）
-- 待生成：360
+- 已覆盖：360 / 700（generated 360）
+- 待生成：340
 - 排除：0

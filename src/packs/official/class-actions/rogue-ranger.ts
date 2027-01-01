@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 游荡者/游荡者范型 & 游侠/游侠范型（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const ROGUE_RANGER_ACTIONS: MoveProgram[] = [
   extra({
@@ -34,6 +34,70 @@ for (const t of targets) {
   damage(t, p, { type: 属性, aspect: 性相, upcastBonus: false })
 }
 hint("剑刃风暴：对攻击范围内选中的 " + targets.length + " 个生物分别独立进行所选近战武器普通攻击（每个目标独立攻击掷骰；PP 消耗按对应攻击计算）。")
+`
+  }),
+  extra({
+    id: 'official.class.tian-he-xing-tu-ye-guang-dan',
+    name: '天河星图：曳光弹',
+    desc: '星辰求索者动作（1 攻击动作或 1 附赠动作当攻击动作，PP 30，12m，1 轮）：远程攻击命中造成 80 威力光耀特殊伤害（可选物攻打物理伤害），并令目标敏捷豁免，失败进入 1 回合曳光弹（受到的下一次攻击具有优势）；110 级起目标敏捷豁免劣势。',
+    ring: 1,
+    power: 80,
+    elemType: '光耀',
+    psType: '特殊',
+    costPP: 30,
+    target: { mode: 'manual' },
+    params: [
+      { key: '物理', label: '使用物攻造成光耀物理伤害', type: 'bool', default: false },
+      { key: '等级', label: '角色等级（110 级起豁免劣势）', type: 'number', default: 1 }
+    ],
+    statuses: [st('曳光弹', { lossOnTurn: 1, underAttackMdf: 2, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+for (const t of targets) {
+  const opts = { type: "光耀", upcastBonus: false }
+  if (物理) {
+    opts.attack = "物攻"
+    opts.def = "物防"
+    opts.aspect = "钝击"
+  } else {
+    opts.def = "特防"
+  }
+  const r = damage(t, 80, opts)
+  if (r.hit) {
+    const svOpts = {}
+    if (lv >= 110) svOpts.dis = 1
+    if (!save(t, "敏捷", svOpts).ok) {
+      status(t, "曳光弹", 1)
+      hint("天河星图：曳光弹：" + t.name + " 敏捷豁免失败 → 进入 1 回合「曳光弹」（受到的下一次攻击具有优势，生效后消失）。")
+    }
+  }
+}
+hint("天河星图：曳光弹：需持握星图；可用 1 攻击动作或 1 附赠动作作为攻击动作使用（消耗 30PP）。")
+`
+  }),
+  extra({
+    id: 'official.class.qi-xi',
+    name: '奇袭',
+    desc: '刺客动作（1 反应）：看见目标准备攻击/施加负面效果前，对其发动一次不造成伤害的近战或远程攻击；目标感知豁免（敏捷 DC）失败则其动作被打断（不返还资源）；需消耗本回合偷袭机会；3m 内近战可耗等量移动力位移且不招致借机。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '偷袭条件', label: '不满足 / 满足 / 满足且躲藏隐形', type: 'string', default: '满足' }
+    ],
+    cast: `
+const mode = String(偷袭条件)
+if (targets.length === 0) hint("奇袭：请选择正准备攻击或施加负面效果的目标。")
+for (const t of targets) {
+  const svOpts = {}
+  if (mode === "不满足") svOpts.adv = 1
+  else if (mode === "满足且躲藏隐形") svOpts.dis = 1
+  if (!save(t, "感知", svOpts).ok) {
+    hint("奇袭：攻击不造成伤害；" + t.name + " 感知豁免失败 → 其该次动作被打断（不返还相关资源；消耗本回合偷袭机会）。")
+  } else {
+    hint("奇袭：攻击不造成伤害；" + t.name + " 感知豁免成功，动作未被打断（当目标不满足偷袭条件时其豁免具有优势）。")
+  }
+}
+hint("奇袭：若处于目标 3m 内使用近战奇袭，可立即消耗等量移动力位移至目标身旁（不招致借机攻击，可能使目标获得受威胁并使攻击劣势/挡住非穿透光束或飞行物）。")
 `
   })
 ]
