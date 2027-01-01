@@ -292,8 +292,9 @@
       "id": "official.ability.jia-su",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1 附赠动作/每短休 1 次；自定义「加速」movMdf +2 10 回合（近似每回合 +2m 移动力）。",
+      "batch": "extras-02"
     },
     {
       "name": "化学变化气体",
@@ -305,8 +306,9 @@
       "id": "official.ability.hua-xue-bian-hua-qi-ti",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6m 单体体质豁免失败附「化学变化气体·禁反」标记 2 回合，hint 手动禁止反应；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "单纯",
@@ -318,8 +320,9 @@
       "id": "official.ability.dan-chun",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "被动能力等级增减 ±20 手动加算（上限 ±70）；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "危险回避",
@@ -331,8 +334,9 @@
       "id": "official.ability.wei-xian-hui-bi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「模式」：撤离 noOpportunity 1 回合；受击爆发 HP≤50% 给 underAttackMdf -10（回避+10 近似）+恐慌 2 回合；每战一次用 hint 记录。",
+      "batch": "extras-02"
     },
     {
       "name": "危险预知",
@@ -344,8 +348,9 @@
       "id": "official.ability.wei-xian-yu-zhi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked 自动 attackDis(1) 并提示条件/豁免优势手动；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "卷发",
@@ -357,8 +362,9 @@
       "id": "official.ability.juan-fa",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 攻击者 1.5m 内 → 敏捷豁免失败附「卷发·移动力下降」movMdf -3 1 回合；maxCharge 3 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "反刍",
@@ -370,8 +376,9 @@
       "id": "official.ability.fan-chu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「食物」提示重触发食物效果（不重复消耗），规则交 DM。",
+      "batch": "extras-02"
     },
     {
       "name": "发光",
@@ -383,8 +390,9 @@
       "id": "official.ability.fa-guang",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + 4m 范围敏捷豁免失败附「发光·妖火」underAttackMdf +2 10 回合 + 移除隐形；专注结束按来源清理。",
+      "batch": "extras-02"
     },
     {
       "name": "发号施令",
@@ -396,8 +404,9 @@
       "id": "official.ability.fa-hao-shi-ling",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「模式」进入/离开/指挥借机；进入附「发号施令·口含」cannotMove 状态并 hint 全身掩护等规则。",
+      "batch": "extras-02"
     },
     {
       "name": "变换自如",
@@ -409,8 +418,9 @@
       "id": "official.ability.bian-huan-zi-ru",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「属性」stabMod +30 并 remind 2 回合；其余动作 STAB 限制由 hint 交 DM。",
+      "batch": "extras-02"
     },
     {
       "name": "变色",
@@ -422,8 +432,9 @@
       "id": "official.ability.bian-se",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「模式」「属性」：抗性模式 typeMdfMod -1 并提示攻击结束清除；隐匿优势模式仅 hint。",
+      "batch": "extras-02"
     },
     {
       "name": "古代活性",
@@ -435,8 +446,9 @@
       "id": "official.ability.gu-dai-huo-xing",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 强烈光照 ≥5 层后 attrMod 能力 +25（参数 能力）。",
+      "batch": "extras-02"
     },
     {
       "name": "同台共演",
@@ -448,8 +460,9 @@
       "id": "official.ability.tong-tai-gong-yan",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "levelOf 读取目标能力等级、上限 +25 后 levelMod 覆盖到自身。",
+      "batch": "extras-02"
     },
     {
       "name": "同步",
@@ -461,8 +474,9 @@
       "id": "official.ability.tong-bu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数「状态」「层数」「专注持续」：目标魅力豁免失败双方同时 status 同状态同层数。",
+      "batch": "extras-02"
     },
     {
       "name": "吐沙",
@@ -474,8 +488,9 @@
       "id": "official.ability.tu-sha",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 沙尘暴/光照不足 5 层 + 起风 6 层 + remind 10 回合。",
+      "batch": "extras-02"
     },
     {
       "name": "咒术之躯",
@@ -487,8 +502,9 @@
       "id": "official.ability.zhou-shu-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者感知豁免失败附「定身法」10 回合 + concentrate；onConcentrationEnd 按来源清理。",
+      "batch": "extras-02"
     },
     {
       "name": "唱反调",
@@ -500,8 +516,9 @@
       "id": "official.ability.chang-fan-diao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "被动能力等级增减反向处理（手动）；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "坚毅",
@@ -513,8 +530,9 @@
       "id": "official.ability.jian-yi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming 伤害致 HP≤0 且非即死时 hpFloor(1) 并提示消耗反应；maxCharge 1 每长休。",
+      "batch": "extras-02"
     },
     {
       "name": "坚硬岩石",
@@ -526,8 +544,9 @@
       "id": "official.ability.jian-ying-yan-shi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled ctx.crit 时提示使攻击掷骰 -10（需 DM 手动改结果）；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "坚硬脑袋",
@@ -539,8 +558,9 @@
       "id": "official.ability.jian-ying-nao-dai",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming 自身反作用力伤害 preventDamage 并提示消耗反应；maxCharge 2 每短休。",
+      "batch": "extras-02"
     },
     {
       "name": "复制",
