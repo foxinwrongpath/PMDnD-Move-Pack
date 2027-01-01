@@ -7,10 +7,10 @@
       "source": "DD 金勾臂（DD金勾臂）.md",
       "chapter": "第七世代",
       "id": "official.d-d-jin-gou-bi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；caster.mod(力量) ≥ 目标时 ignoreMissPenalty；2/6 环感知失败恍惚 3/5 层（5 环对恍惚目标劣势）；4 环参数发动擒抱（resource bonusAction + grapple）；6 环临时武器提示；位移与不受受威胁提示。",
       "existing": false
     },
     {
@@ -359,10 +359,10 @@
       "source": "修长之角.md",
       "chapter": "第七世代",
       "id": "official.xiu-chang-zhi-jiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表 2/3/6 环（4/5 沿用 130）；3 环起 naturalFloor 5 + ignoreMissPenalty；6 环主目标放第一位、其余路径目标修正 -2；触及内与主目标无视命中减值（distance≤1.5 自动判定）。",
       "existing": false
     },
     {
@@ -513,10 +513,10 @@
       "source": "光子喷涌.md",
       "chapter": "第七世代",
       "id": "official.guang-zi-pen-yong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；物理参数切换 attack 物攻 + aspect 钝击；noPreAttackReactions 延后目标反应；3/5 环魅力失败诅咒 3/5 层；4 环体质失败目盲 1 回合；6 环吸收强烈光照 env.add 负值 +0.4/层 + remind 1 分钟复原。",
       "existing": false
     },
     {
@@ -9112,10 +9112,10 @@
       "source": "迟缓诅咒.md",
       "chapter": "第二世代",
       "id": "official.chi-huan-zu-zhou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义状态「迟缓诅咒·幽灵/·黯蚀」（damageOnTurn 85 + movMdf -2 + 敏捷豁免劣势）与「自降」；caster.types 自动判断是否有幽灵/黯蚀；施咒者死亡解除等提示。",
       "existing": false
     },
     {
@@ -9123,10 +9123,10 @@
       "source": "迷人.md",
       "chapter": "第二世代",
       "id": "official.mi-ren",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注 1 分钟；性别性向相同给豁免劣势否则优势、战斗 +1 优势用参数；onConcentrationEnd 按来源清理魅惑；升环多目标/伤害行为解除提示。",
       "existing": false
     },
     {
@@ -9134,10 +9134,10 @@
       "source": "逆鳞.md",
       "chapter": "第二世代",
       "id": "official.ni-lin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「逆鳞」状态 3 回合 + 每回合攻击动作 +1；onStatusExpire 给混乱 3 回合；禁止其他行动与专注限制用 hint。",
       "existing": false
     },
     {
@@ -9145,11 +9145,12 @@
       "source": "逆鳞：攻击.md",
       "chapter": "第二世代",
       "id": "official.ni-lin-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-12",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "每环 0 PP（costPPCustom）；chaos 公式 115+15×(ring-4)；aspect 钝击。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "速度互换",
@@ -9321,10 +9322,10 @@
       "source": "金属爪.md",
       "chapter": "第二世代",
       "id": "official.jin-shu-zhua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2 环力量检定 DC12+环位 成功物攻 +35（每短休一次提示）；4 环敏捷失败物防 -20（6 环参数改为 -10）；5 环体质失败 3 层流血上限 5。",
       "existing": false
     },
     {
@@ -9365,10 +9366,10 @@
       "source": "钢翼.md",
       "chapter": "第二世代",
       "id": "official.gang-yi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2 环力量检定成功物防 +35；3/6 环体质失败共振 3/5 层；4 环参数改为 attack:/物防/；5/6 环借机与护盾术提示。",
       "existing": false
     },
     {
@@ -9420,10 +9421,10 @@
       "source": "铁尾.md",
       "chapter": "第二世代",
       "id": "official.tie-wei",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2/4 环力量失败物攻 -20/-30；5 环额外体质失败 5 层共振；6 环全体攻击参数修正 -1；3 环预备反应用 vars 标记 + onAttacked 提示（不自动扣 PP）。",
       "existing": false
     },
     {
@@ -9508,10 +9509,10 @@
       "source": "镜面反射.md",
       "chapter": "第二世代",
       "id": "official.jing-mian-fan-she",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "反应状态：onDamageIncoming 记录特防（特殊）伤害与非状态伤害；onStatusExpire 以 总伤害×400/最大HP 反击；失能时不触发；6 环修正+1/无视命中减值/属性参数与持续 2 回合；超能力 STAB 需手动核对。",
       "existing": false
     },
     {
@@ -9849,10 +9850,10 @@
       "source": "震级.md",
       "chapter": "第二世代",
       "id": "official.zhen-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "d6 修正 = roll-4；青草场地 env.get 判定 -2；目标在地下参数 +2；ignoreMissPenalty 实现不受受威胁影响。",
       "existing": false
     },
     {
@@ -9959,10 +9960,10 @@
       "source": "音速拳.md",
       "chapter": "第二世代",
       "id": "official.yin-su-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；收束拳锋参数（2–3 环 1m×4m、4 环起 1m×8m）；6 环近前方 4m 参数修正 +0.5；6 环禁止反应用 hint（无对应状态字段）。",
       "existing": false
     },
     {
@@ -9981,11 +9982,12 @@
       "source": "预知未来.md",
       "chapter": "第二世代",
       "id": "official.yu-zhi-wei-lai",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "costPPCustom（每环位 15 PP → costPP 30）；引爆参数与已专注回合参数（修正 +0…+3）；未被发现给 adv + noFumble；4 环排除友方；6 环 12m/附赠改点/对抗优势提示；remind 5 回合。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "颠倒",
@@ -10115,10 +10117,10 @@
       "source": "骨棒乱打.md",
       "chapter": "第二世代",
       "id": "official.gu-bang-luan-da",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1 动作 + 1 附赠；按「连斩次数」循环 damage（骨棒威力参数默认 75），大失败 break；3 环额外移动力给第一击优势；4 环体质豁免（优势，DC+命中数）失败震慑 1；5/6 环与升环提示；命中减值与升环攻击+1 手动体现。",
       "existing": false
     },
     {
@@ -10126,10 +10128,10 @@
       "source": "骨棒召唤.md",
       "chapter": "第二世代",
       "id": "official.gu-bang-zhao-huan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "meta power 75（解析回退值 90 有警告已跳过）；专注 1 分钟 + 骨棒威力随环提示；3/4/5/6 环各特效均 hint（脱手重召、反应回避+5/30PP、专注优势、投掷回手）。",
       "existing": false
     },
     {
@@ -10159,10 +10161,10 @@
       "source": "高速旋转.md",
       "chapter": "第二世代",
       "id": "official.gao-su-xuan-zhuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "meta power 105（解析无威力数字已跳过）；自定义「高速旋转」状态 movMdf +4；4 环保持专注参数 + onConcentrationEnd 清理；清除场地/对抗检定/触发规则用 hint。",
       "existing": false
     },
     {
@@ -10456,10 +10458,10 @@
       "source": "黑色目光.md",
       "chapter": "第二世代",
       "id": "official.hei-se-mu-guang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注 + 感知豁免（DC+环位-3）；6 环未束缚目标劣势、已束缚失败改定身 1 回合；onConcentrationEnd 按来源清理；解除条件与范围提示。",
       "existing": false
     },
     {
@@ -10599,10 +10601,10 @@
       "source": "龙卷风.md",
       "chapter": "第二世代",
       "id": "official.long-juan-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；属性参数（龙/飞行）；elevation≥3 目标修正 +1（6 环 +2）；2 环感知失败 2 层畏缩、4 环起体质失败 3 层；3 环起 env.set 起风 6/7/8/10 层 + remind 3 回合；6 环排除友方。",
       "existing": false
     },
     {
@@ -10643,10 +10645,10 @@
       "source": "龙息.md",
       "chapter": "第二世代",
       "id": "official.long-xi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-12",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；3 环属性参数；2/5 环感知失败 2/5 层畏缩；6 环龙属性 ignoreMissPenalty、非龙属性有畏缩 +0.5 并按属性映射 3 层附加效果（多选一用「异常选择」参数）。",
       "existing": false
     },
     {
