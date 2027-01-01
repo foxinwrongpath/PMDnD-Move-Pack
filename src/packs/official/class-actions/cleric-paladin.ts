@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 牧师/神圣领域 & 圣武士/神圣誓言（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const CLERIC_PALADIN_ACTIONS: MoveProgram[] = [
   extra({
@@ -71,6 +71,366 @@ else {
     cast: `
 const wis = Math.max(1, Number(caster.mod("感知")) || 0)
 hint("守御闪光：迫使向你（60 级起可保护 6m 内他人；100 级范围 12m）发动攻击的可见敌人本次攻击获得劣势（请消耗 1 反应；每长休可用次数 = 感知调整值，至少 1 次，当前 " + wis + " 次）。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-chong-neng-sheng-wu-shi',
+    name: '引导神力充能（圣武士）',
+    desc: '圣武士动作（每短休/长休 1 充能，不累加）：引导神力充能，效应使用魅力属性。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("引导神力充能（圣武士）：每短休或长休获得 1 点（未用不累加）；引导神力效应使用魅力属性。") `
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-chong-neng-mu-shi',
+    name: '引导神力充能（牧师）',
+    desc: '牧师动作（每长休与短休 1 充能，不累加；60 级起 2 点）：引导神力充能。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("引导神力充能（牧师）：每长休与短休获得 1 点（60 级起 2 点；未用不累加）。") `
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-chou-di-shi-yan',
+    name: '引导神力：仇敌誓言',
+    desc: '复仇之誓动作（1 附赠动作，1 引导神力充能，12m，1 分钟）：目标获得 10 回合仇敌誓言；你对其攻击优势，且其攻击/效果使你进行的豁免具有优势；目标 HP 归 0/昏迷时可附赠转移给另一可见生物。',
+    ring: null,
+    statuses: [st('引导神力：仇敌誓言', { lossOnTurn: 1, underAttackMdf: 2, tags: ['状态'] })],
+    cast: `
+if (targets.length === 0) hint("引导神力：仇敌誓言：请选择 12m 内可见的 1 个生物。")
+for (const t of targets) {
+  status(t, "引导神力：仇敌誓言", 10)
+  hint("引导神力：仇敌誓言：" + t.name + " 获得 10 回合状态 → 你对其攻击获得优势（状态已近似受击 +2），其使你进行的豁免你具有优势（请手动应用；目标 HP 归 0 或昏迷时可免费附赠转移给另一 12m 内可见生物）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-zhao-huan-fen-shen',
+    name: '引导神力：召唤分身',
+    desc: '诡术领域动作（1 动作，1 引导神力充能，6m，专注 1 分钟）：在 6m 内可见位置创造完美自身幻象分身 10 回合：可从幻象位置施法；敌人在幻象 3m 内夹击时攻击优势；受非范围指向攻击时攻击方每 d20 需 ≥11 否则击中幻象；不与镜影术叠加。',
+    ring: null,
+    statuses: [st('引导神力·召唤分身', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+concentrate(caster)
+status(caster, "引导神力·召唤分身", 1)
+hint("引导神力：召唤分身：专注至多 10 回合；在 6m 内可见位置创造你的幻象分身（移动 6m，需你可见且距你 ≤24m）；可从幻象位置施法（你与幻象均需能对目标生效）；敌我双方距幻象均 ≤3m 且敌人可见幻象时攻击具有优势；对你/队友的非范围指向攻击需攻击方 d20 ≥11 否则击中幻象；不与镜影术叠加；请手动处理位置与效果。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) removeStatus(caster, "引导神力·召唤分身")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-he-ping-shi-jie',
+    name: '引导神力：和平使节',
+    desc: '救赎之誓动作（1 附赠动作，1 引导神力充能，1 分钟）：进入和平使节状态；可附赠开关 3m 和平灵光：灵光内生物不能使用直接造成伤害的招式/动作（尝试需感知豁免魅力 DC，失败失去资源）；敌方回合开始下一次攻击劣势；友方受伤害修正 -0.5；亦可 1 动作 1 充能强化仪态：1 小时游说 +魅力调整值且 +1 优势。',
+    ring: null,
+    statuses: [st('引导神力·和平使节', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+status(caster, "引导神力·和平使节", 10)
+hint("引导神力：和平使节：进入 1 分钟状态；可用 1 附赠动作开关自身 3m 和平灵光：灵光内所有生物不能使用直接造成伤害的招式/法术/动作（尝试需感知豁免魅力 DC，失败无法使出且不返还资源；你自身尝试则自动失败并关闭灵光）；敌方在灵光内开始回合下一次攻击劣势；友方在灵光内受所有伤害修正 -0.5。另可用 1 动作 +1 充能强化仪态 1 小时获得游说 +魅力调整值与 +1 优势。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-sheng-jie-wu-qi',
+    name: '引导神力：圣洁武器',
+    desc: '奉献之誓动作（1 附赠动作，1 引导神力充能，1 分钟）：所持握一把武器获得 10 回合圣洁武器：武器攻击掷骰加魅力调整值（至少 +1）并发出 3m 明亮/9m 微光光照；不再持握/携带或昏迷时结束。',
+    ring: null,
+    cast: `
+const bonus = Math.max(1, Number(caster.mod("魅力")) || 0)
+nextAttackMod(caster, { naturalBonus: bonus, uses: 99 })
+hint("引导神力：圣洁武器：所持握武器获得 10 回合圣洁武器：武器攻击掷骰 +" + bonus + "（魅力调整值至少 +1，已注入后续攻击），发出 3m 明亮/9m 微光光照；不再持握携带或昏迷时结束。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-dao-yin-da-ji',
+    name: '引导神力：导引打击',
+    desc: '战争领域动作（1 引导神力充能）：本次攻击第一个攻击掷骰 +10；60 级起可用 1 反应与 1 充能使 6m 内生物的攻击掷骰 +10。',
+    ring: null,
+    cast: `
+if (targets.length === 0) {
+  nextAttackMod(caster, { naturalBonus: 10, uses: 1 })
+  hint("引导神力：导引打击：你本次攻击的第一个攻击掷骰 +10（已注入下一次攻击；消耗 1 引导神力充能）。")
+} else {
+  for (const t of targets) {
+    nextAttackMod(t, { naturalBonus: 10, uses: 1 })
+    hint("引导神力：导引打击（60 级）：消耗 1 反应与 1 充能，使 " + t.name + " 本次攻击的第一个攻击掷骰 +10（已注入下一次攻击）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-you-ying-dou-peng',
+    name: '引导神力：幽影斗篷',
+    desc: '诡术领域动作（1 动作，1 引导神力充能，自身，2 回合）：使你自身与 6m 内选定生物/物体进入 2 回合隐形；攻击或施法会提前解除。100 级起可用附赠动作。',
+    ring: null,
+    statuses: [st('引导神力·幽影斗篷', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "引导神力·幽影斗篷", 2)
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  if (distance(caster, t) <= 6) status(t, "引导神力·幽影斗篷", 2)
+}
+hint("引导神力：幽影斗篷：消耗 1 动作与 1 充能，使自身与 6m 内选定生物/物体进入 2 回合隐形（已附加状态；攻击或施法时请手动解除；100 级起可用附赠动作）。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-kong-bu-xian-xian',
+    name: '引导神力：恐怖显现',
+    desc: '破誓者动作（1 动作，1 引导神力充能，自身，1 分钟）：进入恐怖显现状态；期间可 1 动作使 6m 内选定可见敌人感知豁免（魅力 DC）失败则对其恐慌 1 回合；受影响者每回合开始可再豁免解除。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("引导神力：恐怖显现：进入 1 分钟状态；使用 1 动作时请选中 6m 内可见的敌方生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "恐慌", 1)
+    hint("引导神力：恐怖显现：" + t.name + " 感知豁免失败 → 对你恐慌 1 回合（每回合开始可再感知豁免解除）。")
+  } else {
+    hint("引导神力：恐怖显现：" + t.name + " 感知豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-zhan-shen-zhu-fu',
+    name: '引导神力：战神祝福',
+    desc: '战争领域动作（1 附赠动作，1 引导神力充能，6m，专注 1 分钟）：使 6m 内一名友方（可自己）获得战神祝福：攻击命中减值无效、无视劣势，且可用 1 动作作 2 个攻击动作。',
+    ring: null,
+    statuses: [st('战神祝福', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+if (targets.length === 0) hint("引导神力：战神祝福：请选择 6m 内一名友方（可以为自己）。")
+for (const t of targets) {
+  status(t, "战神祝福", 1)
+  nextAttackMod(t, { ignoreMissPenalty: true, ignoreDis: true, uses: 99 })
+  hint("引导神力：战神祝福：消耗 1 附赠动作与 1 充能，需保持专注至多 1 分钟；" + t.name + " 攻击命中减值无效且无视劣势（已注入后续攻击），可用 1 动作作 2 个攻击动作（请手动处理）。")
+}
+concentrate(caster)
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  for (const c of allCreatures()) removeStatusBySource(c, { caster: caster.code, move: "引导神力：战神祝福" })
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-niu-zhuan-ju-shi',
+    name: '引导神力：扭转局势',
+    desc: '王冠之誓动作（1 附赠动作，1 引导神力充能，自身）：6m 内所有友方（含自己）获得 80 威力护盾（光耀，魅力；70 级 110、100 级 140；HP≤50% 时修正 +1），持续 1 回合并于结束时按剩余护盾治疗；之后本场战斗可用 1 附赠动作 +1 圣疗充能给予 HP≤50% 友方同款护盾（修正 -3）。',
+    ring: null,
+    power: 80,
+    elemType: '无属性',
+    psType: '物理',
+    params: [
+      { key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 },
+      { key: '模式', label: '群体护盾 / 圣疗护盾', type: 'string', default: '群体护盾' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 140 : lv >= 70 ? 110 : 80
+if (String(模式) === "圣疗护盾") {
+  if (targets.length === 0) hint("引导神力：扭转局势：请选择触及范围内 HP≤50% 的一名友方。")
+  for (const t of targets) {
+    shield(t, p, { power: true, modifier: t.hpRatio <= 0.5 ? -2 : -3 })
+    hint("引导神力：扭转局势（圣疗护盾）：消耗 1 附赠动作与 1 圣疗充能，" + t.name + " 获得 " + p + " 威力护盾（修正 " + (t.hpRatio <= 0.5 ? "-2" : "-3") + "；持续 1 回合，结束时按剩余护盾治疗）。")
+  }
+} else {
+  if (targets.length === 0) hint("引导神力：扭转局势：请选择 6m 内所有友方（包括自己）。")
+  for (const t of targets) {
+    shield(t, p, { power: true, modifier: t.hpRatio <= 0.5 ? 1 : 0 })
+    hint("扭转局势：" + t.name + " 获得 " + p + " 威力护盾（光耀，魅力；HP≤50% 修正 +1）；持续 1 回合并于结束时获得等于剩余护盾点数的治疗。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-han-wei-tiao-zhan',
+    name: '引导神力：捍卫挑战',
+    desc: '王冠之誓动作（1 动作，1 引导神力充能，自身，1 分钟）：进入捍卫挑战状态；可 1 动作使 6m 内可见任意数量敌人感知豁免（魅力 DC）失败进入 3 回合挑战者状态（攻击需以你或自己为目标且不能主动移动远离你超过 6m；每回合开始可再豁免）。',
+    ring: null,
+    statuses: [st('挑战者', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("引导神力：捍卫挑战：请选择 6m 内看得见的敌对生物。")
+for (const t of targets) {
+  if (isAlly(caster, t)) continue
+  if (!save(t, "感知").ok) {
+    status(t, "挑战者", 3)
+    hint("引导神力：捍卫挑战：" + t.name + " 感知豁免失败 → 进入 3 回合挑战者状态（攻击/动作/招式须以你或自己为目标，不能主动移动至距你 >6m；首回合后每回合开始可再感知豁免解除）。")
+  } else {
+    hint("引导神力：捍卫挑战：" + t.name + " 感知豁免成功。")
+  }
+}
+hint("捍卫挑战状态持续 1 分钟（请记录）；只要仍有挑战者存在，你的攻击/动作目标也须为挑战者或自己；解除条件请 DM 手动检查。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-kong-zhi-wang-ling',
+    name: '引导神力：控制亡灵',
+    desc: '破誓者动作（1 动作，1 引导神力充能，6m）：指定 6m 内可见不死生物或迷宫幻影，感知豁免失败则其在 24 小时内服从命令；成功不消耗充能；CR≥2×圣武士等级免疫。',
+    ring: null,
+    cast: `
+if (targets.length === 0) hint("引导神力：控制亡灵：请选择 6m 内可见的不死生物或迷宫幻影。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    hint("引导神力：控制亡灵：" + t.name + " 感知豁免失败 → 24 小时内遵从你的命令（挑战等级 ≥ 你圣武士等级×2 的生物免疫；请 DM 手动处理）。")
+  } else {
+    hint("引导神力：控制亡灵：" + t.name + " 感知豁免成功 → 不消耗引导神力充能。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-chi-he-bao-li',
+    name: '引导神力：斥喝暴力',
+    desc: '救赎之誓动作（1 反应，1 引导神力充能，6m）：敌人攻击你之外的生物造成伤害后进入斥喝暴力状态 1 分钟；期间可 1 反应使攻击者受到等同攻击威力的光耀特殊状态伤害（修正 -2），并感知豁免（魅力 DC）失败则其攻击劣势 1 回合。',
+    ring: null,
+    power: 5,
+    elemType: '光耀',
+    psType: '特殊',
+    params: [{ key: '攻击威力', label: '该次攻击的威力', type: 'number', default: 20 }],
+    statuses: [st('斥喝暴力·攻击劣势', { lossOnTurn: 1, onAttackMdf: -2, tags: ['负面'] })],
+    cast: `
+const atkPower = Math.max(0, Number(攻击威力) || 0)
+if (targets.length === 0) hint("引导神力：斥喝暴力：请选择 6m 内发动攻击的敌人。")
+for (const t of targets) {
+  if (atkPower > 0) statusDamage(t, atkPower, { type: "光耀", def: "特防", modifier: -2 })
+  if (!save(t, "感知").ok) {
+    status(t, "斥喝暴力·攻击劣势", 1)
+    hint("引导神力：斥喝暴力：" + t.name + " 受到 " + atkPower + " 威力光耀特殊状态伤害（修正 -2）；感知豁免失败 → 1 回合所有攻击劣势（已附加状态）。")
+  } else {
+    hint("引导神力：斥喝暴力：" + t.name + " 受到 " + atkPower + " 威力光耀特殊状态伤害（修正 -2）；感知豁免成功，不获得攻击劣势。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-si-wang-zhi-chu',
+    name: '引导神力：死亡之触',
+    desc: '死亡领域动作（1 引导神力充能）：近战攻击命中时追加 80 威力黯蚀穿刺伤害（物理或特殊自选；40/70/100 级 100/120/140），继承攻击掷骰原始值，并使目标最大 HP 降低等同于该伤害量（至下次长休结束）。',
+    ring: null,
+    power: 80,
+    elemType: '黯蚀',
+    psType: '物理',
+    params: [
+      { key: '等级', label: '角色等级（40/70/100 提升威力）', type: 'number', default: 1 },
+      { key: '物理', label: '物理穿刺（否则特殊穿刺）', type: 'bool', default: true }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 140 : lv >= 70 ? 120 : lv >= 40 ? 100 : 80
+for (const t of targets) {
+  const def = 物理 ? "物防" : "特防"
+  damage(t, p, { type: "黯蚀", aspect: "穿刺", attack: "感知", def: def, noAttackRoll: true, upcastBonus: false })
+  hint("引导神力：死亡之触：" + t.name + " 追加 " + p + " 威力黯蚀" + (物理 ? "物理" : "特殊") + "穿刺伤害（感知；继承攻击掷骰原始值，不继承攻击动作 -1 修正）；目标最大 HP 降低等同于该伤害量（持续到下一次长休结束，请手动记录）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-hui-mie-kuang-nu',
+    name: '引导神力：毁灭狂怒',
+    desc: '风暴领域动作（1 引导神力充能）：使用风暴领域主属性的攻击时，使本次攻击第一个攻击掷骰至少为 19。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { naturalFloor: 19, uses: 1 })
+hint("引导神力：毁灭狂怒：消耗 1 引导神力充能，使本次风暴主属性攻击的第一个攻击掷骰至少为 19（已注入下一次攻击）。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-sheng-ming-zhan-fang',
+    name: '引导神力：生命绽放',
+    desc: '古贤之誓动作（1 附赠动作，1 引导神力充能，自身）：3m 内所有友方（含自己）获得 70 威力治疗（光耀，魅力；70 级 85、100 级 100）；下回合开始清醒时再治疗一次；可额外消耗圣疗充能每点修正 +0.5；之后本场战斗可用 1 附赠动作对触及内目标进行 30/40/50 威力治疗。',
+    ring: null,
+    power: 70,
+    elemType: '无属性',
+    psType: '物理',
+    params: [
+      { key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 },
+      { key: '额外圣疗充能', label: '额外消耗的圣疗充能数（每点修正 +0.5）', type: 'number', default: 0 },
+      { key: '模式', label: '初始治疗 / 额外治疗', type: 'string', default: '初始治疗' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 100 : lv >= 70 ? 85 : 70
+const extra = Math.max(0, Math.floor(Number(额外圣疗充能) || 0))
+if (String(模式) === "额外治疗") {
+  const p2 = lv >= 100 ? 50 : lv >= 70 ? 40 : 30
+  if (targets.length === 0) hint("引导神力：生命绽放（额外治疗）：请选择触及范围内一个目标（可以为自己）。")
+  for (const t of targets) heal(t, p2, { power: true })
+  hint("引导神力：生命绽放（额外治疗）：消耗 1 附赠动作，对目标进行 " + p2 + " 威力治疗（光耀，魅力）。")
+} else {
+  const mod = extra * 0.5
+  if (targets.length === 0) hint("引导神力：生命绽放：请选择自身 3m 内所有友方（包括自己）。")
+  for (const t of targets) heal(t, p, { power: true, modifier: mod })
+  hint("引导神力：生命绽放：消耗 1 附赠动作与 1 引导神力充能（额外 " + extra + " 圣疗充能），对 3m 内友方治疗 " + p + " 威力（光耀，魅力；修正 +" + mod + "）；若下回合开始清醒，将自动再治疗一次（请手动处理）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-po-dan-chi-he',
+    name: '引导神力：破胆斥喝',
+    desc: '复仇之誓动作（1 动作，1 引导神力充能，自身，1 分钟）：进入破胆斥喝状态；期间可 1 动作指定 12m 内可见生物，感知豁免（魅力 DC）失败则对其恐慌 1 回合，成功则获 5 层恍惚；宿敌豁免劣势。',
+    ring: null,
+    cast: `
+if (targets.length === 0) hint("引导神力：破胆斥喝：进入 1 分钟状态；使用 1 动作时请选择 12m 内可见的 1 个生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "恐慌", 1)
+    hint("引导神力：破胆斥喝：" + t.name + " 感知豁免失败 → 对你恐慌 1 回合。")
+  } else {
+    status(t, "恍惚", 5)
+    hint("引导神力：破胆斥喝：" + t.name + " 感知豁免成功 → 获得 5 层恍惚。")
+  }
+}
+hint("破胆斥喝状态持续 1 分钟；对宿敌的该豁免具有劣势（请手动处理）。")
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-wei-chi-sheng-ming',
+    name: '引导神力：维持生命',
+    desc: '生命领域动作（1 动作，1 引导神力充能，自身）：6m 内所有队友（及想治疗者）获得 100 威力治疗（任意属性，感知；40/70/100 级 125/150/175，施法范围可扩大至 12m）；治疗掷骰至少为 10；对不死生物或构装生物无效。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '物理',
+    params: [{ key: '等级', label: '角色等级（40/70/100 提升威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 175 : lv >= 70 ? 150 : lv >= 40 ? 125 : 100
+if (targets.length === 0) hint("引导神力：维持生命：请选择 6m 内所有队友（以及你想治疗的其他人）。")
+for (const t of targets) {
+  if (t.hasType("不死") || t.hasType("构装")) continue
+  heal(t, p, { power: true })
+  hint("引导神力：维持生命：" + t.name + " 获得 " + p + " 威力治疗（任意属性，感知；治疗掷骰至少为 10 请手动核对；40/70/100 级威力 125/150/175 并扩大范围）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yin-dao-shen-li-zi-ran-zhi-yu',
+    name: '引导神力：自然之域',
+    desc: '自然领域动作（1 动作，1 引导神力充能，自身）：6m 半径内每个可见野兽/植物（不含宝可梦）被魅惑 10 回合并展开 6m 自然之域 10 回合；域内友方对次级复原术常见负面状态 +1 抗性（60 级扩大高等复原范围）；可用附赠动作发出一系列指令。',
+    ring: null,
+    statuses: [st('引导神力·自然之域', { lossOnTurn: 1, typeMdf: {}, tags: ['状态'] })],
+    cast: `
+status(caster, "引导神力·自然之域", 10)
+hint("引导神力：自然之域：以你为中心 6m 半径建立自然之域 10 回合；域内友方（含自己）对次级复原术范围内常见负面状态获得 +1 抗性（60 级起按高等复原术范围；请手动应用）。")
+for (const t of targets) {
+  if (distance(caster, t) <= 6) {
+    status(t, "魅惑", 10)
+    hint("自然之域：" + t.name + " 被魅惑 10 回合（是否野兽/植物且非宝可梦请 DM 核对；被魅惑生物对你及指定生物友善）。")
+  }
+}
+hint("附赠动作指令：①每魅惑期一次使植物生长给予果实；②每魅惑期一次在 6m 内长出困难地形植物 10 回合；③指定目标力量豁免失败束缚 1 回合；④指定目标感知豁免失败目盲 1 回合。可免费消耗 1 引导神力充能重置次数。")
 `
   })
 ]

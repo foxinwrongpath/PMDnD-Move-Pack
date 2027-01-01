@@ -42,9 +42,11 @@
 
 | extras-20 | artificer.ts、rogue-ranger.ts、wizard.ts、warlock.ts、misc.ts、barbarian.ts、sorcerer.ts、monk.ts | 20 | 实验性灵药 2 条、宿敌克星、属性崩解/手雷/探测、巅峰守护、巨人之踢/巨人狂暴、巫咒盔甲、曳光弹（疗）、布置机关、幻影/幻象 5 条、幽影斗篷、序列意识、异界光翼 | 已生成、校验通过 |
 
+| extras-21 | cleric-paladin.ts | 20 | 引导神力充能 2 条 + 引导神力选项 18 条（仇敌誓言…自然之域） | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：400 / 700（generated 400）
-- 待生成：300
+- 已覆盖：420 / 700（generated 420）
+- 待生成：280
 - 排除：0

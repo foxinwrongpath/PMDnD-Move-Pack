@@ -5612,8 +5612,9 @@
       "id": "official.class.yin-dao-shen-li-chong-neng-sheng-wu-shi",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge1 每短休；hint 充能规则；L3。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力充能（牧师）",
@@ -5625,8 +5626,9 @@
       "id": "official.class.yin-dao-shen-li-chong-neng-mu-shi",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge1 每短休；hint 60级 2 点；L3。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：仇敌誓言",
@@ -5638,8 +5640,9 @@
       "id": "official.class.yin-dao-shen-li-chou-di-shi-yan",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「引导神力：仇敌誓言」underAttackMdf +2 10 回合 + hint 转移规则。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：召唤分身",
@@ -5651,8 +5654,9 @@
       "id": "official.class.yin-dao-shen-li-zhao-huan-fen-shen",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + 自定义「引导神力·召唤分身」状态 + onConcentrationEnd 清理 + hint 幻象规则。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：和平使节",
@@ -5664,8 +5668,9 @@
       "id": "official.class.yin-dao-shen-li-he-ping-shi-jie",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「引导神力·和平使节」状态 10 回合 + hint 灵光规则。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：圣洁武器",
@@ -5677,8 +5682,9 @@
       "id": "official.class.yin-dao-shen-li-sheng-jie-wu-qi",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod naturalBonus max(1, 魅力调整值) uses 99 + hint 光照/结束条件。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：导引打击",
@@ -5690,8 +5696,9 @@
       "id": "official.class.yin-dao-shen-li-dao-yin-da-ji",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自身或目标 nextAttackMod naturalBonus 10 uses 1 + hint。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：幽影斗篷",
@@ -5703,8 +5710,9 @@
       "id": "official.class.yin-dao-shen-li-you-ying-dou-peng",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「引导神力·幽影斗篷」状态 2 回合并给 6m 内目标；hint 显形。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：恐怖显现",
@@ -5716,8 +5724,9 @@
       "id": "official.class.yin-dao-shen-li-kong-bu-xian-xian",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败 status 恐慌 1 + hint 状态规则。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：战神祝福",
@@ -5729,8 +5738,9 @@
       "id": "official.class.yin-dao-shen-li-zhan-shen-zhu-fu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + 自定义「战神祝福」状态 + nextAttackMod ignoreMissPenalty+ignoreDis uses99 + onConcentrationEnd 清理。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：扭转局势",
@@ -5742,8 +5752,9 @@
       "id": "official.class.yin-dao-shen-li-niu-zhuan-ju-shi",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/模式：shield 80/110/140 power modifier +1(≤50%HP) 或 圣疗护盾 -2/-3 + hint 结束治疗。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：捍卫挑战",
@@ -5755,8 +5766,9 @@
       "id": "official.class.yin-dao-shen-li-han-wei-tiao-zhan",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「挑战者」状态 3 回合并 hint 约束；目标感知豁免失败附加。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：控制亡灵",
@@ -5768,8 +5780,9 @@
       "id": "official.class.yin-dao-shen-li-kong-zhi-wang-ling",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败 hint 24h 控制与 CR 免疫；成功不耗充能。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：斥喝暴力",
@@ -5781,8 +5794,9 @@
       "id": "official.class.yin-dao-shen-li-chi-he-bao-li",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「斥喝暴力·攻击劣势」状态；statusDamage 攻击威力 光耀特殊 modifier -2 + 感知失败附加劣势。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：死亡之触",
@@ -5794,8 +5808,9 @@
       "id": "official.class.yin-dao-shen-li-si-wang-zhi-chu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/物理：damage p 黯蚀穿刺（物理/特殊，感知）noAttackRoll + hint 最大HP降低。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：毁灭狂怒",
@@ -5807,8 +5822,9 @@
       "id": "official.class.yin-dao-shen-li-hui-mie-kuang-nu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod naturalFloor 19 uses 1 + hint。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：生命绽放",
@@ -5820,8 +5836,9 @@
       "id": "official.class.yin-dao-shen-li-sheng-ming-zhan-fang",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/额外圣疗充能/模式：群体 heal p(70/85/100) modifier +0.5/层 或 额外治疗 30/40/50 威力；hint 下回合自动治疗。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：破胆斥喝",
@@ -5833,8 +5850,9 @@
       "id": "official.class.yin-dao-shen-li-po-dan-chi-he",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标感知豁免失败 status 恐慌 1，成功 status 恍惚 5 + hint 宿敌劣势。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：维持生命",
@@ -5846,8 +5864,9 @@
       "id": "official.class.yin-dao-shen-li-wei-chi-sheng-ming",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：对目标（跳过不死/构装）heal 100/125/150/175 威力；power100。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：自然之域",
@@ -5859,8 +5878,9 @@
       "id": "official.class.yin-dao-shen-li-zi-ran-zhi-yu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「引导神力·自然之域」状态 10 回合 + 目标 status 魅惑 10 + hint 指令规则。",
+      "batch": "extras-21"
     },
     {
       "name": "引导神力：自然之怒",
