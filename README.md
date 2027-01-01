@@ -29,7 +29,7 @@ PMDnD-Move-Pack/
 │   ├── builtin-names.ts       # 内置状态名 / 伤害属性名单
 │   ├── pack-types.ts          # .pmove-pack.json / .pfn.json 容器类型
 │   ├── packs/
-│   │   ├── official/          # 官方《招式手册》招式（基础 6 类 + batches/ 批量生成批次 batch-00…45）
+│   │   ├── official/          # 官方《招式手册》招式（按章节归档：cantrips / gen1–gen9 / supplement / special）
 │   │   ├── examples/          # 示例招式包（迁移自计算器 presets.ts，18 个演示招式）
 │   │   └── homebrew-example/  # 房规/团内示例包（演示参数、变量、自定义函数、自定义状态）
 │   └── shared-functions/      # 可复用的跨招式自定义函数（导出为 .pfn.json）
@@ -67,9 +67,9 @@ npm run check    # = typecheck + validate + build
 
 ## 如何新增招式
 
-1. 选合适的文件：原有高频招式在 `src/packs/official/` 下 cantrips / attacks / saves / buffs / env / reactions；
-   批量生成的招式按批次放在 `batches/batch-NN.ts`（命名与校验约定见 `docs/gen/CONVENTIONS.md`），
-   并在该包 `index.ts` 注册。房规包则复制 `homebrew-example/` 自建目录。
+1. 选合适的文件：官方招式按《招式手册》章节归档在 `src/packs/official/` 下
+   （`cantrips.ts`、`gen1.ts`~`gen9.ts`、`supplement.ts`、`special.ts`），
+   并在 `src/packs/official/index.ts` 注册。房规包则复制 `homebrew-example/` 自建目录。
 2. 常规招式优先用参数化工厂（`src/factory.ts`）：几行数据配置生成标准 `MoveProgram`，
    支持按环位缩放威力/段数/层数/击退、命中状态、反伤、联携附伤等。
 3. 特殊招式手写 `MoveProgram`（参考 `homebrew-example`：参数、变量、自定义函数、
