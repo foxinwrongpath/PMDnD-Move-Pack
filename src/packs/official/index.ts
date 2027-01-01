@@ -28,7 +28,7 @@ import { CLASS_ACTION_MOVES } from './class-actions'
 
 export const PACK_META: PackMeta = {
   packName: "PMDnD 官方招式包",
-  packVersion: "2.1.0",
+  packVersion: "2.2.0",
   description: "依据《招式手册》、规则书法术表与宝可梦特性/职业动作整理的官方自动化集合。",
   fileName: 'official-moves',
   idPrefix: 'official'

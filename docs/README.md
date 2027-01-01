@@ -15,4 +15,5 @@
 | [gen/PROGRESS.md](./gen/PROGRESS.md) | 历史进度（已完成） | 批次生成历史进度表与 971 招覆盖统计（已归档至 `src/packs/official/` 12 个章节文件） |
 | `gen/` | 招式生成与校验数据 | `parsed.json`、`move-ids.json`、`manifest.json`、`coverage-report.md` / `coverage-status.md` |
 | `gen-spells/` | 法术表生成与校验数据 | `parsed.json`、`spell-ids.json`、`manifest.json`、`tier-report.md`、`coverage-report.md` |
-| `gen-extras/` | 特性与职业动作数据 | `parsed.json`、`extra-ids.json`、`manifest.json`、`tier-report.md`、`CONVENTIONS.md`、`coverage-report.md` |
+| [gen-extras/CONVENTIONS.md](./gen-extras/CONVENTIONS.md) / [PROGRESS.md](./gen-extras/PROGRESS.md) | 生成约定与进度 | 特性/职业动作 meta、被动触发与变量型威力约定、全部 35 个批次进度 |
+| `gen-extras/` | 特性与职业动作数据 | `parsed.json`、`extra-ids.json`、`manifest.json`（700 条）、`tier-report.md`、`coverage-report.md` |
