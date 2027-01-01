@@ -10,7 +10,7 @@ PMDnD 计算器的**独立招式包**：《招式手册》的批量自动化招�
 | | [PMDnD-Calculator](https://github.com/foxinwrongpath/PMDnD-Calculator)（主仓库） | 本仓库 |
 | --- | --- | --- |
 | 职责 | IR 规范、沙箱执行、内核 API、工厂契约、UI 与 `.pmove-pack.json` 导入导出 | 招式数据、参数化定义、共享函数库、版本发布与勘误 |
-| 内容 | 30–50 个最高频核心招式开箱即用（`catalog/commonMoves.ts`） | 完整官方招式包（1959 式：手册招式 968 + 规则书法术 291 + 宝可梦特性与职业动作 700，覆盖 971 招、293 法术与 700 特性/职业动作）+ 房规示例包 + 共享函数集 |
+| 内容 | 30–50 个最高频核心招式开箱即用（`catalog/commonMoves.ts`） | 完整官方招式包（1259 式：手册招式 968 + 规则书法术 291，覆盖 971 招与 293 法术）+ 房规示例包 + 共享函数集 |
 
 包里每个招式都是合法的 `MoveProgram`（IR schema 2），通过主仓库同一套 `validateProgram()`
 静态校验与 Acorn AST 沙箱检查，导入计算器招式库时零失败。
@@ -108,7 +108,7 @@ npm run check    # = typecheck + validate + build
 
 ## 发布与导入
 
-- 当前官方包版本：`official-moves` **v2.2.0**（1959 式 = 手册招式 968 + 规则书法术 291 + 宝可梦特性与职业动作 700）。
+- 当前官方包版本：`official-moves` **v2.1.0**（1259 式 = 手册招式 968 + 规则书法术 291）。
 - 推送 `vX.Y.Z` tag → GitHub Actions 自动校验、构建，并把 `dist/official-*.json` 附到 Release
   （tag 与包内 `packVersion` 不一致时给出警告）。
 - 用户在计算器「招式库 → 导入 `.pmove-pack.json`」：整包信任确认显示包名与招式数量，
