@@ -258,7 +258,7 @@ export const GEN5_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "concentrate(caster)\nstatus(caster, \"寒电蓄力\", 1)\nif (ring >= 4) {\n  const sp = ring >= 6 ? 175 : 130\n  shield(caster, sp, true)\n  vars.护盾值 = sp\n  hint(\"冰冻伏特：给予自身 \" + sp + \" 威力护盾（冰，体质），专注结束时消失；护盾存在时你对本招式的专注豁免具有优势（包括一次攻击击破护盾时的那次豁免）。\")\n} else {\n  vars.护盾值 = 0\n}\nhint(\"冰冻伏特：1 附赠动作 + 每环位 15 PP，专注至多 2 回合；已获得 1 回合「寒电蓄力」。当你专注且不具有寒电蓄力时，可使用对应环位的「冰冻伏特：攻击」（同施法关键属性）并结束专注。\")"
+        "code": "concentrate(caster)\nstatus(caster, \"寒电蓄力\", 1)\nif (ring >= 4) {\n  const sp = ring >= 6 ? 175 : 130\n  shield(caster, sp, { power: true, type: \"冰\", mod: \"体质\" })\n  vars.护盾值 = sp\n  hint(\"冰冻伏特：给予自身 \" + sp + \" 威力护盾（冰，体质），专注结束时消失；护盾存在时你对本招式的专注豁免具有优势（包括一次攻击击破护盾时的那次豁免）。\")\n} else {\n  vars.护盾值 = 0\n}\nhint(\"冰冻伏特：1 附赠动作 + 每环位 15 PP，专注至多 2 回合；已获得 1 回合「寒电蓄力」。当你专注且不具有寒电蓄力时，可使用对应环位的「冰冻伏特：攻击」（同施法关键属性）并结束专注。\")"
       },
       {
         "on": "onConcentrationEnd",
@@ -1327,7 +1327,7 @@ export const GEN5_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "concentrate(caster)\nstatus(caster, \"冷焰蓄力\", 1)\nif (ring >= 4) {\n  const sp = ring >= 6 ? 175 : 130\n  shield(caster, sp, true)\n  vars.护盾值 = sp\n  hint(\"极寒冷焰：给予自身 \" + sp + \" 威力护盾（冰，体质），专注结束时消失；护盾存在时你对本招式的专注豁免具有优势（包括一次攻击击破护盾时的那次豁免）。\")\n} else {\n  vars.护盾值 = 0\n}\nhint(\"极寒冷焰：1 附赠动作 + 每环位 15 PP，专注至多 2 回合；已获得 1 回合「冷焰蓄力」。当你专注且不具有冷焰蓄力时，可使用对应环位的「极寒冰焰：攻击」（同施法关键属性）并结束专注。\")"
+        "code": "concentrate(caster)\nstatus(caster, \"冷焰蓄力\", 1)\nif (ring >= 4) {\n  const sp = ring >= 6 ? 175 : 130\n  shield(caster, sp, { power: true, type: \"冰\", mod: \"体质\" })\n  vars.护盾值 = sp\n  hint(\"极寒冷焰：给予自身 \" + sp + \" 威力护盾（冰，体质），专注结束时消失；护盾存在时你对本招式的专注豁免具有优势（包括一次攻击击破护盾时的那次豁免）。\")\n} else {\n  vars.护盾值 = 0\n}\nhint(\"极寒冷焰：1 附赠动作 + 每环位 15 PP，专注至多 2 回合；已获得 1 回合「冷焰蓄力」。当你专注且不具有冷焰蓄力时，可使用对应环位的「极寒冰焰：攻击」（同施法关键属性）并结束专注。\")"
       },
       {
         "on": "onConcentrationEnd",

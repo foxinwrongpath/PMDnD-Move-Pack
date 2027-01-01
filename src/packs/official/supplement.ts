@@ -1775,7 +1775,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nfor (const t of targets) shield(t, p, true)"
+        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nfor (const t of targets) shield(t, p, { power: true })"
       }
     ]
   },
@@ -1799,7 +1799,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 90, 120, 150, 165, 180, 190][ring] ?? 90\nfor (const t of targets) shield(t, p, true)"
+        "code": "const p = [0, 90, 120, 150, 165, 180, 190][ring] ?? 90\nfor (const t of targets) shield(t, p, { power: true })"
       }
     ]
   },
@@ -2246,7 +2246,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 80, 105, 130, 145, 155, 165][ring] ?? 80\nconst mod = ring >= 4 && 附赠施放 ? -2 : 0\nfor (const t of targets) {\n  shield(t, p + mod, true)\n  hint(\"龙鳞护盾：\" + t.name + \" 获得 \" + (p + mod) + \" 威力护盾；护盾存在期间获得 \" + (ring >= 6 ? \"+2\" : \"+1\") + \" 抗性（\" + (ring >= 5 ? \"高等复原术\" : ring >= 2 ? \"次级复原术（含持续型）\" : \"次级复原术\") + \"范围内常见负面状态）\" + (ring >= 2 ? \"，疾病类豁免优势\" : \"\") + (ring >= 3 ? \"，失能/昏迷/定身/石化/倒地/束缚豁免优势\" : \"\") + (ring >= 6 ? \"，力量/智力/感知/魅力豁免均优势\" : \"\") + \"（请手动处理）。\")\n}\nif (ring >= 4) hint(\"4 环：可用 1 附赠动作施放（修正 -2）。\")"
+        "code": "const p = [0, 80, 105, 130, 145, 155, 165][ring] ?? 80\nconst mod = ring >= 4 && 附赠施放 ? -2 : 0\nfor (const t of targets) {\n  shield(t, p, { power: true, modifier: mod })\n  hint(\"龙鳞护盾：\" + t.name + \" 获得 \" + (p + mod) + \" 威力护盾；护盾存在期间获得 \" + (ring >= 6 ? \"+2\" : \"+1\") + \" 抗性（\" + (ring >= 5 ? \"高等复原术\" : ring >= 2 ? \"次级复原术（含持续型）\" : \"次级复原术\") + \"范围内常见负面状态）\" + (ring >= 2 ? \"，疾病类豁免优势\" : \"\") + (ring >= 3 ? \"，失能/昏迷/定身/石化/倒地/束缚豁免优势\" : \"\") + (ring >= 6 ? \"，力量/智力/感知/魅力豁免均优势\" : \"\") + \"（请手动处理）。\")\n}\nif (ring >= 4) hint(\"4 环：可用 1 附赠动作施放（修正 -2）。\")"
       }
     ]
   },
@@ -3015,7 +3015,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 80, 105, 130, 145, 155, 165][ring] ?? 80\nif (ring >= 5 && 爆裂) {\n  hint(\"酸液盾（5 环爆裂）：引爆 12m 内一名持有你酸液盾的友方护盾（不耗 PP），立即产生一次酸液飞溅（修正 +1），随后该护盾移除。\")\n} else {\n  const mod = ring >= 3 && 附赠施放 ? -2 : 0\n  for (const t of targets) {\n    shield(t, p + mod, true)\n    hint(\"酸液盾：\" + t.name + \" 获得 \" + (p + mod) + \" 威力护盾；当其他敌方在其触及范围\" + (ring >= 4 ? \" +1.5m\" : \"\") + \"内攻击时，每个攻击掷骰都受来自你的 \" + p + \" 威力酸物理穿刺伤害（修正 -4\" + (ring >= 2 ? \"；可选择你触及内一名敌方为目标\" : \"\") + (ring >= 6 ? \"；6 环飞溅范围内全部敌方并附加 1 层溶解\" : \"\") + \"）。\")\n  }\n  if (ring >= 3) hint(\"3 环：可用 1 附赠动作施放本招式（此时数值修正 -2）。\")\n}"
+        "code": "const p = [0, 80, 105, 130, 145, 155, 165][ring] ?? 80\nif (ring >= 5 && 爆裂) {\n  hint(\"酸液盾（5 环爆裂）：引爆 12m 内一名持有你酸液盾的友方护盾（不耗 PP），立即产生一次酸液飞溅（修正 +1），随后该护盾移除。\")\n} else {\n  const mod = ring >= 3 && 附赠施放 ? -2 : 0\n  for (const t of targets) {\n    shield(t, p, { power: true, modifier: mod })\n    hint(\"酸液盾：\" + t.name + \" 获得 \" + (p + mod) + \" 威力护盾；当其他敌方在其触及范围\" + (ring >= 4 ? \" +1.5m\" : \"\") + \"内攻击时，每个攻击掷骰都受来自你的 \" + p + \" 威力酸物理穿刺伤害（修正 -4\" + (ring >= 2 ? \"；可选择你触及内一名敌方为目标\" : \"\") + (ring >= 6 ? \"；6 环飞溅范围内全部敌方并附加 1 层溶解\" : \"\") + \"）。\")\n  }\n  if (ring >= 3) hint(\"3 环：可用 1 附赠动作施放本招式（此时数值修正 -2）。\")\n}"
       }
     ]
   },

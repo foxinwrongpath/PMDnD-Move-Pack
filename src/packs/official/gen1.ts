@@ -1346,7 +1346,7 @@ export const GEN1_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nconst bonusVal = ring >= 6 ? 100 : 50\nconst rad = ring >= 5 ? 6 : 3\nvars.屏障护盾 = p\nvars.屏障属性加成 = bonusVal\nconcentrate(caster)\nfor (const t of targets) {\n  shield(t, p)\n  attrMod(t, \"物防\", bonusVal)\n}\nhint(\"反射壁\" + \"：请选中范围内（\" + rad + \"m）的所有友方（含自己）；护盾持续 10 回合，目标回合开始时若离开中心超过 \" + rad + \"m，请手动移除其护盾与 \" + \"物防\" + \" +\" + bonusVal + \" 修正。\")"
+        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nconst bonusVal = ring >= 6 ? 100 : 50\nconst rad = ring >= 5 ? 6 : 3\nlet realShield = 0\nvars.屏障属性加成 = bonusVal\nconcentrate(caster)\nfor (const t of targets) {\n  const gained = shield(t, p, { power: true, type: \"超能力\", mod: \"感知\" })\n  if (gained > realShield) realShield = gained\n  attrMod(t, \"物防\", bonusVal)\n}\nvars.屏障护盾 = realShield\nhint(\"反射壁\" + \"：请选中范围内（\" + rad + \"m）的所有友方（含自己）；护盾持续 10 回合，目标回合开始时若离开中心超过 \" + rad + \"m，请手动移除其护盾与 \" + \"物防\" + \" +\" + bonusVal + \" 修正。\")"
       },
       {
         "on": "onConcentrationEnd",
@@ -1890,7 +1890,7 @@ export const GEN1_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nconst bonusVal = ring >= 6 ? 100 : 50\nconst rad = ring >= 5 ? 6 : 3\nvars.屏障护盾 = p\nvars.屏障属性加成 = bonusVal\nconcentrate(caster)\nfor (const t of targets) {\n  shield(t, p)\n  attrMod(t, \"特防\", bonusVal)\n}\nhint(\"光墙\" + \"：请选中范围内（\" + rad + \"m）的所有友方（含自己）；护盾持续 10 回合，目标回合开始时若离开中心超过 \" + rad + \"m，请手动移除其护盾与 \" + \"特防\" + \" +\" + bonusVal + \" 修正。\")"
+        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nconst bonusVal = ring >= 6 ? 100 : 50\nconst rad = ring >= 5 ? 6 : 3\nlet realShield = 0\nvars.屏障属性加成 = bonusVal\nconcentrate(caster)\nfor (const t of targets) {\n  const gained = shield(t, p, { power: true, type: \"超能力\", mod: \"感知\" })\n  if (gained > realShield) realShield = gained\n  attrMod(t, \"特防\", bonusVal)\n}\nvars.屏障护盾 = realShield\nhint(\"光墙\" + \"：请选中范围内（\" + rad + \"m）的所有友方（含自己）；护盾持续 10 回合，目标回合开始时若离开中心超过 \" + rad + \"m，请手动移除其护盾与 \" + \"特防\" + \" +\" + bonusVal + \" 修正。\")"
       },
       {
         "on": "onConcentrationEnd",
