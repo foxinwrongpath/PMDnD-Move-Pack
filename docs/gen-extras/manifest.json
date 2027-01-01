@@ -1132,8 +1132,9 @@
       "id": "official.ability.ni-tai",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 场地≥5 层 → setType 属性 + 自定义「拟态」10 回合；metaExtra cooldown 1。",
+      "batch": "extras-05"
     },
     {
       "name": "持久力",
@@ -1145,8 +1146,9 @@
       "id": "official.ability.chi-jiu-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked attackModifier(-0.5) + hint；maxCharge 2 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "捡球",
@@ -1158,8 +1160,9 @@
       "id": "official.ability.jian-qiu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast 中 dice(1d10)+敏捷调整值计算降低值，hint 提示重算伤害与抓取条件；无次数限制。",
+      "batch": "extras-05"
     },
     {
       "name": "掉出种子",
@@ -1171,8 +1174,9 @@
       "id": "official.ability.diao-chu-zhong-zi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 青草场地 5 层 + remind 10 回合；maxCharge 1 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "接球手",
@@ -1184,8 +1188,9 @@
       "id": "official.ability.jie-qiu-shou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同「捡球」模板。",
+      "batch": "extras-05"
     },
     {
       "name": "搬岩",
@@ -1197,8 +1202,9 @@
       "id": "official.ability.ban-yan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对目标 nextAttackMod adv 1 / tags 岩石属性 / uses 1；maxCharge 2 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "斗争心",
@@ -1210,8 +1216,9 @@
       "id": "official.ability.dou-zheng-xin",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 判定 不同/相同/无法判断/解除；自定义「斗争心·不同/·相同」onAttackMdf +2/-3 10 回合。",
+      "batch": "extras-05"
     },
     {
       "name": "无关天气",
@@ -1223,8 +1230,9 @@
       "id": "official.ability.wu-guan-tian-qi",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/天气/对手结果：check 对抗成功 hint 减少 10 分钟（手动调整计时）；maxCharge 1 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "无实体",
@@ -1236,8 +1244,9 @@
       "id": "official.ability.wu-shi-ti",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 进入/退出；自定义「无实体」状态 + hint 三倍移动力/障碍物限制。",
+      "batch": "extras-05"
     },
     {
       "name": "无形拳",
@@ -1249,8 +1258,9 @@
       "id": "official.ability.wu-xing-quan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod ignoreMissPenalty uses 1；maxCharge 3 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "无防守",
@@ -1262,8 +1272,9 @@
       "id": "official.ability.wu-fang-shou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod adv 1 uses 99 tags 力量 + 自定义「无防守·破绽」underAttackMdf +2；onTurnStart 清理。",
+      "batch": "extras-05"
     },
     {
       "name": "日照",
@@ -1275,8 +1286,9 @@
       "id": "official.ability.ri-zhao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 露天或迷宫：env.set 暴晒/强烈光照 5 层 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "早起",
@@ -1288,8 +1300,9 @@
       "id": "official.ability.zao-qi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "有睡眠状态则 removeStatus 睡眠；每短休 1 次。",
+      "batch": "extras-05"
     },
     {
       "name": "有色眼镜",
@@ -1301,8 +1314,9 @@
       "id": "official.ability.you-se-yan-jing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled 己方命中时 hint 提示属性克制修正至少为 0；maxCharge 1 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "梦魇",
@@ -1314,8 +1328,9 @@
       "id": "official.ability.meng-yan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAnyTurnStart：6m 内非自身睡眠目标 statusDamage 25 恶特殊特防。",
+      "batch": "extras-05"
     },
     {
       "name": "棉絮",
@@ -1327,8 +1342,9 @@
       "id": "official.ability.mian-xu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同「卷发」模板：onDamaged 攻击者敏捷豁免失败 status「棉絮·移动力下降」movMdf -3；maxCharge 3。",
+      "batch": "extras-05"
     },
     {
       "name": "棱镜装甲",
@@ -1340,8 +1356,9 @@
       "id": "official.ability.leng-jing-zhuang-jia",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming modifyDamage 按 80% 近似修正 -0.5 + hint；maxCharge 3 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "款待",
@@ -1353,8 +1370,9 @@
       "id": "official.ability.kuan-dai",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 说明神莓术 10 个莓子/50 威力治疗/4 饱腹/24h 失效；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "正电",
@@ -1366,8 +1384,9 @@
       "id": "official.ability.zheng-dian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackDis(1)+attackModifier(0.5) + hint；maxCharge 2 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "毒傀儡",
@@ -1379,8 +1398,9 @@
       "id": "official.ability.du-kui-lei",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数目标：智力豁免失败 status 混乱 3 回合；maxCharge 2 每短休。",
+      "batch": "extras-05"
     },
     {
       "name": "毒刺",
