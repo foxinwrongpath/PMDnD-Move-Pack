@@ -1972,8 +1972,9 @@
       "id": "official.ability.ji-feng-zhi-yi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onTurnStart HP 满时 nextAttackMod ignoreMissPenalty uses 1 tags 飞行属性 + hint。",
+      "batch": "extras-08"
     },
     {
       "name": "白色烟雾",
@@ -1985,8 +1986,9 @@
       "id": "official.ability.bai-se-yan-wu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3 被动：hint 说明每短休 2 次能力等级降低无效化。",
+      "batch": "extras-08"
     },
     {
       "name": "看门犬",
@@ -1998,8 +2000,9 @@
       "id": "official.ability.kan-men-quan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「看门犬·感知优势」abilitySaveMdf 感知 +1 1 回合；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "破格",
@@ -2011,8 +2014,9 @@
       "id": "official.ability.po-ge",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性：check 双方对抗成功 resource reaction -1 + hint；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "硬壳盔甲",
@@ -2024,8 +2028,9 @@
       "id": "official.ability.ying-ke-kui-jia",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled crit 时 d20 重骰并 hint；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "硬爪",
@@ -2037,8 +2042,9 @@
       "id": "official.ability.ying-zhua",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackModifier(1) + hint 确认徒手；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "磁力",
@@ -2050,8 +2056,9 @@
       "id": "official.ability.ci-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 力量豁免失败 pull 3m（钢属性 6m 且豁免劣势）；maxCharge 1 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "神奇守护",
@@ -2063,8 +2070,9 @@
       "id": "official.ability.shen-qi-shou-hu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「神奇守护」状态；onAttacked hint 克制修正不超过 0；onTurnStart 清理；maxCharge 1 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "穿透",
@@ -2076,8 +2084,9 @@
       "id": "official.ability.chuan-tou",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod ignoreMissPenalty uses 1 + remind 10 回合；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "笨拙",
@@ -2089,8 +2098,9 @@
       "id": "official.ability.ben-zhuo",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 敏捷豁免直接失败与攻击伤害修正 -4；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "粉彩护幕",
@@ -2102,8 +2112,9 @@
       "id": "official.ability.fen-cai-hu-mu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自身+3m 友方：优先移剧毒，否则 removeStatus 中毒 20 层，否则移被下毒；maxCharge 1 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "粗糙皮肤",
@@ -2115,8 +2126,9 @@
       "id": "official.ability.cu-cao-pi-fu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者物理攻击 → statusDamage 25 无属性挥砍；metaExtra cooldown 1。",
+      "batch": "extras-08"
     },
     {
       "name": "精神制造者",
@@ -2128,8 +2140,9 @@
       "id": "official.ability.jing-shen-zhi-zao-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 精神场地 5 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "紧张感",
@@ -2141,8 +2154,9 @@
       "id": "official.ability.jin-zhang-gan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "触及内敌方感知豁免失败附「紧张感·禁反」标记 2 回合；maxCharge 1 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "终结之地",
@@ -2154,8 +2168,9 @@
       "id": "official.ability.zhong-jie-zhi-di",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 露天或迷宫：env.set 暴晒/强烈光照 10 + remind；costPP 120 / maxCharge 1 每长休。",
+      "batch": "extras-08"
     },
     {
       "name": "结冻头",
@@ -2167,8 +2182,9 @@
       "id": "official.ability.jie-dong-tou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 结冻头形态 1/0；onDamageIncoming 物防伤害 modifyDamage 约 2/3；onDamaged 专注豁免失败切 0；onBeforeAttack/onAttacked 形态 0 时 attackModifier 0.5；onTurnStart 气温下降≥5 切 1；onRest 切 1。",
+      "batch": "extras-08"
     },
     {
       "name": "结实",
@@ -2180,8 +2196,9 @@
       "id": "official.ability.jie-shi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming HP 将 ≤0 且非即死时 hpFloor(1)；maxCharge 1 每长休。",
+      "batch": "extras-08"
     },
     {
       "name": "绯红脉动",
@@ -2193,8 +2210,9 @@
       "id": "official.ability.fei-hong-mai-dong",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/露天或迷宫：物攻+25 检查强烈光照或暴晒≥5；大晴天 env.set 5 层 + remind；costPP 0 / maxCharge 1 每长休。",
+      "batch": "extras-08"
     },
     {
       "name": "群聚变形",
@@ -2206,8 +2224,9 @@
       "id": "official.ability.qun-ju-bian-xing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "HP≤0.5 时附自定义「完全体形态」10 回合 + hint；无次数。",
+      "batch": "extras-08"
     },
     {
       "name": "胆量",
@@ -2219,8 +2238,9 @@
       "id": "official.ability.dan-liang",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack 目标幽灵时 attackModifier(2) + hint；maxCharge 2 每短休。",
+      "batch": "extras-08"
     },
     {
       "name": "胜利之星",
