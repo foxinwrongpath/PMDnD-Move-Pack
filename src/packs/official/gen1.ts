@@ -3811,7 +3811,7 @@ export const GEN1_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "if (!target.hasStatus(\"瞬间失忆\")) hint(\"瞬间失忆：可用 1 反应主动施放本招式（清除自身心智异常并阻止本次攻击相关效果）。\")"
+        "code": "if (target.code === caster.code && !target.hasStatus(\"瞬间失忆\")) hint(\"瞬间失忆：可用 1 反应主动施放本招式（清除自身心智异常并阻止本次攻击相关效果）。\")"
       },
       {
         "on": "onStatusExpire",
@@ -3909,7 +3909,7 @@ export const GEN1_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "if (!target.hasStatus(\"缩入壳中\")) hint(\"缩入壳中：可用 1 反应主动施放本招式（视为即将受攻时触发）。\")"
+        "code": "if (target.code === caster.code && !target.hasStatus(\"缩入壳中\")) hint(\"缩入壳中：可用 1 反应主动施放本招式（视为即将受攻时触发）。\")"
       },
       {
         "on": "onStatusExpire",

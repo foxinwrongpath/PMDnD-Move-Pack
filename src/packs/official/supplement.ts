@@ -3482,7 +3482,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "if (target.hasStatus(\"虚空护甲\") && attacker && attacker.code !== target.code) {\n  status(attacker, \"虚空护甲·禁疗\", 1)\n}"
+        "code": "if (target.code === caster.code && target.hasStatus(\"虚空护甲\") && attacker && attacker.code !== target.code) {\n  status(attacker, \"虚空护甲·禁疗\", 1)\n}"
       }
     ]
   },

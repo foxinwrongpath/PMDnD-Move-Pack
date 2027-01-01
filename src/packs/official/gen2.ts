@@ -958,7 +958,7 @@ export const GEN2_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "hint(\"借力摔：若 \" + (attacker ? attacker.name : \"目标\") + \" 对你进行近身攻击，可用 1 个反应施放借力摔反击。\")"
+        "code": "if (target.code === caster.code) hint(\"借力摔：若 \" + (attacker ? attacker.name : \"目标\") + \" 对你进行近身攻击，可用 1 个反应施放借力摔反击。\")"
       }
     ]
   },
@@ -1986,7 +1986,7 @@ export const GEN2_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "if (!target.hasStatus(\"守住\")) { hint(\"即将受到攻击：如需消耗反应与 1 次/短休使用「守住」，请主动施放（回避 +30，双防无法下降）。\") }"
+        "code": "if (target.code === caster.code && !target.hasStatus(\"守住\")) { hint(\"即将受到攻击：如需消耗反应与 1 次/短休使用「守住」，请主动施放（回避 +30，双防无法下降）。\") }"
       }
     ]
   },
@@ -2233,7 +2233,7 @@ export const GEN2_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAttacked",
-        "code": "hint(\"同命：受到来自 \" + (attacker ? attacker.name : \"攻击者\") + \" 的攻击后，可用 1 个反应主动施放同命（12m 内），对其造成黯蚀伤害并尝试附加诅咒。\")"
+        "code": "if (target.code === caster.code) hint(\"同命：受到来自 \" + (attacker ? attacker.name : \"攻击者\") + \" 的攻击后，可用 1 个反应主动施放同命（12m 内），对其造成黯蚀伤害并尝试附加诅咒。\")"
       }
     ]
   },
