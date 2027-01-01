@@ -938,5 +938,90 @@ for (const t of targets) {
   hint("策略：难知如阴：" + t.name + " 进入 10 回合隐形状态；其攻击或施法时随即显形（每短休 1 次）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.ang-zang-ji-qiao-e-du-chao-xiao',
+    name: '肮脏技巧：恶毒嘲笑',
+    desc: '风流剑客动作（1 附赠动作，12m）：对 12m 内一个目标施放戏法恶毒嘲笑（魅力）；目标感知豁免失败受到 40 威力超能力特殊伤害，且本回合内你对其下一次攻击获得优势，其下一回合第一次攻击获得劣势。',
+    ring: null,
+    power: 40,
+    elemType: '超能力',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("肮脏技巧：恶毒嘲笑：请选择 12m 内一个能听见你说话的目标。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    damage(t, 40, { type: "超能力", def: "特防", attack: "魅力", noAttackRoll: true, upcastBonus: false })
+    nextAttackMod(caster, { adv: 1, uses: 1, tags: ["恶毒嘲笑"] })
+    nextAttackMod(t, { dis: 1, uses: 1, tags: ["恶毒嘲笑"] })
+    hint("肮脏技巧：恶毒嘲笑：" + t.name + " 感知豁免失败（须能听见你说话）→ 受到 40 威力超能力特殊伤害（魅力）；本回合内你对其下一次攻击获得优势（已注入），其下一回合第一次攻击获得劣势（已注入）。")
+  } else {
+    hint("肮脏技巧：恶毒嘲笑：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ang-zang-ji-qiao-po-sha',
+    name: '肮脏技巧：泼沙',
+    desc: '风流剑客动作（1 附赠动作，触及）：对触及内一个目标造成 30 威力岩石物理钝击伤害（岩石，敏捷）；目标体质豁免（魅力 DC）失败则目盲 1 回合；90 级起威力变为 60。',
+    ring: null,
+    power: 30,
+    elemType: '岩石',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（90 级起 60 威力）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 60 : 30
+if (targets.length === 0) hint("肮脏技巧：泼沙：请选择触及范围内一个目标。")
+for (const t of targets) {
+  damage(t, p, { type: "岩石", aspect: "钝击", def: "物防", attack: "敏捷", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    status(t, "目盲", 1)
+    hint("肮脏技巧：泼沙：" + t.name + " 受到 " + p + " 威力岩石物理钝击伤害（敏捷），体质豁免失败 → 目盲 1 回合。")
+  } else {
+    hint("肮脏技巧：泼沙：" + t.name + " 受到 " + p + " 威力岩石物理钝击伤害（敏捷），体质豁免成功，未目盲。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ang-zang-ji-qiao-diao-zhuan-shou-wan',
+    name: '肮脏技巧：调转手腕',
+    desc: '风流剑客动作（1 附赠动作，触及）：需使用具有灵巧标签的主手武器，对触及内一个目标发动一次伤害修正 -2 的主手武器普通攻击（不能是视为武器攻击的招式）；目标敏捷豁免（魅力 DC）失败则被缴械，且本回合内你对其下一次攻击获得优势。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '威力', label: '该主手武器普通攻击威力', type: 'number', default: 0 },
+      { key: '属性', label: '武器伤害属性', type: 'string', default: '无属性' },
+      { key: '性相', label: '武器伤害性相', type: 'string', default: '挥砍' }
+    ],
+    cast: `
+resource(caster, "bonusAction", -1)
+const p = Math.max(0, Number(威力) || 0)
+if (targets.length === 0) hint("肮脏技巧：调转手腕：请选择触及范围内一个目标（需持用灵巧标签主手武器）。")
+for (const t of targets) {
+  let hit = false
+  if (p > 0) {
+    const r = damage(t, p, { type: 属性, aspect: 性相, modifier: -2, upcastBonus: false })
+    hit = r.hit
+  }
+  if (p === 0 || hit) {
+    if (!save(t, "敏捷").ok) {
+      nextAttackMod(caster, { adv: 1, uses: 1, tags: ["调转手腕"] })
+      hint("肮脏技巧：调转手腕：" + t.name + " 被缴械，且本回合内你对其下一次攻击获得优势（已注入；主手武器普通攻击伤害修正 -2 已应用）。")
+    } else {
+      hint("肮脏技巧：调转手腕：" + t.name + " 敏捷豁免成功，未被缴械。")
+    }
+  } else {
+    hint("肮脏技巧：调转手腕：对 " + t.name + " 的攻击未命中。")
+  }
+  hint("肮脏技巧：调转手腕：消耗 1 附赠动作作为 1 动作，发动一次主手武器普通攻击（伤害修正 -2，需灵巧标签；不能是视为武器攻击的招式）。")
+}
+`
   })
 ]

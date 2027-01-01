@@ -468,5 +468,31 @@ for (const t of allCreatures()) {
 heal(caster, total, { type: "无属性" })
 hint("狂野魔法浪涌：黯蚀：6m 内所有生物结算完毕，伤害总和 " + total + "；你恢复 " + total + " 点 HP。")
 `
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-sheng-jie-fa-shu',
+    name: '超魔法：升阶法术',
+    desc: '术士动作：使用等于法术环阶一半（向上取整；戏法 1 点）的术法点，使被该法术影响的所有目标进行对抗该法术的所有豁免时具有劣势。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '法术环位（0 = 戏法）', type: 'number', default: 0 }],
+    cast: `
+const r = Math.max(0, Math.floor(Number(环位) || 0))
+const cost = r === 0 ? 1 : Math.ceil(r / 2)
+hint("超魔法：升阶法术：消耗 " + cost + " 点术法点（" + (r === 0 ? "戏法按 1 点" : r + " 环的一半向上取整") + "）→ 被该法术影响的所有目标进行对抗该法术的所有豁免时具有劣势。")
+`
+  }),
+  extra({
+    id: 'official.class.chao-mo-fa-luan-sheng-fa-shu',
+    name: '超魔法：孪生法术',
+    desc: '术士动作：施展以一个或多个生物为目标且施法距离并非自身的法术时，使用等于法术环阶的术法点（戏法 1 点），并在施法距离内再指定一个目标。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '法术环位（0 = 戏法）', type: 'number', default: 1 }],
+    cast: `
+const r = Math.max(0, Math.floor(Number(环位) || 0))
+const cost = r === 0 ? 1 : r
+hint("超魔法：孪生法术：消耗 " + cost + " 点术法点（" + (r === 0 ? "戏法按 1 点" : "等于法术环阶") + "），在施法距离内额外指定另一个目标（要求该法术以一个或多个生物为目标且施法距离非自身）。")
+`
   })
 ]

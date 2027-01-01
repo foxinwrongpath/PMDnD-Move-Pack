@@ -957,5 +957,53 @@ hint("物品注法：消耗 1 动作与 1 个可用奇械师注法，触摸「" 
     metaExtra: { maxCharge: 10 },
     target: { mode: 'self' },
     cast: `hint("粗制药水计数：粗制药水共 10 份（剩余份数见次数面板）；每制作/使用 1 份消耗 1 次，具体药水效果按战地药剂师对应条目结算；该计数无自动恢复。") `
+  }),
+  extra({
+    id: 'official.class.neng-li-bian-hua-mo-kuai',
+    name: '能力变化模块',
+    desc: '奇械师动作（1 动作，3m，每短休 1 次）：选择周围 3m 内一名单位（可自己），使其物攻/物防/特攻/特防中的一项 +20 或 -20；非自愿目标可进行魅力豁免（智力 DC），成功则不受影响且不消耗次数。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '属性', label: '物攻 / 物防 / 特攻 / 特防', type: 'string', default: '物防' },
+      { key: '方向', label: '+20（提升）/ -20（降低）', type: 'string', default: '+20' },
+      { key: '非自愿', label: '目标为非自愿单位（魅力豁免，智力 DC）', type: 'bool', default: false }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const key = String(属性)
+const delta = String(方向) === "-20" ? -20 : 20
+if (targets.length === 0) hint("能力变化模块：请选择周围 3m 内一名单位（可以是自己）。")
+for (const t of targets) {
+  if (非自愿 && save(t, "魅力").ok) {
+    hint("能力变化模块：" + t.name + " 魅力豁免（智力 DC）成功 → 不受影响，且本效果使用次数不消耗（请手动恢复次数）。")
+  } else {
+    attrMod(t, key, delta)
+    hint("能力变化模块：" + t.name + " 的" + key + " " + (delta > 0 ? "+" : "") + delta + "（来自模块；每短休 1 次经消耗行动动作）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zi-ran-kui-zeng-ling-yao',
+    name: '自然馈赠灵药',
+    desc: '战地药剂师动作（1 动作，90PP，12m，10 分钟，每短休 1 次）：消耗 1 粗制药水与 1 有属性探测盐制作自然馈赠灵药；目标获得探测盐属性的属性一致加成 +20，持续 10 分钟；药水有效期 10 分钟，砸中生物生效且最多影响一个生物，同一生物同时只受益一瓶；制作后可免费投掷到 12m 内可见目标。',
+    ring: null,
+    costPP: 90,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [{ key: '探测盐属性', label: '有属性探测盐的属性', type: 'string', default: '无属性' }],
+    cast: `
+resource(caster, "action", -1)
+resource(caster, "pp", -90)
+const elem = String(探测盐属性)
+if (targets.length === 0) hint("自然馈赠灵药：制作并立即免费投掷到 12m 内一个可见目标（需消耗 1 粗制药水与 1 有属性探测盐；药水有效期 10 分钟）。")
+for (const t of targets) {
+  stabMod(t, elem, 20)
+  remind("自然馈赠灵药（10 分钟）", t.name + " 获得「" + elem + "」属性一致加成 +20，持续 10 分钟；同一生物同时只受益于一瓶灵药；到期请手动移除。", { turns: 100, unit: "round", targets: [t] })
+  hint("自然馈赠灵药：消耗 1 动作、90PP、1 粗制药水与 1 有属性探测盐 → " + t.name + " 获得「" + elem + "」属性一致加成 +20，持续 10 分钟（已追加 STAB 修正）；药水制作后 10 分钟内有效，砸中生物生效且最多影响 1 个生物。")
+}
+`
   })
 ]

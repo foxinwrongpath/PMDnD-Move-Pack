@@ -281,5 +281,71 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.shi-ren-ji-li',
+    name: '诗人激励',
+    desc: '吟游诗人动作（1 附赠动作，12m，每长休 3 充能起阶梯）：消耗 1 诗人激励充能，指定 12m 内一个能听到你声音的生物（不能是自己），使其获得诗人激励：攻击掷骰 +1d4 或技术检定/豁免 +1d6（每短休/长休未使用则消失）；50 级强度 2（+1d6/+1d8，4 充能）、80 级 5 充能、100 级强度 3（+1d8/+1d10）、120 级 6 充能。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（50/80/100/120 级阶梯）', type: 'number', default: 1 },
+      { key: '类型', label: '攻击 / 检定或豁免', type: 'string', default: '攻击' }
+    ],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const str = lv >= 100 ? 3 : lv >= 50 ? 2 : 1
+const atkDie = str === 3 ? 8 : str === 2 ? 6 : 4
+const chkDie = str === 3 ? 10 : str === 2 ? 8 : 6
+const charges = lv >= 120 ? 6 : lv >= 80 ? 5 : lv >= 50 ? 4 : 3
+if (targets.length === 0) hint("诗人激励：请选择 12m 内一个能听到你声音的生物（不能指定你自己）。")
+for (const t of targets) {
+  if (t.code === caster.code) {
+    hint("诗人激励：不能指定你自身为诗人激励目标。")
+  } else if (String(类型) === "攻击") {
+    const v = randInt(1, atkDie)
+    nextAttackMod(t, { naturalBonus: v, uses: 1, tags: ["诗人激励"] })
+    hint("诗人激励：消耗 1 附赠动作与 1 充能，" + t.name + " 获得强度 " + str + " 的诗人激励：下一次攻击掷骰 +1d" + atkDie + "（本次掷出 " + v + "，已注入下一次攻击）；每长休 " + charges + " 充能。")
+  } else {
+    hint("诗人激励：消耗 1 附赠动作与 1 充能，" + t.name + " 获得强度 " + str + " 的诗人激励：下一次技术检定或豁免检定 +1d" + chkDie + "（须在掷骰结果宣布前决定使用；每长休 " + charges + " 充能）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yu-chu-jing-ren',
+    name: '语出惊人',
+    desc: '逸闻学院动作（1 反应 + 1 诗人激励充能，或 1 附赠动作 + 1 充能，12m）：对 12m 内将要进行攻击/技术/豁免检定的生物施加反向诗人激励（-1d4 攻击或 -1d6 检定/豁免；50 级强度 2 为 -1d6/-1d8，100 级强度 3 为 -1d8/-1d10）；目标最多持有一个反向激励（可与正向共存）；目标无法听见你时无效。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '动作类型', label: '反应 / 附赠动作', type: 'string', default: '反应' },
+      { key: '掷骰类型', label: '攻击 / 检定或豁免', type: 'string', default: '攻击' },
+      { key: '等级', label: '角色等级（50/100 级强度阶梯）', type: 'number', default: 1 }
+    ],
+    statuses: [
+      st('语出惊人·检定', { lossOnTurn: 1, abilitySaveMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 }, abilityCheckMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 }, tags: ['负面'] })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const str = lv >= 100 ? 3 : lv >= 50 ? 2 : 1
+const atkDie = str === 3 ? 8 : str === 2 ? 6 : 4
+const chkDie = str === 3 ? 10 : str === 2 ? 8 : 6
+if (String(动作类型) === "附赠动作") resource(caster, "bonusAction", -1)
+else resource(caster, "reaction", -1)
+if (targets.length === 0) hint("语出惊人：请选择 12m 内一个能听见你的生物。")
+for (const t of targets) {
+  if (String(掷骰类型) === "攻击") {
+    const v = randInt(1, atkDie)
+    nextAttackMod(t, { naturalBonus: -v, uses: 1, tags: ["语出惊人"] })
+    hint("语出惊人：消耗 1 " + String(动作类型) + "与 1 诗人激励充能，" + t.name + " 本次/下一次攻击掷骰获得反向激励 -1d" + atkDie + "（本次掷出 -" + v + "，已注入）；目标最多持有一个反向激励；无法听见你时无效。")
+  } else {
+    status(t, "语出惊人·检定", 1)
+    hint("语出惊人：消耗 1 " + String(动作类型) + "与 1 诗人激励充能，" + t.name + " 本次/下一次技术检定或豁免检定获得反向激励 -1d" + chkDie + "（已附加状态近似所有检定/豁免 -1 层劣势，请手动应用骰值）。")
+  }
+}
+`
   })
 ]

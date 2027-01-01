@@ -8412,8 +8412,9 @@
       "id": "official.class.ang-zang-ji-qiao-e-du-chao-xiao",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；感知豁免失败 damage40超能力特殊(魅力 noAttackRoll)+nextAttackMod 双方。",
+      "batch": "extras-31"
     },
     {
       "name": "肮脏技巧：泼沙",
@@ -8425,8 +8426,9 @@
       "id": "official.class.ang-zang-ji-qiao-po-sha",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；damage30岩石钝击(敏捷 noAttackRoll)，体质豁免失败目盲1；90级60。",
+      "batch": "extras-31"
     },
     {
       "name": "肮脏技巧：调转手腕",
@@ -8438,8 +8440,9 @@
       "id": "official.class.ang-zang-ji-qiao-diao-zhuan-shou-wan",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；damage 武器威力 modifier-2，敏捷豁免失败 nextAttackMod adv 并提示缴械。",
+      "batch": "extras-31"
     },
     {
       "name": "能力变化模块",
@@ -8451,8 +8454,9 @@
       "id": "official.class.neng-li-bian-hua-mo-kuai",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休1次；非自愿魅力豁免成功不受影响，否则 attrMod ±20。",
+      "batch": "extras-31"
     },
     {
       "name": "自然守护",
@@ -8464,8 +8468,9 @@
       "id": "official.class.zi-ran-shou-hu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休；模式减攻（reaction+每充能-2/3/4）/复原（restore 次级/高等）。",
+      "batch": "extras-31"
     },
     {
       "name": "自然行者（播种者）",
@@ -8477,8 +8482,9 @@
       "id": "official.class.zi-ran-xing-zhe-bo-zhong-zhe",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；场地耐受力 hint，60级分享状态 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "自然行者（牧渔人）",
@@ -8490,8 +8496,9 @@
       "id": "official.class.zi-ran-xing-zhe-mu-yu-ren",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；天气耐受力 hint，60级分享状态 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "自然馈赠灵药",
@@ -8503,8 +8510,9 @@
       "id": "official.class.zi-ran-kui-zeng-ling-yao",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "90PP动作每短休1次；stabMod +20 与 remind 10分钟。",
+      "batch": "extras-31"
     },
     {
       "name": "至圣斩",
@@ -8516,8 +8524,9 @@
       "id": "official.class.zhi-sheng-zhan",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "环位1 power60 costPP60；环位参数计算威力30+30r/PP60+(r-1)90，物理挥砍或特殊。",
+      "batch": "extras-31"
     },
     {
       "name": "至高韧性",
@@ -8529,8 +8538,9 @@
       "id": "official.class.zhi-gao-ren-xing",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "shield 200(光耀,魅力)；至多5目标 shield130；消耗充能模式 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "荒野领主",
@@ -8542,8 +8552,9 @@
       "id": "official.class.huang-ye-ling-zhu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；shield 80 威力 魅力。",
+      "batch": "extras-31"
     },
     {
       "name": "蓄力重击",
@@ -8555,8 +8566,9 @@
       "id": "official.class.xu-li-zhong-ji",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "专注；模式进入/释放，rounds 计算伤害修正/优势/暴击阈值/冲击波 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "融身入影",
@@ -8568,8 +8580,9 @@
       "id": "official.class.rong-shen-ru-ying",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作；status 隐形 600。",
+      "batch": "extras-31"
     },
     {
       "name": "诗人激励",
@@ -8581,8 +8594,9 @@
       "id": "official.class.shi-ren-ji-li",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休3次起；等级计算强度与骰子/充能，攻击注入 naturalBonus 或提示手动。",
+      "batch": "extras-31"
     },
     {
       "name": "语出惊人",
@@ -8594,8 +8608,9 @@
       "id": "official.class.yu-chu-jing-ren",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应或附赠动作；反向激励 nextAttackMod 负值或附加状态。",
+      "batch": "extras-31"
     },
     {
       "name": "读心暗示术",
@@ -8607,8 +8622,9 @@
       "id": "official.class.du-xin-an-shi-shu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作 0PP；感知豁免失败 status 读心暗示术 4800 回合。",
+      "batch": "extras-31"
     },
     {
       "name": "赐命之源",
@@ -8620,8 +8636,9 @@
       "id": "official.class.ci-ming-zhi-yuan",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "冷却1；附赠动作或反应；heal 40/55/70 威力 感知。",
+      "batch": "extras-31"
     },
     {
       "name": "赐福打击",
@@ -8633,8 +8650,9 @@
       "id": "official.class.ci-fu-da-ji",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "祷告二选一 hint（感知调整值/30威力属性附伤）。",
+      "batch": "extras-31"
     },
     {
       "name": "超魔法：升阶法术",
@@ -8646,8 +8664,9 @@
       "id": "official.class.chao-mo-fa-sheng-jie-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ceil(ring/2)（戏法1）术法点，目标全部豁免劣势 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "超魔法：孪生法术",
@@ -8659,8 +8678,9 @@
       "id": "official.class.chao-mo-fa-luan-sheng-fa-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "消耗等于环位（戏法1）术法点，额外目标 hint。",
+      "batch": "extras-31"
     },
     {
       "name": "超魔法：延效法术",

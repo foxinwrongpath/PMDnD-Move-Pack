@@ -475,5 +475,78 @@ if (target.code === caster.code) removeStatus(caster, "符之契约·专注")
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.zi-ran-shou-hu',
+    name: '自然守护',
+    desc: '秩序守护者动作（每长休充能 = 契术师等级÷10，上限同）：10 级起 3m 内队友即将受攻击时，可消耗 1 反应与任意充能，每充能使该攻击掷骰 -2（60 级 -3，100 级 -4）；每 1 群基格尔德细胞可代替 1 反应或 1 充能；60 级起可用 1 动作使周围 1.5m 内指定目标（含自己）获次级复原术效果，每目标耗 3 充能（100 级改高等复原术）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '模式', label: '减攻 / 复原', type: 'string', default: '减攻' },
+      { key: '等级', label: '契术师等级', type: 'number', default: 1 },
+      { key: '充能数', label: '本次消耗的自然守护充能数', type: 'number', default: 1 },
+      { key: '细胞代替', label: '用基格尔德细胞代替的充能/反应数（仅提示）', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+if (mode === "复原") {
+  if (lv < 60) hint("自然守护：60 级起可使用复原模式。")
+  else {
+    resource(caster, "action", -1)
+    if (targets.length === 0) hint("自然守护（复原）：请选择周围 1.5m 内目标（含自己）。")
+    for (const t of targets) {
+      restore(t, lv >= 100 ? "高等" : "次级")
+      hint("自然守护（复原）：消耗 1 动作，使 " + t.name + " 获得" + (lv >= 100 ? "高等复原术" : "次级复原术") + "效果；每目标需消耗 3 个自然守护充能（可用基格尔德细胞代替）。")
+    }
+  }
+} else {
+  if (lv < 10) hint("自然守护（减攻）：10 级起可用。")
+  resource(caster, "reaction", -1)
+  const n = Math.max(1, Math.floor(Number(充能数) || 1))
+  const per = lv >= 100 ? 4 : lv >= 60 ? 3 : 2
+  hint("自然守护（减攻）：消耗 1 反应与 " + n + " 个自然守护充能 → 使该次对 3m 内队友的攻击掷骰获得 -" + (per * n) + "（每充能 -" + per + "；每 1 群基格尔德细胞可代替 1 反应或 1 充能；每长休充能 = 契术师等级÷10）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-gao-ren-xing',
+    name: '至高韧性',
+    desc: '至高之界动作：完成长休或短休后给予自身 200 威力护盾（光耀，魅力，物防或特防自选）；并可选择自身 6m 内最多 5 个可见生物给予各 130 威力护盾；战斗中可用 1 动作与 6 个治愈之光充能再次触发该效果。',
+    ring: null,
+    power: 200,
+    target: { mode: 'manual' },
+    params: [{ key: '模式', label: '休息 / 消耗充能', type: 'string', default: '休息' }],
+    cast: `
+if (String(模式) === "消耗充能") {
+  resource(caster, "action", -1)
+  hint("至高韧性：消耗 1 动作与 6 个治愈之光充能再次触发：给予自身 200 威力护盾，并可给予 6m 内最多 5 个可见生物各 130 威力护盾（光耀，魅力，物防或特防自选；请手动处理队友护盾与充能）。")
+}
+shield(caster, 200, { power: true, type: "光耀", attack: "魅力" })
+if (targets.length > 0) {
+  let count = 0
+  for (const t of targets) {
+    if (count < 5) {
+      count = count + 1
+      shield(t, 130, { power: true, type: "光耀", attack: "魅力" })
+    }
+  }
+}
+hint("至高韧性：给予自身 200 威力护盾（光耀，魅力，物防或特防自选）；可给予 6m 内最多 5 个可见生物各 130 威力护盾（已结算选中目标）；战斗中消耗 1 动作与 6 个治愈之光充能可再次触发。")
+`
+  }),
+  extra({
+    id: 'official.class.rong-shen-ru-ying',
+    name: '融身入影',
+    desc: '契术师动作（魔能祈唤，1 动作）：当你处于轻度或重度遮蔽时，进入持续到长休的隐形状态（离开遮蔽后仍持续）；攻击或施法时随即显形。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "action", -1)
+status(caster, "隐形", 600)
+hint("融身入影：当你处于轻度或重度遮蔽时，消耗 1 动作进入持续到长休的隐形状态（离开轻度/重度遮蔽后仍持续；已附加 600 回合隐形近似长休）；攻击或施法时随即显形。")
+`
   })
 ]

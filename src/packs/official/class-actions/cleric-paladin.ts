@@ -663,5 +663,85 @@ for (const t of targets) {
     target: { mode: 'self' },
     params: [{ key: '形态', label: '物理挥砍 / 特殊', type: 'string', default: '物理挥砍' }],
     cast: `hint("精通至圣斩：近战武器普通攻击总是额外造成 30 威力光耀" + (String(形态) === "特殊" ? "特殊" : "物理挥砍") + "伤害（由你选择形态；光耀，武器攻击加值）；请为每次近战武器普通攻击追加该附伤。") `
+  }),
+  extra({
+    id: 'official.class.zhi-sheng-zhan',
+    name: '至圣斩',
+    desc: '圣武士动作（1 环，60PP，近战武器攻击范围）：近战武器普通攻击（不含视为武器攻击的招式）时使用，额外造成光耀物理挥砍或光耀特殊伤害（光耀，武器攻击加值），威力 = 30 + 30×环位（1/2/3 环 60/90/120）；PP 消耗 1 环 60、之后每环 +90（2 环 150、3 环 240）；目标为宿敌则本次攻击伤害修正 +1；同一动作拆出的其他攻击发动至圣斩不再额外消耗 PP。',
+    ring: 1,
+    power: 60,
+    elemType: '光耀',
+    psType: '物理',
+    costPP: 60,
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '至圣斩环位（1–5）', type: 'number', default: 1 },
+      { key: '形态', label: '物理挥砍 / 特殊', type: 'string', default: '物理挥砍' },
+      { key: '宿敌', label: '目标是你的宿敌（伤害修正 +1）', type: 'bool', default: false },
+      { key: '同动作续斩', label: '同一动作拆出的其他攻击（不再额外消耗 PP）', type: 'bool', default: false }
+    ],
+    cast: `
+const r = Math.max(1, Math.min(5, Math.floor(Number(环位) || 1)))
+const pp = 60 + (r - 1) * 90
+if (!同动作续斩) resource(caster, "pp", -pp)
+const p = 30 + 30 * r
+const special = String(形态) === "特殊"
+const mod = 宿敌 ? 1 : 0
+if (targets.length === 0) hint("至圣斩：请选择被此次近战武器普通攻击击中的目标（需在武器攻击范围内）。")
+for (const t of targets) {
+  const opts = { type: "光耀", modifier: mod, upcastBonus: false }
+  if (special) opts.def = "特防"
+  else {
+    opts.aspect = "挥砍"
+    opts.def = "物防"
+  }
+  damage(t, p, opts)
+  hint("至圣斩（" + r + " 环，PP " + pp + "，" + (同动作续斩 ? "同一动作续斩不额外消耗 PP" : "已消耗 PP") + "）：对 " + t.name + " 额外造成 " + p + " 威力光耀" + (special ? "特殊" : "物理挥砍") + "伤害（光耀，武器攻击加值）" + (宿敌 ? "；目标为宿敌 → 本次攻击伤害修正 +1" : "") + "。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.du-xin-an-shi-shu',
+    name: '读心暗示术',
+    desc: '知识领域动作（1 动作，0PP，6m，8 小时，V）：附魔（妖精属性）对 6m 内一个可见生物施以行动暗示；目标须能听见并理解你且不被魅惑免疫；感知豁免失败则尽其所能从事暗示行为；可设定触发条件；你或同伴伤害受术者时终止。',
+    ring: null,
+    costPP: 0,
+    elemType: '妖精',
+    target: { mode: 'manual' },
+    params: [{ key: '暗示', label: '行动暗示内容（至多一两句话）', type: 'string', default: '' }],
+    statuses: [st('读心暗示术', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+resource(caster, "action", -1)
+const msg = String(暗示 || "（未填写暗示内容）")
+if (targets.length === 0) hint("读心暗示术：请选择 6m 内一个能看见、能听见并理解你的生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "读心暗示术", 4800)
+    hint("读心暗示术：消耗 1 动作（0PP，8 小时），" + t.name + " 感知豁免失败 → 尽其所能从事暗示「" + msg + "」（可设触发条件；你或同伴伤害受术者时终止；目标须能听见并理解你）。")
+  } else {
+    hint("读心暗示术：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ci-fu-da-ji',
+    name: '赐福打击',
+    desc: '牧师动作：每次长休结束时祷告二选一持续到下次长休结束：① 使用牧师戏法或种族招式戏法时本次攻击掷骰再加一次感知调整值；② 选择一种伤害属性（可为无属性），每回合一次使其中一次攻击掷骰额外附加 30 威力该属性特殊伤害（该属性一致加成，物攻或特攻自选，感知；不因攻击动作继承 -1 伤害修正）。',
+    ring: null,
+    power: 30,
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '戏法加值 / 属性附伤', type: 'string', default: '属性附伤' },
+      { key: '属性', label: '选择的伤害属性（可为无属性）', type: 'string', default: '无属性' }
+    ],
+    cast: `
+const wis = Number(caster.mod("感知")) || 0
+if (String(模式) === "戏法加值") {
+  hint("赐福打击（祷告）：长休结束时选择① → 持续至下次长休结束：使用牧师戏法或种族招式戏法时，本次攻击掷骰再加一次感知调整值 +" + wis + "。")
+} else {
+  hint("赐福打击（祷告）：长休结束时选择② → 持续至下次长休结束：选择伤害属性「" + String(属性) + "」，每回合一次可使其中一次攻击掷骰额外附加 30 威力" + String(属性) + "属性特殊伤害（该属性一致加成，物攻或特攻自选，感知；不因攻击动作继承 -1 伤害修正；重新祷告也不能改变效果）。")
+}
+`
   })
 ]

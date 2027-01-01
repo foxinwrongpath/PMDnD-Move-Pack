@@ -62,9 +62,11 @@
 
 | extras-30 | barbarian.ts、warlock.ts、rogue-ranger.ts、monk.ts、artificer.ts、wizard.ts、cleric-paladin.ts、bard-fighter.ts | 20 | 神果、神柱诅咒、秘术射击、秘法冲锋、符之契约、策略 9 条、箭雨、粗制药水计数、精通次级幻影、精通至圣斩、精通防护、统御魔法：命令术 | 已生成、校验通过 |
 
+| extras-31 | rogue-ranger.ts、artificer.ts、warlock.ts、misc.ts、cleric-paladin.ts、barbarian.ts、bard-fighter.ts、sorcerer.ts | 20 | 肮脏技巧 3 条、能力变化模块、自然守护、自然行者 2 条、自然馈赠灵药、至圣斩、至高韧性、荒野领主、蓄力重击、融身入影、诗人激励、语出惊人、读心暗示术、赐命之源、赐福打击、超魔法 2 条 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：600 / 700（generated 600）
-- 待生成：100
+- 已覆盖：620 / 700（generated 620）
+- 待生成：80
 - 排除：0

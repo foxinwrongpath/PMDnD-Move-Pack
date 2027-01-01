@@ -956,5 +956,77 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.zi-ran-xing-zhe-bo-zhong-zhe',
+    name: '自然行者（播种者）',
+    desc: '农艺师动作（1 附赠动作）：选择一种背景场地状态获得对应耐受力：受到该场地带来的负面影响时视为该场地层数 -10；每回合可用 1 附赠动作改变场地种类；60 级播种者起可使自身周围 6m 内指定单位获得该耐受力（离开范围失效）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '场地', label: '选择的背景场地状态', type: 'string', default: '' },
+      { key: '等级', label: '角色等级（60 级起可分享）', type: 'number', default: 1 },
+      { key: '分享', label: '分享给周围 6m 内指定单位', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const site = String(场地 || "所选场地")
+if (分享 && lv < 60) {
+  hint("自然行者（播种者）：60 级起才可使周围 6m 内单位获得耐受力。")
+} else if (分享) {
+  resource(caster, "bonusAction", -1)
+  if (targets.length === 0) hint("自然行者（播种者）：请选择自身周围 6m 内的单位。")
+  for (const t of targets) {
+    hint("自然行者（播种者）：消耗 1 附赠动作，" + t.name + " 获得「" + site + "」场地耐受力（受到该场地负面影响时层数 -10；离开你周围 6m 时失效）。")
+  }
+} else {
+  resource(caster, "bonusAction", -1)
+  hint("自然行者（播种者）：消耗 1 附赠动作，获得「" + site + "」场地耐受力（受到该场地负面影响时视为层数 -10）；每回合可用 1 附赠动作改变场地种类。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zi-ran-xing-zhe-mu-yu-ren',
+    name: '自然行者（牧渔人）',
+    desc: '农艺师动作（1 附赠动作）：选择一种天气状态或起风/气压降低获得对应耐受力：受到该天气带来的负面影响时视为该天气层数 -10；每回合可用 1 附赠动作改变天气种类；60 级牧渔人起可使自身周围 6m 内指定单位获得该耐受力（离开范围失效）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '天气', label: '选择的天气 / 起风 / 气压降低', type: 'string', default: '' },
+      { key: '等级', label: '角色等级（60 级起可分享）', type: 'number', default: 1 },
+      { key: '分享', label: '分享给周围 6m 内指定单位', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const weather = String(天气 || "所选天气")
+if (分享 && lv < 60) {
+  hint("自然行者（牧渔人）：60 级起才可使周围 6m 内单位获得耐受力。")
+} else if (分享) {
+  resource(caster, "bonusAction", -1)
+  if (targets.length === 0) hint("自然行者（牧渔人）：请选择自身周围 6m 内的单位。")
+  for (const t of targets) {
+    hint("自然行者（牧渔人）：消耗 1 附赠动作，" + t.name + " 获得「" + weather + "」天气耐受力（受到该天气负面影响时层数 -10；离开你周围 6m 时失效）。")
+  }
+} else {
+  resource(caster, "bonusAction", -1)
+  hint("自然行者（牧渔人）：消耗 1 附赠动作，获得「" + weather + "」天气耐受力（受到该天气负面影响时视为层数 -10）；每回合可用 1 附赠动作改变天气种类。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.huang-ye-ling-zhu',
+    name: '荒野领主',
+    desc: '护林员动作：当你处于偏爱地形时，你的协助范围增加到 12m 且可用 1 附赠动作进行协助，每次协助都会给予对方一次 80 威力护盾（任选属性一致加成，魅力）。',
+    ring: null,
+    power: 80,
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("荒野领主：请选择 12m 内被协助的对象（需处于偏爱地形）。")
+for (const t of targets) {
+  shield(t, 80, { power: true, attack: "魅力" })
+  hint("荒野领主：在偏爱地形中消耗 1 附赠动作进行协助（协助范围 12m），" + t.name + " 获得 80 威力护盾（任选属性一致加成，魅力）。")
+}
+`
   })
 ]

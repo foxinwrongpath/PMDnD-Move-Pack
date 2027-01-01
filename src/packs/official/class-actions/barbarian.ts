@@ -629,5 +629,55 @@ const count = lv >= 100 ? 6 : lv >= 60 ? 5 : 4
 heal(caster, hp, { power: true, attack: "体质" })
 hint("神果：消耗 1 附赠动作服用 1 颗神果 → 视为给予自身一次 " + hp + " 威力治疗（任意属性，体质）；每长休获得 " + count + " 颗神果，下次长休结束时消失。")
 `
+  }),
+  extra({
+    id: 'official.class.xu-li-zhong-ji',
+    name: '蓄力重击',
+    desc: '蓄能重击动作（1 附赠动作或进入激昂时免费，自身，专注 2 回合；60 级 3 回合、100 级 4 回合）：持用同时具有重型与双手词条的武器进入重击蓄力专注；带专注的武器攻击或可随武器改性相的招式可获得等于蓄力回合数的伤害修正（生效后专注自动结束）；60 级额外 +1 优势、可产生冲击波（伤害修正 -2，半径 2m×蓄力回合数内所有目标）；100 级每蓄力 1 回合暴击阈值 -1；100 级激昂中专注时每次受攻击掷骰伤害使强化攻击再 +2（最多 +10）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（60/100 级阶梯）', type: 'number', default: 1 },
+      { key: '蓄力回合数', label: '当前已蓄力回合数（0 起）', type: 'number', default: 0 },
+      { key: '释放', label: '释放蓄力增益（否则进入蓄力专注）', type: 'bool', default: false },
+      { key: '冲击波', label: '60 级起让强化单体攻击产生冲击波', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const rounds = Math.max(0, Math.floor(Number(蓄力回合数) || 0))
+const maxR = lv >= 100 ? 4 : lv >= 60 ? 3 : 2
+if (!释放) {
+  concentrate(caster)
+  hint("蓄力重击：进入重击蓄力专注（最多维持 " + maxR + " 回合；需持用同时具有重型与双手词条的武器，或进入激昂时免费进入）；蓄力回合数在回合开始时统计，当前 " + rounds + "。")
+} else {
+  const bonus = rounds
+  hint("蓄力重击（释放）：本次武器攻击/蓄力类招式获得伤害修正 +" + bonus + (冲击波 && lv >= 60 ? "，但因冲击波改为伤害修正 -2，并对半径 " + (2 * rounds) + "m 内除你外所有目标造成伤害与追加效应" : "") + (lv >= 60 ? "；自身获得额外 +1 优势" : "") + (lv >= 100 ? "；暴击阈值 -" + bonus : "") + "；本次增幅生效后重击蓄力专注自动结束" + (lv >= 100 ? "（激昂中每受到一次攻击掷骰伤害，本次强化攻击/蓄力招式再 +2 攻击掷骰，最多 +10）" : "") + "。")
+  endConcentrate(caster)
+}
+`
+  }),
+  extra({
+    id: 'official.class.ci-ming-zhi-yuan',
+    name: '赐命之源',
+    desc: '世界树动作（冷却 1 回合）：狂暴激活期间每回合一次，可用 1 附赠动作或对 6m 内友方（不含自己）即将受到攻击前使用 1 反应，对其进行 40 威力治疗（任意属性，感知；60 级 55、100 级 70）。',
+    ring: null,
+    power: 40,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级 55 / 100 级 70）', type: 'number', default: 1 },
+      { key: '模式', label: '附赠动作 / 反应', type: 'string', default: '附赠动作' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 70 : lv >= 60 ? 55 : 40
+if (String(模式) === "反应") resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("赐命之源：请选择 6m 内一名友方目标（不含自己）。")
+for (const t of targets) {
+  heal(t, p, { power: true, attack: "感知" })
+  hint("赐命之源（" + String(模式) + "）：狂暴激活期间每回合一次，对 " + t.name + " 进行一次 " + p + " 威力治疗（任意属性，感知）；冷却 1 回合。")
+}
+`
   })
 ]
