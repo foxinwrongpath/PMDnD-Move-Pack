@@ -1063,5 +1063,406 @@ if (target.code === caster.code && ctx.damageType === "火") {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.yin-bao',
+    name: '引爆',
+    desc: '宝可梦特性（1 反应）：当你受到产生暴击的攻击掷骰攻击后，立即使自身触及范围内除自己外的所有目标受到 100 威力无属性特殊状态伤害。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'self' },
+    vars: [{ key: '引爆暴击', label: '本次攻击是否暴击', scope: 'caster', initial: 0, lifetime: 'turn' }],
+    cast: `hint("引爆：当你受到暴击攻击后，可消耗 1 反应使自身触及范围内（1.5m）除自己外所有目标受到 100 威力无属性特殊状态伤害（受到暴击时会自动结算）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && ctx.crit) {
+  vars.引爆暴击 = 1
+  hint("引爆：本次攻击暴击 → 可在攻击结算后消耗 1 反应引爆（已记录；结算后自动对触及内目标结算状态伤害）。")
+}
+`
+      },
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && Number(vars.引爆暴击) === 1) {
+  vars.引爆暴击 = 0
+  for (const c of allCreatures()) {
+    if (c.code === caster.code) continue
+    if (distance(caster, c) <= 1.5) {
+      statusDamage(c, 100, { type: "无属性", def: "特防" })
+    }
+  }
+  hint("引爆：已对触及范围（1.5m）内除你之外的所有生物结算 100 威力无属性特殊状态伤害（请确认消耗反应）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.qiang-zhuang-zhi-e',
+    name: '强壮之颚',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：进行使用力量的攻击或力量技术检定时，可令本次攻击或技术检定获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("强壮之颚：进行使用力量的攻击或力量技术检定时，可消耗 1 反应使本次攻击/技术检定获得优势（每短休 1 次；攻击时会自动注入优势，技术检定请手动处理）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackAdv(1)
+hint("强壮之颚：若本次为使用力量的攻击 → 已注入 1 层优势；请确认条件并消耗 1 反应与 1 次次数（若本次攻击不使用力量请 DM 忽略）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.qiang-zi-yin-qing',
+    name: '强子引擎',
+    desc: '宝可梦特性（1 附赠动作，每长休 1 次，PP 0）：不消耗其他资源施放 2 环电气场地（30m/5 层/1 分钟）；或在 ≥5 层电气场地上获得特攻 +25。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '电气场地 / 特攻+25', type: 'string', default: '电气场地' }],
+    cast: `
+if (String(模式) === "特攻+25" || String(模式) === "特攻") {
+  if ((Number(env.get("电气场地")) || 0) < 5) {
+    hint("强子引擎：当前电气场地不足 5 层，无法获得特攻 +25。")
+  } else {
+    attrMod(caster, "特攻", 25)
+    hint("强子引擎：电气场地 ≥5 层 → 特攻 +25（已自动追加；每长休 1 次）。")
+  }
+} else {
+  env.set("电气场地", 5)
+  remind("强子引擎·电气场地（1 分钟）", "30m 范围内（迷宫整层）获得 5 层电气场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+  hint("强子引擎：消耗 1 附赠动作不消耗其他资源施放 2 环电气场地（30m 内 5 层，持续 1 分钟；每长休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.qiang-xing',
+    name: '强行',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：发动一次攻击时，使受本次攻击影响的所有生物对本次攻击中的所有豁免自动成功，但本次攻击获得伤害修正 +1。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("强行：发动攻击时可消耗 1 反应：本次攻击所有目标对本次攻击中的豁免自动成功，但你的本次攻击获得伤害修正 +1（每短休 1 次；攻击时会自动追加修正）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackModifier(1)
+hint("强行：已为本次攻击追加伤害修正 +1；请手动令受本次攻击影响的所有生物对本次攻击中的所有豁免自动成功（每短休 1 次，请消耗反应与次数）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.gui-ling-hua-jing',
+    name: '归零化境',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：自选属性对抗天气/场地创造者的施法关键属性检定（无创造者视为 10），成功使该天气/场地强度减少 5 层；可对多个目标分别检定。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '天气或场地', label: '要减少的天气或场地名', type: 'string', default: '电气场地' },
+      { key: '属性', label: '自选对抗属性/技能', type: 'string', default: '一般' },
+      { key: '对手结果', label: '对方施法关键属性检定结果（无创造者取 10）', type: 'number', default: 10 }
+    ],
+    cast: `
+const mine = check(caster, 属性)
+const theirs = Math.max(0, Number(对手结果) || 10)
+if (mine.total >= theirs) {
+  env.add(天气或场地, -5)
+  hint("归零化境：以「" + 属性 + "」对抗成功（" + mine.total + " ≥ " + theirs + "）→「" + 天气或场地 + "」强度 -5 层（已扣除；消耗 1 附赠动作与 1 次次数，每短休 2 次）。")
+} else {
+  hint("归零化境：以「" + 属性 + "」对抗失败（" + mine.total + " < " + theirs + "），「" + 天气或场地 + "」强度不变。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.de-er-ta-qi-liu',
+    name: '德尔塔气流',
+    desc: '宝可梦特性（1 附赠动作，每长休 1 次）：使 1km 范围内获得 10 层乱流天气；每层乱流使有层数天气生效时视为低 1 层，并使飞行属性生物受电/冰/岩石伤害修正 -0.1/层。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `
+env.set("乱流", 10)
+remind("德尔塔气流·乱流（10 层）", "1km 范围内乱流 10 层：有层数天气生效时视为降低 1 层/层乱流；飞行属性生物受电/冰/岩石伤害修正 -0.1/层乱流。到期请手动移除。", { turns: 10, unit: "round" })
+hint("德尔塔气流：消耗 1 附赠动作与每长休 1 次，使 1km 范围内获得 10 层乱流天气。")
+`
+  }),
+  extra({
+    id: 'official.ability.xin-yan',
+    name: '心眼',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：使用加成属性为一般或格斗属性的攻击命中幽灵属性生物时，使该次攻击伤害修正 +2 且命中减值无效。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("心眼：使用一般/格斗属性攻击命中幽灵属性生物时，可消耗 1 反应令本次攻击伤害修正 +2 且命中减值无效（每短休 1 次；攻击前会自动提示并追加修正）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+if (target.hasType("幽灵")) {
+  attackModifier(2)
+  hint("心眼：目标具有幽灵属性 → 若本次攻击加成属性为一般或格斗，则伤害修正 +2（已追加 +2；请确认属性并消耗反应/次数；命中减值无效请手动处理）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.nu-huo-chong-tian',
+    name: '怒火冲天',
+    desc: '宝可梦特性（每长休 1 次）：HP 从高于最大 HP 一半降至不高于一半时，本回合或下回合开始时获得一个额外动作（自动触发）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `hint("怒火冲天（被动）：每长休第一次 HP 从高于一半降至不高于一半时，获得 1 个额外动作（本回合或下回合开始；已挂在受伤后处理器）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code) {
+  const cur = Number(target.hp) || 0
+  const max = Number(target.maxHP) || 0
+  const amt = Number(amount) || 0
+  if (cur <= max / 2 && cur + amt > max / 2) {
+    resource(caster, "action", 1)
+    hint("怒火冲天：HP 从高于一半降至不高于一半 → 获得 1 个额外动作（已为 action 资源 +1；每长休 1 次，请确认并扣除次数）。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.guai-li-qian',
+    name: '怪力钳',
+    desc: '宝可梦特性（被动）：物攻能力变化等级要被降低时，进行一次力量豁免（DC = 施术者法术豁免 DC，无施术者则 10），成功则无效化该次降低。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '豁免DC', label: '效果施术者的法术豁免 DC', type: 'number', default: 10 }],
+    cast: `
+const dc = Math.max(0, Number(豁免DC) || 10)
+const sv = save(caster, "力量", { dc: dc })
+if (sv.ok) {
+  hint("怪力钳：力量豁免成功（" + sv.total + " ≥ DC " + dc + "）→ 本次物攻能力变化等级降低无效化（请手动撤销该降低）。")
+} else {
+  hint("怪力钳：力量豁免失败（" + sv.total + " < DC " + dc + "）→ 本次物攻能力变化等级降低生效。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.guai-yao',
+    name: '怪药',
+    desc: '宝可梦特性（1 动作，每短休 1 次，6m）：对自身或可见无阻挡生物投掷怪药；目标体质豁免（任意属性 DC 自选）失败则所有能力变化等级向各自基准值变化 50。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("怪药：请选择自身或 6m 内可见无阻挡的目标。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    for (const s of ["物攻", "物防", "特攻", "特防", "速度"]) {
+      const cur = levelOf(t, s)
+      const base = levelBaseOf(t, s)
+      const diff = base - cur
+      if (diff !== 0) levelMod(t, s, Math.abs(diff) <= 50 ? diff : diff > 0 ? 50 : -50)
+    }
+    hint("怪药：" + t.name + " 体质豁免失败 → 所有能力变化等级向各自基准值变化 50（已调整；目标可自行选择豁免失败）。")
+  } else {
+    hint("怪药：" + t.name + " 体质豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.heng-jing-zhi-qu',
+    name: '恒净之躯',
+    desc: '宝可梦特性（每短休 2 次）：当自己的某项能力变化等级要被其他生物降低时，使这次效果无效化。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("恒净之躯（被动）：每短休 2 次，当你的某项能力变化等级要被其他生物降低时，使该次效果无效化（请 DM 在降低时手动消耗次数并撤销）。")`
+  }),
+  extra({
+    id: 'official.ability.e-chou',
+    name: '恶臭',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：自身 2m 内除自己外所有生物体质豁免（任意属性 DC 自选），失败则获得 1 回合被下毒，且下一回合因恶心呕吐失去一个动作。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+hint("恶臭：自身周围 2m 内除你之外的所有生物（请选中目标）。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  if (!save(t, "体质").ok) {
+    status(t, "被下毒", 1)
+    hint("恶臭：" + t.name + " 体质豁免失败 → 获得 1 回合被下毒，且下一回合因恶心呕吐失去 1 个动作（请手动处理）。")
+  } else {
+    hint("恶臭：" + t.name + " 体质豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.fen-nu-jia-qiao',
+    name: '愤怒甲壳',
+    desc: '宝可梦特性（每短休 2 次）：自己回合内 HP ≤ 一半时可进入愤怒甲壳状态（持续至下次短休，命中 +3、回避 -3）；HP > 一半时可用 1 附赠动作提前结束。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '进入 / 结束', type: 'string', default: '进入' }],
+    statuses: [st('愤怒甲壳', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+if (String(模式) === "结束") {
+  if (caster.hpRatio > 0.5) {
+    removeStatus(caster, "愤怒甲壳")
+    attrMod(caster, "命中", -3)
+    attrMod(caster, "闪避", 3)
+    hint("愤怒甲壳：HP 高于一半，使用 1 附赠动作提前结束状态（已撤销命中 +3 / 回避 -3）。")
+  } else {
+    hint("愤怒甲壳：当前 HP 不高于一半，无法用附赠动作提前结束。")
+  }
+} else if (caster.hpRatio > 0.5) {
+  hint("愤怒甲壳：当前 HP 高于一半，无法进入。")
+} else if (caster.hasStatus("愤怒甲壳")) {
+  hint("愤怒甲壳：已处于愤怒甲壳状态。")
+} else {
+  status(caster, "愤怒甲壳", 1)
+  attrMod(caster, "命中", 3)
+  attrMod(caster, "闪避", -3)
+  hint("愤怒甲壳：进入状态（持续至下一次短休），命中 +3、回避 -3（已自动追加）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.fen-nu-xue-wei',
+    name: '愤怒穴位',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：被攻击掷骰暴击时根据伤害进行专注豁免；失败则 1 分钟内下一次攻击获得 +2 优势；成功不获得增益也不消耗次数。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("愤怒穴位：被暴击时根据该伤害进行专注豁免：失败则 1 分钟内下一次攻击获得 +2 优势；成功不获得增益且不消耗次数（暴击时会自动结算）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && ctx.crit) {
+  const dc = concentrationDC(caster, Number(ctx.amount) || 0)
+  const sv = save(caster, "体质", { dc: dc })
+  if (!sv.ok) {
+    nextAttackMod(caster, { adv: 2, uses: 1 })
+    hint("愤怒穴位：暴击后专注豁免失败（" + sv.total + " < DC " + dc + "）→ 1 分钟内下一次攻击获得 +2 优势（已注入；请消耗 1 反应与 1 次，每短休 2 次）。")
+  } else {
+    hint("愤怒穴位：暴击后专注豁免成功（" + sv.total + " ≥ DC " + dc + "）→ 不获得增益，且不消耗使用次数。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.man-chu',
+    name: '慢出',
+    desc: '宝可梦特性（冷却 1 回合）：战斗开始先攻检定时可用 1 反应使本次先攻 -20；若如此做，接下来 1 分钟内每轮一次可令一次属性检定、属性豁免或攻击掷骰获得优势。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    cast: `
+attrMod(caster, "先攻", -20)
+remind("慢出（1 分钟）", "接下来 1 分钟内每轮一次，可使一次属性检定、属性豁免或攻击掷骰获得优势（请手动处理）。", { turns: 10, unit: "round" })
+hint("慢出：战斗开始先攻检定时消耗 1 反应使本次先攻 -20；随后 1 分钟内每轮一次可使一次属性检定/豁免/攻击掷骰获得优势。")
+`
+  }),
+  extra({
+    id: 'official.ability.man-qi-dong',
+    name: '慢启动',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：战斗开始先攻检定时使本次先攻 -20，并获得物攻 +35 / 特攻 +35 / 1 分钟移动力 +3m 之一。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '加成', label: '物攻 / 特攻 / 移动力', type: 'string', default: '物攻' }],
+    statuses: [st('慢启动·移动力', { lossOnTurn: 1, movMdf: 3, tags: ['增益'] })],
+    cast: `
+attrMod(caster, "先攻", -20)
+if (String(加成) === "特攻") {
+  attrMod(caster, "特攻", 35)
+  hint("慢启动：先攻 -20，获得特攻 +35（1）") 
+} else if (String(加成) === "移动力") {
+  status(caster, "慢启动·移动力", 10)
+  hint("慢启动：先攻 -20，获得 1 分钟移动力 +3m。")
+} else {
+  attrMod(caster, "物攻", 35)
+  hint("慢启动：先攻 -20，获得物攻 +35（1）")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.lan-duo',
+    name: '懒惰',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：受到需要敏捷豁免降低伤害的攻击时，使该次敏捷豁免直接失败，但该次攻击获得伤害修正 -4。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("懒惰：受到需要敏捷豁免降低伤害的攻击时可消耗 1 反应：使本次敏捷豁免直接失败（请手动判定失败），但该次攻击获得伤害修正 -4（每短休 2 次）。")`
+  }),
+  extra({
+    id: 'official.ability.zhan-dou-qie-huan',
+    name: '战斗切换',
+    desc: '宝可梦特性（1 反应）：要使用攻击造成伤害前，可从盾牌形态切换为刀剑形态；刀剑形态下你所有攻击与受到的所有攻击伤害修正 +0.5。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [
+      st('盾牌形态', { lossOnTurn: 0, tags: ['状态'] }),
+      st('刀剑形态', { lossOnTurn: 0, incomingDamageMod: 0.5, tags: ['状态'] })
+    ],
+    cast: `
+removeStatus(caster, "盾牌形态")
+status(caster, "刀剑形态", 1)
+nextAttackMod(caster, { modifier: 0.5, uses: 99 })
+hint("战斗切换：从盾牌形态切换为刀剑形态（1 反应）：你造成的攻击伤害修正 +0.5（已注入后续攻击）、受到的所有攻击伤害修正 +0.5。")
+`
+  }),
+  extra({
+    id: 'official.ability.zhan-dou-kui-jia',
+    name: '战斗盔甲',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：攻击掷骰对你造成暴击时，可重骰该次攻击掷骰（保留各种优劣势和加减值）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("战斗盔甲：攻击掷骰对你造成暴击时，可消耗 1 反应重骰该次攻击掷骰（保留优劣势与加减值；每短休 2 次，暴击时会自动提示）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && ctx.crit) {
+  hint("战斗盔甲：本次攻击暴击 → 可消耗 1 反应重骰该次攻击掷骰（请 DM 手动重掷并保留优劣势/加减值；每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.yang-sha',
+    name: '扬沙',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 1 环沙暴：60m 内沙尘暴 5 层（自带 5 层光照不足与 6–8 层起风），持续 1 分钟。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+env.set("沙尘暴", 5)
+env.set("光照不足", 5)
+env.set("起风", 6)
+remind("扬沙·沙尘暴（1 分钟）", "60m 范围内（迷宫整层）沙尘暴 5 层（自带光照不足 5 层与 6 层起风，层数与方向可自行调整），持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("扬沙：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 1 环沙暴。")
+`
   })
 ]

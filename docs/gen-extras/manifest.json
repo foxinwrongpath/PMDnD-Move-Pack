@@ -852,8 +852,9 @@
       "id": "official.ability.yin-bao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled 记录暴击标志 → onDamaged 时对 1.5m 内其他生物 statusDamage 100 无属性特防；hint 提示消耗反应。",
+      "batch": "extras-04"
     },
     {
       "name": "强壮之颚",
@@ -865,8 +866,9 @@
       "id": "official.ability.qiang-zhuang-zhi-e",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackAdv(1) + hint 条件确认；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "强子引擎",
@@ -878,8 +880,9 @@
       "id": "official.ability.qiang-zi-yin-qing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式：电气场地 env.set 5 层 + remind 10 回合；特攻+25 检查电气场地≥5 后 attrMod；maxCharge1 每长休，PP 0。",
+      "batch": "extras-04"
     },
     {
       "name": "强行",
@@ -891,8 +894,9 @@
       "id": "official.ability.qiang-xing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackModifier(1) + hint 目标豁免自动成功；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "归零化境",
@@ -904,8 +908,9 @@
       "id": "official.ability.gui-ling-hua-jing",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 天气或场地/属性/对手结果：check 对抗成功 env.add -5；maxCharge 2 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "德尔塔气流",
@@ -917,8 +922,9 @@
       "id": "official.ability.de-er-ta-qi-liu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 乱流 10 层 + remind 10 回合；maxCharge 1 每长休。",
+      "batch": "extras-04"
     },
     {
       "name": "心眼",
@@ -930,8 +936,9 @@
       "id": "official.ability.xin-yan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack 目标有幽灵属性时 attackModifier(2) + hint（一般/格斗与命中减值手动）；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "怒火冲天",
@@ -943,8 +950,9 @@
       "id": "official.ability.nu-huo-chong-tian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 比较受伤前后 HP 跨半血 → resource action +1；maxCharge 1 每长休。",
+      "batch": "extras-04"
     },
     {
       "name": "怪力钳",
@@ -956,8 +964,9 @@
       "id": "official.ability.guai-li-qian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 豁免DC：save 力量成功 hint 无效化降低。",
+      "batch": "extras-04"
     },
     {
       "name": "怪药",
@@ -969,8 +978,9 @@
       "id": "official.ability.guai-yao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "体质豁免失败逐项 levelMod 向基准变化 50；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "恒净之躯",
@@ -982,8 +992,9 @@
       "id": "official.ability.heng-jing-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 说明每短休 2 次无效化能力等级降低。",
+      "batch": "extras-04"
     },
     {
       "name": "恶臭",
@@ -995,8 +1006,9 @@
       "id": "official.ability.e-chou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "2m 内除自身外体质豁免失败 status 被下毒 1 回合 + hint 下回合失动作；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "愤怒甲壳",
@@ -1008,8 +1020,9 @@
       "id": "official.ability.fen-nu-jia-qiao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 进入/结束；自定义「愤怒甲壳」状态 + attrMod 命中+3/闪避-3；maxCharge 2 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "愤怒穴位",
@@ -1021,8 +1034,9 @@
       "id": "official.ability.fen-nu-xue-wei",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled crit 时 concentrationDC 取 DC、save 体质：失败 nextAttackMod adv 2；maxCharge 2 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "慢出",
@@ -1034,8 +1048,9 @@
       "id": "official.ability.man-chu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "attrMod 先攻 -20 + remind 10 回合；metaExtra cooldown 1。",
+      "batch": "extras-04"
     },
     {
       "name": "慢启动",
@@ -1047,8 +1062,9 @@
       "id": "official.ability.man-qi-dong",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "attrMod 先攻 -20；参数 加成 物攻/特攻/移动力（状态 movMdf +3 10 回合）；maxCharge 1 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "懒惰",
@@ -1060,8 +1076,9 @@
       "id": "official.ability.lan-duo",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 记录敏捷豁免自动失败与攻击伤害修正 -4；maxCharge 2 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "战斗切换",
@@ -1073,8 +1090,9 @@
       "id": "official.ability.zhan-dou-qie-huan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「刀剑形态」incomingDamageMod 0.5 + nextAttackMod modifier 0.5 uses 99；移除盾牌形态。",
+      "batch": "extras-04"
     },
     {
       "name": "战斗盔甲",
@@ -1086,8 +1104,9 @@
       "id": "official.ability.zhan-dou-kui-jia",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled crit 时 hint 提供重骰；maxCharge 2 每短休。",
+      "batch": "extras-04"
     },
     {
       "name": "扬沙",
@@ -1099,8 +1118,9 @@
       "id": "official.ability.yang-sha",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 沙尘暴/光照不足 5 层 + 起风 6 层 + remind 10 回合；maxCharge 1 每短休，PP 0。",
+      "batch": "extras-04"
     },
     {
       "name": "拟态",
