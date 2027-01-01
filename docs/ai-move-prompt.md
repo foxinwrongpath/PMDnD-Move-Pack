@@ -117,6 +117,7 @@
 | `onBeforeAttack` | 即将发起攻击 | 自身即将发起攻击（掷骰前，攻击方视角）：target 为被攻击者、attacker 为自身。可 attackAdv(n) / attackDis(n) / ignoreDis() / attackModifier(d) / modifyDamage(d) / preventDamage。 |
 | `onDealtCrit` | 造成暴击时 | 自身造成暴击时（攻击方视角，任意非附伤攻击暴击后触发）：target 为被暴击者、attacker 为自身、amount 为伤害量。 |
 | `onAttacked` | 即将被攻击 | 即将被攻击（掷骰前）：target 为被攻击者、attacker 为攻击者。可 preventDamage / attackDis(n) / modifyDamage(d) / redirectDamage(c) / hpFloor(n) / hpFirst。 |
+| `onAttackRolled` | 攻击掷骰后 | 攻击掷骰后（无论命中，伤害结算前，不可改伤）：ctx.hit、ctx.crit、ctx.rawRoll、ctx.amount 可读。 |
 | `onDamageIncoming` | 即将受到伤害 | 即将受到伤害（掷骰后扣血前）：target、attacker、amount 为最终伤害。可 preventDamage / modifyDamage(d) / redirectDamage(c) / hpFloor(n) / hpFirst。 |
 | `onDamaged` | 受到伤害后 | 受到伤害后：target、attacker、amount。 |
 | `onEnemyCast` | 敌方施放招式时 | 敌方施放招式时：target 为施放者，moveName 为招式名。 |
@@ -137,7 +138,7 @@
 | 函数签名 | 说明 |
 |---|---|
 | `damage(target, amount, opts?)` | 攻击/伤害结算；opts：type、def、attack、aspect、mod、adv、dis、modifier、critThreshold、canCrit、noFumble、ignoreMissPenalty、linked、noAttackRoll、shieldRatio、upcastBonus、hpFirst、hpFloor、tags、naturalFloor、naturalBonus、critRollBonus、noPreAttackReactions。返回 { damage, crit, hit, natural, rawRoll, rollPct, modifier, effectiveness, shieldAbsorbed, linked, tags } |
-| `heal(target, amount, opts?)` | 治疗；opts：power（按威力公式）、type、aspect、attack、mod、modifier |
+| `heal(target, amount, opts?)` | 治疗；opts：power（按威力公式）、type、aspect、attack、mod、modifier、toShield（溢出转护盾） |
 | `shield(target, amount, stackOrOpts?)` | 获得护盾（传 true 叠加；或传 { stack, power, type, aspect, attack, mod, modifier } 按威力公式计算） |
 | `removeShield(target, amount?)` | 移除护盾（amount 省略时清空全部，返回实际移除量） |
 | `status(target, name, stacks?, opts?)` | 施加状态（自动记录 source；可传 opts.source 覆盖），返回施加后的层数 |
@@ -145,6 +146,9 @@
 | `tickStatus(target, name, opts?)` | 按状态自带 damageOnTurn 立即结算一次状态伤害（不扣层数、不触发到期） |
 | `statusConvertCheck(target, from, to?, opts?)` | 累积型→持续型转化豁免（默认 DC = 层数+15），失败则移除 from 并施加 to |
 | `statusMdfMod(target, statusName, delta)` | 临时调整目标对某状态的抗性/易伤修正（负=抗性，正=易伤） |
+| `refreshStatus(target, name, stacks?)` | 刷新状态至不低于指定层数（低于则补足，高于保持不变） |
+| `statusBaseOf(target, name)` | 查询状态基准值（综合 env 气候层数与 vars["statusBase:状态名"]） |
+| `rollAttackNatural(adv?, dis?)` | 预掷攻击 d20 自然值（可配合 damage(..., { natural }) 做阈值分支） |
 | `removeStatus(target, name?, stacks?)` | 移除指定状态（传 stacks 仅扣减对应层数）；name 省略或 "all" 时清除全部 |
 | `removeStatusBySource(target, filter, stacks?)` | 按来源 { name?, caster?, move?, ring? } 移除状态 |
 | `removeStatusByTag(target, tag)` | 按状态标签（如 "诅咒"）移除状态 |
@@ -154,7 +158,7 @@
 | `releaseGrapple(target)` | 解除目标的「擒抱」状态 |
 | `grappledBy(target)` | 返回正在擒抱目标的生物代理（未擒抱返回 null） |
 | `cleanse(target)` | 清除目标全部状态 |
-| `resource(target, res, delta)` | 调整行动资源：action / bonusAction（兼容 bonus）/ reaction / mov / pp / hp |
+| `resource(target, res, delta)` | 调整行动资源：action / bonusAction（兼容 bonus）/ reaction / attackAction（兼容 attack）/ mov / pp / hp |
 | `setCooldown(target, moveName, turns)` | 设置目标指定招式的冷却回合数 |
 | `addCooldown(target, moveName, delta)` | 增减目标指定招式的冷却回合数 |
 | `setCharge(target, moveName, value)` | 设置目标指定招式的剩余使用次数 |
