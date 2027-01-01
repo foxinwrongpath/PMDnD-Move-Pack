@@ -5882,10 +5882,10 @@
       "source": "火焰弹.md",
       "chapter": "第五世代",
       "id": "official.huo-yan-tan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "主目标（列表第一个）攻击伤害 + 周围目标敏捷豁免伤害；体质豁免失败 2/3 层灼伤；3 环起友方不受伤害改为物攻/特攻 +10/+20（6 环驱散 1 种负面累积 5 层）。",
       "existing": false
     },
     {
@@ -6091,10 +6091,10 @@
       "source": "烈火深渊.md",
       "chapter": "第五世代",
       "id": "official.lie-huo-shen-yuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "5/6 环 180/190 火特殊；体质失败 严重灼伤（6 环可改融化），成功 10 层灼伤（融化形态 10 层炎热）；「属性一致不足30」参数使攻击劣势且目标豁免优势。",
       "existing": false
     },
     {
@@ -6102,10 +6102,10 @@
       "source": "烈焰溅射.md",
       "chapter": "第五世代",
       "id": "official.lie-yan-jian-she",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "主目标 + 周围溅射（敏捷豁免失败伤害）；体质失败 2 层炎热（5 环主 5/溅射 3）；3 环主目标豁免劣势；4 环起不伤友方；6 环「六环形态」参数：窄域（修正 +1、同威力、成功也受伤 -2、5 层且豁免劣势）/ 广域（10/5 层、成功 5/3 层、炎热转融化 DC=层数+15）。",
       "existing": false
     },
     {
@@ -6135,10 +6135,10 @@
       "source": "烧尽.md",
       "chapter": "第五世代",
       "id": "official.shao-jin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "50 火特殊 + 魅力豁免失败施加自定义「烧尽」状态 10 回合；禁用 M 成分招式/法术与解除规则由 hint 说明。",
       "existing": false
     },
     {
@@ -6157,10 +6157,10 @@
       "source": "热水.md",
       "chapter": "第五世代",
       "id": "official.re-shui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "水 + 火两段特殊伤害共享 rollAttackNatural 自然骰；火伤害后体质豁免失败 3/5 层灼伤；6 环 1.5m 其他目标体质失败 3 层灼伤 + 主目标灼伤转严重灼伤 DC=层数+15；3 环属性一致选择为参数提示。",
       "existing": false
     },
     {
@@ -6267,10 +6267,10 @@
       "source": "爆炸头突击.md",
       "chapter": "第五世代",
       "id": "official.bao-zha-tou-tu-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "命中后自身反伤（noAttackRoll, 修正 -4）；2 环敏捷豁免成功免伤；4 环豁免优势且成功 shield(一般体质, -2)；3 环冲击波对列表其余目标力场物理 -2；6 环「减伤换自动成功」参数 + 友方改获护盾（魅力）。",
       "existing": false
     },
     {
@@ -6674,10 +6674,10 @@
       "source": "电球.md",
       "chapter": "第五世代",
       "id": "official.dian-qiu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷对抗成功 ignoreMissPenalty；先攻/敏捷比较按环位叠加修正（4/5/6 环）；3 环体质失败 3 层麻痹（6 环对抗成功加 floor(敏捷调整值/2)）；突袭自动暴击用 tags+hint。",
       "existing": false
     },
     {
@@ -6718,10 +6718,10 @@
       "source": "电网.md",
       "chapter": "第五世代",
       "id": "official.dian-wang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷豁免失败 90 电特殊 + 自定义「电网」10 回合；onAnyTurnStart 力量豁免失败受 50 电特殊状态伤害并 +3 层麻痹，成功移除（协助规则 hint）。",
       "existing": false
     },
     {
@@ -6751,10 +6751,10 @@
       "source": "疯狂伏特.md",
       "chapter": "第五世代",
       "id": "official.feng-kuang-fu-te",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "命中后自身反伤 noAttackRoll（无属性物理钝击 -4，5/6 环低血 +1/+2 含反伤）；4 环「狂乱攻击」参数 nextAttackMod adv；6 环暴击体质失败完全麻痹 1 回合（低血豁免劣势）。",
       "existing": false
     },
     {
@@ -6883,10 +6883,10 @@
       "source": "盘蜷.md",
       "chapter": "第五世代",
       "id": "official.pan-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "attrMod 物攻/物防 +35/+45、命中 +2/+4；3 环「盘蜷状态」参数：刚毅=2×raceLevel + 自定义「盘蜷」状态 incomingDamageMod -1；6 环 shield 130 + onStatusExpire 清理；meta power 取手册护盾值 130。",
       "existing": false
     },
     {
@@ -6905,10 +6905,10 @@
       "source": "直冲钻.md",
       "chapter": "第五世代",
       "id": "official.zhi-chong-zuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "adv + ignoreMissPenalty；3 环体质失败 3/4 层流血（暴击劣势）；6 环按流血层数 critThreshold 20-min(5,流血/2)。",
       "existing": false
     },
     {
@@ -7059,10 +7059,10 @@
       "source": "破壳.md",
       "chapter": "第五世代",
       "id": "official.po-ke",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "attrMod 物攻/特攻 +45、物防/特防 -45 + 自定义「破壳」状态 movMdf +4 10 回合。",
       "existing": false
     },
     {
@@ -7180,10 +7180,10 @@
       "source": "磨爪.md",
       "chapter": "第五世代",
       "id": "official.mo-zhua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "attrMod 物攻 +35/+45、命中 +2/+3；3 环 nextAttackMod ignoreMissPenalty uses 1；6 环「附赠动作」参数改附赠施放或 hint 全近战免减值；每短休次数 1/2/3。",
       "existing": false
     },
     {
@@ -7246,10 +7246,10 @@
       "source": "神秘之剑.md",
       "chapter": "第五世代",
       "id": "official.shen-mi-zhi-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "物理挥砍用特攻打物防（attack 特攻/def 物防）；4 环先魅力豁免失败目标物防 -15 自身特攻 +15；6 环触及内 adv、触及外 4 环豁免劣势；配合 3 环攻击动作等 hint。",
       "existing": false
     },
     {
@@ -7324,10 +7324,10 @@
       "source": "祸不单行.md",
       "chapter": "第五世代",
       "id": "official.huo-bu-dan-hang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "按 21 种常见负面累积状态种类 ×0.1 + 严重状态 +2，上限 2/3/4；3 环「属性」参数改黯蚀/幽灵；5 环修正 ≥3 恐慌自动失败（hint）；6 环修正 ≥2 ignoreMissPenalty。",
       "existing": false
     },
     {
@@ -7555,10 +7555,10 @@
       "source": "精神冲击.md",
       "chapter": "第五世代",
       "id": "official.jing-shen-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "物理钝击用特攻打物防；3 环「性相」「范围攻击」参数（-2）；5 环智力失败 3 层困惑；6 环按自身物攻正等级每 5 层 +0.1、目标特防负等级每 5 层 +0.1。",
       "existing": false
     },
     {
@@ -7566,10 +7566,10 @@
       "source": "精神击破.md",
       "chapter": "第五世代",
       "id": "official.jing-shen-ji-po",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「施法属性」参数：力量/敏捷 → 特殊穿刺用物攻打特防 +1 修正 + ignoreMissPenalty；否则物理穿刺用特攻打物防；3 环物理→智力困惑、特殊→感知畏缩（对畏缩 +0.5）；6 环 5 层与自身减伤用 hint。",
       "existing": false
     },
     {
@@ -8149,10 +8149,10 @@
       "source": "自我激励.md",
       "chapter": "第五世代",
       "id": "official.zi-wo-ji-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「检定结果」「目标两项均高」「四维两项满足」「复制能力」参数组合决定物攻/特攻增益（35/45/55/65）；6 环复制目标能力用 levelMod；每短休次数 1/2/3。",
       "existing": false
     },
     {
@@ -8171,10 +8171,10 @@
       "source": "自由落体.md",
       "chapter": "第五世代",
       "id": "official.zi-you-luo-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-18",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "运动检定近似擒抱 + 自定义「自由落体·高空」状态 2 回合；起飞/坠落/投掷派生与借机用 hint。",
       "existing": false
     },
     {
@@ -8182,11 +8182,12 @@
       "source": "自由落体：投掷攻击.md",
       "chapter": "第五世代",
       "id": "official.zi-you-luo-ti-tou-zhi-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-18",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "155 飞行物理钝击；「投掷高度」参数 >3m 时 fallDamage 并 hint 落地砸击效应；每环位 0 PP（costPPCustom，costPP=0）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "致命针刺",
