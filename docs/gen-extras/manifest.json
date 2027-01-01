@@ -3092,8 +3092,9 @@
       "id": "official.ability.bao-le-you-e",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 饱了又饿形态 0/1；onTurnStart 自动切换；空腹（1）时 onBeforeAttack/onAttacked attackModifier(0.5)。",
+      "batch": "extras-12"
     },
     {
       "name": "魂心",
@@ -3105,8 +3106,9 @@
       "id": "official.ability.hun-xin",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDeath 12m 内 attrMod 特攻 +35 + hint；maxCharge 2 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "魔法镜",
@@ -3118,8 +3120,9 @@
       "id": "official.ability.mo-fa-jing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 目标环位/施法属性：环位>3 时 check DC 10+环位；hint 反射规则；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "魔法防守",
@@ -3131,8 +3134,9 @@
       "id": "official.ability.mo-fa-fang-shou",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「魔法防守」状态 10 回合 + hint 忽略天气/场地/自身状态伤害；maxCharge 1 每长休。",
+      "batch": "extras-12"
     },
     {
       "name": "鱼群",
@@ -3144,8 +3148,9 @@
       "id": "official.ability.yu-qun",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「鱼群形态」状态；HP>0.25 可进入；onTurnStart HP≤0.25 自动退出；形态下 onBeforeAttack/onAttacked attackModifier(0.5)；maxCharge 1 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "鲜艳之躯",
@@ -3157,8 +3162,9 @@
       "id": "official.ability.xian-yan-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast attrMod 目标先攻 -3 + hint；maxCharge 1（每战）。",
+      "batch": "extras-12"
     },
     {
       "name": "鳞粉",
@@ -3170,8 +3176,9 @@
       "id": "official.ability.lin-fen",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「鳞粉·豁免优势」全属性 abilitySaveMdf +1 1 回合；maxCharge 1 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "黄金之躯",
@@ -3183,8 +3190,9 @@
       "id": "official.ability.huang-jin-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 每短休 2 次能力等级降低无效化。",
+      "batch": "extras-12"
     },
     {
       "name": "黏滑",
@@ -3196,8 +3204,9 @@
       "id": "official.ability.nian-hua",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者物理伤害 → 敏捷豁免失败 status 倒地 1；maxCharge 2 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "龙颚",
@@ -3209,8 +3218,9 @@
       "id": "official.ability.long-e",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 nextAttackMod adv 1 tags 龙属性；maxCharge 2 每短休。",
+      "batch": "extras-12"
     },
     {
       "name": "2重不稳定灵药：土",
@@ -3222,8 +3232,9 @@
       "id": "official.class.2-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring1 power50 地面物理钝击（特攻/物防）PP60 持续1回合 流沙 zone radius1.5 + onAnyTurnStart 结算 + onConcentrationEnd 清理。",
+      "batch": "extras-12"
     },
     {
       "name": "2重不稳定灵药：气",
@@ -3235,8 +3246,9 @@
       "id": "official.class.2-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring1 power50 电特殊 PP60 持续1回合 雷电囚笼 zone + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "2重不稳定灵药：水",
@@ -3248,8 +3260,9 @@
       "id": "official.class.2-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring1 power50 水特殊 PP60 持续1回合 水流漩涡 zone + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "2重不稳定灵药：火",
@@ -3261,8 +3274,9 @@
       "id": "official.class.2-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring1 power50 火特殊 PP60 持续1回合 火焰漩涡 zone + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "3重不稳定灵药：土",
@@ -3274,8 +3288,9 @@
       "id": "official.class.3-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring2 power70 地面物理钝击 PP90 持续2回合 半径 1.5–3m 可选 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "3重不稳定灵药：气",
@@ -3287,8 +3302,9 @@
       "id": "official.class.3-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring2 power70 电特殊 PP90 持续2回合 半径可选 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "3重不稳定灵药：水",
@@ -3300,8 +3316,9 @@
       "id": "official.class.3-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring2 power70 水特殊 PP90 持续2回合 半径可选 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "3重不稳定灵药：火",
@@ -3313,8 +3330,9 @@
       "id": "official.class.3-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring2 power70 火特殊 PP90 持续2回合 半径可选 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "4重不稳定灵药：土",
@@ -3326,8 +3344,9 @@
       "id": "official.class.4-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring3 power80 地面物理钝击 PP120 持续3回合 半径可选 豁免失败附束缚1回合 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "4重不稳定灵药：气",
@@ -3339,8 +3358,9 @@
       "id": "official.class.4-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring3 power80 电特殊 PP120 持续3回合 半径可选 豁免失败附束缚1回合 + 回合结算。",
+      "batch": "extras-12"
     },
     {
       "name": "4重不稳定灵药：水",

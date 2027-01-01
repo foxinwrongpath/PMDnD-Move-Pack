@@ -4151,5 +4151,216 @@ if (target.code === caster.code && ctx.damageType === "草") {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.bao-le-you-e',
+    name: '饱了又饿',
+    desc: '宝可梦特性（被动）：战斗中自己回合开始切换满腹/空腹花纹形态；空腹花纹形态下你的攻击与受到的所有攻击伤害修正 +0.5。',
+    ring: null,
+    target: { mode: 'self' },
+    vars: [{ key: '饱了又饿形态', label: '0=满腹花纹，1=空腹花纹', scope: 'caster', initial: 0, lifetime: 'encounter' }],
+    cast: `hint("饱了又饿：奉行形态由回合开始自动切换（当前变量「饱了又饿形态」0=满腹 / 1=空腹）；空腹形态下攻击与受击伤害修正 +0.5（已由钩子施加）。")`,
+    handlers: [
+      {
+        on: 'onTurnStart',
+        code: `
+if (target.code === caster.code) {
+  if (Number(vars.饱了又饿形态) === 1) {
+    vars.饱了又饿形态 = 0
+    hint("饱了又饿：回合开始切换为满腹花纹形态。")
+  } else {
+    vars.饱了又饿形态 = 1
+    hint("饱了又饿：回合开始切换为空腹花纹形态（攻击与受到的所有攻击伤害修正 +0.5）。")
+  }
+}
+`
+      },
+      {
+        on: 'onBeforeAttack',
+        code: `
+if (Number(vars.饱了又饿形态) === 1) attackModifier(0.5)
+`
+      },
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code && Number(vars.饱了又饿形态) === 1) attackModifier(0.5)
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.hun-xin',
+    name: '魂心',
+    desc: '宝可梦特性（每短休 2 次）：12m 内有生物 HP 降至 0 时（不分敌我），你获得特攻 +35。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("魂心：12m 内有生物（不分敌我）HP 降至 0 时，你获得特攻 +35（每短休 2 次；死亡时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onDeath',
+        code: `
+if (distance(caster, target) <= 12) {
+  attrMod(caster, "特攻", 35)
+  hint("魂心：" + target.name + " 在 12m 内 HP 降至 0 → 特攻 +35（请确认并扣除 1 次次数，每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.mo-fa-jing',
+    name: '魔法镜',
+    desc: '宝可梦特性（1 反应，每短休 1 次，PP 0）：不消耗其他资源使用 3 环魔法反射，反弹对目标使用的种族招式中不依赖攻击掷骰的效果与治疗效果（职业法术与更高环位需检定）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [
+      { key: '目标环位', label: '目标招式环位', type: 'number', default: 3 },
+      { key: '施法属性', label: '任意施法关键属性', type: 'string', default: '智力' }
+    ],
+    cast: `
+const tr = Math.max(0, Number(目标环位) || 3)
+if (tr > 3) {
+  const ck = check(caster, 施法属性, { dc: 10 + tr })
+  if (ck.ok) {
+    hint("魔法镜：目标招式环位 " + tr + " > 3，技术检定成功（" + ck.total + " ≥ " + (10 + tr) + "）→ 本次反射不起效果。")
+  } else {
+    hint("魔法镜：目标招式环位 " + tr + " > 3，技术检定失败（" + ck.total + " < " + (10 + tr) + "）→ 可反射其不依赖攻击掷骰的效果与治疗效果（请 DM 手动处理）。")
+  }
+} else {
+  hint("魔法镜：可反射 3 环及以下种族招式中不依赖攻击掷骰的效果与治疗效果（视为施法者对自己使用该招式；职业法术不受影响；请 DM 手动处理）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.mo-fa-fang-shou',
+    name: '魔法防守',
+    desc: '宝可梦特性（1 附赠动作，每长休 1 次）：进入 1 分钟「魔法防守」状态；期间不受来自天气、场地和自己身上状态的伤害（其他效果保留）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    statuses: [st('魔法防守', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "魔法防守", 10)
+hint("魔法防守：进入 1 分钟「魔法防守」状态；期间不受天气、场地与自己身上状态造成的伤害（其他效果保留；请 DM 在结算这些伤害时忽略）。")
+`
+  }),
+  extra({
+    id: 'official.ability.yu-qun',
+    name: '鱼群',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：HP > 25% 时可由单独样子变为鱼群；回合开始 HP ≤ 25% 且为鱼群时变回单独；鱼群形态攻击与受击伤害修正 +0.5。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('鱼群形态', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+if (caster.hpRatio <= 0.25) hint("鱼群：当前 HP ≤ 25%，无法变为鱼群的样子。")
+else if (caster.hasStatus("鱼群形态")) hint("鱼群：已处于鱼群形态。")
+else {
+  status(caster, "鱼群形态", 1)
+  hint("鱼群：变为鱼群的样子（HP > 25% 时可用 1 附赠动作；回合开始 HP ≤ 25% 自动变回单独）。形态下攻击与受击伤害修正 +0.5。")
+}
+`,
+    handlers: [
+      {
+        on: 'onTurnStart',
+        code: `
+if (target.code === caster.code && caster.hasStatus("鱼群形态") && caster.hpRatio <= 0.25) {
+  removeStatus(caster, "鱼群形态")
+  hint("鱼群：回合开始 HP ≤ 25% → 变回单独的样子。")
+}
+`
+      },
+      {
+        on: 'onBeforeAttack',
+        code: `
+if (caster.hasStatus("鱼群形态")) attackModifier(0.5)
+`
+      },
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code && caster.hasStatus("鱼群形态")) attackModifier(0.5)
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.xian-yan-zhi-qu',
+    name: '鲜艳之躯',
+    desc: '宝可梦特性（1 反应，每场战斗 1 次）：战斗开始时先攻检定前，恐吓 12m 内可见的一名生物，使其先攻检定 -3。',
+    ring: null,
+    metaExtra: { maxCharge: 1 },
+    cast: `
+if (targets.length === 0) hint("鲜艳之躯：请选择 12m 内可见的 1 名生物。")
+for (const t of targets) {
+  attrMod(t, "先攻", -3)
+  hint("鲜艳之躯：战斗开始时（先攻检定前）消耗 1 反应恐吓 " + t.name + " → 其先攻检定 -3（已追加先攻修正；每场战斗一次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.lin-fen',
+    name: '鳞粉',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：使你即将进行的一次豁免检定获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [
+      st('鳞粉·豁免优势', { lossOnTurn: 1, abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+status(caster, "鳞粉·豁免优势", 1)
+hint("鳞粉：下一次豁免检定获得优势（已附加 1 回合状态；请在该次豁免后手动移除；每短休 1 次）。")
+`
+  }),
+  extra({
+    id: 'official.ability.huang-jin-zhi-qu',
+    name: '黄金之躯',
+    desc: '宝可梦特性（每短休 2 次）：当自己的某项能力变化等级要被其他生物降低时，使这次效果无效化。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("黄金之躯（被动）：每短休 2 次，当你的某项能力变化等级要被其他生物降低时，使该次效果无效化（请 DM 在降低时手动消耗次数并撤销）。")`
+  }),
+  extra({
+    id: 'official.ability.nian-hua',
+    name: '黏滑',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：受到触及内生物的近战物理伤害时，令其敏捷豁免（任意属性 DC 自选），失败则陷入倒地状态。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("黏滑：受到触及范围内生物的近战物理伤害时可消耗 1 反应令其敏捷豁免，失败则倒地（每短休 2 次；受击后会自动结算）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && attacker && attacker.code && distance(caster, attacker) <= 1.5 && ctx.damageDef === "物防") {
+  if (!save(attacker, "敏捷").ok) {
+    status(attacker, "倒地", 1)
+    hint("黏滑：" + attacker.name + " 敏捷豁免失败 → 倒地（请确认并消耗 1 反应与 1 次次数，每短休 2 次）。")
+  } else {
+    hint("黏滑：" + attacker.name + " 敏捷豁免成功。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.long-e',
+    name: '龙颚',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：使你或触及内一个友方，本回合或下回合内下一个龙属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("龙颚：请选择自己或触及范围内的一个友方。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, uses: 1, tags: ["龙属性"] })
+  hint("龙颚：" + t.name + " 本回合内（其回合中）或下回合内的下一个龙属性攻击获得优势（已注入 1 次下一次攻击优势）。")
+}
+`
   })
 ]
