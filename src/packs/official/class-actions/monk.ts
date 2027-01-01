@@ -793,6 +793,61 @@ hint("波导力：灵力跃动：消耗 1 附赠动作与 1 波导骰，本回�
     metaExtra: { maxCharge: 4, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `hint("波导骰计数（波导战士）：共有 4 枚 d4 波导骰（每枚消耗后掷 1d4 用于波导力）；完成短休或长休时重获所有已消耗的波导骰（剩余次数见次数面板）。") `
+  }),
+  extra({
+    id: 'official.class.ji-feng-lian-ji',
+    name: '疾风连击',
+    desc: '武斗家动作（1 附赠动作 + 1 点气，触及）：对一个触及范围内的目标发动两次副手徒手普通攻击；该攻击可发动其他动作（不能使用需要动作或攻击动作的攻击）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '徒手威力', label: '徒手攻击威力（自行填写）', type: 'number', default: 0 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const p = Math.max(0, Number(徒手威力) || 0)
+if (targets.length === 0) hint("疾风连击：消耗 1 附赠动作与 1 点气，请选择触及范围内一个目标发动两次副手徒手普通攻击（威力请填「徒手威力」）。")
+for (const t of targets) {
+  let hits = 0
+  if (p > 0) {
+    for (let i = 0; i < 2; i++) {
+      const r = damage(t, p, { type: "无属性", aspect: "钝击", upcastBonus: false })
+      if (r.hit) hits += 1
+    }
+  }
+  hint("疾风连击：消耗 1 附赠动作与 1 点气，对 " + t.name + " 发动两次副手徒手普通攻击" + (p > 0 ? "（已按威力 " + p + " 结算，命中 " + hits + " 次）" : "（请在「徒手威力」填写威力）") + "；该攻击可发动其他动作，但不能使用需要动作或攻击动作的攻击。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.dun-qiang',
+    name: '盾墙',
+    desc: '重盾近卫动作（1 动作，自身，冷却 2 回合）：消耗剩余所有移动力并立即结束自己的回合，进入「盾墙」直到下回合开始：物防和特防 +50（来自状态），每消耗 1m 移动力获得 +1 回避；借机攻击 +1 伤害修正与 +1 优势；始终处于施加掩护状态且掩护转移敌方攻击的对抗检定无需反应或移动力。',
+    ring: null,
+    metaExtra: { cooldown: 2 },
+    target: { mode: 'self' },
+    statuses: [st('盾墙', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+resource(caster, "action", -1)
+const mov = Math.max(0, Math.floor(Number(caster.currentMov) || 0))
+resource(caster, "mov", -mov)
+attrMod(caster, "物防", 50)
+attrMod(caster, "特防", 50)
+attrMod(caster, "闪避", mov)
+status(caster, "盾墙", 1)
+endTurn()
+remind("盾墙（直到下回合开始）", caster.name + " 进入盾墙：物防/特防 +50（已追加），回避 +" + mov + "（按消耗移动力 " + mov + "m，已追加）；借机攻击 +1 伤害修正与 +1 优势；始终处于施加掩护状态，掩护转移敌方攻击的对抗检定无需反应或移动力。到期请手动移除属性修正。", { turns: 1, unit: "round", targets: [caster] })
+hint("盾墙：消耗 1 动作与剩余全部移动力（" + mov + "m）并立即结束本回合，进入「盾墙」直到下回合开始：物防与特防 +50（已追加），回避 +" + mov + "（已追加）；借机攻击 +1 伤害修正与 +1 优势；始终处于施加掩护状态且掩护对抗检定无需反应或移动力。冷却 2 回合。")
+`
+  }),
+  extra({
+    id: 'official.class.zhen-qi-zhu-quan',
+    name: '真气驻拳',
+    desc: '武斗家动作（消耗 1 点气，本回合）：本回合徒手普通攻击（不含视为徒手普通攻击的招式）无视目标钝击/挥砍/穿刺抗性、攻击距离翻倍（不受威胁），命中且目标力量豁免失败时沿你与目标方向击退或牵引至多 2m。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { tags: ["真气驻拳"], uses: 99 })
+hint("真气驻拳：消耗 1 点气，本回合徒手普通攻击（不含视为徒手普通攻击的招式）无视目标的钝击/挥砍/穿刺抗性、攻击距离增加一倍（不受威胁）；命中且目标力量豁免失败时，沿你与目标的方向击退或牵引至多 2m（请手动结算）。")
+`
   })
 ]
 

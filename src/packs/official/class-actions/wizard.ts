@@ -531,5 +531,57 @@ else if (String(模式) === "枯水区域") {
   hint("次级咒术：造水术（造水降雨）：3m 半径区域降雨并浇灭未遮盖火苗；区域内物体获得 3 层潮湿。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.wang-che-yi-wei',
+    name: '王车易位',
+    desc: '咒法学派动作（1 附赠动作，6m，每长休 1 次）：不消耗移动力传送至 6m 内可见未占据空间，或指定 6m 内一个生物与其交换位置（非自愿目标魅力豁免（智力 DC）成功则交换失败但次数仍消耗）；完成长休或施展不低于 1 环的咒法系法术（不含专注期间免费重施）后恢复。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '模式', label: '传送 / 交换', type: 'string', default: '传送' }],
+    cast: `
+resource(caster, "bonusAction", -1)
+if (String(模式) === "交换") {
+  if (targets.length === 0) hint("王车易位：请选择 6m 内一个要交换位置的生物。")
+  for (const t of targets) {
+    if (t.code === caster.code) hint("王车易位：不能与自身交换位置。")
+    else if (isEnemy(caster, t) && save(t, "魅力").ok) {
+      hint("王车易位：" + t.name + " 魅力豁免（智力 DC）成功 → 交换失败（本次使用次数仍被消耗）。")
+    } else {
+      const cx = Number(caster.x) || 0
+      const cy = Number(caster.y) || 0
+      const tx = Number(t.x) || 0
+      const ty = Number(t.y) || 0
+      moveToken(caster.code, tx, ty)
+      moveToken(t.code, cx, cy)
+      hint("王车易位：与 " + t.name + " 交换位置（已交换棋子；请确认）。")
+    }
+  }
+} else {
+  if (ctx.aimPoint) teleportToFree(caster, ctx.aimPoint.x, ctx.aimPoint.y, { noOpportunity: true })
+  hint("王车易位（传送）：消耗 1 附赠动作，不消耗移动力传送至 6m 内一处可见且未被占据的空间（已按瞄准点传送；若未瞄准请手动移动棋子）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-jue-mei-huo',
+    name: '直觉魅惑',
+    desc: '附魔学派动作（1 反应，6m）：当一个 6m 内可见生物对你发动攻击时，尝试偏转本次攻击（需有另一生物在攻击范围内且攻击者视野内）：攻击者智力豁免（智力或魅力 DC 自选）失败则必须改攻距你最近的另一生物；目标失败获得 5 层困惑，成功也获得 3 层困惑。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "reaction", -1)
+if (targets.length === 0) hint("直觉魅惑：请选择对你发动攻击的攻击者。")
+for (const t of targets) {
+  const sv = save(t, "智力")
+  status(t, "困惑", sv.ok ? 3 : 5)
+  if (!sv.ok) {
+    hint("直觉魅惑：" + t.name + " 智力豁免失败 → 本次攻击必须转而攻击距你最近的另一生物（不含你或他自身；并列最近则由其自选；需有另一生物在本次攻击范围且在其视野内；已获 5 层困惑）。")
+  } else {
+    hint("直觉魅惑：" + t.name + " 智力豁免成功 → 攻击照常进行（已获 3 层困惑）。")
+  }
+}
+`
   })
 ]

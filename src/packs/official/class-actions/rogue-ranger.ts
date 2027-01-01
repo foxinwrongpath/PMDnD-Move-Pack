@@ -612,5 +612,79 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.lie-ren-ji-qiao-dun-shu',
+    name: '猎人技巧：遁术',
+    desc: '游侠动作（1 附赠动作，30PP，自身，1 分钟）：在擅长地形中进入 10 回合隐形，隐形状态下移动不招致借机攻击，攻击或施法时随即显形；每长休可用次数 = 感知调整值（至少 1 次）；非擅长地形需驻留至少 7 天才能使用。',
+    ring: null,
+    costPP: 30,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '擅长地形', label: '当前处于擅长地形', type: 'bool', default: true }],
+    statuses: [st('遁术·无踪', { lossOnTurn: 1, noOpportunity: true, tags: ['增益'] })],
+    cast: `
+const wis = Math.max(1, Number(caster.mod("感知")) || 0)
+if (!擅长地形) {
+  hint("猎人技巧：遁术：当前为非擅长地形，需在此地驻留至少 7 天才能使用。")
+} else {
+  resource(caster, "bonusAction", -1)
+  resource(caster, "pp", -30)
+  status(caster, "隐形", 10)
+  status(caster, "遁术·无踪", 10)
+  hint("猎人技巧：遁术：消耗 1 附赠动作与 30PP，进入 10 回合隐形；隐形期间移动不会招致借机攻击；攻击或施法时随即显形；每长休可用次数 = 感知调整值（至少 1）= " + wis + " 次。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.tong-xin-fu-chou',
+    name: '痛心复仇',
+    desc: '危地踏行者动作（1 反应，每长休次数 = 感知调整值至少 1）：被一个攻击掷骰命中后，迫使攻击者感知豁免（游侠法术豁免 DC），失败则陷入震慑且移动力变为 0m，持续 1 回合。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    statuses: [st('痛心复仇·定身', { lossOnTurn: 1, cannotMove: true, movMdf: -99, tags: ['负面'] })],
+    cast: `
+resource(caster, "reaction", -1)
+const wis = Math.max(1, Number(caster.mod("感知")) || 0)
+if (targets.length === 0) hint("痛心复仇：请选择命中你的攻击者。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "震慑", 1)
+    status(t, "痛心复仇·定身", 1)
+    const lost = Math.max(0, Number(t.currentMov) || 0)
+    if (lost > 0) resource(t, "mov", -lost)
+    hint("痛心复仇：" + t.name + " 感知豁免失败 → 震慑 1 回合且移动力变为 0m（已清空当前 " + lost + "m 移动力）；每长休可用 " + wis + " 次。")
+  } else {
+    hint("痛心复仇：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-jue-shan-bi',
+    name: '直觉闪避',
+    desc: '游荡者动作（反应触发）：当你能看见的生物攻击命中你时，可使用本回合未使用的动作、附赠动作、反应或移动力之一，使本次攻击掷骰获得劣势；可多次叠加，需在掷骰结果宣布前决定次数；消耗移动力时第 1、2 次各 4m，第 3 次 8m，第 4 次 16m，以此类推。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '资源', label: '反应 / 动作 / 附赠动作 / 移动力', type: 'string', default: '反应' },
+      { key: '次数', label: '对同一次攻击使用的次数', type: 'number', default: 1 }
+    ],
+    cast: `
+const n = Math.max(1, Math.floor(Number(次数) || 1))
+const res = String(资源)
+if (res === "移动力") {
+  let cost = 0
+  for (let i = 1; i <= n; i++) {
+    cost += i <= 2 ? 4 : (i === 3 ? 8 : (i === 4 ? 16 : (i === 5 ? 32 : 64)))
+  }
+  resource(caster, "mov", -cost)
+  hint("直觉闪避：对本次针对你的攻击掷骰施加 " + n + " 层劣势（需在掷骰结果宣布前决定；可叠加），消耗 " + cost + "m 移动力（第 1、2 次各 4m，第 3 次 8m，第 4 次 16m，以此类推）。")
+} else {
+  for (let i = 0; i < n; i++) resource(caster, res, -1)
+  hint("直觉闪避：对本次针对你的攻击掷骰施加 " + n + " 层劣势（需在掷骰结果宣布前决定；可叠加），消耗 " + n + " 次「" + res + "」。")
+}
+`
   })
 ]

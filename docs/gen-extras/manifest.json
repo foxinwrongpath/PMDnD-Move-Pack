@@ -7852,8 +7852,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-fei-xing-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "12m内随机目标 status飞行术1+resource mov 补充；0.5倍飞行 hint。",
+      "batch": "extras-29"
     },
     {
       "name": "狂野魔法浪涌：黯蚀",
@@ -7865,8 +7866,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-an-shi",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6m内 allCreatures statusDamage10黯蚀，差值合计 heal 自身。",
+      "batch": "extras-29"
     },
     {
       "name": "猎人技巧：遁术",
@@ -7878,8 +7880,9 @@
       "id": "official.class.lie-ren-ji-qiao-dun-shu",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+30PP；status隐形10+自定义noOpportunity状态；长休次数=感知调整值。",
+      "batch": "extras-29"
     },
     {
       "name": "玄奥秘法",
@@ -7891,8 +7894,9 @@
       "id": "official.class.xuan-ao-mi-fa",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休1次；参数秘法法术 hint 免费施放+契约魔法。",
+      "batch": "extras-29"
     },
     {
       "name": "王车易位",
@@ -7904,8 +7908,9 @@
       "id": "official.class.wang-che-yi-wei",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；ctx.aimPoint teleportToFree 或 moveToken 交换位置；魅力豁免失败才交换。",
+      "batch": "extras-29"
     },
     {
       "name": "甜甜圈之主",
@@ -7917,8 +7922,9 @@
       "id": "official.class.tian-tian-quan-zhi-zhu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "冷却1；randInt d22/d20 判定正逆位，hint 保留上限。",
+      "batch": "extras-29"
     },
     {
       "name": "疾风连击",
@@ -7930,8 +7936,9 @@
       "id": "official.class.ji-feng-lian-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+1气；两次伤害结算（徒手威力），hint。",
+      "batch": "extras-29"
     },
     {
       "name": "疾风连击：散打技巧",
@@ -7943,8 +7950,9 @@
       "id": "official.class.ji-feng-lian-ji-san-da-ji-qiao",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+1气；两次伤害+命中效应（倒地/推离3m/反应封锁状态）。",
+      "batch": "extras-29"
     },
     {
       "name": "痛心复仇",
@@ -7956,8 +7964,9 @@
       "id": "official.class.tong-xin-fu-chou",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；目标感知豁免失败 status震慑+定身状态并清空当前 mov。",
+      "batch": "extras-29"
     },
     {
       "name": "直觉闪避",
@@ -7969,8 +7978,9 @@
       "id": "official.class.zhi-jue-shan-bi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 资源/次数；按层数消耗资源或移动力（4,4,8,16…）hint 劣势。",
+      "batch": "extras-29"
     },
     {
       "name": "直觉魅惑",
@@ -7982,8 +7992,9 @@
       "id": "official.class.zhi-jue-mei-huo",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；目标智力豁免 status困惑5/3，失败攻击转向 hint。",
+      "batch": "extras-29"
     },
     {
       "name": "盾墙",
@@ -7995,8 +8006,9 @@
       "id": "official.class.dun-qiang",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作冷却2；清空 mov、attrMod 物防/特防+50/闪避+mov、status盾墙、endTurn。",
+      "batch": "extras-29"
     },
     {
       "name": "真气驻拳",
@@ -8008,8 +8020,9 @@
       "id": "official.class.zhen-qi-zhu-quan",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint+nextAttackMod 标记；徒手普通攻击无视物理抗性/距离翻倍/击退牵引。",
+      "batch": "extras-29"
     },
     {
       "name": "知己知彼（物理工匠）",
@@ -8021,8 +8034,9 @@
       "id": "official.class.zhi-ji-zhi-bi-wu-li-gong-jiang",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "长休2+智力；敏捷豁免失败 attrMod 物防/特防-50 + status装甲扰乱10；60级暴击自动。",
+      "batch": "extras-29"
     },
     {
       "name": "知己知彼（魔法工匠）",
@@ -8034,8 +8048,9 @@
       "id": "official.class.zhi-ji-zhi-bi-mo-fa-gong-jiang",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "长休2+智力；敏捷豁免失败 attrMod 物攻/特攻-50 + status装甲干扰10；60级 hint。",
+      "batch": "extras-29"
     },
     {
       "name": "神佑医者",
@@ -8047,8 +8062,9 @@
       "id": "official.class.shen-you-yi-zhe",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数环位；heal 自身 20+环位×10（感知）。",
+      "batch": "extras-29"
     },
     {
       "name": "神圣干预",
@@ -8060,8 +8076,9 @@
       "id": "official.class.shen-sheng-gan-yu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "randInt(1,100) ≤ 等级÷10 判定回应 hint。",
+      "batch": "extras-29"
     },
     {
       "name": "神圣感知",
@@ -8073,8 +8090,9 @@
       "id": "official.class.shen-sheng-gan-zhi",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；nextAttackMod adv+status标记。",
+      "batch": "extras-29"
     },
     {
       "name": "神圣誓忠",
@@ -8086,8 +8104,9 @@
       "id": "official.class.shen-sheng-shi-zhong",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；hint 转移承受伤害（不可减免）。",
+      "batch": "extras-29"
     },
     {
       "name": "神性之怒",
@@ -8099,8 +8118,9 @@
       "id": "official.class.shen-xing-zhi-nu",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数神祇属性；hint 追加40威力特殊附伤。",
+      "batch": "extras-29"
     },
     {
       "name": "神果",

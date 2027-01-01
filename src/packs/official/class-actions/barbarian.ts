@@ -599,5 +599,17 @@ if (attacker && attacker.code && attacker.code !== caster.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.shen-xing-zhi-nu',
+    name: '神性之怒',
+    desc: '狂热者动作：狂暴激活期间，你每个回合的首次攻击额外造成 40 威力神祇属性特殊伤害（物攻，力量）；不因使用攻击动作而继承 -1 伤害修正（仍继承其他加减值与特效）；有多个神祇属性时每次造成该伤害均可选择其一。',
+    ring: null,
+    power: 40,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'self' },
+    params: [{ key: '神祇属性', label: '你的神祇属性（自行修改）', type: 'string', default: '光耀' }],
+    cast: `hint("神性之怒：狂暴激活期间，你每个回合的首次攻击额外造成 40 威力" + String(神祇属性) + "属性特殊伤害（物攻，力量；不因使用攻击动作继承 -1 伤害修正，仍继承其他加减值与特效；若有多个神祇属性，每次造成该伤害时可任选其一）；请手动为每回合首次攻击追加该附伤。")`
   })
 ]

@@ -424,5 +424,49 @@ for (const t of allCreatures()) {
 }
 hint("狂野魔法浪涌：火球术：以自身为爆发中心，半径 4m 内所有生物进行敏捷豁免（含你自身）；环位 = 最大环位 " + r + "（至少 3 环），每比 3 环高 1 环威力 +10；当前威力 " + p + " 火特殊伤害，成功伤害修正 -2；会点燃区域内未被着装或携带的可燃物件。")
 `
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-fei-xing-shu',
+    name: '狂野魔法浪涌：飞行术',
+    desc: '狂野魔法浪涌：对 12m 内随机一个生物施展飞行术，目标在 1 回合内可以 0.5 倍移动力消耗飞行（最多离地 3m，视作高空生物），法术终止时若仍在空中则坠落。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('飞行术', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+const pool = []
+for (const c of allCreatures()) {
+  if (c.code !== caster.code && distance(caster, c) <= 12) pool[pool.length] = c
+}
+const t = pick(pool)
+if (t) {
+  status(t, "飞行术", 1)
+  const extraMov = Math.floor(Number(t.maxMov()) || 0)
+  resource(t, "mov", extraMov)
+  hint("狂野魔法浪涌：飞行术：12m 内随机选中 " + t.name + " → 获得飞行能力（0.5 倍移动力消耗飞行，最多离地 3m，视作高空生物），持续 1 回合；法术终止时若仍在空中则随即坠落（已补充 " + extraMov + " 移动力近似 0.5 倍消耗）。")
+} else {
+  hint("狂野魔法浪涌：飞行术：12m 内没有可指定的其他生物。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-an-shi',
+    name: '狂野魔法浪涌：黯蚀',
+    desc: '狂野魔法浪涌：距离你 6m 内所有生物受到 10 威力黯蚀特殊状态伤害；你恢复等于伤害总和的 HP。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+let total = 0
+for (const t of allCreatures()) {
+  if (distance(caster, t) <= 6) {
+    const before = Number(t.hp) || 0
+    statusDamage(t, 10, { type: "黯蚀" })
+    const after = Number(t.hp) || 0
+    total += Math.max(0, before - after)
+    hint("狂野魔法浪涌：黯蚀：" + t.name + " 受到 10 威力黯蚀特殊状态伤害。")
+  }
+}
+heal(caster, total, { type: "无属性" })
+hint("狂野魔法浪涌：黯蚀：6m 内所有生物结算完毕，伤害总和 " + total + "；你恢复 " + total + " 点 HP。")
+`
   })
 ]

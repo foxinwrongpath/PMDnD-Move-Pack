@@ -376,5 +376,35 @@ if (attacker && attacker.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.xuan-ao-mi-fa',
+    name: '玄奥秘法',
+    desc: '契术师动作（每短休 1 次）：选择 1 个 6 环契术师法术（之后不能更改）；每短休可施放 1 次秘法，不消耗 PP 地使用该法术；以此方式使用过后，可选择以契约魔法形式再次使出该法术。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '秘法法术', label: '选择的 6 环契术师法术', type: 'string', default: '' }],
+    cast: `
+hint("玄奥秘法：已选择 6 环契术师法术「" + String(秘法法术 || "未指定") + "」（之后不能更改）；每短休可免费施放 1 次（不消耗 PP），使用过后可选择以契约魔法形式再次施放该法术（需消耗契约魔法次数）。")
+`
+  }),
+  extra({
+    id: 'official.class.tian-tian-quan-zhi-zhu',
+    name: '甜甜圈之主',
+    desc: '顽皮魔神动作（1 附赠动作，冷却 1 回合）：战斗中每个你的回合开始获得一种风味；每回合一次可用附赠动作抽取风味（d22：22 视为 0 → 种类 0–21；d20 非质数且非 1 为正位，1 或质数为逆位）；同时最多保留 2 个（60 级 3 个），可丢弃或替换；长休/短休与战斗开始结束时失去全部风味。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（60 级可保留 3 个风味）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const d22 = randInt(1, 22)
+const idx = d22 === 22 ? 0 : d22
+const roll20 = randInt(1, 20)
+const rev = roll20 === 1 || roll20 === 2 || roll20 === 3 || roll20 === 5 || roll20 === 7 || roll20 === 11 || roll20 === 13 || roll20 === 17 || roll20 === 19
+hint("甜甜圈之主：消耗 1 附赠动作抽取 1 种风味（每回合一次、冷却 1 回合）：d22 = " + d22 + " → 风味种类 " + idx + "；d20 = " + roll20 + " → " + (rev ? "逆位（1 或质数）" : "正位（非质数且非 1）") + "。同时最多保留 " + (lv >= 60 ? 3 : 2) + " 个风味（超出需替换或丢弃；部分风味无法被替换）；长休/短休与战斗开始结束时失去全部风味。")
+`
   })
 ]

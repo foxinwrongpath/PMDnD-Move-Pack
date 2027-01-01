@@ -844,5 +844,117 @@ if (lv < 30) {
   hint("游刃有余（远程强化）：" + (lv >= 90 ? "90 级起不消耗附赠动作且始终生效：攻击掷骰 +2" : "消耗 1 附赠动作：本回合兵圣武器远程攻击（含招式与法术）攻击掷骰 +1 且攻击原始掷骰至少为 5") + "，持续到你的下一回合开始（已注入下一次攻击修正）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.ji-feng-lian-ji-san-da-ji-qiao',
+    name: '疾风连击：散打技巧',
+    desc: '散打宗动作（1 附赠动作 + 1 点气，触及）：对一个触及内目标发动两次副手徒手普通攻击；其中任一次命中时可使目标承受一种效应（多次命中只选一个）：敏捷豁免失败倒地；力量豁免失败沿远离你方向推离至多 3m；目标当前回合与下回合无法使用反应。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '徒手威力', label: '徒手攻击威力（自行填写）', type: 'number', default: 0 },
+      { key: '效应', label: '命中效应：倒地 / 击退 / 禁反应', type: 'string', default: '倒地' }
+    ],
+    statuses: [st('反应封锁', { lossOnTurn: 1, reactionMdf: -1, tags: ['负面'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+const p = Math.max(0, Number(徒手威力) || 0)
+if (targets.length === 0) hint("疾风连击：散打技巧：消耗 1 附赠动作与 1 点气，请选择触及范围内一个目标。")
+for (const t of targets) {
+  let hits = 0
+  if (p > 0) {
+    for (let i = 0; i < 2; i++) {
+      const r = damage(t, p, { type: "无属性", aspect: "钝击", upcastBonus: false })
+      if (r.hit) hits += 1
+    }
+  }
+  if (p === 0 || hits > 0) {
+    if (String(效应) === "击退") {
+      if (!save(t, "力量").ok) {
+        push(t, 3)
+        hint("疾风连击：散打技巧：" + t.name + " 力量豁免失败 → 沿远离你的方向推离至多 3m。")
+      } else hint("疾风连击：散打技巧：" + t.name + " 力量豁免成功，未被推离。")
+    } else if (String(效应) === "禁反应") {
+      status(t, "反应封锁", 2)
+      hint("疾风连击：散打技巧：" + t.name + " 当前回合与下回合无法使用反应（已附加 2 回合反应封锁近似）。")
+    } else {
+      if (!save(t, "敏捷").ok) {
+        status(t, "倒地", 1)
+        hint("疾风连击：散打技巧：" + t.name + " 敏捷豁免失败 → 倒地。")
+      } else hint("疾风连击：散打技巧：" + t.name + " 敏捷豁免成功，未倒地。")
+    }
+  } else {
+    hint("疾风连击：散打技巧：对 " + t.name + " 的两次副手徒手攻击均未命中，不触发效应。")
+  }
+  hint("疾风连击：散打技巧：消耗 1 附赠动作与 1 点气，对 " + t.name + " 发动两次副手徒手普通攻击" + (p > 0 ? "（威力 " + p + "，命中 " + hits + " 次）" : "（请在「徒手威力」填写威力）") + "；多次命中只能选择一种效应。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-ji-zhi-bi-wu-li-gong-jiang',
+    name: '知己知彼（物理工匠）',
+    desc: '物理工匠动作（每长休 2 + 智力调整值次，至少 2 次）：近战或远程武器攻击命中时，目标若穿着护甲（含服装）且敏捷豁免失败，获得 10 回合「装甲扰乱」：目标物防或特防 -50（自选）；可由队友协助或自己 1 动作解除；非宝可梦生物敏捷豁免优势；60 级起暴击自动附加，无需豁免且不消耗次数。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级暴击自动附加）', type: 'number', default: 1 },
+      { key: '减少属性', label: '物防 / 特防', type: 'string', default: '物防' },
+      { key: '暴击', label: '本次武器攻击为暴击（60 级自动生效）', type: 'bool', default: false },
+      { key: '目标非宝可梦', label: '目标为非宝可梦生物（敏捷豁免优势）', type: 'bool', default: false }
+    ],
+    statuses: [st('装甲扰乱', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const key = String(减少属性) === "特防" ? "特防" : "物防"
+if (targets.length === 0) hint("知己知彼（物理工匠）：请选择被近战或远程武器攻击命中的目标。")
+for (const t of targets) {
+  if (暴击 && lv >= 60) {
+    attrMod(t, key, -50)
+    status(t, "装甲扰乱", 10)
+    hint("知己知彼（物理工匠）：60 级暴击自动附加装甲扰乱（无需豁免、不消耗次数）：" + t.name + " " + key + " -50，持续 10 回合；可由队友协助或自己消耗 1 动作解除。")
+  } else {
+    const svOpts = {}
+    if (目标非宝可梦) svOpts.adv = 1
+    if (!save(t, "敏捷", svOpts).ok) {
+      attrMod(t, key, -50)
+      status(t, "装甲扰乱", 10)
+      hint("知己知彼（物理工匠）：" + t.name + " 敏捷豁免失败 → 装甲扰乱 10 回合（" + key + " -50，来自状态）；可由队友协助或自己消耗 1 动作解除；每长休 2 + 智力调整值（至少 2）次。")
+    } else {
+      hint("知己知彼（物理工匠）：" + t.name + " 敏捷豁免成功" + (目标非宝可梦 ? "（非宝可梦生物具有优势）" : "") + "，未陷入装甲扰乱。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-ji-zhi-bi-mo-fa-gong-jiang',
+    name: '知己知彼（魔法工匠）',
+    desc: '魔法工匠动作（每长休 2 + 智力调整值次，至少 2 次）：以一次攻击对目标造成特殊伤害时，目标若穿着护甲（含服装）且敏捷豁免失败，获得 10 回合「装甲干扰」：目标攻击或特攻 -50（自选）；可由队友协助或自己 1 动作解除；非宝可梦生物敏捷豁免优势；60 级起被干扰目标无法使用带姿势（S）成分动作且敏捷豁免劣势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级强化）', type: 'number', default: 1 },
+      { key: '减少属性', label: '攻击 / 特攻', type: 'string', default: '特攻' },
+      { key: '目标非宝可梦', label: '目标为非宝可梦生物（敏捷豁免优势）', type: 'bool', default: false }
+    ],
+    statuses: [st('装甲干扰', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const key = String(减少属性) === "物攻" || String(减少属性) === "攻击" ? "物攻" : "特攻"
+if (targets.length === 0) hint("知己知彼（魔法工匠）：请选择被攻击造成特殊伤害的目标。")
+for (const t of targets) {
+  const svOpts = {}
+  if (目标非宝可梦) svOpts.adv = 1
+  if (!save(t, "敏捷", svOpts).ok) {
+    attrMod(t, key, -50)
+    status(t, "装甲干扰", 10)
+    hint("知己知彼（魔法工匠）：" + t.name + " 敏捷豁免失败 → 装甲干扰 10 回合（" + key + " -50，来自状态）；可由队友协助或自己消耗 1 动作解除；" + (lv >= 60 ? "60 级起被干扰目标无法使用带姿势（S）成分的动作，且其敏捷豁免具有劣势。" : "每长休 2 + 智力调整值（至少 2）次。"))
+  } else {
+    hint("知己知彼（魔法工匠）：" + t.name + " 敏捷豁免成功" + (目标非宝可梦 ? "（非宝可梦生物具有优势）" : "") + "，未陷入装甲干扰。")
+  }
+}
+`
   })
 ]

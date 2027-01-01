@@ -591,5 +591,66 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.shen-you-yi-zhe',
+    name: '神佑医者',
+    desc: '生命领域动作：对其他生物施展不低于 1 环的治疗招式恢复其生命时，可选择给予自身一次治疗（任意属性，感知），威力 = 20 + 该招式环数×10；视为该次治疗招式的一部分，继承所有相关增益与减益。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '所施放治疗招式的环位（至少 1 环）', type: 'number', default: 1 }],
+    cast: `
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const p = 20 + r * 10
+heal(caster, p, { power: true, attack: "感知" })
+hint("神佑医者：你对外施展 " + r + " 环治疗招式恢复其生命时，同时给予自身一次 " + p + " 威力治疗（任意属性，感知；20 + 环位×10）；该治疗视为该次治疗招式的一部分，继承其所有相关增益与减益。")
+`
+  }),
+  extra({
+    id: 'official.class.shen-sheng-gan-yu',
+    name: '神圣干预',
+    desc: '牧师动作（1 动作）：描述所需帮助并掷 1d100；结果不大于牧师等级÷10（向下取整）时得到神的回应（DM 选择牧师法术或领域法术效应）；回应后 7 天（168 小时）内无法再次使用，否则完成长休后可再次使用。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '牧师等级', type: 'number', default: 1 }, { key: '请求', label: '请求的帮助描述', type: 'string', default: '' }],
+    cast: `
+const lv = Number(等级) || 0
+const roll = randInt(1, 100)
+const threshold = Math.floor(lv / 10)
+if (roll <= threshold) {
+  hint("神圣干预：请求「" + String(请求 || "神的协助") + "」，掷 1d100 = " + roll + " ≤ " + threshold + "（牧师等级÷10）→ 得到神的回应，请 DM 选择牧师法术或领域法术效应；此后 7 天（168 小时）内无法再次使用。")
+} else {
+  hint("神圣干预：请求「" + String(请求 || "神的协助") + "」，掷 1d100 = " + roll + " > " + threshold + "（牧师等级÷10）→ 未得到回应；完成长休后可再次使用。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shen-sheng-gan-zhi',
+    name: '神圣感知',
+    desc: '圣武士动作（1 附赠动作，自身，每长休次数 = 魅力调整值 + 1 至少 1）：对周围 12m 感测，得知所有对你来说不是重度遮蔽的宿敌的位置与模糊种类；且你本回合内下一次攻击对宿敌具有优势。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "bonusAction", -1)
+const cha = Number(caster.mod("魅力")) || 0
+const uses = Math.max(1, cha + 1)
+nextAttackMod(caster, { adv: 1, uses: 1, tags: ["神圣感知"] })
+hint("神圣感知：消耗 1 附赠动作，感测周围 12m 内所有对你来说不是重度遮蔽的宿敌位置与模糊种类；你本回合内下一次对宿敌的攻击具有优势（已注入下一次攻击）；每长休可用 " + uses + " 次。")
+`
+  }),
+  extra({
+    id: 'official.class.shen-sheng-shi-zhong',
+    name: '神圣誓忠',
+    desc: '王冠之誓动作（1 反应，触及）：当一个在你触及范围内的生物受到伤害时，魔法性地以你自己的躯体代替目标生物承受该次伤害（承受目标本应受到的伤害点数）；该伤害不能被任何方式减少或阻止（减少护盾不属于减少伤害）。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "reaction", -1)
+if (targets.length === 0) hint("神圣誓忠：请选择触及范围内即将受到伤害的生物。")
+for (const t of targets) {
+  hint("神圣誓忠：消耗 1 反应，" + t.name + " 不再受到此次伤害，改由你承受其本应受到的伤害点数（不是「这一次攻击」；该伤害不能用任何方式减少或阻止，减少护盾不属于减少伤害；请手动将伤害转移给你）。")
+}
+`
   })
 ]
