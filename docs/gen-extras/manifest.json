@@ -2812,8 +2812,9 @@
       "id": "official.ability.feng-rui",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackAdv(1)+hint 挥砍近战确认与命中减值无效手动；maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "镜甲",
@@ -2825,8 +2826,9 @@
       "id": "official.ability.jing-jia",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 能力/降低值/豁免DC：save 魅力成功 levelMod 反作用于目标，失败提示无效化；maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "防弹",
@@ -2838,8 +2840,9 @@
       "id": "official.ability.fang-dan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked hint 半身掩护（回避+2、敏捷豁免+2）手动；maxCharge 3 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "阴晴不定",
@@ -2851,8 +2854,9 @@
       "id": "official.ability.yin-qing-bu-ding",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "按 env 强烈光照/下雨/下雪/冰雹 ≥5 选形态与属性 → setType + hint；metaExtra cooldown 1。",
+      "batch": "extras-11"
     },
     {
       "name": "降雨",
@@ -2864,8 +2868,9 @@
       "id": "official.ability.jiang-yu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 露天或迷宫：env.set 下雨/光照不足 5 层 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "降雪",
@@ -2877,8 +2882,9 @@
       "id": "official.ability.jiang-xue",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 露天或迷宫：env.set 下雪/光照不足 5 层 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "除障",
@@ -2890,8 +2896,9 @@
       "id": "official.ability.chu-zhang",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标魅力豁免失败 removeShield(t, caster.maxHP) + hint；maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "隔音",
@@ -2903,8 +2910,9 @@
       "id": "official.ability.ge-yin",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「隔音·豁免优势」全属性 abilitySaveMdf +1 1 回合；maxCharge 3 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "雨盘",
@@ -2916,8 +2924,9 @@
       "id": "official.ability.yu-pan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onTurnStart 检查 env 湿度上升≥5 → heal 25 威力。",
+      "batch": "extras-11"
     },
     {
       "name": "青草制造者",
@@ -2929,8 +2938,9 @@
       "id": "official.ability.qing-cao-zhi-zao-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 青草场地 5 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "静电",
@@ -2942,8 +2952,9 @@
       "id": "official.ability.jing-dian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者体质豁免失败 status 麻痹 5 层；maxCharge 3 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "面影辉映",
@@ -2955,8 +2966,9 @@
       "id": "official.ability.mian-ying-hui-ying",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 面具：碧草 回复 0.5×maxMov 移动力；水井/火灶/础石 attrMod 特防/物攻/物防 +25；maxCharge 2 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "颊囊",
@@ -2968,8 +2980,9 @@
       "id": "official.ability.jia-nang",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast heal 50 威力状态治疗 + hint 触发条件。",
+      "batch": "extras-11"
     },
     {
       "name": "风力发电",
@@ -2981,8 +2994,9 @@
       "id": "official.ability.feng-li-fa-dian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 飞行伤害 → nextAttackMod adv 1 tags 电属性；cast 同样注入；maxCharge 2 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "飞出的内在物",
@@ -2994,8 +3008,9 @@
       "id": "official.ability.fei-chu-de-nei-zai-wu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 内在物暴击；onAttackRolled 暴击记录；onDamaged 对 12m 内攻击者 statusDamage 100 无属性特防。",
+      "batch": "extras-11"
     },
     {
       "name": "飞毛腿",
@@ -3007,8 +3022,9 @@
       "id": "official.ability.fei-mao-tui",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「飞毛腿·加速」movMdfPerStack 2；onDamaged 叠加 1 层 + onStatusApplied hint；maxCharge 3 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "飞行",
@@ -3020,8 +3036,9 @@
       "id": "official.ability.fei-xing",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3 被动：hint 近地飞行/着陆规则。",
+      "batch": "extras-11"
     },
     {
       "name": "飞行皮肤",
@@ -3033,8 +3050,9 @@
       "id": "official.ability.fei-xing-pi-fu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「飞行皮肤」状态 10 回合 + hint（STAB/伤害属性转换交 DM）；maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "飞行（代替跳跃）",
@@ -3046,8 +3064,9 @@
       "id": "official.ability.fei-xing-dai-ti-tiao-yue",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 跳跃不受距离/高度限制。",
+      "batch": "extras-11"
     },
     {
       "name": "食草",
@@ -3059,8 +3078,9 @@
       "id": "official.ability.shi-cao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同引水/避雷针模板：onDamaged 草伤害 nextAttackMod 草属性 modifier+1 + remind 10 回合；maxCharge 1 每短休。",
+      "batch": "extras-11"
     },
     {
       "name": "饱了又饿",

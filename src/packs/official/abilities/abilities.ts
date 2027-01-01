@@ -3767,5 +3767,389 @@ hint("铁拳：已为本次攻击施加 1 层优势；请确认本次为徒手�
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.feng-rui',
+    name: '锋锐',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：以造成挥砍伤害的近战徒手或武器攻击时，使本次攻击获得优势且命中减值无效。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("锋锐：造成挥砍伤害的近战徒手/武器攻击时可消耗 1 反应：本次攻击获得优势且命中减值无效（每短休 1 次；攻击时会自动注入优势，命中减值无效请手动处理）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackAdv(1)
+hint("锋锐：已为本次攻击施加 1 层优势；请确认本次为造成挥砍伤害的近战攻击并消耗 1 反应/次数；命中减值无效请手动处理（每短休 1 次）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.jing-jia',
+    name: '镜甲',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：能力变化等级要被其他生物降低时，进行魅力豁免（DC 为该效应法术豁免 DC，无则 10）；成功则将该次降低反作用于施术者，失败或无施术者则无效化。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [
+      { key: '能力', label: '被降低的能力', type: 'string', default: '物攻' },
+      { key: '降低值', label: '即将被降低的数值', type: 'number', default: 0 },
+      { key: '豁免DC', label: '该效应的法术豁免 DC（无则 10）', type: 'number', default: 10 }
+    ],
+    cast: `
+const dc = Math.max(0, Number(豁免DC) || 10)
+const amt = Math.max(0, Number(降低值) || 0)
+const sv = save(caster, "魅力", { dc: dc })
+if (sv.ok) {
+  for (const t of targets) {
+    if (amt > 0) levelMod(t, 能力, -amt)
+    hint("镜甲：魅力豁免成功（" + sv.total + " ≥ DC " + dc + "）→ 将 " + amt + " 点「" + 能力 + "」降低反作用于 " + t.name + "（已 levelMod -" + amt + "；原降低已无效化）。")
+  }
+  if (targets.length === 0) hint("镜甲：魅力豁免成功，但无施术者目标：仅使本次效果无效化。")
+} else {
+  hint("镜甲：魅力豁免失败（" + sv.total + " < DC " + dc + "）→ 使本次能力等级降低无效化（请手动撤销）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.fang-dan',
+    name: '防弹',
+    desc: '宝可梦特性（1 反应，每短休 3 次）：受到攻击时，使自己在本次攻击期间视为至少有半身掩护（回避 +2、敏捷豁免 +2），即使攻击无视掩护。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("防弹：受到攻击时可消耗 1 反应，使本次攻击期间视为至少有半身掩护（回避 +2、敏捷豁免 +2，即使攻击无视掩护；每短休 3 次）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code) {
+  hint("防弹：本次攻击期间你视为至少有半身掩护（回避 +2、敏捷豁免 +2；请 DM 手动应用；每短休 3 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.yin-qing-bu-ding',
+    name: '阴晴不定',
+    desc: '宝可梦特性（冷却 1 回合）：每回合一次，自己回合内根据 ≥5 层天气切换形态（默认一般、强烈光照太阳火、下雨雨水水、下雪或冰雹雪云冰），部分种族能力变为对应属性。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'self' },
+    cast: `
+let form = "默认"
+let elem = "一般"
+if ((Number(env.get("强烈光照")) || 0) >= 5) {
+  form = "太阳的样子"
+  elem = "火"
+} else if ((Number(env.get("下雨")) || 0) >= 5) {
+  form = "雨水的样子"
+  elem = "水"
+} else if ((Number(env.get("下雪")) || 0) >= 5 || (Number(env.get("冰雹")) || 0) >= 5) {
+  form = "雪云的样子"
+  elem = "冰"
+}
+setType(caster, elem)
+hint("阴晴不定：变为「" + form + "」形态 → 部分种族能力变为" + elem + "属性能力（已 setType 为 " + elem + "；不含种族特性与初始戏法；每回合一次）。")
+`
+  }),
+  extra({
+    id: 'official.ability.jiang-yu',
+    name: '降雨',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 1 环求雨；露天/迷宫 60m 获得 5 层下雨，否则 5 层光照不足，持续 1 分钟。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '露天或迷宫', label: '当前为露天环境或不可思议迷宫', type: 'bool', default: true }],
+    cast: `
+if (露天或迷宫) env.set("下雨", 5)
+else env.set("光照不足", 5)
+remind("降雨·求雨（1 分钟）", "下雨 / 光照不足 5 层持续 1 分钟（10 回合），到期请手动移除。", { turns: 10, unit: "round" })
+hint("降雨：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 1 环求雨。")
+`
+  }),
+  extra({
+    id: 'official.ability.jiang-xue',
+    name: '降雪',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 1 环雪景；露天/迷宫 60m 获得 5 层下雪，否则 5 层光照不足，持续 1 分钟。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '露天或迷宫', label: '当前为露天环境或不可思议迷宫', type: 'bool', default: true }],
+    cast: `
+if (露天或迷宫) env.set("下雪", 5)
+else env.set("光照不足", 5)
+remind("降雪·雪景（1 分钟）", "下雪 / 光照不足 5 层持续 1 分钟（10 回合），到期请手动移除。", { turns: 10, unit: "round" })
+hint("降雪：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 1 环雪景。")
+`
+  }),
+  extra({
+    id: 'official.ability.chu-zhang',
+    name: '除障',
+    desc: '宝可梦特性（每短休 1 次，6m）：选择拥有护盾的生物，魅力豁免（任意属性 DC 自选）失败则清空其护盾（最多减少等于你最大 HP 的护盾量）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("除障：请选择 6m 内拥有护盾的生物。")
+for (const t of targets) {
+  if (!save(t, "魅力").ok) {
+    const removed = removeShield(t, Number(caster.maxHP) || 0)
+    hint("除障：" + t.name + " 魅力豁免失败 → 已清空其护盾（实际减少 " + removed + "，上限为你的最大 HP）。")
+  } else {
+    hint("除障：" + t.name + " 魅力豁免成功，护盾保留。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.ge-yin',
+    name: '隔音',
+    desc: '宝可梦特性（1 反应，每短休 3 次）：受到以言语成分为效果载体的法术影响时，使你在其中的一次豁免检定获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [
+      st('隔音·豁免优势', { lossOnTurn: 1, abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+status(caster, "隔音·豁免优势", 1)
+hint("隔音：在受以言语成分为载体的法术影响时，令其中一次豁免检定获得优势（已附加 1 回合全属性豁免优势状态；使用后请手动移除；每短休 3 次）。")
+`
+  }),
+  extra({
+    id: 'official.ability.yu-pan',
+    name: '雨盘',
+    desc: '宝可梦特性（被动）：自己回合开始时，若处于 ≥5 层湿度上升，获得 25 威力状态治疗。',
+    ring: null,
+    power: 25,
+    target: { mode: 'self' },
+    cast: `hint("雨盘（被动）：自己回合开始时若湿度上升 ≥5 层，获得 25 威力状态治疗（已挂在回合开始处理器）。")`,
+    handlers: [
+      {
+        on: 'onTurnStart',
+        code: `
+if ((Number(env.get("湿度上升")) || 0) >= 5) {
+  heal(caster, 25, { power: true })
+  log("雨盘：湿度上升 ≥5 层 → 回合开始获得 25 威力状态治疗。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.qing-cao-zhi-zao-zhe',
+    name: '青草制造者',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 2 环青草场地（30m/5 层/1 分钟）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+env.set("青草场地", 5)
+remind("青草制造者·青草场地（1 分钟）", "30m 范围内（迷宫整层）获得 5 层青草场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("青草制造者：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 2 环青草场地。")
+`
+  }),
+  extra({
+    id: 'official.ability.jing-dian',
+    name: '静电',
+    desc: '宝可梦特性（每短休 3 次，无需反应）：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC 自选），失败则获得 5 层麻痹。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("静电：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC），失败则 5 层麻痹（无需反应，每短休 3 次；受击后自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
+  if (!save(attacker, "体质").ok) {
+    status(attacker, "麻痹", 5)
+    hint("静电：" + attacker.name + " 体质豁免失败 → 获得 5 层麻痹（请确认并消耗 1 次，每短休 3 次）。")
+  } else {
+    hint("静电：" + attacker.name + " 体质豁免成功。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.mian-ying-hui-ying',
+    name: '面影辉映',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：根据当前形态获得增益：碧草面具获得 0.5 倍移动力；水井面具特防 +25；火灶面具物攻 +25；础石面具物防 +25。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '面具', label: '碧草面具 / 水井面具 / 火灶面具 / 础石面具', type: 'string', default: '碧草面具' }],
+    cast: `
+if (String(面具) === "水井面具") {
+  attrMod(caster, "特防", 25)
+  hint("面影辉映（水井面具）：特防 +25。")
+} else if (String(面具) === "火灶面具") {
+  attrMod(caster, "物攻", 25)
+  hint("面影辉映（火灶面具）：物攻 +25。")
+} else if (String(面具) === "础石面具") {
+  attrMod(caster, "物防", 25)
+  hint("面影辉映（础石面具）：物防 +25。")
+} else {
+  const extraMov = Math.floor(caster.maxMov() * 0.5)
+  resource(caster, "mov", extraMov)
+  hint("面影辉映（碧草面具）：获得 0.5 倍移动力（已恢复 " + extraMov + " 点移动力）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.jia-nang',
+    name: '颊囊',
+    desc: '宝可梦特性（被动）：战斗中使用可食用道具（树果、种子等，不含药水）时，获得 50 威力状态治疗。',
+    ring: null,
+    power: 50,
+    target: { mode: 'self' },
+    cast: `
+heal(caster, 50, { power: true })
+hint("颊囊：战斗中食用可食用道具（树果/种子等，不含药水）→ 获得 50 威力状态治疗（已结算）。")
+`
+  }),
+  extra({
+    id: 'official.ability.feng-li-fa-dian',
+    name: '风力发电',
+    desc: '宝可梦特性（1 反应或 1 附赠动作，每短休 2 次）：受到飞行属性伤害后，或处于 ≥6 层起风/气压上升时，使本回合或下回合内下一次电属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { adv: 1, uses: 1, tags: ["电属性"] })
+hint("风力发电：触发条件为受飞行属性伤害后（反应）或处于 ≥6 层起风/气压上升气候（附赠动作）时，本回合/下回合下一次电属性攻击获得优势（已注入 1 次下一次攻击优势；每短休 2 次）。")
+`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "飞行") {
+  nextAttackMod(caster, { adv: 1, uses: 1, tags: ["电属性"] })
+  hint("风力发电：受到飞行属性伤害 → 下一次电属性攻击获得优势（已注入 1 次；每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.fei-chu-de-nei-zai-wu',
+    name: '飞出的内在物',
+    desc: '宝可梦特性（1 反应）：被 12m 内可见生物的攻击暴击且无阻挡时，在该攻击之后立刻对其造成 100 威力无属性特殊状态伤害。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'self' },
+    vars: [{ key: '内在物暴击', label: '本次攻击是否暴击', scope: 'caster', initial: 0, lifetime: 'turn' }],
+    cast: `hint("飞出的内在物：被 12m 内可见生物暴击且无阻挡时，可在该攻击后立刻对其造成 100 威力无属性特殊状态伤害（暴击时会自动记录并在结算后触发）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && ctx.crit && attacker && attacker.code) {
+  vars.内在物暴击 = 1
+  hint("飞出的内在物：被暴击 → 攻击结算后对攻击者造成 100 威力无属性特殊状态伤害（已记录；请确认反应）。")
+}
+`
+      },
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && Number(vars.内在物暴击) === 1 && attacker && attacker.code) {
+  vars.内在物暴击 = 0
+  if (distance(caster, attacker) <= 12) {
+    statusDamage(attacker, 100, { type: "无属性", def: "特防" })
+    hint("飞出的内在物：对暴击者 " + attacker.name + " 结算 100 威力无属性特殊状态伤害（请确认反应与视线阻挡条件）。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.fei-mao-tui',
+    name: '飞毛腿',
+    desc: '宝可梦特性（每短休 3 次）：获得负面状态或受到任意攻击时，本回合或下回合开始获得 +2m 移动力（可叠加）。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    statuses: [st('飞毛腿·加速', { lossOnTurn: 1, movMdfPerStack: 2, tags: ['增益'] })],
+    target: { mode: 'self' },
+    cast: `hint("飞毛腿：获得负面状态或受到任意攻击时获得 1 层「飞毛腿·加速」（每层 +2m 移动力，可叠加；每短休 3 次；已挂在受伤/获得状态处理器）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code) {
+  status(caster, "飞毛腿·加速", 1)
+  hint("飞毛腿：受到攻击 → 本回合/下回合 +2m 移动力（已叠加 1 层；每短休 3 次）。")
+}
+`
+      },
+      {
+        on: 'onStatusApplied',
+        code: `
+if (target.code === caster.code) {
+  hint("飞毛腿：若获得的是负面状态，可触发 +2m 移动力（请 DM 确认是否消耗次数并手动追加「飞毛腿·加速」）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.fei-xing',
+    name: '飞行',
+    desc: '宝可梦特性（被动）：以 1 倍移动力消耗近地飞行；停止移动时必须着陆；期间始终视作近地生物。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("飞行（被动）：你以 1 倍移动力消耗进行近地飞行；停止移动时必须着陆；期间始终视作近地生物（请 DM 在地图上标记飞行/着陆状态）。")`
+  }),
+  extra({
+    id: 'official.ability.fei-xing-pi-fu',
+    name: '飞行皮肤',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：进入 1 分钟「飞行皮肤」状态；原本使用某属性属性一致加成的动作改为使用飞行属性一致加成，且伤害属性变为飞行；原先不使用属性一致加成的动作不受影响。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('飞行皮肤', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "飞行皮肤", 10)
+hint("飞行皮肤：进入 1 分钟「飞行皮肤」状态。期间原本使用某属性属性一致加成的动作改为使用飞行属性一致加成，且其中造成的所有伤害属性变为飞行属性；原先不使用属性一致加成的动作不受影响。")
+`
+  }),
+  extra({
+    id: 'official.ability.fei-xing-dai-ti-tiao-yue',
+    name: '飞行（代替跳跃）',
+    desc: '宝可梦特性（1 附赠动作）：该次跳跃不再受最大跳跃距离与高度限制，总是可以移动最多相当于当前拥有移动力的距离。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("飞行（代替跳跃）：该次跳跃不受最大跳跃距离与高度限制，可移动最多相当于当前拥有移动力的距离（请手动移动棋子）。")`
+  }),
+  extra({
+    id: 'official.ability.shi-cao',
+    name: '食草',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内生物即将使用草属性伤害招式/法术时，将目标或区域中心改为你（需攻击者能攻击到你，否则不消耗次数）；受击后 1 分钟内下一个草属性一致加成动作/招式伤害修正 +1、效应强度 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("食草：12m 内生物即将使用造成草属性伤害的招式/法术时，可消耗 1 反应将目标或范围中心改为你，攻击者必须能攻击到你否则不消耗次数；受到该攻击后 1 分钟内下一个草属性一致加成的动作/招式获得伤害修正 +1、效应强度 +2。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "草") {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["草属性"] })
+  remind("食草·强化（1 分钟）", "下一个草属性一致加成的动作或招式伤害修正 +1（已注入下一次攻击）、效应强度 +2（请手动应用）。", { turns: 10, unit: "round" })
+  hint("食草：你受到了草属性伤害 → 1 分钟内下一个草属性一致加成的动作/招式伤害修正 +1、效应强度 +2（已注入下一次攻击修正）。")
+}
+`
+      }
+    ]
   })
 ]
