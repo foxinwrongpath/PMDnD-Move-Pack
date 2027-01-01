@@ -973,5 +973,467 @@ for (const t of targets) {
   hint("魔能祈唤：死者复活：触碰 " + t.name + " 使其获得 220 威力治疗（施法关键属性），并驱散其身上所有高等复原术效应范围内的常见负面状态（已执行高等复原）；因治疗脱离濒死时不丢动作并可立即解除倒地。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-zhi-liao-dao-yan',
+    name: '魔能祈唤：治疗祷言',
+    desc: '魔能祈唤（2 环，120PP，1 动作，6m，每长休 1 次，V，任意属性）：契约魔法施放，至多六个可见生物各获 130 威力治疗（施法关键属性，掷骰至少 10）；战斗内可咏唱专注至下回合后用 1 附赠动作免 PP 施放（掷骰至少 5）；不死/迷宫幻影/构装无效；每升 1 环 +20 威力。',
+    ring: 2,
+    power: 130,
+    costPP: 120,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '施放环位（2 环起，每环 +20 威力）', type: 'number', default: 2 },
+      { key: '咏唱完成', label: '咏唱至下回合后用附赠动作免 PP 施放（掷骰至少 5）', type: 'bool', default: false }
+    ],
+    cast: `
+const r = Math.max(2, Math.floor(Number(环位) || 2))
+const p = 130 + (r - 2) * 20
+if (!咏唱完成) resource(caster, "pp", -120)
+if (targets.length === 0) hint("魔能祈唤：治疗祷言：请选择 6m 内至多六个你能看见的生物（威力 " + p + "）。")
+let count = 0
+for (const t of targets) {
+  if (count < 6) {
+    count = count + 1
+    heal(t, p, { power: true, attack: "魅力" })
+    hint("魔能祈唤：治疗祷言（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性；掷骰至少 " + (咏唱完成 ? "5" : "10") + "）；对不死生物、迷宫幻影与构装生物无效" + (咏唱完成 ? "；已通过咏唱完成免 PP 施放" : "；每长休 1 次") + "。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-fa-shi-hu-jia',
+    name: '魔能祈唤：法师护甲',
+    desc: '魔能祈唤（1 环，0PP，1 动作，自身，1 小时，V/S，力场）：触碰一个自愿生物使其被保护性力场环绕：回避 +1（与是否穿甲无关）；可用 1 动作解散法术。',
+    ring: 1,
+    costPP: 0,
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "action", -1)
+if (targets.length === 0) hint("魔能祈唤：法师护甲：请选择要触碰的自愿生物（可为自己）。")
+for (const t of targets) {
+  attrMod(t, "闪避", 1)
+  remind("法师护甲（1 小时）", t.name + " 受保护性魔法力场环绕：回避 +1（与是否穿甲无关），持续 1 小时；可用 1 动作解散，到期请移除。", { turns: 600, unit: "round", targets: [t] })
+  hint("魔能祈唤：法师护甲：" + t.name + " 获得回避 +1（已追加固定属性），持续 1 小时；与是否穿甲无关；可用 1 动作解散。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-fa-shu-wu-xiao-jie-jie',
+    name: '魔能祈唤：法术无效结界',
+    desc: '魔能祈唤（6 环，360PP，1 动作，自身 2m/3m 半径，专注 1 小时，每长休 1 次，V/S/M 玻璃或水晶珠，一般属性）：生成半径 3m 不移动的微光屏障；任何从屏障外施放的 5 环或更低环阶法术（不含种族招式）无法影响屏障内生物或物件（即使升环施法）；每升 1 环可阻挡法术环阶 +1。',
+    ring: 6,
+    costPP: 360,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '施放环位（6 环起，每环可阻挡环阶 +1）', type: 'number', default: 6 }],
+    cast: `
+resource(caster, "action", -1)
+concentrate(caster)
+const r = Math.max(6, Math.floor(Number(环位) || 6))
+const maxRingBlocked = 5 + (r - 6)
+hint("魔能祈唤：法术无效结界（" + r + " 环）：专注 1 小时，生成半径 3m 不移动微光屏障；任何从屏障外施放的 " + maxRingBlocked + " 环或更低环阶法术（不含种族招式）无法影响屏障内生物或物件（即使以升环施法施放也无法突破）；屏障内区域也被这些法术排除在范围外；珠子在法术终止时破碎。")
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-zai-huo-shu',
+    name: '魔能祈唤：灾祸术',
+    desc: '魔能祈唤（1 环，60PP，1 动作，6m，专注 1 分钟，每长休 1 次，V/S，黯蚀）：指定至多三个可见生物魅力豁免；失败者获得 3 层诅咒，且直至终止其攻击掷骰 -2、豁免掷骰 -2；2 环起每翻倍多 1 目标。',
+    ring: 1,
+    costPP: 60,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '施放环位（2 环起每翻倍 +1 目标）', type: 'number', default: 1 }],
+    statuses: [
+      st('灾祸术', {
+        lossOnTurn: 0,
+        onAttackMdf: -2,
+        abilitySaveMdf: { 力量: -2, 敏捷: -2, 体质: -2, 智力: -2, 感知: -2, 魅力: -2 },
+        tags: ['诅咒', '负面']
+      })
+    ],
+    cast: `
+resource(caster, "action", -1)
+concentrate(caster)
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const maxTargets = r >= 8 ? 6 : r >= 4 ? 5 : r >= 2 ? 4 : 3
+if (targets.length === 0) hint("魔能祈唤：灾祸术：请选择 6m 内至多 " + maxTargets + " 个你能看见的生物。")
+let count = 0
+for (const t of targets) {
+  if (count < maxTargets) {
+    count = count + 1
+    if (!save(t, "魅力").ok) {
+      status(t, "诅咒", 3)
+      status(t, "灾祸术", 10)
+      hint("魔能祈唤：灾祸术：" + t.name + " 魅力豁免失败 → 获得 3 层诅咒，专注 1 分钟内攻击掷骰 -2、豁免掷骰 -2（已附加状态）。")
+    } else {
+      hint("魔能祈唤：灾祸术：" + t.name + " 魅力豁免成功，不受影响。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-yi-bing-chong-qun',
+    name: '魔能祈唤：疫病虫群',
+    desc: '魔能祈唤（5 环，300PP，1 动作，12m，专注 10 分钟，每长休 1 次，V/S，虫）：以指定点为中心半径 4m 球状虫群（困难地形、轻度遮蔽、绕角扩散）；回合内首次进入或区域内开始回合生物体质豁免：失败受 120 威力虫物理穿刺（特攻）并获 5 层信息素，成功伤害修正 -2。',
+    ring: 5,
+    power: 120,
+    elemType: '虫',
+    psType: '物理',
+    costPP: 300,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '施放环位（5 环起）', type: 'number', default: 5 }],
+    cast: `
+resource(caster, "action", -1)
+concentrate(caster)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "疫病虫群", radius: 4, center: centerPt, rounds: 100, maxPerOwner: 1 })
+hint("魔能祈唤：疫病虫群：12m 内指定点半径 4m 球状虫群（困难地形、轻度遮蔽、绕角扩散、专注 10 分钟）；回合内首次进入或区域内开始回合的生物体质豁免：失败受 120 威力虫物理穿刺（特攻）并获 5 层信息素；成功伤害修正 -2。")
+`,
+    handlers: [
+      {
+        on: 'onAnyTurnStart',
+        code: `
+if (target.code !== caster.code && zone.inZone(target, "疫病虫群")) {
+  const sv = save(target, "体质")
+  damage(target, 120, { type: "虫", aspect: "穿刺", attack: "特攻", def: "物防", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })
+  if (!sv.ok) status(target, "信息素", 5)
+  hint("魔能祈唤：疫病虫群：" + target.name + " 在区域内开始回合 → 体质豁免" + (sv.ok ? "成功（伤害修正 -2）" : "失败（120 威力虫物理穿刺，5 层信息素）") + "。")
+}
+`
+      },
+      {
+        on: 'onConcentrationEnd',
+        code: `
+zone.remove("疫病虫群", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-duan-xun-shu',
+    name: '魔能祈唤：短讯术',
+    desc: '魔能祈唤（3 环，0PP，1 动作，无限，1 轮，V/S，超能力）：向熟识生物发送不超过 200 字节的信息（UTF-8），对方可立即回复；目标智力至少 1；跨位面有 5% 概率无法到达。',
+    ring: 3,
+    costPP: 0,
+    target: { mode: 'self' },
+    params: [
+      { key: '讯息', label: '发送的信息（不超过 200 字节）', type: 'string', default: '' },
+      { key: '同面位', label: '目标与你处于同一存在位面', type: 'bool', default: true }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const bytes = String(讯息).length * 3
+if (!同面位 && randInt(1, 100) <= 5) {
+  hint("魔能祈唤：短讯术：目标与你不在同一存在位面，本次传讯未能到达（5% 失败）。")
+} else {
+  hint("魔能祈唤：短讯术：向熟识生物发送信息「" + String(讯息) + "」（UTF-8 约 " + bytes + " 字节 ≤ 200）；对方可在心中听到并认出你（若认识你），也可立即回复；目标智力须至少 1；可跨任意距离与位面。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-zhu-fu-shu',
+    name: '魔能祈唤：祝福术',
+    desc: '魔能祈唤（1 环，60PP，1 动作，6m，专注 1 分钟，每长休 1 次，V/S，光耀）：祝福至多三个生物，使其获得 3 层祝福（攻击掷骰 +2、豁免掷骰 +2）；2 环起每翻倍多 1 目标。',
+    ring: 1,
+    costPP: 60,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '施放环位（2 环起每翻倍 +1 目标）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "action", -1)
+concentrate(caster)
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const maxTargets = r >= 8 ? 6 : r >= 4 ? 5 : r >= 2 ? 4 : 3
+if (targets.length === 0) hint("魔能祈唤：祝福术：请选择 6m 内至多 " + maxTargets + " 个生物。")
+let count = 0
+for (const t of targets) {
+  if (count < maxTargets) {
+    count = count + 1
+    status(t, "祝福", 3)
+    hint("魔能祈唤：祝福术：" + t.name + " 获得 3 层祝福（攻击掷骰 +2、豁免掷骰 +2，专注 1 分钟）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-huan-man-shu',
+    name: '魔能祈唤：缓慢术',
+    desc: '魔能祈唤（3 环，180PP，1 动作，12m，专注 1 分钟，每长休 1 次，V/S，超能力）：至多六个生物感知豁免失败：移动力消耗增加 1 倍、回避 -2、敏捷豁免 -2、不能反应、每回合只能动作或附赠动作之一、每回合只能攻击一次、1 动作法术需 d20≥11 否则延迟；每回合开始可再豁免终止。',
+    ring: 3,
+    costPP: 180,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    statuses: [
+      st('缓慢术', {
+        lossOnTurn: 0,
+        abilitySaveMdf: { 敏捷: -2 },
+        reactionMdf: -1,
+        tags: ['负面']
+      })
+    ],
+    cast: `
+resource(caster, "action", -1)
+concentrate(caster)
+if (targets.length === 0) hint("魔能祈唤：缓慢术：请选择 12m 内至多六个生物。")
+for (const t of targets) {
+  if (!save(t, "感知").ok) {
+    status(t, "缓慢术", 10)
+    attrMod(t, "闪避", -2)
+    hint("魔能祈唤：缓慢术：" + t.name + " 感知豁免失败 → 移动力消耗增加 1 倍、回避 -2（已追加）、敏捷豁免 -2、不能反应、每回合只能动作或附赠动作之一、每回合只能攻击一次；1 动作法术需掷 d20 ≥ 11 否则延迟到其下一回合；其回合开始可再感知豁免终止。")
+  } else {
+    hint("魔能祈唤：缓慢术：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-qun-ti-zhi-yu-zhen-yan',
+    name: '魔能祈唤：群体治愈真言',
+    desc: '魔能祈唤（3 环，180PP，1 附赠动作，12m，每长休 1 次，V，任意属性）：至多六个可见生物各获 50 威力治疗（施法关键属性）；不死/迷宫幻影/构装无效；4 环起每环 +5 治疗量。',
+    ring: 3,
+    power: 50,
+    costPP: 180,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '施放环位（3 环起，每环 +5 治疗）', type: 'number', default: 3 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const r = Math.max(3, Math.floor(Number(环位) || 3))
+const p = 50 + (r - 3) * 5
+if (targets.length === 0) hint("魔能祈唤：群体治愈真言：请选择 12m 内至多六个你能看见的生物（治疗威力 " + p + "）。")
+let count = 0
+for (const t of targets) {
+  if (count < 6) {
+    count = count + 1
+    heal(t, p, { power: true, attack: "魅力" })
+    hint("魔能祈唤：群体治愈真言（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性）；对不死生物、迷宫幻影与构装生物无效。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-qun-ti-liao-shang-shu',
+    name: '魔能祈唤：群体疗伤术',
+    desc: '魔能祈唤（5 环，300PP，1 动作，12m，每长休 1 次，V/S，任意属性）：指定点 6m 半径球状区域内至多六个生物各获 120 威力治疗（施法关键属性）；构装/不死/迷宫幻影无效；6 环起每环 +10 治疗威力。',
+    ring: 5,
+    power: 120,
+    costPP: 300,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '施放环位（5 环起，每环 +10 治疗）', type: 'number', default: 5 }],
+    cast: `
+resource(caster, "action", -1)
+const r = Math.max(5, Math.floor(Number(环位) || 5))
+const p = 120 + (r - 5) * 10
+if (targets.length === 0) hint("魔能祈唤：群体疗伤术：请选择 12m 内指定点半径 6m 区域内至多六个生物（治疗威力 " + p + "）。")
+let count = 0
+for (const t of targets) {
+  if (count < 6) {
+    count = count + 1
+    heal(t, p, { power: true, attack: "魅力" })
+    hint("魔能祈唤：群体疗伤术（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性）；对构装生物、不死生物与迷宫幻影无效。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-xu-jia-sheng-ming',
+    name: '魔能祈唤：虚假生命',
+    desc: '魔能祈唤（1 环，0PP，1 动作，自身，1 小时，V/S，黯蚀）：给予自己 115 威力护盾（施法关键属性）；每升 1 环 +10 威力。',
+    ring: 1,
+    power: 115,
+    costPP: 0,
+    target: { mode: 'self' },
+    params: [{ key: '环位', label: '施放环位（1 环起，每环 +10 护盾）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "action", -1)
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const p = 115 + (r - 1) * 10
+shield(caster, p, { power: true, attack: "魅力" })
+hint("魔能祈唤：虚假生命（" + r + " 环）：给予自己 " + p + " 威力护盾（施法关键属性），持续 1 小时。")
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-tiao-yue-shu',
+    name: '魔能祈唤：跳跃术',
+    desc: '魔能祈唤（1 环，0PP，1 附赠动作，自身，1 分钟，V/S，飞行）：触碰一个生物使其最大跳跃距离与最大跳跃高度在持续时间内增加 2 倍（即 3 倍）；若对自己使用可立即免费进行一次跳跃。',
+    ring: 1,
+    costPP: 0,
+    target: { mode: 'manual' },
+    statuses: [st('跳跃术', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("魔能祈唤：跳跃术：请选择要触碰的生物（可为自己）。")
+for (const t of targets) {
+  status(t, "跳跃术", 10)
+  hint("魔能祈唤：跳跃术：" + t.name + " 的最大跳跃距离与最大跳跃高度在 1 分钟内增加 2 倍（即变为 3 倍）" + (t.code === caster.code ? "；可立即不消耗附赠动作进行一次跳跃" : "") + "。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-tong-xiao-yu-yan',
+    name: '魔能祈唤：通晓语言',
+    desc: '魔能祈唤（1 环，0PP，1 动作，自身，1 小时，V/S，超能力，仪式）：知晓所听到所有语言的字面意义；可触碰文字阅读（每页 1 分钟）；不能破译密语符文。',
+    ring: 1,
+    costPP: 0,
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "action", -1)
+hint("魔能祈唤：通晓语言：持续 1 小时，知晓所听到所有语言的字面意义；可通过触碰书写文字读懂字面意义（每页约 1 分钟）；密语符文等非书写语言无法破译。")
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-zhong-shang-shu',
+    name: '魔能祈唤：重伤术',
+    desc: '魔能祈唤（6 环，360PP，1 动作，12m，V/S，黯蚀）：目标体质豁免失败受 215 威力黯蚀特殊伤害（成功伤害修正 -2）；伤害不能将 HP 降至低于 1；失败则 HP 上限减少等量（维持 1 小时，可由至少高等复原术级别移除疾病效应移除）。',
+    ring: 6,
+    power: 215,
+    elemType: '黯蚀',
+    psType: '特殊',
+    costPP: 360,
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "action", -1)
+if (targets.length === 0) hint("魔能祈唤：重伤术：请选择 12m 内一个你能看见的生物。")
+for (const t of targets) {
+  const before = Number(t.maxHP) || 0
+  const hpBefore = Number(t.hp) || 0
+  if (!save(t, "体质").ok) {
+    damage(t, 215, { type: "黯蚀", def: "特防", noAttackRoll: true, hpFloor: 1, upcastBonus: false })
+    const hurt = Math.max(0, hpBefore - (Number(t.hp) || 0))
+    hint("魔能祈唤：重伤术：" + t.name + " 体质豁免失败 → 受到 215 威力黯蚀特殊伤害（不能将其 HP 降至低于 1）；其 HP 上限减少 " + hurt + "（与其他 HP 上限减损叠加，维持 1 小时，可由高等复原术级别移除疾病效应移除）。")
+  } else {
+    damage(t, 215, { type: "黯蚀", def: "特防", noAttackRoll: true, modifier: -2, hpFloor: 1, upcastBonus: false })
+    hint("魔能祈唤：重伤术：" + t.name + " 体质豁免成功 → 伤害修正 -2（不能将 HP 降至低于 1），不减少 HP 上限。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-yin-guang-rui-yu',
+    name: '魔能祈唤：银光锐语',
+    desc: '魔能祈唤（5 环，300PP，1 反应，12m，每短休 1 次，V，妖精）：可见且能听见你的生物进行攻击掷骰/技术检定/豁免时，使其该次掷骰获得 -1 劣势；之后可选择 12m 内另一生物（可自己）使其 1 分钟内第一次攻击掷骰/技术检定/豁免获得 +1 优势。',
+    ring: 5,
+    costPP: 300,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [{ key: '类型', label: '攻击 / 技术检定 / 豁免', type: 'string', default: '攻击' }],
+    cast: `
+resource(caster, "reaction", -1)
+if (targets.length === 0) hint("魔能祈唤：银光锐语：请选择 12m 内一个可见且能听见你的生物（可分心目标），并可将第二个目标设为受益者。")
+const disTarget = targets.length > 0 ? targets[0] : null
+const buffTarget = targets.length > 1 ? targets[1] : caster
+if (disTarget) {
+  if (String(类型) === "攻击") nextAttackMod(disTarget, { dis: 1, uses: 1, tags: ["银光锐语"] })
+  hint("魔能祈唤：银光锐语：消耗 1 反应，" + disTarget.name + " 本次" + String(类型) + "获得 -1 劣势。")
+  if (String(类型) === "攻击") nextAttackMod(buffTarget, { adv: 1, uses: 1, tags: ["银光锐语"] })
+  hint("魔能祈唤：银光锐语：" + buffTarget.name + " 接下来 1 分钟内的第一次" + String(类型) + "获得 +1 优势（已注入下一次攻击；同一生物同时只拥有一次该增益）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-jiang-zhou-shu',
+    name: '魔能祈唤：降咒术',
+    desc: '魔能祈唤（3 环，180PP，1 动作，触及，专注 1 分钟，每长休 1 次，V/S，黯蚀）：触碰生物魅力豁免失败被诅咒，从 5 种诅咒中选一（属性豁免/检定劣势；一项能力 -30；对你攻击劣势；每回合开始感知豁免失败浪费动作；你的攻击对其额外 +20 黯蚀特殊）；4 环 10 分钟、5 环 8 小时且 5 环免专注。',
+    ring: 3,
+    power: 20,
+    elemType: '黯蚀',
+    psType: '特殊',
+    costPP: 180,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '诅咒类型', label: '检定劣势 / 能力-30 / 攻击劣势 / 浪费动作 / 额外黯蚀', type: 'string', default: '攻击劣势' },
+      { key: '环位', label: '施放环位（3 环起）', type: 'number', default: 3 },
+      { key: '属性', label: '选择的能力属性（能力-30 用）', type: 'string', default: '物防' }
+    ],
+    statuses: [st('降咒术·诅咒', { lossOnTurn: 0, tags: ['诅咒', '负面'] })],
+    cast: `
+resource(caster, "action", -1)
+const r = Math.max(3, Math.floor(Number(环位) || 3))
+if (r < 5) concentrate(caster)
+if (targets.length === 0) hint("魔能祈唤：降咒术：请选择触及范围内一个生物。")
+for (const t of targets) {
+  if (!save(t, "魅力").ok) {
+    status(t, "降咒术·诅咒", 10)
+    const kind = String(诅咒类型)
+    if (kind === "能力-30") attrMod(t, String(属性), -30)
+    if (kind === "攻击劣势") nextAttackMod(t, { dis: 1, uses: 99, tags: ["降咒术"] })
+    let dur = r >= 5 ? "8 小时（5 环起免专注）" : r >= 4 ? "专注至多 10 分钟" : "专注 1 分钟"
+    hint("魔能祈唤：降咒术（" + r + " 环，" + dur + "）：" + t.name + " 魅力豁免失败被诅咒 → " + kind + (kind === "能力-30" ? "（" + String(属性) + " -30 已追加）" : "（请手动应用对应规则）") + "；移除诅咒可终止；DM 可裁定其他诅咒。")
+  } else {
+    hint("魔能祈唤：降咒术：" + t.name + " 魅力豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-gao-deng-fu-yuan-shu',
+    name: '魔能祈唤：高等复原术',
+    desc: '魔能祈唤（5 环，300PP，1 动作，触及，每长休 1 次，V/S，一般）：解除一项弱化效应：力竭等级 -1，或终止魅惑/石化/普通失能昏迷/诅咒/属性值减损/HP 上限降低/PP 上限降低/普通负面持续或累积状态（100 层）/能力弱化（最多向基准变化 40）/移动命中回避弱化等。',
+    ring: 5,
+    costPP: 300,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '解除类型', label: '要解除的弱化效应描述', type: 'string', default: '' }],
+    cast: `
+resource(caster, "action", -1)
+if (targets.length === 0) hint("魔能祈唤：高等复原术：请选择触及范围内一个生物。")
+for (const t of targets) {
+  const n = restore(t, "高等")
+  hint("魔能祈唤：高等复原术：解除 " + t.name + " 的一项弱化效应（" + String(解除类型 || "所选效应") + "，已执行高等复原移除 " + n + " 项）；若为力竭等级 -1 或能力弱化向基准变化最多 40 / PP 上限等请手动处理。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-qi-huan-mei-huo-bao-ke-meng',
+    name: '魔能祈唤：魅惑宝可梦',
+    desc: '魔能祈唤（1 环，0PP，1 动作，6m，1 小时，V/S，妖精）：尝试魅惑 6m 内可见的宝可梦生物：感知豁免（若你或同伴正与其战斗则优势）失败则被魅惑至终止或直到你/同伴伤害它；2 环起每翻倍多 1 目标（目标间距离不超过 6m）。',
+    ring: 1,
+    costPP: 0,
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '施放环位（2 环起每翻倍 +1 目标）', type: 'number', default: 1 },
+      { key: '正在战斗', label: '你或同伴正在与该生物战斗（其豁免优势）', type: 'bool', default: false }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const maxTargets = r >= 4 ? 3 : r >= 2 ? 2 : 1
+if (targets.length === 0) hint("魔能祈唤：魅惑宝可梦：请选择 6m 内至多 " + maxTargets + " 个可见的宝可梦生物。")
+let count = 0
+for (const t of targets) {
+  if (count < maxTargets) {
+    count = count + 1
+    const svOpts = {}
+    if (正在战斗) svOpts.adv = 1
+    if (!save(t, "感知", svOpts).ok) {
+      status(t, "魅惑", 600)
+      hint("魔能祈唤：魅惑宝可梦：" + t.name + " 感知豁免失败 → 被魅惑至 1 小时或直到你/同伴对其做出伤害行为；期间视你为友方且熟悉的人；法术终止后会发觉曾被魅惑。")
+    } else {
+      hint("魔能祈唤：魅惑宝可梦：" + t.name + " 感知豁免成功" + (正在战斗 ? "（正在战斗具有优势）" : "") + "，不受影响。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-xun-jie',
+    name: '魔能迅捷',
+    desc: '契术师动作（1 附赠动作，30PP）：同时使出撤离和躲藏，并获得仅在本回合可用的 3m 移动力（不算在本回合的一倍移动力里）。',
+    ring: null,
+    costPP: 30,
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "bonusAction", -1)
+resource(caster, "pp", -30)
+setNoOpportunity(caster, true)
+resource(caster, "mov", 3)
+hint("魔能迅捷：消耗 1 附赠动作与 30PP，同时使出撤离（已设置不触发借机）与躲藏，并获得仅本回合可用的 3m 移动力（已追加，不计入一倍移动力）。")
+`
   })
 ]

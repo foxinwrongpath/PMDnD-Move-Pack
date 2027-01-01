@@ -347,5 +347,29 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.gu-wu-zhi-yi',
+    name: '鼓舞之移',
+    desc: '舞蹈学院动作（1 反应 + 1 诗人激励）：当一名你可见的敌人位于你触及范围内结束其回合时，以反应移动至多等于你移动力一半的距离；位于你 6m 内的一名盟友（由你选择）也可用反应移动至多其移动力一半的距离；两种移动均不引发借机攻击且不消耗移动力。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '你的移动力', label: '你当前最大移动力（米）', type: 'number', default: 30 }],
+    cast: `
+resource(caster, "reaction", -1)
+const myMov = Math.max(0, Number(你的移动力) || Number(caster.maxMov()) || 0)
+const half = Math.floor(myMov / 2)
+setNoOpportunity(caster, true)
+hint("鼓舞之移：消耗 1 反应与 1 诗人激励，" + caster.name + " 可移动至多 " + half + "m（其移动力 " + myMov + " 的一半，不引发借机攻击且不消耗移动力）；6m 内一名盟友可由你选择并以其反应移动其移动力的一半。")
+for (const t of targets) {
+  if (t.code === caster.code) hint("鼓舞之移：盟友须为自身以外、位于你 6m 内的生物。")
+  else {
+    resource(t, "reaction", -1)
+    setNoOpportunity(t, true)
+    const halfAlly = Math.floor((Number(t.maxMov()) || 0) / 2)
+    hint("鼓舞之移：盟友 " + t.name + " 消耗 1 反应，可移动至多 " + halfAlly + "m（其移动力的一半，不引发借机攻击且不消耗移动力）。")
+  }
+}
+`
   })
 ]

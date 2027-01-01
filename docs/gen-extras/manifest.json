@@ -9532,8 +9532,9 @@
       "id": "official.class.mo-neng-qi-huan-zhi-liao-dao-yan",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "2环130威力120PP每长休1次；heal130+20*(r-2) 威力 魅力，6目标上限，咏唱模式免PP。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：法师护甲",
@@ -9545,8 +9546,9 @@
       "id": "official.class.mo-neng-qi-huan-fa-shi-hu-jia",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；attrMod 闪避+1 + remind 600回合。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：法术无效结界",
@@ -9558,8 +9560,9 @@
       "id": "official.class.mo-neng-qi-huan-fa-shu-wu-xiao-jie-jie",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6环360PP每长休1次；concentrate+参数环位计算可阻挡环阶 hint。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：灾祸术",
@@ -9571,8 +9574,9 @@
       "id": "official.class.mo-neng-qi-huan-zai-huo-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环60PP每长休1次；concentrate+自定义灾祸术状态(-2攻击/豁免)+status诅咒3，目标上限按环位。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：疫病虫群",
@@ -9584,8 +9588,9 @@
       "id": "official.class.mo-neng-qi-huan-yi-bing-chong-qun",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环120威力300PP每长休1次；concentrate+zone疫病虫群+onAnyTurnStart 体质豁免 damage120虫穿刺+信息素5+onConcentrationEnd 清理。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：短讯术",
@@ -9597,8 +9602,9 @@
       "id": "official.class.mo-neng-qi-huan-duan-xun-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环0PP；字节估算与跨位面 5% randInt 判定 hint。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：祝福术",
@@ -9610,8 +9616,9 @@
       "id": "official.class.mo-neng-qi-huan-zhu-fu-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环60PP每长休1次；concentrate+status祝福3，目标上限按环位。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：缓慢术",
@@ -9623,8 +9630,9 @@
       "id": "official.class.mo-neng-qi-huan-huan-man-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环180PP每长休1次；concentrate+自定义缓慢术状态(敏捷豁免-2/reactionMdf-1)+attrMod闪避-2。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：群体治愈真言",
@@ -9636,8 +9644,9 @@
       "id": "official.class.mo-neng-qi-huan-qun-ti-zhi-yu-zhen-yan",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环50威力180PP每长休1次；附赠动作；heal50+5*(r-3) 魅力，6目标上限。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：群体疗伤术",
@@ -9649,8 +9658,9 @@
       "id": "official.class.mo-neng-qi-huan-qun-ti-liao-shang-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环120威力300PP每长休1次；heal120+10*(r-5) 魅力，6目标上限。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：虚假生命",
@@ -9662,8 +9672,9 @@
       "id": "official.class.mo-neng-qi-huan-xu-jia-sheng-ming",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环115威力0PP；shield115+10*(r-1) 威力 魅力。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：跳跃术",
@@ -9675,8 +9686,9 @@
       "id": "official.class.mo-neng-qi-huan-tiao-yue-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；附赠动作；自定义跳跃术状态10回合 hint。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：通晓语言",
@@ -9688,8 +9700,9 @@
       "id": "official.class.mo-neng-qi-huan-tong-xiao-yu-yan",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作 hint。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：重伤术",
@@ -9701,8 +9714,9 @@
       "id": "official.class.mo-neng-qi-huan-zhong-shang-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6环215威力360PP；体质豁免 damage215黯蚀特殊 hpFloor1，失败提示 HP上限减损。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：银光锐语",
@@ -9714,8 +9728,9 @@
       "id": "official.class.mo-neng-qi-huan-yin-guang-rui-yu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环300PP每短休1次；反应；nextAttackMod dis1 对目标1、adv1 对目标2。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：降咒术",
@@ -9727,8 +9742,9 @@
       "id": "official.class.mo-neng-qi-huan-jiang-zhou-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环20威力180PP每长休1次；concentrate+自定义诅咒状态，按类型 attrMod-30 或 nextAttackMod dis。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：高等复原术",
@@ -9740,8 +9756,9 @@
       "id": "official.class.mo-neng-qi-huan-gao-deng-fu-yuan-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环300PP每长休1次；restore高等 + hint。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能祈唤：魅惑宝可梦",
@@ -9753,8 +9770,9 @@
       "id": "official.class.mo-neng-qi-huan-mei-huo-bao-ke-meng",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；感知豁免(战斗优势)→status魅惑600，目标上限按环位。",
+      "batch": "extras-35"
     },
     {
       "name": "魔能迅捷",
@@ -9766,8 +9784,9 @@
       "id": "official.class.mo-neng-xun-jie",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "30PP附赠动作；setNoOpportunity+resource mov+3。",
+      "batch": "extras-35"
     },
     {
       "name": "鼓舞之移",
@@ -9779,8 +9798,9 @@
       "id": "official.class.gu-wu-zhi-yi",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应+诗人激励；setNoOpportunity 自身与盟友，提示半移动力移动。",
+      "batch": "extras-35"
     }
   ]
 }
