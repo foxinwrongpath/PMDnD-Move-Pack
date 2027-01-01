@@ -23,11 +23,13 @@ import { SPELL_RING3_MOVES } from './spells/ring3'
 import { SPELL_RING4_MOVES } from './spells/ring4'
 import { SPELL_RING5_MOVES } from './spells/ring5'
 import { SPELL_RING6_MOVES } from './spells/ring6'
+import { ABILITY_MOVES } from './abilities'
+import { CLASS_ACTION_MOVES } from './class-actions'
 
 export const PACK_META: PackMeta = {
   packName: "PMDnD 官方招式包",
   packVersion: "2.1.0",
-  description: "依据《招式手册》与规则书法术表整理的官方自动化集合。",
+  description: "依据《招式手册》、规则书法术表与宝可梦特性/职业动作整理的官方自动化集合。",
   fileName: 'official-moves',
   idPrefix: 'official'
 }
@@ -51,5 +53,7 @@ export const PROGRAMS: MoveProgram[] = [
   ...SPELL_RING3_MOVES,
   ...SPELL_RING4_MOVES,
   ...SPELL_RING5_MOVES,
-  ...SPELL_RING6_MOVES
+  ...SPELL_RING6_MOVES,
+  ...ABILITY_MOVES,
+  ...CLASS_ACTION_MOVES
 ]

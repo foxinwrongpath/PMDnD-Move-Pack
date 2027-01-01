@@ -37,7 +37,8 @@ PMDnD-Move-Pack/
 │   ├── batch-generation-plan.md      # 971 招批量生成计划（Phase 0 → QA → v2.0.0）
 │   ├── spell-batch-generation-plan.md # 规则书法术表 293 法批量生成计划
 │   ├── gen/                           # 招式解析结果、ID 冻结表、manifest、约定与进度
-│   └── gen-spells/                    # 法术解析结果、spell-ids、manifest、分级/进度/QA 报告
+│   ├── gen-spells/                    # 法术解析结果、spell-ids、manifest、分级/进度/QA 报告
+│   └── gen-extras/                    # 宝可梦特性与职业动作解析、extra-ids、manifest、分级与约定
 ├── scripts/
 │   ├── build-packs.mjs        # 打包生成 dist/*.pmove-pack.json 与 *.pfn.json
 │   ├── validate-packs.mjs     # Schema + AST 安全 + 同名/ID 冲突 + 内置 API lint 校验
@@ -47,7 +48,10 @@ PMDnD-Move-Pack/
 │   ├── coverage.mjs           # 招式覆盖率与 meta 一致性核对（--strict 收尾验收）
 │   ├── parse-spells.mjs       # 解析规则书法术表 md → docs/gen-spells/
 │   ├── classify-spells.mjs    # 重建法术难度分级（L1/L2/L3）
-│   └── coverage-spells.mjs    # 法术覆盖率与 meta 一致性核对（--strict 收尾验收）
+│   ├── coverage-spells.mjs    # 法术覆盖率与 meta 一致性核对（--strict 收尾验收）
+│   ├── parse-extras.mjs       # 解析特性与职业动作索引 → docs/gen-extras/
+│   ├── classify-extras.mjs    # 重建特性与职业动作难度分级（L1/L2/L3）
+│   └── coverage-extras.mjs    # 特性与职业动作覆盖率核对（--strict 收尾验收）
 ├── dist/                      # 构建产物（GitHub Release 附件，不入库）
 └── .github/workflows/
     ├── ci.yml                 # push / PR 自动校验
@@ -70,6 +74,8 @@ npm run check    # = typecheck + validate + build
 | `npm run coverage` | 招式 manifest 完整性与 meta 一致性核对（`-- --strict` 收尾验收） |
 | `npm run coverage:spells` | 法术 manifest 完整性与 meta 一致性核对（`-- --strict` 收尾验收） |
 | `npm run classify:spells` / `parse:spells` | 重建法术分级 / 重新解析法术手册 |
+| `npm run coverage:extras` | 特性与职业动作 manifest 完整性与一致性核对（`-- --strict` 收尾验收） |
+| `npm run classify:extras` / `parse:extras` | 重建特性与职业动作分级 / 重新解析索引 |
 | `npm run parse` / `npm run ids` | 重新解析招式手册 / 重生成冻结 id 与 manifest（幂等） |
 
 ## 如何新增招式

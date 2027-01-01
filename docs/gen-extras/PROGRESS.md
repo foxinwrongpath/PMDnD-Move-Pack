@@ -1,0 +1,14 @@
+# 宝可梦特性与职业动作生成进度
+
+> 约定见 [CONVENTIONS.md](./CONVENTIONS.md)；数据与状态见 [manifest.json](./manifest.json)。
+
+| 批次 | 范围 | 条目 | 状态 | 备注 |
+| --- | --- | --- | --- | --- |
+| extras-01 | `abilities/abilities.ts` 前 20 条 | AR系统、一口导弹、一猩一意、一般皮肤、下载、不仁不义、不屈之心、不屈之盾、不挠之剑、不服输、乘风、亲子爱、兆级电压、先行治疗、全能变身、共生、冰冻之躯、冰冻皮肤、冰鳞粉、分析 | 已生成、校验通过 | 首 20 条特性：主动类用 nextAttackMod/setType/attrMod/heal，触发类用 onBeforeAttack/onStatusApplied/onTurnStart/onDamageIncoming，规则类 hint |
+
+## 累计
+
+- 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
+- 已覆盖：20 / 700（generated 20）
+- 待生成：680
+- 排除：0

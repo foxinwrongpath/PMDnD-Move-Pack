@@ -13,4 +13,6 @@
 | [gen/QA-REPORT.md](./gen/QA-REPORT.md) | 验收报告 | v2.0.0 QA 收尾与主仓库 headless 导入回归报告（968 式 `added 968 / failed 0`） |
 | [gen/CONVENTIONS.md](./gen/CONVENTIONS.md) | 编写约定 | id/manifest 规则、lint 约束与常见运行时坑 |
 | [gen/PROGRESS.md](./gen/PROGRESS.md) | 历史进度（已完成） | 批次生成历史进度表与 971 招覆盖统计（已归档至 `src/packs/official/` 12 个章节文件） |
-| `gen/` | 生成与校验数据 | `parsed.json`（手册解析快照）、`move-ids.json`（冻结 id 映射）、`manifest.json`（971 条主数据）、`coverage-report.md` / `coverage-status.md` |
+| `gen/` | 招式生成与校验数据 | `parsed.json`、`move-ids.json`、`manifest.json`、`coverage-report.md` / `coverage-status.md` |
+| `gen-spells/` | 法术表生成与校验数据 | `parsed.json`、`spell-ids.json`、`manifest.json`、`tier-report.md`、`coverage-report.md` |
+| `gen-extras/` | 特性与职业动作数据 | `parsed.json`、`extra-ids.json`、`manifest.json`、`tier-report.md`、`CONVENTIONS.md`、`coverage-report.md` |
