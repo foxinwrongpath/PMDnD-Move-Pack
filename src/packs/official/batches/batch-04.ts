@@ -270,8 +270,8 @@ export const BATCH_04: MoveProgram[] = [
           '  if (r.hit && !sv.ok) status(t, "灼伤", 3)',
           '}',
           'if (ring >= 4) {',
-          '  const center = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
-          '  zone.create({ name: "灼热区域", radius: rad, center: center, rounds: ring >= 5 ? 5 : 2 })',
+          '  const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
+          '  zone.create({ name: "灼热区域", radius: rad, center: centerPt, rounds: ring >= 5 ? 5 : 2 })',
           '  hint("已创建「灼热区域」（半径 " + rad + "m，持续 " + (ring >= 5 ? 5 : 2) + " 回合，每回合开始衰减 1）：区域内开始回合或首次进入的目标受 50 威力火特殊状态伤害并体质豁免，失败 3 层灼伤，请手动结算。")',
           '}',
           'if (ring >= 6) hint("6 环：本招式不再受每短休一次限制，改为 5 回合冷却（请在施放后手动设置冷却）；灼热区域内目标的灼伤/炎热不自然衰减，区域内每次受火属性伤害获得 1 层炎热。")'

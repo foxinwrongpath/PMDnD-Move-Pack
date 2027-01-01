@@ -32,9 +32,9 @@ export const BATCH_06: MoveProgram[] = [
           '  if (r.hit && !sv.ok) status(t, "寒冷", 3)',
           '}',
           'if (ring >= 4) {',
-          '  const center = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
+          '  const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
           '  const rounds = ring >= 5 && cold ? undefined : 4',
-          '  zone.create({ name: "暴风雪", radius: rad, center: center, rounds: rounds, maxPerOwner: 1 })',
+          '  zone.create({ name: "暴风雪", radius: rad, center: centerPt, rounds: rounds, maxPerOwner: 1 })',
           '  remind("暴风雪后续结算", "你回合开始时对区域内所有目标再次结算本招式全部效应（伤害修正 -6），持续 " + (rounds || "按环境气温下降层数") + "；多个区域不叠加。", { turns: 4, unit: "round" })',
           '}',
           'if (ring >= 6) hint("6 环：本招式不再受每短休一次限制，改为 5 回合冷却；暴风雪区域内目标寒冷不自然减少，区域内开始回合的体质豁免失败再获 2 层寒冷。")'
@@ -54,6 +54,9 @@ export const BATCH_06: MoveProgram[] = [
     params: [{ key: '以附赠动作施放', label: '2 环起：用附赠动作施放（替身 HP 变为 1）', type: 'bool', default: false }],
     vars: [{ key: '替身数量', label: '当前替身数量', scope: 'caster', initial: 0, min: 0, max: 3, lifetime: 'encounter' }],
     target: { mode: 'self' },
+    statuses: [
+      { name: '替身', accumulate: false, stack: 10, lossOnTurn: 1, lossOnHit: 0, lossOnHeal: 0, grandMdf: 0, onAttackMdf: 0, underAttackMdf: 0 }
+    ],
     handlers: [
       {
         on: 'cast',
@@ -185,8 +188,8 @@ export const BATCH_06: MoveProgram[] = [
           'const rad = ring >= 6 ? 4 : ring >= 3 ? 3 : 2',
           'const conc = ring >= 4 && 保持专注',
           'if (conc) concentrate(caster)',
-          'const center = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
-          'zone.create({ name: "毒瓦斯", radius: rad, center: center, rounds: conc ? undefined : 3 })',
+          'const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
+          'zone.create({ name: "毒瓦斯", radius: rad, center: centerPt, rounds: conc ? undefined : 3 })',
           'hint("已生成「毒瓦斯」区域（半径 " + rad + "m）：重度遮蔽；每回合首次进入或在区域内开始回合的目标体质豁免，失败 " + (ring >= 5 ? "7" : "3") + " 层中毒" + (ring >= 5 ? "（成功仍 3 层）" : "") + " 并进入被下毒状态" + (ring >= 6 ? "（离开后仍持续 3 回合）" : "（持续至离开）") + "；请手动结算。")'
         ].join('\n')
       },
@@ -642,8 +645,8 @@ export const BATCH_06: MoveProgram[] = [
           'const maxR = ring >= 5 ? 5 : ring >= 2 ? 3 : 1.5',
           'const rad = Math.max(1.5, Math.min(maxR, Number(漩涡半径) || 1.5))',
           'concentrate(caster)',
-          'const center = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
-          'zone.create({ name: "火焰旋涡", radius: rad, center: center })',
+          'const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
+          'zone.create({ name: "火焰旋涡", radius: rad, center: centerPt })',
           'for (const t of targets) {',
           '  const sv = save(t, "敏捷")',
           '  const r = damage(t, p, { type: "火", modifier: sv.ok ? -2 : 0, upcastBonus: false })',
@@ -687,8 +690,8 @@ export const BATCH_06: MoveProgram[] = [
           'for (const t of targets) {',
           '  if (!save(t, "敏捷").ok) status(t, "烟幕·命中下降", 10)',
           '}',
-          'const center = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
-          'zone.create({ name: "烟幕", radius: 3, center: center, rounds: 10 })',
+          'const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster',
+          'zone.create({ name: "烟幕", radius: 3, center: centerPt, rounds: 10 })',
           'hint("烟幕（半径 3m，重度遮蔽 10 回合）：被至少 4 级风力吹袭 4 轮或 6 级风力 1 轮后消散（由 DM 判断）。")',
           'if (ring >= 4) hint("4 环起：烟雾范围内开始回合或每回合首次进入的目标体质豁免，失败同样获得命中 -2（与基础效果不叠加，取更久者）。")'
         ].join('\n')
