@@ -67,5 +67,69 @@ if (target.code === caster.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.fan-mei-huo',
+    name: '反魅惑',
+    desc: '吟游诗人动作（1 动作，自身，持续至下下回合开始）：开始演出；期间你与身边 6m 内能听到你的友方对抗恍惚/恐慌、迷离/魅惑、困惑/混乱、畏缩/震慑效应的豁免具有优势；陷入失能/沉默或主动终止时结束。',
+    ring: null,
+    target: { mode: 'manual' },
+    statuses: [st('反魅惑·表演', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "反魅惑·表演", 2)
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  if (isAlly(caster, t) && distance(caster, t) <= 6) status(t, "反魅惑·表演", 2)
+}
+hint("反魅惑：开始持续至你下下回合开始的演出（下一回合无需资源继续）；期间你与 6m 内能听到你的友方对抗恍惚/恐慌、迷离/魅惑、困惑/混乱、畏缩/震慑的豁免具有优势（请 DM 手动应用；陷入失能/沉默或主动终止时结束）。")
+`
+  }),
+  extra({
+    id: 'official.class.shi-shi-feng-ge-zhuang-kuo',
+    name: '史诗风格：壮阔',
+    desc: '构史学院动作/构颂史诗风格：获得该次诗人激励的目标获得来自你的 50 威力护盾（魅力）。',
+    ring: null,
+    power: 50,
+    elemType: '无属性',
+    psType: '物理',
+    cast: `
+if (targets.length === 0) hint("史诗风格：壮阔：请选择获得该次诗人激励的目标。")
+for (const t of targets) {
+  shield(t, 50, { power: true })
+  hint("史诗风格：壮阔：" + t.name + " 获得来自你的 50 威力护盾（魅力；按威力公式已结算）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shi-shi-feng-ge-shen-sheng',
+    name: '史诗风格：神圣',
+    desc: '构史学院动作/构颂史诗风格：获得该次诗人激励的目标获得来自你的 50 威力治疗（魅力）。',
+    ring: null,
+    power: 50,
+    elemType: '无属性',
+    psType: '物理',
+    cast: `
+if (targets.length === 0) hint("史诗风格：神圣：请选择获得该次诗人激励的目标。")
+for (const t of targets) {
+  heal(t, 50, { power: true })
+  hint("史诗风格：神圣：" + t.name + " 获得来自你的 50 威力治疗（魅力；按威力公式已结算）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.hui-qi',
+    name: '回气',
+    desc: '战士动作（1 附赠动作，每短休 1 次，自身）：给予自己一次威力 100 的治疗（体质；50 级 125、90 级 150）。',
+    ring: null,
+    power: 100,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（50/90 提升治疗威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 150 : lv >= 50 ? 125 : 100
+heal(caster, p, { power: true })
+hint("回气：消耗 1 附赠动作与每短休 1 次，治疗自身 " + p + " 威力（任意属性，体质）。")
+`
   })
 ]

@@ -173,5 +173,165 @@ const extraMov = Math.floor(Number(caster.maxMov()) || 0)
 resource(caster, "mov", extraMov)
 hint("卓越战技：灵巧步法：消耗 1 卓越骰，立即获得撤离效果（不触发借机攻击）与疾走效果（已恢复 " + extraMov + " 移动力）。")
 `
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-zhan-ji-tu-ci-gong-ji',
+    name: '卓越战技：突刺攻击',
+    desc: '战斗大师动作（1 卓越骰）：发动近战武器普通攻击时，使该攻击触及范围 +1.5m，并将卓越骰结果加到攻击掷骰中。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 }],
+    cast: `
+const d = Math.max(0, Number(卓越骰) || 0)
+nextAttackMod(caster, { naturalBonus: d, uses: 1 })
+hint("卓越战技：突刺攻击：消耗 1 卓越骰，本次近战武器普通攻击触及范围 +1.5m，攻击掷骰 +" + d + "（已注入下一次攻击）。")
+`
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-zhan-ji-jing-zhun-gong-ji',
+    name: '卓越战技：精准攻击',
+    desc: '战斗大师动作（1 卓越骰）：进行徒手或武器普通攻击时，将卓越骰结果加到攻击掷骰中并使本次攻击获得优势。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 }],
+    cast: `
+const d = Math.max(0, Number(卓越骰) || 0)
+nextAttackMod(caster, { adv: 1, naturalBonus: d, uses: 1 })
+hint("卓越战技：精准攻击：消耗 1 卓越骰，本次徒手/武器普通攻击获得优势且攻击掷骰 +" + d + "（已注入下一次攻击）。")
+`
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-zhan-ji-jiao-xie-gong-ji',
+    name: '卓越战技：缴械攻击',
+    desc: '战斗大师动作（1 卓越骰）：徒手或武器普通攻击命中敌人时，将卓越骰结果加到攻击掷骰中；目标力量豁免（力量/敏捷 DC 取最高）失败则丢弃手中一件物品到脚下；若无缴械目标则改在攻击前豁免，失败则本次攻击伤害修正 +1。',
+    ring: null,
+    params: [
+      { key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 },
+      { key: '有可缴械物品', label: '目标手中有可缴械物品', type: 'bool', default: true }
+    ],
+    cast: `
+const d = Math.max(0, Number(卓越骰) || 0)
+for (const t of targets) {
+  if (有可缴械物品) {
+    if (!save(t, "力量").ok) {
+      hint("卓越战技：缴械攻击：消耗 1 卓越骰（+" + d + "）；" + t.name + " 力量豁免失败 → 你选择其丢弃手中持握的一件物品到脚下（请手动处理）。")
+    } else {
+      hint("卓越战技：缴械攻击：消耗 1 卓越骰（+" + d + "）；" + t.name + " 力量豁免成功，未被缴械。")
+    }
+  } else {
+    const sv = save(t, "力量")
+    hint("卓越战技：缴械攻击：消耗 1 卓越骰（+" + d + "）；" + t.name + " 没有被缴械的物品 → 改为攻击前进行力量豁免（" + (sv.ok ? "成功" : "失败") + "，失败则本次攻击伤害修正 +1；请手动调整）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-zhan-ji-gui-zha-gong-ji',
+    name: '卓越战技：诡诈攻击',
+    desc: '战斗大师动作（1 附赠动作 + 1 卓越骰，触及，本回合）：对触及内一个目标虚晃一招，本回合内针对该目标的下一次攻击（任意招式/法术）获得优势并获得卓越骰加值。',
+    ring: null,
+    params: [{ key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 }],
+    cast: `
+const d = Math.max(0, Number(卓越骰) || 0)
+nextAttackMod(caster, { adv: 1, naturalBonus: d, uses: 1 })
+if (targets.length === 0) hint("卓越战技：诡诈攻击：请选择触及范围内的目标。")
+for (const t of targets) {
+  hint("卓越战技：诡诈攻击：消耗 1 附赠动作与 1 卓越骰，本回合内对 " + t.name + " 的下一次攻击获得优势且攻击掷骰 +" + d + "（已注入下一次攻击；仅对该目标生效）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-zhan-ji-chong-zheng-qi-gu',
+    name: '卓越战技：重整旗鼓',
+    desc: '战斗大师动作（1 附赠动作 + 1 卓越骰）：选择自己或 12m 内可见/可听见的盟友，给予 60 威力护盾（70 级 80、100 级 100；魅力），卓越骰加到护盾掷骰；使其低于基准的能力弱化向基准变化 25 层，并驱散负面心智效应。',
+    ring: null,
+    power: 60,
+    elemType: '无属性',
+    psType: '物理',
+    params: [
+      { key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 },
+      { key: '等级', label: '角色等级（70/100 提升护盾威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 100 : lv >= 70 ? 80 : 60
+const d = Math.max(0, Number(卓越骰) || 0)
+if (targets.length === 0) hint("卓越战技：重整旗鼓：请选择你自己或 12m 内能看见你或听到你声音的盟友。")
+for (const t of targets) {
+  shield(t, p, { power: true, modifier: d })
+  for (const s of ["物攻", "物防", "特攻", "特防", "速度"]) {
+    const cur = levelOf(t, s)
+    const base = levelBaseOf(t, s)
+    if (cur < base) levelMod(t, s, Math.min(25, base - cur))
+  }
+  for (const n of ["困惑", "混乱", "畏缩", "震慑", "恍惚", "恐慌", "迷离", "魅惑"]) removeStatus(t, n)
+  hint("卓越战技：重整旗鼓：" + t.name + " 获得 " + p + " 威力护盾（魅力；卓越骰 +" + d + "），低于基准的能力向基准变化 25 层，并驱散负面心智效应。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhuo-yue-tou-ji-shu',
+    name: '卓越骰计数',
+    desc: '战斗大师动作（被动）：每短休/长休获得 5 个 d6 卓越骰（未用完不累加）；70 级 7 个；100 级变为 d8。',
+    ring: null,
+    metaExtra: { maxCharge: 5, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("卓越骰计数：每短休或长休获得 5 个 d6 卓越骰（70 级 7 个，100 级变为 d8），未用完不累加；当前次数见技能次数面板。")`
+  }),
+  extra({
+    id: 'official.class.fan-she-shan-bi',
+    name: '反射闪避',
+    desc: '武斗家动作（1 反应，每短休 1 次）：成为范围效应目标时，使本次效应针对你的攻击掷骰具有劣势（若有）且你的敏捷豁免具有优势；次数用完后可用 1 反应 + 1 气再次触发。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [
+      st('反射闪避', { lossOnTurn: 1, abilitySaveMdf: { 敏捷: 1 }, underAttackMdf: -2, tags: ['增益'] })
+    ],
+    cast: `
+status(caster, "反射闪避", 1)
+hint("反射闪避：本次范围效应针对你的攻击掷骰具有劣势、敏捷豁免具有优势（已附加 1 回合状态；次数用完后可用 1 反应 + 1 气再次触发；可与拨挡攻击同一反应触发）。")
+`
+  }),
+  extra({
+    id: 'official.class.hui-ying-xian-xian',
+    name: '回影显现',
+    desc: '回影骑士动作（1 附赠动作，3m）：在 3m 内未占据可见空间显现一个与你可区分的自身幻象；回避与豁免与你同步并有相同触及威胁范围；命中即摧毁；可思想移动 6m、附赠动作 3m 移动力与幻象换位、从幻象位置发出攻击、消耗反应借机攻击；70 级起攻击动作可从本体或幻象发出。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('回影幻象', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+status(caster, "回影幻象", 1)
+hint("回影显现：在 3m 内未占据可见空间显现自身幻象（回避与豁免与你同步、威胁范围同触及、单次攻击命中即摧毁、与影子分身/镜影术/替身不叠加）；你的回合可思想令其移动至多 6m（无需动作、会受借机攻击）；距离 >6m 或你失能则消失；可用 1 附赠动作消耗 3m 移动力与幻象换位；攻击可从幻象位置发出；可用 1 反应由幻象发动借机攻击；可同时从本体与幻象发出攻击（伤害修正 -2）；70 级起攻击动作亦可从幻象位置发出。")
+`
+  }),
+  extra({
+    id: 'official.class.hui-ying-xian-shen',
+    name: '回影现身',
+    desc: '回影骑士动作（1 附赠动作，10 分钟）：将意识转移到幻象上，通过幻象视物/聆听并可用幻象行动；本体陷入目盲与耳聋但能感知接近者；可随时终止；幻象可距本体 200m 且不随时间消失。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('回影现身', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+status(caster, "回影现身", 1)
+status(caster, "目盲", 100)
+status(caster, "耳聋", 100)
+hint("回影现身：意识转移至幻象，持续 10 分钟（200 回合）；可通过幻象视物/聆听并用幻象执行行动，但接触的生物会立即确认你是幻象；本体陷入目盲与耳聋（可如警报术感知有人接近本体）；幻象可距本体至多 200m 且不随时间自动消失；可随时免费终止（请手动移除状态）。")
+`
+  }),
+  extra({
+    id: 'official.class.jian-qiang-fang-shou',
+    name: '坚强防守',
+    desc: '武斗家动作（1 附赠动作，消耗 1 气，自身）：获得一次“回避”动作的效果。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [
+      st('坚强防守·回避', { lossOnTurn: 1, underAttackMdf: -2, abilitySaveMdf: { 敏捷: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+status(caster, "坚强防守·回避", 1)
+hint("坚强防守：消耗 1 附赠动作与 1 气，获得回避动作效果（攻击掷骰劣势、敏捷豁免优势；已附加 1 回合状态）。")
+`
   })
 ]
+

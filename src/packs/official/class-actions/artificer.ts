@@ -316,5 +316,42 @@ for (const t of targets) {
 resource(caster, "mov", -3)
 hint("传送门跃：已消耗 3m 移动力；可传送至你或 6m 内持有你冒险者地图匣地图的生物 2m 内可见且未被占据的空间，最终传送直线距离 ≤6m（请手动移动棋子；每回合一次，冷却 1 回合）。")
 `
+  }),
+  extra({
+    id: 'official.class.bian-su-chi-lun',
+    name: '变速齿轮',
+    desc: '钟表匠动作（1 反应，每短休 1 次，PP 60）：12m 内单位获得能力变化时幅度绝对值 +10（不超 ±70，同目标至下下回合前不再触发）；或负面累积状态层数 ±2（50 级 4/90 级 6）；或使其获得延效法术效果。',
+    ring: null,
+    costPP: 60,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [{ key: '模式', label: '能力变化 / 状态层数 / 延效法术', type: 'string', default: '能力变化' }],
+    cast: `
+if (String(模式) === "状态层数") {
+  hint("变速齿轮（状态层数）：使 12m 内单位获得的高等复原术范围内负面累积型状态增加或减少 2 层（50 级 4 层 / 90 级 6 层；请手动调整；消耗 1 反应、1 充能与 60PP）。")
+} else if (String(模式) === "延效法术") {
+  hint("变速齿轮（延效法术）：使 12m 内单位即将释放的一个法术获得延效法术效果（见术士超魔法；请手动处理；消耗 1 反应、1 充能与 60PP）。")
+} else {
+  hint("变速齿轮（能力变化）：使 12m 内单位的某项能力变化幅度绝对值 +10（不超过 ±70）；该效果对同一目标生效后，直到其下下回合开始前不能再次对其使用（请手动应用；消耗 1 反应、1 充能与 60PP）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.hui-tui-zhi-zhen',
+    name: '回退指针',
+    desc: '钟表匠动作（1 反应，每长休 1 次，PP 30）：12m 内任意单位进行 d20 掷骰后，使结果获得 +1d4 或 -1d4（60 级 1d6、100 级 1d8）；同一目标最多受到一个本特性效果。',
+    ring: null,
+    costPP: 30,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    params: [
+      { key: '模式', label: '+ / -', type: 'string', default: '+' },
+      { key: '等级', label: '角色等级（60/100 提升骰子）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const die = lv >= 100 ? "1d8" : lv >= 60 ? "1d6" : "1d4"
+const val = Number(dice(die)) || 0
+const delta = String(模式) === "-" ? -val : val
+hint("回退指针：掷 " + die + " = " + val + " → 请将该次 12m 内单位的 d20 掷骰结果 " + (delta >= 0 ? "+" + delta : delta) + "（消耗 1 反应与 30PP；同一目标最多受一次本特性效果）。")
+`
   })
 ]

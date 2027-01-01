@@ -4492,8 +4492,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-tu-ci-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 卓越骰：nextAttackMod naturalBonus + hint 触及 +1.5m。",
+      "batch": "extras-17"
     },
     {
       "name": "卓越战技：精准攻击",
@@ -4505,8 +4506,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-jing-zhun-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 卓越骰：nextAttackMod adv 1 + naturalBonus + hint。",
+      "batch": "extras-17"
     },
     {
       "name": "卓越战技：缴械攻击",
@@ -4518,8 +4520,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-jiao-xie-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 卓越骰/有可缴械物品：力量豁免失败 hint 缴械，否则 hint 攻击前豁免成功则伤害修正 +1。",
+      "batch": "extras-17"
     },
     {
       "name": "卓越战技：诡诈攻击",
@@ -4531,8 +4534,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-gui-zha-gong-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 卓越骰：nextAttackMod adv 1 + naturalBonus；hint 目标本回合下一次攻击优势。",
+      "batch": "extras-17"
     },
     {
       "name": "卓越战技：重整旗鼓",
@@ -4544,8 +4548,9 @@
       "id": "official.class.zhuo-yue-zhan-ji-chong-zheng-qi-gu",
       "file": "class-actions/monk.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 卓越骰/等级：shield 60/80/100 威力（modifier 卓越骰）；levelMod 向基准 25；removeStatus 8 种负面心智；L1。",
+      "batch": "extras-17"
     },
     {
       "name": "卓越骰计数",
@@ -4557,8 +4562,9 @@
       "id": "official.class.zhuo-yue-tou-ji-shu",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge5 每短休；hint 卓越骰数量与 d6/d8 规则；L3。",
+      "batch": "extras-17"
     },
     {
       "name": "反射闪避",
@@ -4570,8 +4576,9 @@
       "id": "official.class.fan-she-shan-bi",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「反射闪避」状态（敏捷豁免 +1 优势、underAttackMdf -2）；maxCharge1 每短休。",
+      "batch": "extras-17"
     },
     {
       "name": "反魅惑",
@@ -4583,8 +4590,9 @@
       "id": "official.class.fan-mei-huo",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「反魅惑·表演」状态 2 回合并给 6m 内友方；hint 指定负面效应豁免优势。",
+      "batch": "extras-17"
     },
     {
       "name": "变换身形",
@@ -4596,8 +4604,9 @@
       "id": "official.class.bian-huan-shen-xing",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "concentrate + 自定义「变换身形」状态 + onConcentrationEnd 移除；hint 变形术跨卡规则。",
+      "batch": "extras-17"
     },
     {
       "name": "变速齿轮",
@@ -4609,8 +4618,9 @@
       "id": "official.class.bian-su-chi-lun",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 模式：hint 三种效果；costPP 60 / maxCharge1 每短休。",
+      "batch": "extras-17"
     },
     {
       "name": "史诗风格：壮阔",
@@ -4622,8 +4632,9 @@
       "id": "official.class.shi-shi-feng-ge-zhuang-kuo",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "targets 获得 shield 50 威力；power 50。",
+      "batch": "extras-17"
     },
     {
       "name": "史诗风格：神圣",
@@ -4635,8 +4646,9 @@
       "id": "official.class.shi-shi-feng-ge-shen-sheng",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "targets 获得 heal 50 威力；power 50。",
+      "batch": "extras-17"
     },
     {
       "name": "咒剑诅咒",
@@ -4648,8 +4660,9 @@
       "id": "official.class.zhou-jian-zu-zhou",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「咒剑诅咒」状态 10 回合并挂目标（onAttackMdf -2 / underAttackMdf +2）；onDealtCrit/onDeath 治疗 100 威力；maxCharge2 每短休。",
+      "batch": "extras-17"
     },
     {
       "name": "唤醒心灵",
@@ -4661,8 +4674,9 @@
       "id": "official.class.huan-xing-xin-ling",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 模式 物理/特殊/退出：concentrate + 自定义状态 + nextAttackMod adv uses99；attrMod 物攻/特攻 +25 与物防/特防 -25；hint 完整规则。",
+      "batch": "extras-17"
     },
     {
       "name": "回影显现",
@@ -4674,8 +4688,9 @@
       "id": "official.class.hui-ying-xian-xian",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「回影幻象」状态 + hint 完整幻象规则。",
+      "batch": "extras-17"
     },
     {
       "name": "回影现身",
@@ -4687,8 +4702,9 @@
       "id": "official.class.hui-ying-xian-shen",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「回影现身」状态 + 目盲/耳聋 100 回合 + hint 意识转移规则；L3。",
+      "batch": "extras-17"
     },
     {
       "name": "回气",
@@ -4700,8 +4716,9 @@
       "id": "official.class.hui-qi",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 等级：heal 100/125/150 威力；maxCharge1 每短休；L1。",
+      "batch": "extras-17"
     },
     {
       "name": "回退指针",
@@ -4713,8 +4730,9 @@
       "id": "official.class.hui-tui-zhi-zhen",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 模式/等级：dice 1d4/1d6/1d8 得 delta + hint；costPP 30 / maxCharge1 每长休。",
+      "batch": "extras-17"
     },
     {
       "name": "圣疗",
@@ -4726,8 +4744,9 @@
       "id": "official.class.sheng-liao",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "params 模式/等级/额外充能：restore 次级/高等 或 heal 100/125/150/175 威力（modifier 额外充能）；maxCharge3 每长休。",
+      "batch": "extras-17"
     },
     {
       "name": "坚强防守",
@@ -4739,8 +4758,9 @@
       "id": "official.class.jian-qiang-fang-shou",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「坚强防守·回避」状态（underAttackMdf -2、敏捷豁免 +1）；hint 1 附赠动作 + 1 气。",
+      "batch": "extras-17"
     },
     {
       "name": "坚韧狂暴",

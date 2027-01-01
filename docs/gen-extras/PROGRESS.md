@@ -34,9 +34,11 @@
 
 | extras-16 | warlock.ts、rogue-ranger.ts、wizard.ts、bard-fighter.ts、monk.ts | 20 | 元素赐福、光耀之魂、创造幻影护符、制作甜甜圈、剑刃风暴、剑歌、沉郁、激昂、动作如潮、协同舞步、卓越战技 10 条 | 已生成、校验通过 |
 
+| extras-17 | monk.ts、bard-fighter.ts、wizard.ts、artificer.ts、warlock.ts、cleric-paladin.ts | 20 | 卓越战技 6 条、反射闪避、反魅惑、变换身形、变速齿轮、史诗风格 2 条、咒剑诅咒、唤醒心灵、回影显现/现身、回气、回退指针、圣疗、坚强防守 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：320 / 700（generated 320）
-- 待生成：380
+- 已覆盖：340 / 700（generated 340）
+- 待生成：360
 - 排除：0

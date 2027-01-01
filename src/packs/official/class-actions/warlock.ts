@@ -122,5 +122,75 @@ if (String(模式) === "销毁") {
     costPP: 30,
     params: [{ key: '风味', label: '使用的一种风味', type: 'string', default: '风味' }],
     cast: `hint("制作甜甜圈：消耗 1 动作与 30PP 及一种「" + 风味 + "」风味，制作对应效果的甜甜圈并使其在自身/触及内可见生物（60 级 3m、100 级 6m）嘴里生效；具体风味效果请 DM 结算。")`
+  }),
+  extra({
+    id: 'official.class.zhou-jian-zu-zhou',
+    name: '咒剑诅咒',
+    desc: '咒剑动作（1 附赠动作，每短休 2 次，12m）：使可见目标获得 10 回合「咒剑诅咒」：你对其攻击 +2、契约武器普通攻击暴击阈值 -1、其攻击你 -2；你对其暴击或将其 HP 打至 0 时回复 100 威力治疗（施法属性）；60/100 级 +3/-3、+4/-4 与暴击阈值 -2。',
+    ring: null,
+    power: 100,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    statuses: [
+      st('咒剑诅咒', { lossOnTurn: 1, onAttackMdf: -2, underAttackMdf: 2, tags: ['诅咒', '负面'] })
+    ],
+    cast: `
+if (targets.length === 0) hint("咒剑诅咒：请选择 12m 范围内可见的 1 个生物。")
+for (const t of targets) {
+  status(t, "咒剑诅咒", 10)
+  hint("咒剑诅咒：" + t.name + " 获得 10 回合「咒剑诅咒」（攻击掷骰 -2、受击 +2 已近似；你对其契约武器普通攻击暴击阈值 -1；你对其暴击或将其 HP 打至 0 时治疗自身 100 威力）。")
+}
+`,
+    handlers: [
+      {
+        on: 'onDealtCrit',
+        code: `
+if (attacker && attacker.code === caster.code && target && target.hasStatus("咒剑诅咒")) {
+  heal(caster, 100, { power: true })
+  hint("咒剑诅咒：对受诅咒目标暴击 → 治疗自身 100 威力（请确认触发一次）。")
+}
+`
+      },
+      {
+        on: 'onDeath',
+        code: `
+if (target.hasStatus("咒剑诅咒")) {
+  heal(caster, 100, { power: true })
+  hint("咒剑诅咒：受诅咒目标 HP 降至 0 → 治疗自身 100 威力。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.huan-xing-xin-ling',
+    name: '唤醒心灵',
+    desc: '悠远神祇动作（1 附赠动作，自身，专注 1 分钟）：进入/退出/切换「唤醒心灵（物理/特殊）」状态；状态下所有攻击掷骰（含治疗/护盾）具有优势、效应强度 +2，但困惑不可自然减少或驱散，每次使用招式/法术/造成伤害的职业动作后获得 3 层困惑；专注被打断需智力豁免（自身魅力 DC）失败获 10 层困惑；物理形态物攻 +25 物防 -25，特殊形态特攻 +25 特防 -25。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '物理 / 特殊 / 退出', type: 'string', default: '物理' }],
+    statuses: [
+      st('唤醒心灵·物理', { lossOnTurn: 0, tags: ['状态'] }),
+      st('唤醒心灵·特殊', { lossOnTurn: 0, tags: ['状态'] })
+    ],
+    cast: `
+if (String(模式) === "退出") {
+  removeStatus(caster, "唤醒心灵·物理")
+  removeStatus(caster, "唤醒心灵·特殊")
+  endConcentrate(caster)
+  hint("唤醒心灵：退出状态并结束专注（请手动撤销物攻/特攻 +25 与物防/特防 -25 修正）。")
+} else if (String(模式) === "特殊") {
+  removeStatus(caster, "唤醒心灵·物理")
+  status(caster, "唤醒心灵·特殊", 1)
+  concentrate(caster)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("唤醒心灵（特殊）：特攻 +25、特防 -25（已自动追加；退出时请手动撤销）；所有攻击（含治疗/护盾）具优势并已注入后续攻击；效应强度 +2；每次使用招式/法术/造成伤害职业动作后获 3 层困惑；30 级暴击 -1/60 级命中减值无效/100 级暴击 -2 与效应强度 +4 请手动。")
+} else {
+  removeStatus(caster, "唤醒心灵·特殊")
+  status(caster, "唤醒心灵·物理", 1)
+  concentrate(caster)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("唤醒心灵（物理）：物攻 +25、物防 -25（已自动追加；退出时请手动撤销）；所有攻击（含治疗/护盾）具优势并已注入后续攻击；效应强度 +2；每次使用招式/法术/造成伤害职业动作后获 3 层困惑；30 级暴击 -1/60 级命中减值无效/100 级暴击 -2 与效应强度 +4 请手动。")
+}
+`
   })
 ]

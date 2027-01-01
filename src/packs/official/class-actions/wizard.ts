@@ -129,5 +129,29 @@ const extra = Math.max(0, Math.floor(Number(额外层数) || 0))
 const mod = extra * 1.5
 hint("剑歌：激昂：消耗 1 层激昂（额外 " + extra + " 层），本回合下一次攻击额外造成 " + p + " 威力无属性特殊伤害（智力；修正 +" + mod + "；不继承攻击动作 -1 修正；攻击类型须为可获取沉郁的类型）；请手动追加，触发后获得撤离至回合结束。")
 `
+  }),
+  extra({
+    id: 'official.class.bian-huan-shen-xing',
+    name: '变换身形',
+    desc: '变化学派动作（1 动作，自身，专注 1 小时，使用额外专注位）：变形为宝可梦形态（机制同变形术）；60 级 8 小时、100 级 24 小时；不因受击进行专注豁免；跨卡数据变更主要交 DM。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('变换身形', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+concentrate(caster)
+status(caster, "变换身形", 1)
+hint("变换身形：使用 1 动作进入变形（需专注 1 小时；60 级 8 小时 / 100 级 24 小时）；使用专用额外专注位且不因受击进行专注豁免；种族属性/HP 变化、招式与装备限制等跨卡规则请 DM 手动处理；可动作解除。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  removeStatus(caster, "变换身形")
+  hint("变换身形：专注结束，解除变形。")
+}
+`
+      }
+    ]
   })
 ]
