@@ -321,6 +321,7 @@ export const BATCH_09: MoveProgram[] = [
         on: 'cast',
         code: [
           'const p = [0, 0, 70, 80, 90, 100, 110][ring] ?? 70',
+          'if (ring >= 6 && 六环附赠施放) resource(caster, "bonusAction", -1)',
           'const glow = Number(env.get("强烈光照")) || 0',
           'const dim = (Number(env.get("光照不足")) || 0) > 0 || (Number(env.get("黑暗")) || 0) > 0',
           'let mod = 0',

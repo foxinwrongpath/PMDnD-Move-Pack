@@ -59,7 +59,7 @@ import { SAVE_MOVES } from './saves'
 
 export const PACK_META: PackMeta = {
   packName: 'PMDnD 官方招式包',
-  packVersion: '1.0.0',
+  packVersion: '2.0.0',
   description: '依据《招式手册》整理的高频自动化招式集合。',
   fileName: 'official-moves',
   idPrefix: 'official'

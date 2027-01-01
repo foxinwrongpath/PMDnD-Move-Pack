@@ -388,6 +388,7 @@ export const BATCH_33: MoveProgram[] = [
           'for (const t of targets) {',
           '  damage(t, p, { type: "水", aspect: "钝击", modifier: mod, upcastBonus: false })',
           '}',
+          'if (ring >= 4 && 预先位移) { if (ring < 6) resource(caster, "mov", -3); hint("流水旋舞：攻击前已无借机位移至多 3m" + (ring >= 6 ? "（6 环位移不耗移动力）。" : "（消耗等量移动力，至多 3m）。")) }',
           'resource(caster, "mov", ring >= 5 ? 4 : 2)',
           'hint("流水旋舞：消耗 1m 移动力；本回合额外获得 " + (ring >= 5 ? 4 : 2) + "m 移动力。" + (ring >= 4 ? "4 环可先消耗等量移动力无借机移动至多 3m（6 环不耗移动力）。" : ""))',
           'if (ring >= 3) hint("流水旋舞：3 环起可使用 1 个攻击动作施放。")'

@@ -63,3 +63,8 @@
 - 已覆盖：971 / 971（verified 31 = existing 26 + batch-00 5；generated 937 = batch-01~45；excluded 3）
 - 待生成：0（全部招式已生成并通过校验，待人工抽检后逐批置 verified）
 - 排除（excluded）：3
+
+## QA 与发布
+
+- QA 收尾完成（详见 [QA-REPORT.md](./QA-REPORT.md)）：全量一致性审查通过；28 个 L3 边界型逐一复核；随机抽检 30 招；修复 3 个未使用参数（光愈 / 惊爆大头 / 流水旋舞）。
+- 发布准备：`official-moves` packVersion 1.0.0 → **2.0.0**；README 更新；`npm run check` 与 `coverage --strict` 通过；打 tag `v2.0.0`。
