@@ -1412,8 +1412,9 @@
       "id": "official.ability.du-ci",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者体质豁免失败 status 中毒 5 层；maxCharge 3 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毒手",
@@ -1425,8 +1426,9 @@
       "id": "official.ability.du-shou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast：目标体质豁免失败 status 腐蚀 5 层；maxCharge 3 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毒满地",
@@ -1438,8 +1440,9 @@
       "id": "official.ability.du-man-di",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "vars 余次 2、onRest 重置；onDamaged 物理伤害（ctx.damageDef 物防）时 zone.create 毒菱 radius1 maxPerOwner5 + hint 规则；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毒疗",
@@ -1451,8 +1454,9 @@
       "id": "official.ability.du-liao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "统计中毒+剧毒层数+被下毒 20；removeStatus 三项后循环 heal 10 威力；maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毒锁链",
@@ -1464,8 +1468,9 @@
       "id": "official.ability.du-suo-lian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast：目标体质豁免失败 status 中毒 5 层；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毛皮大衣",
@@ -1477,8 +1482,9 @@
       "id": "official.ability.mao-pi-da-yi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttackRolled 物理攻击 rawRoll≥19 时 d20 重骰并 hint 必须采用；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "毛茸茸",
@@ -1490,8 +1496,9 @@
       "id": "official.ability.mao-rong-rong",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming 物理伤害 modifyDamage 减 1/3 近似伤害修正 -1 + hint；maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "气场破坏",
@@ -1503,8 +1510,9 @@
       "id": "official.ability.qi-chang-po-huai",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性/对手结果：check 成功把已知天气/场地 env.set 0 + hint；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "气闸",
@@ -1516,8 +1524,9 @@
       "id": "official.ability.qi-zha",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 开启/解除；自定义「气闸」状态 + hint（层数 -20 交 DM）；maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "污泥浆",
@@ -1529,8 +1538,9 @@
       "id": "official.ability.wu-ni-jiang",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标体质豁免失败 status「污泥浆·禁疗」noHeal 2 回合；hint 被吸取 HP 后 100 威力毒特殊反伤；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "沙之力",
@@ -1542,8 +1552,9 @@
       "id": "official.ability.sha-zhi-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 沙尘暴≥5 → nextAttackMod modifier+1 tags 岩石/钢/地面；maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "治愈之心",
@@ -1555,8 +1566,9 @@
       "id": "official.ability.zhi-yu-zhi-xin",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "restore(t, 次级) + hint；target 排除自己；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "活力",
@@ -1568,8 +1580,9 @@
       "id": "official.ability.huo-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackDis(1)+attackModifier(1)+hint 确认物攻；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "涡轮火焰",
@@ -1581,8 +1594,9 @@
       "id": "official.ability.wo-lun-huo-yan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同兆级电压模板：check 对抗成功 resource reaction -1；maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "淳朴",
@@ -1594,8 +1608,9 @@
       "id": "official.ability.chun-pu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod ignoreMissPenalty uses 1 + remind 10 回合；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "游魂",
@@ -1607,8 +1622,9 @@
       "id": "official.ability.you-hun",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者感知豁免失败 status 恍惚 5 层；maxCharge 3 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "湿气",
@@ -1620,8 +1636,9 @@
       "id": "official.ability.shi-qi",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 造水/枯水/容器；区域模式给目标 status 潮湿/干燥 3 层 + hint；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "湿润之声",
@@ -1633,8 +1650,9 @@
       "id": "official.ability.shi-run-zhi-sheng",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "stabMod(caster, 水, 30) + remind 1 回合 + hint；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "漆黑嘶鸣",
@@ -1646,8 +1664,9 @@
       "id": "official.ability.qi-hei-si-ming",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDeath 击杀者为自己 attrMod 特攻 +45 + hint；maxCharge 2 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "火焰之躯",
@@ -1659,8 +1678,9 @@
       "id": "official.ability.huo-yan-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 1.5m 内攻击者体质豁免失败 status 灼伤 5 层；maxCharge 3 每短休。",
+      "batch": "extras-06"
     },
     {
       "name": "灭亡之躯",

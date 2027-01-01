@@ -1828,5 +1828,405 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.ability.du-ci',
+    name: '毒刺',
+    desc: '宝可梦特性（每短休 3 次）：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC 自选），失败则获得 5 层中毒。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("毒刺：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC），失败则 5 层中毒（每短休 3 次；受击后自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
+  if (!save(attacker, "体质").ok) {
+    status(attacker, "中毒", 5)
+    hint("毒刺：" + attacker.name + " 体质豁免失败 → 获得 5 层中毒（请确认并消耗 1 次，每短休 3 次）。")
+  } else {
+    hint("毒刺：" + attacker.name + " 体质豁免成功。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.du-shou',
+    name: '毒手',
+    desc: '宝可梦特性（1 反应，每短休 3 次）：近战物理攻击对触及内生物造成伤害时，令其体质豁免（任意属性 DC 自选），失败则获得 5 层腐蚀。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("毒手：请选择本次近战物理攻击命中的、触及范围内的生物。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    status(t, "腐蚀", 5)
+    hint("毒手：" + t.name + " 体质豁免失败 → 获得 5 层腐蚀（请确认并消耗 1 反应与 1 次，每短休 3 次）。")
+  } else {
+    hint("毒手：" + t.name + " 体质豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.du-man-di',
+    name: '毒满地',
+    desc: '宝可梦特性（每短休 2 次）：受到任意物理伤害后，立即不消耗其他资源施放 1 环毒菱（1m³ 毒菱区域，最多同时 5 片，隐形/发现/触发规则见原文）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    vars: [{ key: '毒满地余次', label: '本短休剩余次数', scope: 'caster', initial: 2, lifetime: 'encounter' }],
+    cast: `hint("毒满地：受到任意物理伤害后自动施放 1 环毒菱：1m×1m×1m 毒菱区域（最多同时 5 片，超出时最早消失）；区域对敌方隐形（1.5m 内智力/感知对抗发现，DC 为施法属性技术检定）；首个未发现进入者受 100 威力毒物理穿刺状态伤害并获 5 层中毒后显形；显形后为困难地形，进入或回合开始敏捷豁免失败受 50 威力毒物理穿刺伤害并获 2 层中毒。已挂在受到物理伤害后的处理器（每短休 2 次）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageDef === "物防" && Number(vars.毒满地余次) > 0) {
+  const left = Math.max(0, Number(vars.毒满地余次) - 1)
+  vars.毒满地余次 = left
+  zone.create({ name: "毒菱", radius: 1, center: { x: caster.x, y: caster.y }, maxPerOwner: 5 })
+  hint("毒满地：受到物理伤害 → 已在当前位置布置一片「毒菱」区域（1m，最多 5 片）；剩余次数 " + left + "（每短休 2 次，短休自动恢复）。")
+}
+`
+      },
+      {
+        on: 'onRest',
+        code: `setVar(caster, "毒满地余次", 2)`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.du-liao',
+    name: '毒疗',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：驱散自身所有中毒、剧毒与被下毒状态；每驱散 1 层中毒（被下毒视为 20 层）获得一次 10 威力状态治疗。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+let layers = (Number(caster.status("中毒")) || 0) + (Number(caster.status("剧毒")) || 0)
+if (caster.hasStatus("被下毒")) layers += 20
+removeStatus(caster, "中毒")
+removeStatus(caster, "剧毒")
+removeStatus(caster, "被下毒")
+for (let i = 0; i < layers; i++) heal(caster, 10, { power: true })
+hint("毒疗：驱散了 " + layers + " 层中毒（被下毒按 20 层计），每次 10 威力状态治疗，共 " + layers + " 次。")
+`
+  }),
+  extra({
+    id: 'official.ability.du-suo-lian',
+    name: '毒锁链',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：任意攻击对生物造成伤害时，令其体质豁免（任意属性 DC 自选），失败则获得 5 层中毒。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("毒锁链：请选择本次攻击造成伤害的生物。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    status(t, "中毒", 5)
+    hint("毒锁链：" + t.name + " 体质豁免失败 → 获得 5 层中毒（请确认并消耗 1 反应与 1 次，每短休 2 次）。")
+  } else {
+    hint("毒锁链：" + t.name + " 体质豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.mao-pi-da-yi',
+    name: '毛皮大衣',
+    desc: '宝可梦特性（每短休 2 次）：受到含物理伤害的攻击掷骰时，若原始掷骰 ≥19，可重骰该次攻击掷骰且必须采用新结果。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("毛皮大衣：受到含物理伤害的攻击且攻击原始掷骰 ≥19 时，可重骰该次攻击掷骰（必须采用新结果；每短休 2 次；会在掷骰后提示并给出新 d20）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && Number(ctx.rawRoll) >= 19 && ctx.damageDef === "物防") {
+  const nr = d20()
+  hint("毛皮大衣：攻击原始掷骰 " + ctx.rawRoll + " ≥19 → 可重骰本次攻击掷骰；重骰结果 d20 = " + nr + "（必须采用新结果；请手动重新结算命中/暴击，并消耗 1 次，每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.mao-rong-rong',
+    name: '毛茸茸',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：即将受到任意物理伤害时，使该次伤害获得伤害修正 -1。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("毛茸茸：即将受到物理伤害时可消耗 1 反应使其伤害修正 -1（每短休 1 次；受伤前会按约 2/3 伤害自动调整）。")`,
+    handlers: [
+      {
+        on: 'onDamageIncoming',
+        code: `
+if (target.code === caster.code && ctx.damageDef === "物防" && Number(amount) > 0) {
+  modifyDamage(-Math.floor(Number(amount) / 3))
+  hint("毛茸茸：本次物理伤害获得伤害修正 -1（已按约 2/3 调整伤害；请消耗 1 反应与 1 次，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.qi-chang-po-huai',
+    name: '气场破坏',
+    desc: '宝可梦特性（1 动作，每短休 2 次）：尝试破坏 1km 内所有背景场地状态与普通场地状态（自选属性调整值）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '属性', label: '自选对抗属性', type: 'string', default: '智力' },
+      { key: '对手结果', label: '场地创造者对抗结果（无则 10）', type: 'number', default: 10 }
+    ],
+    cast: `
+const ck = check(caster, 属性)
+const theirs = Math.max(0, Number(对手结果) || 10)
+if (ck.total >= theirs) {
+  for (const nm of ["电气场地", "青草场地", "精神场地", "薄雾场地", "湿度上升", "湿度下降", "强烈光照", "暴晒", "下雨", "沙尘暴", "冰雹", "雪景", "冰封世界", "乱流"]) {
+    if ((Number(env.get(nm)) || 0) > 0) env.set(nm, 0)
+  }
+  hint("气场破坏：以「" + 属性 + "」对抗成功（" + ck.total + " ≥ " + theirs + "）→ 尝试清除 1km 内所有背景场地与普通场地状态（已对已知场地/天气设 0，未列出或对抗失败的请 DM 手动处理）。")
+} else {
+  hint("气场破坏：以「" + 属性 + "」对抗失败（" + ck.total + " < " + theirs + "），场地未被破坏。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.qi-zha',
+    name: '气闸',
+    desc: '宝可梦特性（1 附赠动作或 1 反应，每短休 1 次）：接下来 1 小时内，每当天气和基本气候状态要对你造成影响时，视为层数降低 20 层；可随时免费解除；多个气闸不叠加。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '开启 / 解除', type: 'string', default: '开启' }],
+    statuses: [st('气闸', { lossOnTurn: 0, tags: ['增益'] })],
+    cast: `
+if (String(模式) === "解除") {
+  removeStatus(caster, "气闸")
+  hint("气闸：已解除气闸效果（不消耗资源）。")
+} else {
+  if (caster.hasStatus("气闸")) hint("气闸：已有气闸效果（多个气闸不叠加，仅最强的一个生效）。")
+  else {
+    status(caster, "气闸", 1)
+    hint("气闸：接下来 1 小时（600 回合）内，天气与基本气候状态对你造成影响时视为层数 -20（≤20 层视为不存在）；可随时免费解除；多气闸不叠加。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.wu-ni-jiang',
+    name: '污泥浆',
+    desc: '宝可梦特性（1 动作，每短休 2 次，3m）：向一个生物泼污泥浆，体质豁免（任意属性 DC）失败则 2 回合无法恢复任何 HP（次级复原术可驱散）；被吸取 HP 招式攻击后可使目标受 100 威力毒特殊状态伤害。',
+    ring: null,
+    power: 100,
+    elemType: '毒',
+    psType: '特殊',
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    statuses: [st('污泥浆·禁疗', { lossOnTurn: 1, noHeal: true, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("污泥浆：请选择 3m 内一个生物。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    status(t, "污泥浆·禁疗", 2)
+    hint("污泥浆：" + t.name + " 体质豁免失败 → 2 回合内无法恢复任何 HP（次级复原术可驱散；已附加禁疗状态）。")
+  } else {
+    hint("污泥浆：" + t.name + " 体质豁免成功。")
+  }
+}
+hint("污泥浆：当你被吸取 HP 类招式攻击后，可使目标受到 100 威力毒属性特殊状态伤害（目标可不吸取 HP 免疫；请 DM 手动处理）。")
+`
+  }),
+  extra({
+    id: 'official.ability.sha-zhi-li',
+    name: '沙之力',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：在 ≥5 层沙尘暴下，使本回合内下一个岩石/钢/地面属性动作获得伤害修正 +1。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+if ((Number(env.get("沙尘暴")) || 0) < 5) {
+  hint("沙之力：当前沙尘暴不足 5 层，无法使用。")
+} else {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["岩石", "钢", "地面"] })
+  hint("沙之力：沙尘暴 ≥5 层 → 本回合下一个岩石/钢/地面属性动作获得伤害修正 +1（已注入下一次攻击修正）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.zhi-yu-zhi-xin',
+    name: '治愈之心',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：选择触及内除自己外一名生物，不消耗其他资源对其施放 2 环次级复原术。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("治愈之心：请选择触及范围内除自己外的一名生物。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  const n = restore(t, "次级")
+  hint("治愈之心：已对 " + t.name + " 施放 2 环次级复原术（移除 " + n + " 项；可额外选择：一项负面持续状态 / 累积状态 20 层 / 一项属性弱化向基准变化 15 / 移动力-命中-回避下降等，请 DM 手动处理未自动移除的项）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.huo-li',
+    name: '活力',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：使用物攻发动攻击时，使本次攻击获得劣势，但伤害修正 +1。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("活力：使用物攻发动攻击时可消耗 1 反应：本次攻击获得劣势，伤害修正 +1（每短休 2 次；攻击时会自动施加）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackDis(1)
+attackModifier(1)
+hint("活力：已为本次攻击施加劣势与伤害修正 +1；请确认本次为使用物攻的攻击并消耗 1 反应与 1 次次数（每短休 2 次；若非物攻请 DM 忽略）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.wo-lun-huo-yan',
+    name: '涡轮火焰',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：12m 内可见生物要使用反应时，可自选属性与其同属性检定对抗；成功则对方失去该次反应（其余资源不消耗）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [{ key: '属性', label: '双方对抗的属性或技能', type: 'string', default: '一般' }],
+    cast: `
+for (const t of targets) {
+  const mine = check(caster, 属性)
+  const theirs = check(t, 属性)
+  if (mine.total >= theirs.total) {
+    resource(t, "reaction", -1)
+    hint("涡轮火焰：以「" + 属性 + "」对抗成功（你 " + mine.total + " vs " + t.name + " " + theirs.total + "）→ " + t.name + " 失去该次反应（请手动取消其正在发动的反应；每短休 1 次）。")
+  } else {
+    hint("涡轮火焰：以「" + 属性 + "」对抗失败（你 " + mine.total + " vs " + t.name + " " + theirs.total + "），对方保留该反应。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.chun-pu',
+    name: '淳朴',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：使你 1 分钟内的下一次攻击命中减值无效。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+nextAttackMod(caster, { ignoreMissPenalty: true, uses: 1 })
+remind("淳朴（1 分钟）", "1 分钟内的下一次攻击命中减值无效（已注入 1 次；到期或使用后请手动清除）。", { turns: 10, unit: "round" })
+hint("淳朴：1 分钟内下一次攻击命中减值无效（已注入 1 次下一次攻击修正）。")
+`
+  }),
+  extra({
+    id: 'official.ability.you-hun',
+    name: '游魂',
+    desc: '宝可梦特性（每短休 3 次）：受到触及范围内生物的近战物理攻击后，可令其感知豁免（任意属性 DC 自选），失败则获得 5 层恍惚。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("游魂：受到触及范围内生物的近战物理攻击后，可令其感知豁免（任意属性 DC），失败则 5 层恍惚（每短休 3 次；受击后自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
+  if (!save(attacker, "感知").ok) {
+    status(attacker, "恍惚", 5)
+    hint("游魂：" + attacker.name + " 感知豁免失败 → 获得 5 层恍惚（请确认并消耗 1 次，每短休 3 次）。")
+  } else {
+    hint("游魂：" + attacker.name + " 感知豁免成功。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.shi-qi',
+    name: '湿气',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 1 环造水术（造水/枯水，容器或 3m 区域潮湿/干燥 3 层）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [{ key: '模式', label: '造水容器 / 造水降雨 / 枯水容器 / 枯水区域', type: 'string', default: '造水降雨' }],
+    cast: `
+if (String(模式) === "造水容器") {
+  hint("湿气：在施法距离内一个打开的容器里创造 40 升干净的水。")
+} else if (String(模式) === "枯水容器") {
+  hint("湿气：使施法距离内一个打开的容器里的 40 升水分枯竭不见。")
+} else if (String(模式) === "枯水区域") {
+  for (const t of targets) status(t, "干燥", 3)
+  hint("湿气：使 3m 半径 1m 高的柱状区域水面/浓雾消失；区域内物体获得 3 层干燥（已施加给所选目标）。")
+} else {
+  for (const t of targets) status(t, "潮湿", 3)
+  hint("湿气：在 3m 半径区域降雨并浇灭不受遮盖火苗；区域内物体获得 3 层潮湿（已施加给所选目标）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.shi-run-zhi-sheng',
+    name: '湿润之声',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：本回合内下一个含言语（V）成分的招式或法术的属性一致加成与造成的所有伤害属性变为水属性。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+stabMod(caster, "水", 30)
+remind("湿润之声（本回合）", "本回合下一个含言语（V）成分的招式/法术：属性一致加成与伤害属性变为水属性（已临时 +30 水 STAB；结束后请手动恢复）。", { turns: 1, unit: "turn" })
+hint("湿润之声：本回合下一个含 V 成分招式/法术的水属性一致加成与伤害属性变为水（已临时增加水 STAB）。")
+`
+  }),
+  extra({
+    id: 'official.ability.qi-hei-si-ming',
+    name: '漆黑嘶鸣',
+    desc: '宝可梦特性（每短休 2 次）：当你将一个生物的 HP 降到 0，你获得特攻 +45。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("漆黑嘶鸣：当你将任意生物 HP 降至 0 时，获得特攻 +45（每短休 2 次；击杀时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onDeath',
+        code: `
+if (attacker && attacker.code === caster.code) {
+  attrMod(caster, "特攻", 45)
+  hint("漆黑嘶鸣：你将 " + target.name + " 的 HP 降至 0 → 特攻 +45（请确认并扣除 1 次次数，每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.huo-yan-zhi-qu',
+    name: '火焰之躯',
+    desc: '宝可梦特性（每短休 3 次）：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC 自选），失败则获得 5 层灼伤。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("火焰之躯：受到触及范围内生物的近战物理攻击后，可令其体质豁免（任意属性 DC），失败则 5 层灼伤（每短休 3 次；受击后自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
+  if (!save(attacker, "体质").ok) {
+    status(attacker, "灼伤", 5)
+    hint("火焰之躯：" + attacker.name + " 体质豁免失败 → 获得 5 层灼伤（请确认并消耗 1 次，每短休 3 次）。")
+  } else {
+    hint("火焰之躯：" + attacker.name + " 体质豁免成功。")
+  }
+}
+`
+      }
+    ]
   })
 ]
