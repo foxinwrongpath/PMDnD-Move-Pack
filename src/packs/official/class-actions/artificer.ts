@@ -1,7 +1,7 @@
 /** PMDnD 官方包 · 奇械师 & 奇械师专业（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { ParamDef } from '../../../ir'
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 interface ElixirSpec {
   id: string
@@ -491,6 +491,73 @@ if (String(模式) === "避免控制") {
 } else {
   const bonus = Number(caster.mod("智力")) || 0
   hint("奇械师注法：魔法力量盔甲：本次力量技术检定或力量豁免 +" + bonus + "（智力调整值；请手动加到掷骰；消耗 1 充能，每长休 4 充能）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-bian-shen',
+    name: '实验性灵药：变身',
+    desc: '炼金师动作（60PP，持续 1 分钟）：目标受变形术的一种影响；非自愿目标魅力豁免（DC=灵药配置者智力 DC）抵抗，90 级起该豁免劣势。',
+    ring: null,
+    costPP: 60,
+    cast: `hint("实验性灵药：变身：受灵药影响的目标获得变形术的一种影响，持续 1 分钟（非自愿目标可进行魅力豁免抵抗，DC = 灵药配置者的智力 DC；90 级起该豁免劣势）；跨卡变形规则请 DM 手动处理。")`
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-qi-po',
+    name: '实验性灵药：气魄',
+    desc: '炼金师动作（60PP）：接下来 1 分钟，目标攻击掷骰与豁免检定 +2；90 级起改为 +3 且持续 1 小时。',
+    ring: null,
+    costPP: 60,
+    params: [{ key: '等级', label: '角色等级（90 级 +3 且 1 小时）', type: 'number', default: 1 }],
+    statuses: [
+      st('实验性灵药·气魄', {
+        lossOnTurn: 1,
+        onAttackMdf: 2,
+        abilitySaveMdf: { 力量: 2, 敏捷: 2, 体质: 2, 智力: 2, 感知: 2, 魅力: 2 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("实验性灵药：气魄：请选择饮用灵药的目标。")
+for (const t of targets) {
+  status(t, "实验性灵药·气魄", 10)
+  hint("实验性灵药：气魄：" + t.name + " 接下来 1 分钟攻击掷骰与豁免检定 +2（已附加状态；" + (lv >= 90 ? "90 级起应改为 +3 并持续 1 小时，请手动调整。" : "90 级起改为 +3 且持续 1 小时。") + "）")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-zhi-liao',
+    name: '实验性灵药：治疗',
+    desc: '炼金师动作（60PP，立即）：被使用时给予目标该药水治疗量；制作时按威力 80 的治疗（任意属性，智力）计算，90 级起威力 120。',
+    ring: null,
+    power: 80,
+    costPP: 60,
+    params: [{ key: '等级', label: '角色等级（90 级起 120 威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 120 : 80
+if (targets.length === 0) hint("实验性灵药：治疗：请选择饮用灵药的目标。")
+for (const t of targets) {
+  heal(t, p, { power: true })
+  hint("实验性灵药：治疗：" + t.name + " 获得 " + p + " 威力治疗（任意属性，智力；按威力公式已结算）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shi-yan-xing-ling-yao-ling-qiao',
+    name: '实验性灵药：灵巧',
+    desc: '炼金师动作（60PP）：接下来 1 分钟，目标回避 +2；90 级起改为 +3 且持续 1 小时。',
+    ring: null,
+    costPP: 60,
+    params: [{ key: '等级', label: '角色等级（90 级 +3 且 1 小时）', type: 'number', default: 1 }],
+    statuses: [st('实验性灵药·灵巧', { lossOnTurn: 1, underAttackMdf: -2, tags: ['增益'] })],
+    cast: `
+const lv = Number(等级) || 0
+if (targets.length === 0) hint("实验性灵药：灵巧：请选择饮用灵药的目标。")
+for (const t of targets) {
+  status(t, "实验性灵药·灵巧", 10)
+  hint("实验性灵药：灵巧：" + t.name + " 接下来 1 分钟回避 +2（已附加状态；" + (lv >= 90 ? "90 级起应改为 +3 并持续 1 小时，请手动调整。" : "90 级起改为 +3 且持续 1 小时。") + "）")
 }
 `
   })

@@ -523,5 +523,14 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.ao-fa-ji-yi',
+    name: '奥法技艺',
+    desc: '奥法密探动作（每短休 1 次）：可以使用附赠动作来使用原本需要动作使用的魔法装备效果。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("奥法技艺：消耗 1 附赠动作（每短休 1 次），使用一件原本需要 1 个动作才能使用的魔法装备效果（请手动结算该装备效果）。")`
   })
 ]

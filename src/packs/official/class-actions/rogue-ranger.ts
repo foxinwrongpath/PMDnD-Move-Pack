@@ -99,5 +99,29 @@ for (const t of targets) {
 }
 hint("奇袭：若处于目标 3m 内使用近战奇袭，可立即消耗等量移动力位移至目标身旁（不招致借机攻击，可能使目标获得受威胁并使攻击劣势/挡住非穿透光束或飞行物）。")
 `
+  }),
+  extra({
+    id: 'official.class.yu-zhou-yu-zhao-xiong-zhao',
+    name: '宇宙预兆：凶兆',
+    desc: '星辰求索者动作（1 反应，每短休 3 次）：自身 6m 内可见生物进行攻击掷骰/技术检定/豁免检定时，投 d4 并从结果中减去该值。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+const v = Number(dice("1d4")) || 0
+hint("宇宙预兆：凶兆：投 d4 = " + v + " → 请将 6m 内可见生物本次攻击掷骰/技术检定/豁免检定结果减去 " + v + "（消耗 1 反应与 1 次，每短休 3 次）。")
+`
+  }),
+  extra({
+    id: 'official.class.yu-zhou-yu-zhao-ji-zhao',
+    name: '宇宙预兆：吉兆',
+    desc: '星辰求索者动作（1 反应，每短休 3 次）：自身 6m 内可见生物进行攻击掷骰/技术检定/豁免检定时，投 d4 并将该值加到结果中。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+const v = Number(dice("1d4")) || 0
+hint("宇宙预兆：吉兆：投 d4 = " + v + " → 请将 6m 内可见生物本次攻击掷骰/技术检定/豁免检定结果加上 " + v + "（消耗 1 反应与 1 次，每短休 3 次）。")
+`
   })
 ]

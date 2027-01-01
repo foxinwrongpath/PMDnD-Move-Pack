@@ -131,5 +131,20 @@ const p = lv >= 90 ? 150 : lv >= 50 ? 125 : 100
 heal(caster, p, { power: true })
 hint("回气：消耗 1 附赠动作与每短休 1 次，治疗自身 " + p + " 威力（任意属性，体质）。")
 `
+  }),
+  extra({
+    id: 'official.class.shou-yu-jian-wu',
+    name: '守御剑舞',
+    desc: '剑舞学院动作：消耗 1 诗人激励，使本回合内近战武器攻击命中时攻击掷骰获得诗人激励提升，且直到自己的下一回合开始获得回避 +5。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '诗人激励加值', label: '本次诗人激励骰加值', type: 'number', default: 0 }],
+    statuses: [st('守御剑舞·回避', { lossOnTurn: 1, underAttackMdf: -5, tags: ['增益'] })],
+    cast: `
+const d = Math.max(0, Number(诗人激励加值) || 0)
+if (d > 0) nextAttackMod(caster, { naturalBonus: d, uses: 1 })
+status(caster, "守御剑舞·回避", 1)
+hint("守御剑舞：消耗 1 诗人激励；本回合近战武器命中时攻击掷骰 +" + d + "（已注入下一次攻击），直到你下回合开始回避 +5（已附加 1 回合状态）。")
+`
   })
 ]

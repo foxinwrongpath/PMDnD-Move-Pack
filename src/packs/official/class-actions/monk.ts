@@ -380,6 +380,138 @@ for (const t of targets) {
 }
 hint("奥术射击：欺诈射击：本次远程武器攻击追加 " + p + " 威力超能力特殊伤害（物攻；消耗 1 魔箭充能）。")
 `
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-bao-lie-she-ji',
+    name: '奥术射击：爆裂射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 2m 半径 60 威力力场物理伤害（70/100 级 70/80；可选用特攻）。',
+    ring: null,
+    power: 60,
+    elemType: '力场',
+    psType: '物理',
+    params: [
+      { key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 },
+      { key: '特攻', label: '使用特攻计算物理伤害', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+const atkStat = 特攻 ? "特攻" : "物攻"
+for (const t of targets) {
+  damage(t, p, { type: "力场", aspect: "钝击", attack: atkStat, def: "物防", noAttackRoll: true, upcastBonus: false })
+}
+hint("奥术射击：爆裂射击：2m 半径内目标受到 " + p + " 威力力场物理伤害（消耗 1 魔箭充能；请确认攻击命中与范围）。")
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-chuan-suo-she-ji',
+    name: '奥术射击：穿梭射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击范围变为面前 1m 宽 6m 远矩形（100 级 12m），无害穿过物品、无视掩护、仅攻击生物。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（100 级 12m）', type: 'number', default: 1 }],
+    cast: `
+const dist = (Number(等级) || 0) >= 100 ? 12 : 6
+hint("奥术射击：穿梭射击：本次远程武器攻击变为面前 1m 宽 " + dist + "m 远矩形区域，无害穿过物品、无视掩护、仅攻击生物（消耗 1 魔箭充能；请按矩形线选目标）。")
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-chan-rao-she-ji',
+    name: '奥术射击：缠绕射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 60 威力毒特殊伤害（物攻；70/100 级 70/80）；目标力量豁免失败则下回合移动力 -2m，主动移动时受到 60 威力无属性物理挥砍伤害。',
+    ring: null,
+    power: 60,
+    elemType: '毒',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    statuses: [st('缠绕射击·缚', { lossOnTurn: 1, movMdf: -2, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+for (const t of targets) {
+  damage(t, p, { type: "毒", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "力量").ok) {
+    status(t, "缠绕射击·缚", 1)
+    hint("奥术射击：缠绕射击：" + t.name + " 力量豁免失败 → 下一回合移动力 -2m（已附加状态 1 回合）；主动移动（不含传送）时受到来自你的 60 威力无属性物理挥砍伤害（请手动触发）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-xu-ruo-she-ji',
+    name: '奥术射击：虚弱射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 60 威力黯蚀特殊伤害（物攻；70/100 级 70/80）；目标体质豁免失败陷入 1 回合虚弱（力量攻击/检定/豁免劣势，移动力额外消耗 1 倍）。',
+    ring: null,
+    power: 60,
+    elemType: '黯蚀',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    statuses: [
+      st('虚弱', {
+        lossOnTurn: 1,
+        onAttackMdf: -2,
+        abilityCheckMdf: { 力量: -1 },
+        abilitySaveMdf: { 力量: -1 },
+        tags: ['负面']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+for (const t of targets) {
+  damage(t, p, { type: "黯蚀", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    status(t, "虚弱", 1)
+    hint("奥术射击：虚弱射击：" + t.name + " 体质豁免失败 → 陷入 1 回合「虚弱」：力量调整值攻击/力量检定/力量豁免劣势、主动移动消耗额外 +1 倍（已附加状态近似）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-zhui-zong-she-ji',
+    name: '奥术射击：追踪射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击只要有路径即可攻击到，原始掷骰至少为 5（100 级至少 10）；命中且目标敏捷豁免失败则获得 1 回合妖火（无法隐形、所有攻击对其优势）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（100 级原始掷骰保底 10）', type: 'number', default: 1 }],
+    statuses: [st('妖火', { lossOnTurn: 1, underAttackMdf: 2, tags: ['负面'] })],
+    cast: `
+const lv = Number(等级) || 0
+const floor = lv >= 100 ? 10 : 5
+nextAttackMod(caster, { naturalFloor: floor, uses: 1 })
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) {
+    status(t, "妖火", 1)
+    removeStatus(t, "隐形")
+    hint("奥术射击：追踪射击：" + t.name + " 敏捷豁免失败 → 获得 1 回合「妖火」（无法隐形、所有对其攻击具有优势；消耗 1 魔箭充能）。")
+  }
+}
+hint("奥术射击：追踪射击：本次远程武器攻击原始掷骰至少为 " + floor + "（已注入下一次攻击）。")
+`
+  }),
+  extra({
+    id: 'official.class.ao-shu-she-ji-zhe-ying-she-ji',
+    name: '奥术射击：遮影射击',
+    desc: '魔射手动作（消耗 1 魔箭充能）：本次远程武器攻击额外造成 60 威力超能力特殊伤害（物攻；70/100 级 70/80）；目标体质豁免失败则目盲 1 回合。',
+    ring: null,
+    power: 60,
+    elemType: '超能力',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 70 ? 70 : 60
+for (const t of targets) {
+  damage(t, p, { type: "超能力", attack: "物攻", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    status(t, "目盲", 1)
+    hint("奥术射击：遮影射击：" + t.name + " 体质豁免失败 → 目盲 1 回合（消耗 1 魔箭充能）。")
+  }
+}
+`
   })
 ]
 

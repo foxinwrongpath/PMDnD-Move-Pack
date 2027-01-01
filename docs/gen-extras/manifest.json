@@ -5052,8 +5052,9 @@
       "id": "official.class.ao-shu-she-ji-bao-lie-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级/特攻：damage p 力场物理 noAttackRoll + hint 2m 半径；power60。",
+      "batch": "extras-19"
     },
     {
       "name": "奥术射击：穿梭射击",
@@ -5065,8 +5066,9 @@
       "id": "official.class.ao-shu-she-ji-chuan-suo-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：参数 等级：hint 1m 宽 6m/12m 矩形穿透；消耗 1 魔箭充能。",
+      "batch": "extras-19"
     },
     {
       "name": "奥术射击：缠绕射击",
@@ -5078,8 +5080,9 @@
       "id": "official.class.ao-shu-she-ji-chan-rao-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：damage p 毒特殊（物攻/特防）；力量失败附自定义「缠绕射击·缚」movMdf -2 + hint 主动移动伤害。",
+      "batch": "extras-19"
     },
     {
       "name": "奥术射击：虚弱射击",
@@ -5091,8 +5094,9 @@
       "id": "official.class.ao-shu-she-ji-xu-ruo-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：damage p 黯蚀特殊；体质失败附自定义「虚弱」（攻击/检查/豁免劣势近似）1 回合。",
+      "batch": "extras-19"
     },
     {
       "name": "奥术射击：追踪射击",
@@ -5104,8 +5108,9 @@
       "id": "official.class.ao-shu-she-ji-zhui-zong-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：nextAttackMod naturalFloor 5/10；敏捷豁免失败 status 妖火 underAttackMdf +2 + 移除隐形。",
+      "batch": "extras-19"
     },
     {
       "name": "奥术射击：遮影射击",
@@ -5117,8 +5122,9 @@
       "id": "official.class.ao-shu-she-ji-zhe-ying-she-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：damage p 超能力特殊；体质失败 status 目盲 1。",
+      "batch": "extras-19"
     },
     {
       "name": "奥法之书",
@@ -5130,8 +5136,9 @@
       "id": "official.class.ao-fa-zhi-shu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 获取 3 个不重复牧师法术（≤6 环）5 回合/1 次限制。",
+      "batch": "extras-19"
     },
     {
       "name": "奥法技艺",
@@ -5143,8 +5150,9 @@
       "id": "official.class.ao-fa-ji-yi",
       "file": "class-actions/misc.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxCharge1 每短休；hint 附赠动作使用魔法装备效果；L3。",
+      "batch": "extras-19"
     },
     {
       "name": "奥法暂滞",
@@ -5156,8 +5164,9 @@
       "id": "official.class.ao-fa-zan-zhi",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「奥法暂滞」状态 1 回合 + hint 免反应规则。",
+      "batch": "extras-19"
     },
     {
       "name": "威慑之姿",
@@ -5169,8 +5178,9 @@
       "id": "official.class.wei-she-zhi-zi",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「威慑之姿」状态 3 回合（onAttackMdf -2）；目标感知豁免按距离 3m/触及给 dis 1/2；hint 暴击阈值 -2 与何时结束。",
+      "batch": "extras-19"
     },
     {
       "name": "宇宙预兆：凶兆",
@@ -5182,8 +5192,9 @@
       "id": "official.class.yu-zhou-yu-zhao-xiong-zhao",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "dice 1d4 得 v + hint 从结果减去 v；maxCharge3 每短休。",
+      "batch": "extras-19"
     },
     {
       "name": "宇宙预兆：吉兆",
@@ -5195,8 +5206,9 @@
       "id": "official.class.yu-zhou-yu-zhao-ji-zhao",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "dice 1d4 得 v + hint 加到结果；maxCharge3 每短休。",
+      "batch": "extras-19"
     },
     {
       "name": "守御之歌",
@@ -5208,8 +5220,9 @@
       "id": "official.class.shou-yu-zhi-ge",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 消耗PP/使用间奏：资源扣 PP + hint 每 PP 降 2 点伤害。",
+      "batch": "extras-19"
     },
     {
       "name": "守御剑舞",
@@ -5221,8 +5234,9 @@
       "id": "official.class.shou-yu-jian-wu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 诗人激励加值：nextAttackMod naturalBonus + 自定义「守御剑舞·回避」underAttackMdf -5 1 回合。",
+      "batch": "extras-19"
     },
     {
       "name": "守御闪光",
@@ -5234,8 +5248,9 @@
       "id": "official.class.shou-yu-shan-guang",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "计算感知调整值（min1）+ hint 迫使攻击劣势；meta maxCharge1 每长休。",
+      "batch": "extras-19"
     },
     {
       "name": "宗主之命",
@@ -5247,8 +5262,9 @@
       "id": "official.class.zong-zhu-zhi-ming",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "randInt d4 得指令 + hint 四类要求与幻影骰规则。",
+      "batch": "extras-19"
     },
     {
       "name": "实验性灵药：变身",
@@ -5260,8 +5276,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-bian-shen",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP60：hint 变形术影响 1 分钟 + 豁免 DC。",
+      "batch": "extras-19"
     },
     {
       "name": "实验性灵药：气魄",
@@ -5273,8 +5290,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-qi-po",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「实验性灵药·气魄」状态 10 回合（onAttackMdf +2、全豁免 +2）+ hint 90 级 +3/1h；costPP60。",
+      "batch": "extras-19"
     },
     {
       "name": "实验性灵药：治疗",
@@ -5286,8 +5304,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-zhi-liao",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：heal 80/120 威力；costPP60。",
+      "batch": "extras-19"
     },
     {
       "name": "实验性灵药：灵巧",
@@ -5299,8 +5318,9 @@
       "id": "official.class.shi-yan-xing-ling-yao-ling-qiao",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「实验性灵药·灵巧」状态（underAttackMdf -2 回避 +2）10 回合 + hint；costPP60。",
+      "batch": "extras-19"
     },
     {
       "name": "实验性灵药：疾速",

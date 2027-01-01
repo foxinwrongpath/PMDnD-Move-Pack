@@ -252,5 +252,40 @@ const p = 20 + 10 * r
 shield(caster, p, { power: true })
 hint("奥术守御：施放 " + r + " 环防护系法术 → 给予自己 " + p + " 威力护盾（20 + 10×" + r + "；智力）。")
 `
+  }),
+  extra({
+    id: 'official.class.ao-fa-zan-zhi',
+    name: '奥法暂滞',
+    desc: '时间魔法动作（1 附赠动作，自身）：直到你下回合开始前，你释放的第一个需要使用反应的法术或招式无需消耗反应（仍耗 PP 等其他资源）；环位不得高于 4 环，不满足则不被消耗。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('奥法暂滞', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "奥法暂滞", 1)
+hint("奥法暂滞：直到你下回合开始前，第一个需要使用反应的招式/法术无需消耗反应（仍消耗 PP 等资源）；环位不得高于 4 环；不满足条件则不生效也不消耗。")
+`
+  }),
+  extra({
+    id: 'official.class.shou-yu-zhi-ge',
+    name: '守御之歌',
+    desc: '剑咏者动作（1 反应或 1 层间奏）：剑歌激活期间受到伤害时，消耗最少 30 最多等于剑咏者等级的 PP（或 1 层间奏），每 1 点 PP 降低 2 点伤害。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '消耗PP', label: '消耗的 PP（至少 30，最多等于剑咏者等级）', type: 'number', default: 30 },
+      { key: '使用间奏', label: '改为消耗 1 层间奏', type: 'bool', default: false }
+    ],
+    cast: `
+if (使用间奏) {
+  hint("守御之歌：消耗 1 层间奏或 1 反应（需处于剑歌状态），请按所消耗 PP 数每 1 点降低本次伤害 2 点（请手动调整伤害；若选间奏请该回合结束前手动移除 1 层间奏）。")
+} else {
+  const cost = Math.floor(Number(消耗PP) || 0)
+  if (cost < 30) hint("守御之歌：至少需要消耗 30 PP（最多等于剑咏者等级），请输入 30 或以上。")
+  else {
+    resource(caster, "pp", -cost)
+    hint("守御之歌：消耗 1 反应（或 1 层间奏）与 " + cost + " PP，本次伤害降低 " + cost * 2 + " 点（每 1 PP 降 2 点；需处于剑歌状态）。")
+  }
+}
+`
   })
 ]

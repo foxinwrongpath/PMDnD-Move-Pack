@@ -1,6 +1,6 @@
 /** PMDnD 官方包 · 狂战士 & 原初道途（按 docs/gen-extras/CONVENTIONS.md 逐批实现） */
 import type { MoveProgram } from '../../../ir'
-import { extra } from '../extras-kit'
+import { extra, st } from '../extras-kit'
 
 export const BARBARIAN_ACTIONS: MoveProgram[] = [
   extra({
@@ -74,5 +74,28 @@ if (target.code === caster.code) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.wei-she-zhi-zi',
+    name: '威慑之姿',
+    desc: '无畏斗士动作（1 动作，自身，3 回合）：6m 内能看见或听见你的敌方感知豁免（力量/魅力 DC 自选）失败陷入 3 回合威慑之姿（对你攻击劣势；3m 内豁免劣势；触及内豁免额外 -1 劣势；离开视线/12m 或每回合开始成功豁免则结束；你攻击其暴击阈值 -2）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('威慑之姿', { lossOnTurn: 1, onAttackMdf: -2, tags: ['负面'] })],
+    cast: `
+hint("威慑之姿：自身周围 6m 内能看见你或听见你声音的敌方目标（请选中目标）。")
+for (const t of targets) {
+  if (isAlly(caster, t)) continue
+  const svOpts = {}
+  if (distance(caster, t) <= 3) svOpts.dis = 1
+  if (distance(caster, t) <= 1.5) svOpts.dis = 2
+  if (!save(t, "感知", svOpts).ok) {
+    status(t, "威慑之姿", 3)
+    hint("威慑之姿：" + t.name + " 感知豁免失败 → 陷入 3 回合威慑之姿（对其攻击具有劣势、3m 内豁免劣势、触及内额外 -1 劣势；你攻击其暴击阈值 -2；回合开始可再豁免，离开视线或 12m 外提前结束）。")
+  } else {
+    hint("威慑之姿：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
   })
 ]
