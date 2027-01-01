@@ -2228,5 +2228,369 @@ if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.mie-wang-zhi-qu',
+    name: '灭亡之躯',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到触及内生物近战物理攻击后，不消耗其他资源施放 2 环终焉之歌：自身获得 4 回合「终焉之歌」状态，每回合开始对 6m 内所有单位（含自己与队友）造成 80 威力黯蚀特殊伤害。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('终焉之歌', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+status(caster, "终焉之歌", 4)
+hint("灭亡之躯：获得 4 回合「终焉之歌」（可在自己回合不消耗资源停止并立即移除）。期间你需持续咏唱（视为一直有 V 成分），无法使用其他含 V 成分法术或嘴部攻击；每回合开始对自身 6m 内所有单位（含自己与队友）结算 80 威力黯蚀特殊状态伤害。")
+`,
+    handlers: [
+      {
+        on: 'onTurnStart',
+        code: `
+if (caster.hasStatus("终焉之歌")) {
+  for (const c of allCreatures()) {
+    if (distance(caster, c) <= 6) statusDamage(c, 80, { type: "黯蚀", def: "特防" })
+  }
+  hint("终焉之歌：回合开始 → 对自身 6m 内所有单位（含自己与队友）结算 80 威力黯蚀特殊状态伤害（无需消耗 PP）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.zai-huo-zhi-jian',
+    name: '灾祸之剑',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当你对一个生物发起攻击前，使该生物获得物防 -25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("灾祸之剑：请选择你即将攻击的生物。")
+for (const t of targets) {
+  attrMod(t, "物防", -25)
+  hint("灾祸之剑：攻击前 → " + t.name + " 物防 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.zai-huo-zhi-yu',
+    name: '灾祸之玉',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当你对一个生物发起攻击前，使该生物获得特防 -25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("灾祸之玉：请选择你即将攻击的生物。")
+for (const t of targets) {
+  attrMod(t, "特防", -25)
+  hint("灾祸之玉：攻击前 → " + t.name + " 特防 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.zai-huo-zhi-jian-2',
+    name: '灾祸之简',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当一个生物即将对你发动攻击前，使其获得物攻 -25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("灾祸之简：请选择即将对你发动攻击的生物。")
+for (const t of targets) {
+  attrMod(t, "物攻", -25)
+  hint("灾祸之简：对手攻击前 → " + t.name + " 物攻 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.zai-huo-zhi-ding',
+    name: '灾祸之鼎',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当一个生物即将对你发动攻击前，使其获得特攻 -25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("灾祸之鼎：请选择即将对你发动攻击的生物。")
+for (const t of targets) {
+  attrMod(t, "特攻", -25)
+  hint("灾祸之鼎：对手攻击前 → " + t.name + " 特攻 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.re-jiao-huan',
+    name: '热交换',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到任意火属性伤害时，接下来 1 分钟内下一个火属性动作/招式获得伤害修正 +1、效应强度 +2。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("热交换：受到火属性伤害时可消耗 1 反应，使接下来 1 分钟内下一个火属性动作/招式获得伤害修正 +1、效应强度 +2（每短休 1 次；受伤时会自动注入下一次攻击修正）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "火") {
+  nextAttackMod(caster, { modifier: 1, uses: 1, tags: ["火属性"] })
+  remind("热交换·强化（1 分钟）", "下一个火属性动作/招式伤害修正 +1（已注入下一次攻击）、效应强度 +2（请手动应用）。", { turns: 10, unit: "round" })
+  hint("热交换：受到火属性伤害 → 1 分钟内下一个火属性动作/招式伤害修正 +1、效应强度 +2（已注入下一次攻击修正）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.jiao-xiang-zhi-qu',
+    name: '焦香之躯',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到任意火属性伤害后，自己获得物防 +45。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("焦香之躯：受到任意火属性伤害后可消耗 1 反应获得物防 +45（每短休 1 次；受伤时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "火") {
+  attrMod(caster, "物防", 45)
+  hint("焦香之躯：受到火属性伤害 → 物防 +45（已自动追加；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.rong-yan-kai-jia',
+    name: '熔岩铠甲',
+    desc: '宝可梦特性（1 动作，每短休 1 次）：陷入冻结状态后可使用 1 个动作解除该状态；处于冻结状态时依旧可以使用该特性。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+if (caster.hasStatus("冻结")) {
+  removeStatus(caster, "冻结")
+  hint("熔岩铠甲：已解除「冻结」状态（消耗 1 动作与每短休 1 次）。")
+} else {
+  hint("熔岩铠甲：当前未处于冻结状态（无需解除；冻结中可无视限制使用本特性）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.shu-cheng',
+    name: '熟成',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源使用 1 环神莓术（至多 10 个莓子，附赠动作吃下 1 个治疗 50 威力并恢复 4 饱腹度，24 小时后失效）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("熟成：消耗 1 附赠动作与每短休 1 次，施放 1 环神莓术：至多 10 个莓子（每个 0.01kg）；生物用附赠动作吃下一个获得 50 威力状态治疗并恢复 4 饱腹度；24 小时后失效（请 DM 记录数量与时间）。")`
+  }),
+  extra({
+    id: 'official.ability.ju-ji-shou',
+    name: '狙击手',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：当你暴击时，使这次攻击掷骰额外 +10。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("狙击手：当你造成暴击时可消耗 1 反应，使本次攻击掷骰额外 +10（每短休 1 次；暴击时会自动提示）。")`,
+    handlers: [
+      {
+        on: 'onDealtCrit',
+        code: `
+if (attacker && attacker.code === caster.code) {
+  hint("狙击手：你造成了暴击 → 可消耗 1 反应使本次攻击掷骰额外 +10（请 DM 手动调整本次攻击掷骰结果；每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.gan-lu-zhi-mi',
+    name: '甘露之蜜',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 2 环甜甜香气：6m 内敌方感知豁免失败则敏捷检定/豁免劣势、受击原始掷骰至少 10，持续 1 分钟；完整攻击后可再豁免解除。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    statuses: [
+      st('甘露之蜜·香', {
+        lossOnTurn: 1,
+        abilityCheckMdf: { 敏捷: -1 },
+        abilitySaveMdf: { 敏捷: -1 },
+        tags: ['负面']
+      })
+    ],
+    cast: `
+hint("甘露之蜜：自身周围 6m 内所有敌方生物（请选中目标）。")
+for (const t of targets) {
+  if (isAlly(caster, t)) continue
+  if (!save(t, "感知").ok) {
+    status(t, "甘露之蜜·香", 10)
+    hint("甘露之蜜：" + t.name + " 感知豁免失败 → 敏捷检定与敏捷豁免劣势、受到伤害时攻击原始掷骰至少为 10，持续 1 分钟（已附加状态；完整攻击后可再感知豁免解除，请手动处理；潜行/掩体失败会发出 12m 声响）。")
+  } else {
+    hint("甘露之蜜：" + t.name + " 感知豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.tian-mu',
+    name: '甜幕',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：驱散自己与自身 3m 内友方的睡眠与瞌睡状态（有睡眠则驱散睡眠，否则驱散 20 层瞌睡）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("甜幕：请选中自己与 3m 内的友方生物。")
+for (const t of targets) {
+  if (t.hasStatus("睡眠")) {
+    removeStatus(t, "睡眠")
+    hint("甜幕：" + t.name + " 驱散了睡眠状态。")
+  } else if (t.hasStatus("瞌睡")) {
+    removeStatus(t, "瞌睡", 20)
+    hint("甜幕：" + t.name + " 驱散了 20 层瞌睡。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.shuai-bu-diao-de-qi-wei',
+    name: '甩不掉的气味',
+    desc: '宝可梦特性（1 附赠动作或 1 反应，每短休 2 次）：使触及内一名敌方生物（或受近战物理攻击后的攻击者）敏捷豁免，失败则直到其下下回合开始，隐匿检定直接失败且无法从隐形中获益。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    statuses: [st('甩不掉的气味', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("甩不掉的气味：请选择触及范围内的 1 名敌方生物（或反应时选择攻击者）。")
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) {
+    status(t, "甩不掉的气味", 2)
+    hint("甩不掉的气味：" + t.name + " 敏捷豁免失败 → 直到其下下回合开始，只要附近存在可闻到气味的非友方生物，其隐匿检定直接失败且无法从隐形获益（已附加状态 2 回合；每短休 2 次）。")
+  } else {
+    hint("甩不掉的气味：" + t.name + " 敏捷豁免成功。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.dian-li-zhuan-huan',
+    name: '电力转换',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：受到任意伤害后，使本回合或下回合内下一次电属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("电力转换：受到任意伤害后可消耗 1 反应使本回合或下回合内下一次电属性攻击获得优势（每短休 1 次；受伤时会自动注入）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code) {
+  nextAttackMod(caster, { adv: 1, uses: 1, tags: ["电属性"] })
+  hint("电力转换：受到伤害 → 下一次电属性攻击获得优势（已注入 1 次；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.dian-jing-ti',
+    name: '电晶体',
+    desc: '宝可梦特性（1 附赠动作，每短休 2 次）：使你或触及内一个友方，本回合或下回合内下一个电属性攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("电晶体：请选择自己或触及范围内的一个友方。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, uses: 1, tags: ["电属性"] })
+  hint("电晶体：" + t.name + " 本回合内（其回合中）或下回合内的下一个电属性攻击获得优势（已注入 1 次下一次攻击优势）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.dian-qi-zhi-zao-zhe',
+    name: '电气制造者',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 2 环电气场地（30m/5 层/1 分钟）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+env.set("电气场地", 5)
+remind("电气制造者·电气场地（1 分钟）", "30m 范围内（迷宫整层）获得 5 层电气场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("电气制造者：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 2 环电气场地。")
+`
+  }),
+  extra({
+    id: 'official.ability.dian-qi-yin-qing',
+    name: '电气引擎',
+    desc: '宝可梦特性（每短休 1 次）：受到电属性伤害时，接下来 1 分钟内获得移动力 +2m。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('电气引擎·加速', { lossOnTurn: 1, movMdf: 2, tags: ['增益'] })],
+    cast: `hint("电气引擎：受到电属性伤害时，接下来 1 分钟内获得移动力 +2m（每短休 1 次；受伤时自动附加状态）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && ctx.damageType === "电") {
+  status(caster, "电气引擎·加速", 10)
+  hint("电气引擎：受到电属性伤害 → 接下来 1 分钟移动力 +2m（已附加状态 10 回合；请确认并扣除 1 次，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.dian-qi-pi-fu',
+    name: '电气皮肤',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：进入 1 分钟「电气皮肤」状态；原本使用某属性属性一致加成的动作改为使用电属性一致加成，且伤害属性变为电属性；原先不使用属性一致加成的动作不受影响。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('电气皮肤', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+status(caster, "电气皮肤", 10)
+hint("电气皮肤：进入 1 分钟「电气皮肤」状态。期间原本使用某属性属性一致加成的动作改为使用电属性一致加成，且其中造成的所有伤害属性变为电属性；原先不使用属性一致加成的动作不受影响。")
+`
+  }),
+  extra({
+    id: 'official.ability.hua-pi',
+    name: '画皮',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：每当你在 HP 全满时受到伤害，使这次伤害变为 1 点无属性物理钝击伤害。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("画皮：HP 全满时受到伤害可消耗 1 反应，使这次伤害变为 1 点无属性物理钝击伤害（每短休 1 次；受伤前会自动将伤害调整为 1 点）。")`,
+    handlers: [
+      {
+        on: 'onDamageIncoming',
+        code: `
+if (target.code === caster.code && target.hp >= target.maxHP && Number(amount) > 1) {
+  modifyDamage(1 - Number(amount))
+  hint("画皮：HP 全满时受伤 → 该次伤害变为 1 点（已调整为 1 点；伤害属性视为无属性物理钝击，请 DM 核对；消耗 1 反应与 1 次，每短休 1 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.jie-xian-dun-ke',
+    name: '界限盾壳',
+    desc: '宝可梦特性（每短休 2 次）：自己回合内 HP ≤ 一半时可进入界限盾壳状态（持续至下次短休；自己所有攻击与受到的所有攻击伤害修正 +0.5）；HP > 一半时可用 1 附赠动作提前结束。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '模式', label: '进入 / 结束', type: 'string', default: '进入' }],
+    statuses: [st('界限盾壳', { lossOnTurn: 0, incomingDamageMod: 0.5, tags: ['状态'] })],
+    cast: `
+if (String(模式) === "结束") {
+  if (caster.hpRatio > 0.5) {
+    removeStatus(caster, "界限盾壳")
+    hint("界限盾壳：HP 高于一半，使用 1 附赠动作提前结束状态（请手动清除此前注入的攻击伤害修正）。")
+  } else {
+    hint("界限盾壳：当前 HP 不高于一半，无法用附赠动作提前结束。")
+  }
+} else if (caster.hpRatio > 0.5) {
+  hint("界限盾壳：当前 HP 高于一半，无法进入。")
+} else if (caster.hasStatus("界限盾壳")) {
+  hint("界限盾壳：已处于界限盾壳状态。")
+} else {
+  status(caster, "界限盾壳", 1)
+  nextAttackMod(caster, { modifier: 0.5, uses: 99 })
+  hint("界限盾壳：进入状态（持续至下一次短休）：你的攻击伤害修正 +0.5（已注入后续攻击）、受到的所有攻击伤害修正 +0.5。")
+}
+`
   })
 ]

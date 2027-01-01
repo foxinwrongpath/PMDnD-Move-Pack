@@ -1692,8 +1692,9 @@
       "id": "official.ability.mie-wang-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「终焉之歌」状态 4 回合；onTurnStart 对 6m 内 allCreatures statusDamage 80 黯蚀特防；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "灾祸之剑",
@@ -1705,8 +1706,9 @@
       "id": "official.ability.zai-huo-zhi-jian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对目标 attrMod 物防 -25；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "灾祸之玉",
@@ -1718,8 +1720,9 @@
       "id": "official.ability.zai-huo-zhi-yu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对目标 attrMod 特防 -25；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "灾祸之简",
@@ -1731,8 +1734,9 @@
       "id": "official.ability.zai-huo-zhi-jian-2",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对即将攻击你的目标 attrMod 物攻 -25；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "灾祸之鼎",
@@ -1744,8 +1748,9 @@
       "id": "official.ability.zai-huo-zhi-ding",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对即将攻击你的目标 attrMod 特攻 -25；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "热交换",
@@ -1757,8 +1762,9 @@
       "id": "official.ability.re-jiao-huan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged ctx.damageType===\"火\" → nextAttackMod 火属性 modifier+1 + remind 10 回合；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "焦香之躯",
@@ -1770,8 +1776,9 @@
       "id": "official.ability.jiao-xiang-zhi-qu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged ctx.damageType===\"火\" → attrMod 物防 +45；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "熔岩铠甲",
@@ -1783,8 +1790,9 @@
       "id": "official.ability.rong-yan-kai-jia",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检测冻结状态 → removeStatus 冻结；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "熟成",
@@ -1796,8 +1804,9 @@
       "id": "official.ability.shu-cheng",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同款待：hint 神莓术规则（1 环）；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "狙击手",
@@ -1809,8 +1818,9 @@
       "id": "official.ability.ju-ji-shou",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDealtCrit 时 hint 攻击掷骰 +10（需 DM 手动）；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "甘露之蜜",
@@ -1822,8 +1832,9 @@
       "id": "official.ability.gan-lu-zhi-mi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「甘露之蜜·香」10 回合（敏捷检定/豁免 -1 劣势）；targets 6m 感知豁免失败附加；maxCharge 1 每短休，PP 0。",
+      "batch": "extras-07"
     },
     {
       "name": "甜幕",
@@ -1835,8 +1846,9 @@
       "id": "official.ability.tian-mu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自身+3m 友方：有睡眠移除睡眠，否则 removeStatus 瞌睡 20 层；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "甩不掉的气味",
@@ -1848,8 +1860,9 @@
       "id": "official.ability.shuai-bu-diao-de-qi-wei",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标敏捷豁免失败附「甩不掉的气味」状态 2 回合；maxCharge 2 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "电力转换",
@@ -1861,8 +1874,9 @@
       "id": "official.ability.dian-li-zhuan-huan",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged → nextAttackMod adv 1 tags 电属性；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "电晶体",
@@ -1874,8 +1888,9 @@
       "id": "official.ability.dian-jing-ti",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 nextAttackMod adv 1 tags 电属性；maxCharge 2 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "电气制造者",
@@ -1887,8 +1902,9 @@
       "id": "official.ability.dian-qi-zhi-zao-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 电气场地 5 层 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "电气引擎",
@@ -1900,8 +1916,9 @@
       "id": "official.ability.dian-qi-yin-qing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「电气引擎·加速」movMdf +2 10 回合，onDamaged ctx.damageType===\"电\" 时附加；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "电气皮肤",
@@ -1913,8 +1930,9 @@
       "id": "official.ability.dian-qi-pi-fu",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「电气皮肤」状态 10 回合 + hint（STAB/伤害属性转换交 DM）；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "画皮",
@@ -1926,8 +1944,9 @@
       "id": "official.ability.hua-pi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamageIncoming HP 全满且 amount>1 时 modifyDamage(1-amount) 变为 1 点 + hint；maxCharge 1 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "界限盾壳",
@@ -1939,8 +1958,9 @@
       "id": "official.ability.jie-xian-dun-ke",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式 进入/结束；自定义「界限盾壳」incomingDamageMod 0.5 + nextAttackMod modifier 0.5 uses 99；maxCharge 2 每短休。",
+      "batch": "extras-07"
     },
     {
       "name": "疾风之翼",
