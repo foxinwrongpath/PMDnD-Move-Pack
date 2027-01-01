@@ -3932,8 +3932,9 @@
       "id": "official.class.yuan-su-ning-shen-sheng-jian-pu-tong-gong-ji",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 165 格斗挥砍 + hint 视为普通攻击；ring5 costPP150。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：增强拳",
@@ -3945,8 +3946,9 @@
       "id": "official.class.yuan-su-ning-shen-zeng-qiang-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 85 格斗钝击，命中 attrMod 物攻+25；maxCharge1 每短休。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：彗星拳",
@@ -3958,8 +3960,9 @@
       "id": "official.class.yuan-su-ning-shen-hui-xing-quan",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 135 钢钝击；命中体质失败 status 共振 3；check 力量 DC15 成功 attrMod 物攻+35；maxCharge1 每短休。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：彗星拳：普通攻击",
@@ -3971,8 +3974,9 @@
       "id": "official.class.yuan-su-ning-shen-hui-xing-quan-pu-tong-gong-ji",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 135 钢钝击 + hint 普通攻击。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：暗冥强击",
@@ -3984,8 +3988,9 @@
       "id": "official.class.yuan-su-ning-shen-an-ming-qiang-ji",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 蓄力回合：critThreshold 20-min(6,charged)；adv 2；命中后感知失败恍惚3、力量失败倒地；charged>=1 豁免劣势；area 效果 hint。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：暗影拳",
@@ -3997,8 +4002,9 @@
       "id": "official.class.yuan-su-ning-shen-an-ying-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 150 幽灵钝击 naturalFloor5 ignoreMissPenalty + hint 受威胁条件。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：毒击",
@@ -4010,8 +4016,9 @@
       "id": "official.class.yuan-su-ning-shen-du-ji",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "按目标中毒层数（剧毒20）计算 mod ≤1；damage 150 毒穿刺；命中体质失败 status 中毒 2。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：水流连打",
@@ -4023,8 +4030,9 @@
       "id": "official.class.yuan-su-ning-shen-shui-liu-lian-da",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3 次 damage 30 水钝击 adv2，统计暴击；至少命中则体质失败 status 潮湿 3+2*crit；追加打击 hint。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：火焰拳",
@@ -4036,8 +4044,9 @@
       "id": "official.class.yuan-su-ning-shen-huo-yan-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 85 火钝击；命中体质失败 status 灼伤 2。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：爆裂拳",
@@ -4049,8 +4058,9 @@
       "id": "official.class.yuan-su-ning-shen-bao-lie-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标敏捷豁免失败 damage 225 格斗钝击 noAttackRoll + status 混乱 1。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：百万吨重拳",
@@ -4062,8 +4072,9 @@
       "id": "official.class.yuan-su-ning-shen-bai-wan-dun-zhong-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标非束缚/失能时 dis 1；damage 180 一般钝击；hint 暴击攻击掷骰+5。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：百万吨重踢",
@@ -4075,8 +4086,9 @@
       "id": "official.class.yuan-su-ning-shen-bai-wan-dun-zhong-ti",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 180 一般钝击 dis 1 + hint 飞跃与借机。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：破坏光线",
@@ -4088,8 +4100,9 @@
       "id": "official.class.yuan-su-ning-shen-po-huai-guang-xian",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标敏捷豁免 damage 200 力场特殊 noAttackRoll shieldRatio2 modifier -2；魅力失败 levelMod 正向能力向0 50；self status 失能 2；hint 障碍摧毁。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：近身战",
@@ -4101,8 +4114,9 @@
       "id": "official.class.yuan-su-ning-shen-jin-shen-zhan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 200 格斗钝击；自身 attrMod 物防/特防 -45；目标智力豁免失败 status 看破 5。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：雷电拳",
@@ -4114,8 +4128,9 @@
       "id": "official.class.yuan-su-ning-shen-lei-dian-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 85 电钝击；命中体质失败 status 麻痹 2。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：雷鸣蹴击",
@@ -4127,8 +4142,9 @@
       "id": "official.class.yuan-su-ning-shen-lei-ming-cu-ji",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性 格斗/电；resource mov -1；damage 165 对应属性钝击；体质失败 attrMod 物防-20 + 看破/麻痹 3 层；hint 借机/反应延后。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：音速拳",
@@ -4140,8 +4156,9 @@
       "id": "official.class.yuan-su-ning-shen-yin-su-quan",
       "file": "class-actions/misc.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "2m 锥形 hint；damage 80 格斗钝击。",
+      "batch": "extras-15"
     },
     {
       "name": "元素凝身：龙爪",
@@ -4153,8 +4170,9 @@
       "id": "official.class.yuan-su-ning-shen-long-zhua",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage 135 龙挥砍；命中体质失败 status 流血 +min(2, 5-cur)。",
+      "batch": "extras-15"
     },
     {
       "name": "元素战刃",
@@ -4166,8 +4184,9 @@
       "id": "official.class.yuan-su-zhan-ren",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "cast hint：巨人狂暴期间每次武器攻击 +30 威力所选属性特殊伤害（手动）；参数 属性。",
+      "batch": "extras-15"
     },
     {
       "name": "元素狂怒",
@@ -4179,8 +4198,9 @@
       "id": "official.class.yuan-su-kuang-nu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标（攻击者）damage 80 所选属性特殊 noAttackRoll；力量豁免失败 push 4。",
+      "batch": "extras-15"
     },
     {
       "name": "元素赐福",

@@ -177,5 +177,351 @@ if (target.code === caster.code && caster.hasStatus("圣剑解封")) removeStatu
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-sheng-jian-pu-tong-gong-ji',
+    name: '元素凝身：圣剑：普通攻击',
+    desc: '5 环万法宗动作（1 攻击动作，PP 150，触及，1 气）：造成 165 威力格斗物理挥砍伤害；视为近战徒手或近战武器普通攻击。',
+    ring: 5,
+    power: 165,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 150,
+    cast: `
+for (const t of targets) damage(t, 165, { type: "格斗", aspect: "挥砍", upcastBonus: false })
+hint("元素凝身：圣剑：普通攻击：本次攻击视为一次近战徒手或近战武器普通攻击。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-zeng-qiang-quan',
+    name: '元素凝身：增强拳',
+    desc: '1 环万法宗动作（1 攻击动作，PP 30，触及，1 气，每短休 1 次）：徒手近战普通攻击造成 85 威力格斗物理钝击伤害；招式结束后自身物攻 +25。',
+    ring: 1,
+    power: 85,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 30,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 85, { type: "格斗", aspect: "钝击", upcastBonus: false })
+  if (r.hit) attrMod(caster, "物攻", 25)
+}
+hint("元素凝身：增强拳：招式结束后自身物攻 +25（命中时已自动追加）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-hui-xing-quan',
+    name: '元素凝身：彗星拳',
+    desc: '3 环万法宗动作（1 动作，PP 90，触及，1 气，每短休 1 次）：造成 135 威力钢物理钝击伤害；通过 DC 15 力量技术检定则物攻 +35（失败不消耗次数）；命中且目标体质豁免失败陷入 3 层共振。',
+    ring: 3,
+    power: 135,
+    elemType: '钢',
+    psType: '物理',
+    costPP: 90,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 135, { type: "钢", aspect: "钝击", upcastBonus: false })
+  if (r.hit && !save(t, "体质").ok) status(t, "共振", 3)
+}
+const ck = check(caster, "力量", { dc: 15 })
+if (ck.ok) {
+  attrMod(caster, "物攻", 35)
+  hint("元素凝身：彗星拳：DC 15 力量技术检定成功（" + ck.total + "）→ 物攻 +35（每短休 1 次；已追加）。")
+} else {
+  hint("元素凝身：彗星拳：DC 15 力量技术检定失败（" + ck.total + "），不获得物攻增益（不消耗每短休次数）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-hui-xing-quan-pu-tong-gong-ji',
+    name: '元素凝身：彗星拳：普通攻击',
+    desc: '3 环万法宗动作（1 攻击动作，PP 90，触及，1 气）：造成 135 威力钢物理钝击伤害；视为近战徒手或近战武器普通攻击。',
+    ring: 3,
+    power: 135,
+    elemType: '钢',
+    psType: '物理',
+    costPP: 90,
+    cast: `
+for (const t of targets) damage(t, 135, { type: "钢", aspect: "钝击", upcastBonus: false })
+hint("元素凝身：彗星拳：普通攻击：本攻击视为一次近战徒手或近战武器普通攻击。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-an-ming-qiang-ji',
+    name: '元素凝身：暗冥强击',
+    desc: '5 环万法宗动作（1 动作，PP 150，触及，1 气）：100 威力恶物理钝击，攻击具有 +2 优势；命中感知豁免失败获 3 层恍惚；可附赠动作+对应 PP 蓄力专注至多 10 回合（每回合暴击阈值 -1 至多 -6，蓄力后豁免劣势），力量豁免失败则倒地或击退 3m。',
+    ring: 5,
+    power: 100,
+    elemType: '恶',
+    psType: '物理',
+    costPP: 150,
+    params: [{ key: '蓄力回合', label: '已保持专注的蓄力回合数（0–10）', type: 'number', default: 0 }],
+    cast: `
+const charged = Math.max(0, Math.min(10, Number(蓄力回合) || 0))
+const critT = 20 - Math.min(6, charged)
+const svOpts = {}
+if (charged >= 1) svOpts.dis = 1
+for (const t of targets) {
+  const r = damage(t, 100, { type: "恶", aspect: "钝击", adv: 2, critThreshold: critT, upcastBonus: false })
+  if (r.hit) {
+    if (!save(t, "感知", svOpts).ok) status(t, "恍惚", 3)
+    if (!save(t, "力量", svOpts).ok) status(t, "倒地", 1)
+  }
+}
+hint("元素凝身：暗冥强击：当前蓄力 " + charged + " 回合（暴击阈值 " + critT + "，蓄力后目标豁免劣势已应用：" + (charged >= 1 ? "是" : "否") + "）；威力 100 恶物理钝击、+2 优势、感知失败 3 层恍惚、力量失败倒地（可改为击退 3m，请手动）。6 环升环每环 +5。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-an-ying-quan',
+    name: '元素凝身：暗影拳',
+    desc: '4 环万法宗动作（1 攻击动作，PP 120，触及/3m，1 气）：150 威力幽灵物理钝击；攻击原始掷骰至少为 5；视为徒手近战攻击；命中拥有受威胁目标时命中减值无效。',
+    ring: 4,
+    power: 150,
+    elemType: '幽灵',
+    psType: '物理',
+    costPP: 120,
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 150, { type: "幽灵", aspect: "钝击", naturalFloor: 5, ignoreMissPenalty: true, upcastBonus: false })
+  if (r.hit) hint("元素凝身：暗影拳：" + t.name + " 命中（原始掷骰至少为 5；若目标有他人附加的受威胁状态则命中减值无效；请核对条件）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-du-ji',
+    name: '元素凝身：毒击',
+    desc: '4 环万法宗动作（1 动作，PP 120，触及，1 气）：150 威力毒物理穿刺；命中后体质豁免失败获得 2 层中毒；按目标已有中毒层数（剧毒=20 层）每层伤害修正 +0.1（最多 +1，附加中毒前判定）。',
+    ring: 4,
+    power: 150,
+    elemType: '毒',
+    psType: '物理',
+    costPP: 120,
+    cast: `
+for (const t of targets) {
+  const stacks = (Number(t.status("中毒")) || 0) + (t.hasStatus("剧毒") ? 20 : 0)
+  const mod = Math.min(1, stacks * 0.1)
+  const r = damage(t, 150, { type: "毒", aspect: "穿刺", modifier: mod, upcastBonus: false })
+  if (r.hit && !save(t, "体质").ok) status(t, "中毒", 2)
+}
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-shui-liu-lian-da',
+    name: '元素凝身：水流连打',
+    desc: '5 环万法宗动作（1 动作，PP 150，触及，1 气）：发动 3 次近战徒手普通攻击，每次 30 威力水物理钝击，+2 优势；至少一次伤害则目标体质豁免失败获得 3+2×暴击次数层潮湿。',
+    ring: 5,
+    power: 30,
+    elemType: '水',
+    psType: '物理',
+    costPP: 150,
+    params: [{ key: '追加打击', label: '目标豁免失败后是否追加一次附赠动作打击', type: 'bool', default: false }],
+    cast: `
+let crits = 0
+let hit = false
+for (let i = 0; i < 3; i++) {
+  for (const t of targets) {
+    const r = damage(t, 30, { type: "水", aspect: "钝击", adv: 2, upcastBonus: false })
+    if (r.hit) hit = true
+    if (r.crit) crits++
+  }
+}
+if (hit) {
+  for (const t of targets) {
+    if (!save(t, "体质").ok) {
+      status(t, "潮湿", 3 + 2 * crits)
+      if (追加打击) hint("元素凝身：水流连打：可用 1 附赠动作（不耗 PP）额外再发动一次打击（暴击阈值随目标潮湿层数每层 -1；请手动结算；本回合额外附加 " + (3 + 2 * crits) + " 层潮湿）。")
+    }
+  }
+}
+hint("元素凝身：水流连打：共 3 次打击，每次 30 威力水物理钝击（+2 优势；暴击 " + crits + " 次）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-huo-yan-quan',
+    name: '元素凝身：火焰拳',
+    desc: '1 环万法宗动作（1 动作，PP 30，触及，1 气）：徒手近战普通攻击 85 威力火物理钝击；命中且目标体质豁免失败获得 2 层灼伤。',
+    ring: 1,
+    power: 85,
+    elemType: '火',
+    psType: '物理',
+    costPP: 30,
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 85, { type: "火", aspect: "钝击", upcastBonus: false })
+  if (r.hit && !save(t, "体质").ok) status(t, "灼伤", 2)
+}
+hint("元素凝身：火焰拳：视为一次徒手近战普通攻击。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-bao-lie-quan',
+    name: '元素凝身：爆裂拳',
+    desc: '4 环万法宗动作（1 动作，PP 120，触及，1 气）：目标敏捷豁免失败受到 225 威力格斗物理钝击伤害并获得混乱 1 回合。',
+    ring: 4,
+    power: 225,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 120,
+    cast: `
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) {
+    damage(t, 225, { type: "格斗", aspect: "钝击", noAttackRoll: true, upcastBonus: false })
+    status(t, "混乱", 1)
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-bai-wan-dun-zhong-quan',
+    name: '元素凝身：百万吨重拳',
+    desc: '3 环万法宗动作（1 动作，PP 90，触及，1 气）：180 威力一般物理钝击，自带劣势（目标束缚/失能时免除）；暴击时攻击掷骰 +5。',
+    ring: 3,
+    power: 180,
+    elemType: '一般',
+    psType: '物理',
+    costPP: 90,
+    cast: `
+for (const t of targets) {
+  const noDis = t.hasStatus("束缚") || t.hasStatus("失能")
+  const opts = { type: "一般", aspect: "钝击", upcastBonus: false }
+  if (!noDis) opts.dis = 1
+  damage(t, 180, opts)
+}
+hint("元素凝身：百万吨重拳：暴击时攻击掷骰额外 +5（请 DM 手动调整）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-bai-wan-dun-zhong-ti',
+    name: '元素凝身：百万吨重踢',
+    desc: '3 环万法宗动作（1 动作，PP 90，4m，1 气）：180 威力一般物理钝击，攻击具有劣势；不消耗移动力飞跃至目标身旁（触发借机攻击）。',
+    ring: 3,
+    power: 180,
+    elemType: '一般',
+    psType: '物理',
+    costPP: 90,
+    cast: `
+for (const t of targets) damage(t, 180, { type: "一般", aspect: "钝击", dis: 1, upcastBonus: false })
+hint("元素凝身：百万吨重踢：攻击具有劣势；施法后不消耗移动力飞跃至目标身旁（该移动会触发周围敌人的借机攻击，请手动处理）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-po-huai-guang-xian',
+    name: '元素凝身：破坏光线',
+    desc: '5 环万法宗动作（1 动作，PP 150，自身前方 3m 宽 20m 直线，1 气）：范围内目标敏捷豁免失败受 200 威力力场特殊伤害（成功 -2）；护盾每点伤害消耗 2 点；魅力豁免失败一项强化向 0 变化 50；摧毁路径障碍；施法后自身失能 2 回合。',
+    ring: 5,
+    power: 200,
+    elemType: '力场',
+    psType: '特殊',
+    costPP: 150,
+    params: [{ key: '能力', label: '魅力豁免失败时被降低的正向能力', type: 'string', default: '物攻' }],
+    cast: `
+hint("元素凝身：破坏光线：自身前方 3m 宽 20m 直线范围内所有目标（请选中目标）。")
+for (const t of targets) {
+  const sv = save(t, "敏捷")
+  const r = damage(t, 200, { type: "力场", def: "特防", noAttackRoll: true, shieldRatio: 2, modifier: sv.ok ? -2 : 0, upcastBonus: false })
+  if (r.damage > 0 && !save(t, "魅力").ok) {
+    const cur = levelOf(t, 能力)
+    if (cur > 0) levelMod(t, 能力, -Math.min(50, cur))
+    hint("破坏光线：" + t.name + " 魅力豁免失败 → 一项正向强化「" + 能力 + "」向 0 变化 50（已调整，请核对所选能力）。")
+  }
+}
+status(caster, "失能", 2)
+hint("破坏光线：路径上的普通障碍物/法术屏障/普通场地状态/困难地形将被摧毁（请 DM 裁定）；使用后自身失能 2 回合（无法被驱散）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-jin-shen-zhan',
+    name: '元素凝身：近身战',
+    desc: '4 环万法宗动作（1 动作，PP 120，触及，1 气）：200 威力格斗物理钝击；自身物防与特防 -45（可叠加）；目标智力豁免失败获得 5 层看破。',
+    ring: 4,
+    power: 200,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 120,
+    cast: `
+for (const t of targets) {
+  damage(t, 200, { type: "格斗", aspect: "钝击", upcastBonus: false })
+  if (!save(t, "智力").ok) status(t, "看破", 5)
+}
+attrMod(caster, "物防", -45)
+attrMod(caster, "特防", -45)
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-lei-dian-quan',
+    name: '元素凝身：雷电拳',
+    desc: '1 环万法宗动作（1 动作，PP 30，触及，1 气）：徒手近战普通攻击 85 威力电物理钝击；命中且目标体质豁免失败获得 2 层麻痹。',
+    ring: 1,
+    power: 85,
+    elemType: '电',
+    psType: '物理',
+    costPP: 30,
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 85, { type: "电", aspect: "钝击", upcastBonus: false })
+  if (r.hit && !save(t, "体质").ok) status(t, "麻痹", 2)
+}
+hint("元素凝身：雷电拳：视为一次徒手近战普通攻击。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-lei-ming-cu-ji',
+    name: '元素凝身：雷鸣蹴击',
+    desc: '5 环万法宗动作（1 动作 + 1m 移动力，PP 150，触及，1 气）：165 威力格斗或电属性物理钝击；体质豁免失败物防 -20 并获 3 层看破（格斗）或 3 层麻痹（电）；本回合不受目标借机攻击；目标攻击前反应延后。',
+    ring: 5,
+    power: 165,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 150,
+    params: [{ key: '属性', label: '格斗 / 电', type: 'string', default: '格斗' }],
+    cast: `
+resource(caster, "mov", -1)
+const elem = String(属性) === "电" ? "电" : "格斗"
+for (const t of targets) {
+  damage(t, 165, { type: elem, aspect: "钝击", upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    attrMod(t, "物防", -20)
+    if (elem === "电") status(t, "麻痹", 3)
+    else status(t, "看破", 3)
+  }
+}
+hint("元素凝身：雷鸣蹴击（" + elem + "属性）：本回合不会受到目标借机攻击；目标攻击前可生效的反应延后到攻击后（请手动处理；若选电属性则属性一致加成改为电）。")
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-yin-su-quan',
+    name: '元素凝身：音速拳',
+    desc: '1 环万法宗动作（1 动作，PP 30，自身 2m 锥形，1 气）：对 2m 锥状范围内生物造成 80 威力格斗物理钝击伤害。',
+    ring: 1,
+    power: 80,
+    elemType: '格斗',
+    psType: '物理',
+    costPP: 30,
+    cast: `
+hint("元素凝身：音速拳：攻击自你面前 2m 锥状范围内所有生物（请选中目标）。")
+for (const t of targets) damage(t, 80, { type: "格斗", aspect: "钝击", upcastBonus: false })
+`
+  }),
+  extra({
+    id: 'official.class.yuan-su-ning-shen-long-zhua',
+    name: '元素凝身：龙爪',
+    desc: '3 环万法宗动作（1 攻击动作，PP 90，触及，1 气）：135 威力龙物理挥砍；命中且体质豁免失败获得 2 层流血（最多附加到 5 层）。',
+    ring: 3,
+    power: 135,
+    elemType: '龙',
+    psType: '物理',
+    costPP: 90,
+    cast: `
+for (const t of targets) {
+  const r = damage(t, 135, { type: "龙", aspect: "挥砍", upcastBonus: false })
+  if (r.hit && !save(t, "体质").ok) {
+    const cur = Number(t.status("流血")) || 0
+    const add = Math.max(0, Math.min(5 - cur, 2))
+    if (add > 0) status(t, "流血", add)
+  }
+}
+`
   })
 ]

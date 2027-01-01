@@ -42,5 +42,23 @@ if (术法点抗性 && 抗性属性) {
 }
 hint("元素亲和：" + match + " → 本次招式攻击掷骰额外 +" + bonus + "（已注入下一次攻击自然掷骰加值）；每长休总次数 = max(1, 魅力调整值) = " + Math.max(1, cha) + " 次；110 级起次数不受限制。")
 `
+  }),
+  extra({
+    id: 'official.class.yuan-su-kuang-nu',
+    name: '元素狂怒',
+    desc: '风暴术法动作（1 反应）：被一次近战攻击命中时，对攻击者造成 80 威力风暴属性特殊伤害（施法属性）；攻击者力量豁免失败则被推开至多 4m。',
+    ring: null,
+    power: 80,
+    elemType: '无属性',
+    psType: '特殊',
+    params: [{ key: '属性', label: '你的风暴属性', type: 'string', default: '无属性' }],
+    cast: `
+if (targets.length === 0) hint("元素狂怒：请选择命中你的近战攻击者。")
+for (const t of targets) {
+  damage(t, 80, { type: 属性, def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (!save(t, "力量").ok) push(t, 4)
+  hint("元素狂怒：对 " + t.name + " 造成 80 威力" + 属性 + "属性特殊伤害（施法属性）；若力量豁免失败则推开至多 4m（已处理）。")
+}
+`
   })
 ]

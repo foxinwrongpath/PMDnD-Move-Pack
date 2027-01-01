@@ -30,9 +30,11 @@
 
 | extras-14 | artificer.ts、bard-fighter.ts、warlock.ts、wizard.ts、barbarian.ts、misc.ts、sorcerer.ts、rogue-ranger.ts | 20 | 机关陷阱 2、不屈、不死图腾、不死奴仆、专心炽志、乱击剑舞、人剑合一、众神眷恩、伟力推动、传送门跃、借力打力、偷袭、催眠凝视、元素之怒、元素亲和、元素佑体、元素凝身 3 条 | 已生成、校验通过 |
 
+| extras-15 | misc.ts、barbarian.ts、sorcerer.ts | 20 | 元素凝身 18 条、元素战刃、元素狂怒 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：280 / 700（generated 280）
-- 待生成：420
+- 已覆盖：300 / 700（generated 300）
+- 待生成：400
 - 排除：0
