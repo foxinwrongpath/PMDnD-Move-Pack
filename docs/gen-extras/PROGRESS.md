@@ -60,9 +60,11 @@
 
 | extras-29 | sorcerer.ts、rogue-ranger.ts、warlock.ts、wizard.ts、monk.ts、misc.ts、cleric-paladin.ts、barbarian.ts | 20 | 狂野魔法浪涌 2 条、猎人技巧：遁术、玄奥秘法、王车易位、甜甜圈之主、疾风连击 2 条、痛心复仇、直觉闪避、直觉魅惑、盾墙、真气驻拳、知己知彼 2 条、神佑医者、神圣干预、神圣感知、神圣誓忠、神性之怒 | 已生成、校验通过 |
 
+| extras-30 | barbarian.ts、warlock.ts、rogue-ranger.ts、monk.ts、artificer.ts、wizard.ts、cleric-paladin.ts、bard-fighter.ts | 20 | 神果、神柱诅咒、秘术射击、秘法冲锋、符之契约、策略 9 条、箭雨、粗制药水计数、精通次级幻影、精通至圣斩、精通防护、统御魔法：命令术 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：580 / 700（generated 580）
-- 待生成：120
+- 已覆盖：600 / 700（generated 600）
+- 待生成：100
 - 排除：0

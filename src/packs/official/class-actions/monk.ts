@@ -848,6 +848,18 @@ hint("盾墙：消耗 1 动作与剩余全部移动力（" + mov + "m）并立�
 nextAttackMod(caster, { tags: ["真气驻拳"], uses: 99 })
 hint("真气驻拳：消耗 1 点气，本回合徒手普通攻击（不含视为徒手普通攻击的招式）无视目标的钝击/挥砍/穿刺抗性、攻击距离增加一倍（不受威胁）；命中且目标力量豁免失败时，沿你与目标的方向击退或牵引至多 2m（请手动结算）。")
 `
+  }),
+  extra({
+    id: 'official.class.mi-fa-chong-feng',
+    name: '秘法冲锋',
+    desc: '奥法骑士动作（冷却 2 回合）：当你使用动作如潮时，可选择同时获得迷踪步效应：传送到至多 6m 内一个你能看见且未被占据的位置；使用后需等到下下回合才能再次获得该效应。',
+    ring: null,
+    metaExtra: { cooldown: 2 },
+    target: { mode: 'self' },
+    cast: `
+if (ctx.aimPoint) teleportToFree(caster, ctx.aimPoint.x, ctx.aimPoint.y, { noOpportunity: true })
+hint("秘法冲锋：当你使用动作如潮时，可同时获得迷踪步效应 → 传送至至多 6m 内一个你能看见且未被占据的位置（已按瞄准点传送；若未瞄准请手动移动棋子）；冷却 2 回合（用后需等到下下回合才能再次使用）。")
+`
   })
 ]
 

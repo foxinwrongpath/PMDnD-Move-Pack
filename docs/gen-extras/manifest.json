@@ -8132,8 +8132,9 @@
       "id": "official.class.shen-guo",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每长休4颗；heal75/90/105(体质) power。",
+      "batch": "extras-30"
     },
     {
       "name": "神柱诅咒",
@@ -8145,8 +8146,9 @@
       "id": "official.class.shen-zhu-zu-zhou",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作；魅力豁免失败(60级劣势) attrMod 自选属性 -35/-50。",
+      "batch": "extras-30"
     },
     {
       "name": "秘术射击",
@@ -8158,8 +8160,9 @@
       "id": "official.class.mi-shu-she-ji",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "双段伤害（物理穿刺+特殊穿刺 linked，攻击特攻），威力参数与附魔属性校验，等级阶梯。",
+      "batch": "extras-30"
     },
     {
       "name": "秘法冲锋",
@@ -8171,8 +8174,9 @@
       "id": "official.class.mi-fa-chong-feng",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "冷却2；ctx.aimPoint teleportToFree 不招致借机。",
+      "batch": "extras-30"
     },
     {
       "name": "符之契约",
@@ -8184,8 +8188,9 @@
       "id": "official.class.fu-zhi-qi-yue",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休；模式加骰/专注/解除，concentrate+status+onConcentrationEnd 清理；d4/d6 randInt。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：不动如山",
@@ -8197,8 +8202,9 @@
       "id": "official.class.ce-le-bu-dong-ru-shan",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "两种自定义状态：豁免优势/受击伤害修正-0.5。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：乘隙",
@@ -8210,8 +8216,9 @@
       "id": "official.class.ce-le-cheng-xi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "读取 status 层数并 status 追加（最多+5）。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：乱阵",
@@ -8223,8 +8230,9 @@
       "id": "official.class.ce-le-luan-zhen",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "按类别 nextAttackMod dis 或附加豁免/检定劣势状态。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：侵略如火",
@@ -8236,8 +8244,9 @@
       "id": "official.class.ce-le-qin-le-ru-huo",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod naturalBonus=偷袭一半；90级放弃偷袭可多目标。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：动如雷震",
@@ -8249,8 +8258,9 @@
       "id": "official.class.ce-le-dong-ru-lei-zhen",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休1次；resource action +1。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：徐如林",
@@ -8262,8 +8272,9 @@
       "id": "official.class.ce-le-xu-ru-lin",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数等级；shield 65/80 power 魅力。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：疾如风",
@@ -8275,8 +8286,9 @@
       "id": "official.class.ce-le-ji-ru-feng",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "扣减目标/施法者 mov，setNoOpportunity。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：陷地",
@@ -8288,8 +8300,9 @@
       "id": "official.class.ce-le-xian-di",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义陷地状态+hint 下回合半移动力。",
+      "batch": "extras-30"
     },
     {
       "name": "策略：难知如阴",
@@ -8301,8 +8314,9 @@
       "id": "official.class.ce-le-nan-zhi-ru-yin",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休1次；status 隐形10。",
+      "batch": "extras-30"
     },
     {
       "name": "箭雨",
@@ -8314,8 +8328,9 @@
       "id": "official.class.jian-yu",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作；选中目标逐次 damage 独立攻击掷骰。",
+      "batch": "extras-30"
     },
     {
       "name": "粗制药水计数",
@@ -8327,8 +8342,9 @@
       "id": "official.class.cu-zhi-yao-shui-ji-shu",
       "file": "class-actions/artificer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "meta maxCharge10；hint 份数。",
+      "batch": "extras-30"
     },
     {
       "name": "精通次级幻影",
@@ -8340,8 +8356,9 @@
       "id": "official.class.jing-tong-ci-ji-huan-ying",
       "file": "class-actions/wizard.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休2次；参数原射程 → max(3, floor×1.5) hint。",
+      "batch": "extras-30"
     },
     {
       "name": "精通至圣斩",
@@ -8353,8 +8370,9 @@
       "id": "official.class.jing-tong-zhi-sheng-zhan",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数形态；hint 追加30威力光耀物理挥砍/特殊附伤。",
+      "batch": "extras-30"
     },
     {
       "name": "精通防护",
@@ -8366,8 +8384,9 @@
       "id": "official.class.jing-tong-fang-hu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "shield 130 power 智力。",
+      "batch": "extras-30"
     },
     {
       "name": "统御魔法：命令术",
@@ -8379,8 +8398,9 @@
       "id": "official.class.tong-yu-mo-fa-ming-ling-shu",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每短休1次；附赠动作；目标已魅惑或感知豁免失败，趴下倒地否则 hint。",
+      "batch": "extras-30"
     },
     {
       "name": "肮脏技巧：恶毒嘲笑",

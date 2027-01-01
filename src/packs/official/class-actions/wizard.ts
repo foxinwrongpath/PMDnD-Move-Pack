@@ -583,5 +583,31 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.jing-tong-ci-ji-huan-ying',
+    name: '精通次级幻影',
+    desc: '幻术学派动作（每短休 2 次）：你的幻术系法术射程增加 50% 远且至少变为 3m 远（含近战法术，不含施法范围为自身的法术），不会改变该法术是否受威胁。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '原射程', label: '幻术系法术原射程（米）', type: 'number', default: 6 }],
+    cast: `
+const base = Math.max(0, Number(原射程) || 0)
+const range = Math.max(3, Math.floor(base * 1.5))
+hint("精通次级幻影：每短休 2 次；幻术系法术射程增加 50% 且至少 3m（原 " + base + "m → " + range + "m；含近战法术，不含施法范围为自身的法术；不改变该法术是否受威胁）。")
+`
+  }),
+  extra({
+    id: 'official.class.jing-tong-fang-hu',
+    name: '精通防护',
+    desc: '防护学派动作：短休或长休时除恢复 HP/PP 外，给予自身一个 130 威力护盾（任意属性，智力）；战斗开始时若身上没有护盾，可不消耗资源给予自身一个相同护盾。',
+    ring: null,
+    power: 130,
+    target: { mode: 'self' },
+    cast: `
+shield(caster, 130, { power: true, attack: "智力" })
+hint("精通防护：短休或长休恢复 HP/PP 时，给予自身一个 130 威力护盾（任意属性，智力）；战斗开始时若身上没有护盾，可不消耗资源获得相同护盾（已结算护盾）。")
+`
   })
 ]

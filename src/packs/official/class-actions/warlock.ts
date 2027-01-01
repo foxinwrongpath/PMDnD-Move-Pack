@@ -406,5 +406,74 @@ const roll20 = randInt(1, 20)
 const rev = roll20 === 1 || roll20 === 2 || roll20 === 3 || roll20 === 5 || roll20 === 7 || roll20 === 11 || roll20 === 13 || roll20 === 17 || roll20 === 19
 hint("甜甜圈之主：消耗 1 附赠动作抽取 1 种风味（每回合一次、冷却 1 回合）：d22 = " + d22 + " → 风味种类 " + idx + "；d20 = " + roll20 + " → " + (rev ? "逆位（1 或质数）" : "正位（非质数且非 1）") + "。同时最多保留 " + (lv >= 60 ? 3 : 2) + " 个风味（超出需替换或丢弃；部分风味无法被替换）；长休/短休与战斗开始结束时失去全部风味。")
 `
+  }),
+  extra({
+    id: 'official.class.shen-zhu-zu-zhou',
+    name: '神柱诅咒',
+    desc: '神柱巨人动作（1 动作，12m）：选择周围 12m 内一个生物，其魅力豁免失败则物攻/特攻/物防/特防其中一项 -35（由你自选）；60 级起目标对该豁免具有劣势，100 级起弱化量提高至 -50。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级豁免劣势 / 100 级 -50）', type: 'number', default: 1 },
+      { key: '属性', label: '物攻 / 特攻 / 物防 / 特防', type: 'string', default: '物防' }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const lv = Number(等级) || 0
+const pen = lv >= 100 ? 50 : 35
+const key = String(属性)
+if (targets.length === 0) hint("神柱诅咒：请选择周围 12m 内一个生物。")
+for (const t of targets) {
+  const svOpts = {}
+  if (lv >= 60) svOpts.dis = 1
+  if (!save(t, "魅力", svOpts).ok) {
+    attrMod(t, key, -pen)
+    hint("神柱诅咒：消耗 1 动作，" + t.name + " 魅力豁免失败 → " + key + " -" + pen + (lv >= 60 ? "（60 级起对该豁免具有劣势）" : "") + "。")
+  } else {
+    hint("神柱诅咒：" + t.name + " 魅力豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.fu-zhi-qi-yue',
+    name: '符之契约',
+    desc: '契术师动作（每长休 1 + 契术师等级÷30 次）：处于自己护符结界区域（护符周围 1.5m）中时，结界内友方（含自己）技术检定或豁免失败可在结果上加 1d4；可用 1 动作或附赠动作手持护符开始专注至多 1 分钟：专注期间结界扩大至触及 +1.5m，骰子改为 d6；回合中可不消耗资源解除专注。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '加骰 / 开始专注 / 解除专注', type: 'string', default: '加骰' },
+      { key: '等级', label: '契术师等级（次数 = 1 + 等级÷30）', type: 'number', default: 1 },
+      { key: '专注中', label: '当前处于护符专注（范围扩大且 d4→d6）', type: 'bool', default: false },
+      { key: '骰值', label: '本次掷出的 d4/d6 结果（0=自动随机）', type: 'number', default: 0 }
+    ],
+    statuses: [st('符之契约·专注', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const uses = 1 + Math.floor(lv / 30)
+if (mode === "开始专注") {
+  concentrate(caster)
+  status(caster, "符之契约·专注", 1)
+  hint("符之契约：消耗 1 动作或附赠动作并手持护符/幻影护符开始专注（至多 1 分钟）：专注期间护符结界区域由 1.5m 扩大为你的触及 +1.5m，且本特性的加骰由 d4 变为 d6；回合中可无消耗解除专注。")
+} else if (mode === "解除专注") {
+  endConcentrate(caster)
+  removeStatus(caster, "符之契约·专注")
+  hint("符之契约：解除护符专注（无需消耗资源）。")
+} else {
+  const die = 专注中 ? 6 : 4
+  const val = Math.max(1, Number(骰值) || 0) > 0 ? Math.floor(Number(骰值)) : randInt(1, die)
+  hint("符之契约：对一次失败的技术检定/豁免结果增加 1d" + die + " = +" + val + "（可能将结果变为成功）；每长休可用 " + uses + " 次（1 + 契术师等级÷30）。")
+}
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) removeStatus(caster, "符之契约·专注")
+`
+      }
+    ]
   })
 ]

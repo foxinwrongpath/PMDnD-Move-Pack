@@ -611,5 +611,23 @@ if (attacker && attacker.code && attacker.code !== caster.code) {
     target: { mode: 'self' },
     params: [{ key: '神祇属性', label: '你的神祇属性（自行修改）', type: 'string', default: '光耀' }],
     cast: `hint("神性之怒：狂暴激活期间，你每个回合的首次攻击额外造成 40 威力" + String(神祇属性) + "属性特殊伤害（物攻，力量；不因使用攻击动作继承 -1 伤害修正，仍继承其他加减值与特效；若有多个神祇属性，每次造成该伤害时可任选其一）；请手动为每回合首次攻击追加该附伤。")`
+  }),
+  extra({
+    id: 'official.class.shen-guo',
+    name: '神果',
+    desc: '狂热者动作（1 附赠动作，自身，每长休 4 颗起阶梯）：每长休获得 4/5/6 颗神果（60/100 级提升），下次长休结束时消失；服用一颗视为给予自身一次 75 威力治疗（任意属性，体质；60 级 90 / 100 级 105）。',
+    ring: null,
+    power: 75,
+    metaExtra: { maxCharge: 4, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（60 级 90 / 100 级 105）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const hp = lv >= 100 ? 105 : lv >= 60 ? 90 : 75
+const count = lv >= 100 ? 6 : lv >= 60 ? 5 : 4
+heal(caster, hp, { power: true, attack: "体质" })
+hint("神果：消耗 1 附赠动作服用 1 颗神果 → 视为给予自身一次 " + hp + " 威力治疗（任意属性，体质）；每长休获得 " + count + " 颗神果，下次长休结束时消失。")
+`
   })
 ]

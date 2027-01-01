@@ -686,5 +686,257 @@ if (res === "移动力") {
   hint("直觉闪避：对本次针对你的攻击掷骰施加 " + n + " 层劣势（需在掷骰结果宣布前决定；可叠加），消耗 " + n + " 次「" + res + "」。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.mi-shu-she-ji',
+    name: '秘术射击',
+    desc: '奥术猎手动作（1 攻击动作，远程武器普通攻击）：附魔属性为 22 种伤害属性之一（短休/长休后变为无属性）；无属性时无法使用，使用招式或法术时可改为其属性一致加成属性；攻击改为使用特攻和感知调整值，以原威力造成物理穿刺与特殊穿刺两段伤害（同一次攻击掷骰，两段均伤害修正 -2）；用后附魔属性变为无属性；30 级可用副手（额外 -2），70 级原始掷骰至少 5，110 级附赠动作攻击、目标 HP≤50% 优势、≤25% 暴击阈值 -2。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '附魔属性', label: '当前附魔属性（无属性则无法使用）', type: 'string', default: '无属性' },
+      { key: '威力', label: '该远程武器普通攻击威力', type: 'number', default: 50 },
+      { key: '等级', label: '角色等级（30/70/110 级阶梯）', type: 'number', default: 1 },
+      { key: '副手', label: '使用副手武器射击（30 级起）', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const elem = String(附魔属性)
+const p = Math.max(0, Number(威力) || 0)
+if (!elem || elem === "无属性") {
+  hint("秘术射击：附魔属性为无属性时无法使用；请先用招式或法术将附魔属性改为其属性一致加成属性，再用后重置为无属性。")
+} else if (副手 && lv < 30) {
+  hint("秘术射击：30 级起才可使用副手武器的秘术射击。")
+} else {
+  if (targets.length === 0) hint("秘术射击：请选择射程内的目标（威力请填「威力」）。")
+  for (const t of targets) {
+    let mod = -2
+    if (副手) mod -= 2
+    const opts = { type: elem, aspect: "穿刺", def: "物防", attack: "特攻", modifier: mod, upcastBonus: false }
+    if (lv >= 70) opts.naturalFloor = 5
+    if (lv >= 110 && Number(t.hp) <= Number(t.maxHP) * 0.5) opts.adv = 1
+    if (lv >= 110 && Number(t.hp) <= Number(t.maxHP) * 0.25) opts.critThreshold = -2
+    const r = damage(t, p, opts)
+    if (r.hit) {
+      damage(t, p, { linked: true, type: elem, aspect: "穿刺", def: "特防", attack: "特攻", modifier: mod, upcastBonus: false })
+    }
+    hint("秘术射击：对 " + t.name + " 发动远程武器普通攻击（改用特攻与感知调整值）" + (r.hit ? "命中" : "未命中") + "；命中则结算 " + elem + "物理穿刺与" + elem + "特殊穿刺两段各 " + p + " 威力伤害（共用同一次攻击掷骰，两段均伤害修正 -2" + (副手 ? "，副手额外 -2" : "") + "）；使用后附魔属性变为无属性。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.jian-yu',
+    name: '箭雨',
+    desc: '猎人动作（1 动作）：指定一种远程武器普通攻击与射程内你能看见的一点，对该点周围 2m 范围内你选中的任意数量生物发动该攻击；需有足够弹药或 PP，每个目标独立进行攻击掷骰。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '威力', label: '所选远程武器普通攻击威力', type: 'number', default: 50 },
+      { key: '属性', label: '武器伤害属性', type: 'string', default: '无属性' },
+      { key: '性相', label: '武器伤害性相', type: 'string', default: '穿刺' }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const p = Math.max(0, Number(威力) || 0)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+hint("箭雨：在 " + centerPt.x + ", " + centerPt.y + " 周围 2m 范围内进行远程武器普通攻击，请选中范围内任意数量目标（每个目标独立攻击掷骰，需足够弹药/PP）。")
+for (const t of targets) {
+  damage(t, p, { type: 属性, aspect: 性相, upcastBonus: false })
+  hint("箭雨：" + t.name + " 受到本次远程武器普通攻击结算（威力 " + p + "，独立攻击掷骰）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-bu-dong-ru-shan',
+    name: '策略：不动如山',
+    desc: '策士动作：目标 1 回合内的下一次属性豁免获得优势，或受到的下一次攻击伤害修正 -0.5；目标可在持续时间内自由选择触发时机与哪一种效果。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '效果', label: '诏唤优势 / 伤害减免', type: 'string', default: '豁免优势' }],
+    statuses: [
+      st('不动如山·豁免', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 },
+        tags: ['增益']
+      }),
+      st('不动如山·减伤', { lossOnTurn: 1, incomingDamageMod: -0.5, tags: ['增益'] })
+    ],
+    cast: `
+if (targets.length === 0) hint("策略：不动如山：请选择 1 个目标。")
+for (const t of targets) {
+  if (String(效果) === "伤害减免") {
+    status(t, "不动如山·减伤", 1)
+    hint("策略：不动如山：" + t.name + " 1 回合内受到的下一次攻击伤害修正 -0.5（已附加减伤状态；目标可在持续时间内选择触发时机）。")
+  } else {
+    status(t, "不动如山·豁免", 1)
+    hint("策略：不动如山：" + t.name + " 1 回合内的下一次属性豁免获得优势（已附加状态；目标可在持续时间内选择触发时机）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-cheng-xi',
+    name: '策略：乘隙',
+    desc: '策士动作：对敌方目标使用协助时，可使其身上一种常规负面累积型状态层数翻倍（最多因此增加 5 层）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '状态名', label: '常规负面累积型状态名', type: 'string', default: '流血' }],
+    cast: `
+const name = String(状态名)
+if (targets.length === 0) hint("策略：乘隙：请选择被协助的敌方目标。")
+for (const t of targets) {
+  const cur = Number(t.status(name)) || 0
+  const add = Math.min(cur, 5)
+  if (add > 0) {
+    status(t, name, add)
+    hint("策略：乘隙：" + t.name + " 的「" + name + "」层数翻倍（原 " + cur + " 层 → 额外 +" + add + " 层，最多因此增加 5 层）。")
+  } else {
+    hint("策略：乘隙：" + t.name + " 没有「" + name + "」层数可翻倍（或该状态不是常规负面累积型状态）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-luan-zhen',
+    name: '策略：乱阵',
+    desc: '策士动作：对敌方目标使用协助时，直到你的下回合开始，使其下一次攻击或属性豁免或属性检定获得劣势（附加时由你选择，目标身上只能同时存在一种本策略）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '类别', label: '攻击 / 豁免 / 检定', type: 'string', default: '攻击' }],
+    statuses: [
+      st('乱阵·豁免', { lossOnTurn: 1, abilitySaveMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 }, tags: ['负面'] }),
+      st('乱阵·检定', { lossOnTurn: 1, abilityCheckMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 }, tags: ['负面'] })
+    ],
+    cast: `
+const kind = String(类别)
+if (targets.length === 0) hint("策略：乱阵：请选择敌方目标。")
+for (const t of targets) {
+  if (kind === "豁免") {
+    status(t, "乱阵·豁免", 1)
+    hint("策略：乱阵：" + t.name + " 的下一次属性豁免获得劣势（已附加状态；目标身上只能同时存在一种本策略）。")
+  } else if (kind === "检定") {
+    status(t, "乱阵·检定", 1)
+    hint("策略：乱阵：" + t.name + " 的下一次属性检定获得劣势（已附加状态；目标身上只能同时存在一种本策略）。")
+  } else {
+    nextAttackMod(t, { dis: 1, uses: 1, tags: ["乱阵"] })
+    hint("策略：乱阵：" + t.name + " 的下一次攻击获得劣势（已注入下一次攻击；目标身上只能同时存在一种本策略）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-qin-le-ru-huo',
+    name: '策略：侵略如火',
+    desc: '策士动作：直到你的下回合开始，目标下一次满足偷袭条件的攻击可获得你的偷袭加成（最多为你自身偷袭攻击掷骰加成的一半向下取整，不视作目标偷袭，可与目标自身偷袭叠加，被偷袭目标也须在你的协助范围内）；每回合最多使 1 个目标获得；90 级起可放弃本回合自己的偷袭机会使多个目标获得。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '游荡者等级', label: '你的游荡者等级（偷袭加值 = 2 + 等级÷10）', type: 'number', default: 1 },
+      { key: '放弃本回合偷袭', label: '放弃本回合自己的偷袭（90 级起可给多个目标）', type: 'bool', default: false }
+    ],
+    cast: `
+const lv = Number(游荡者等级) || 0
+const own = 2 + Math.floor(lv / 10)
+const bonus = Math.floor(own / 2)
+const abandon = Boolean(放弃本回合偷袭) && lv >= 90
+let count = 0
+if (targets.length === 0) hint("策略：侵略如火：请选择获得该效果的目标。")
+for (const t of targets) {
+  if (abandon || count < 1) {
+    count += 1
+    nextAttackMod(t, { naturalBonus: bonus, uses: 1, tags: ["侵略如火"] })
+    hint("策略：侵略如火：" + t.name + " 直到你的下回合开始，下一次满足偷袭条件的攻击获得你的偷袭加成 +" + bonus + "（你自身偷袭加值 " + own + " 的一半向下取整；该被偷袭目标也须在你的协助范围内）；每回合最多 1 个目标" + (abandon ? "；已放弃本回合自身偷袭，可给予多个目标" : "") + "。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-dong-ru-lei-zhen',
+    name: '策略：动如雷震',
+    desc: '策士动作（每短休 1 次）：使目标当前回合（若当前是其回合）或下一个回合（若当前不是）获得动作如潮的效果：获得一个额外的动作。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("策略：动如雷震：请选择目标。")
+for (const t of targets) {
+  resource(t, "action", 1)
+  hint("策略：动如雷震：" + t.name + " 的当前回合或下一个回合获得动作如潮效果（额外 1 个动作，已追加行动资源；每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-xu-ru-lin',
+    name: '策略：徐如林',
+    desc: '策士动作：对目标施加 65 威力护盾（任意属性，魅力）；90 级起提高到 80 威力。',
+    ring: null,
+    power: 65,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（90 级起 80 威力）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 90 ? 80 : 65
+if (targets.length === 0) hint("策略：徐如林：请选择目标。")
+for (const t of targets) {
+  shield(t, p, { power: true, attack: "魅力" })
+  hint("策略：徐如林：" + t.name + " 获得 " + p + " 威力护盾（任意属性，魅力）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-ji-ru-feng',
+    name: '策略：疾如风',
+    desc: '策士动作：目标可立即消耗等量移动力移动至多 3m，期间不触发借机攻击；目标移动力不足时你可消耗自身等量移动力代为支付缺口（目标移动力足够时不能代付）。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("策略：疾如风：请选择目标。")
+for (const t of targets) {
+  const mov = Math.max(0, Number(t.currentMov) || 0)
+  const pay = Math.min(3, mov)
+  if (pay > 0) resource(t, "mov", -pay)
+  const lack = 3 - pay
+  let paid = 0
+  if (lack > 0) {
+    const own = Math.max(0, Number(caster.currentMov) || 0)
+    paid = Math.min(lack, own)
+    if (paid > 0) resource(caster, "mov", -paid)
+  }
+  setNoOpportunity(t, true)
+  hint("策略：疾如风：" + t.name + " 立即移动至多 3m（不触发借机攻击；已设置不招致借机）；目标支付 " + pay + "m 移动力" + (paid > 0 ? "，不足部分由你代付 " + paid + "m 移动力" : "（目标移动力不足时可代付缺口）") + "。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-xian-di',
+    name: '策略：陷地',
+    desc: '策士动作：对敌方目标使用协助时，使其下回合开始时仅获得最大移动力的一半，且疾走带来的移动力也仅为最大移动力的一半。',
+    ring: null,
+    target: { mode: 'manual' },
+    statuses: [st('陷地', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("策略：陷地：请选择敌方目标。")
+for (const t of targets) {
+  status(t, "陷地", 1)
+  const half = Math.floor((Number(t.maxMov()) || 0) / 2)
+  hint("策略：陷地：" + t.name + " 下回合开始时仅获得最大移动力的一半（" + half + "m），疾走带来的移动力也仅为最大移动力的一半。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ce-le-nan-zhi-ru-yin',
+    name: '策略：难知如阴',
+    desc: '策士动作（每短休 1 次）：使目标进入 10 回合隐形状态；目标攻击或施法时随即显形。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("策略：难知如阴：请选择目标。")
+for (const t of targets) {
+  status(t, "隐形", 10)
+  hint("策略：难知如阴：" + t.name + " 进入 10 回合隐形状态；其攻击或施法时随即显形（每短休 1 次）。")
+}
+`
   })
 ]
