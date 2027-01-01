@@ -10,7 +10,7 @@ PMDnD 计算器的**独立招式包**：《招式手册》的批量自动化招�
 | | [PMDnD-Calculator](https://github.com/foxinwrongpath/PMDnD-Calculator)（主仓库） | 本仓库 |
 | --- | --- | --- |
 | 职责 | IR 规范、沙箱执行、内核 API、工厂契约、UI 与 `.pmove-pack.json` 导入导出 | 招式数据、参数化定义、共享函数库、版本发布与勘误 |
-| 内容 | 30–50 个最高频核心招式开箱即用（`catalog/commonMoves.ts`） | 完整官方招式包（968 式，覆盖手册 971 招中除 3 个弃用版本外的全部招式）+ 房规示例包 + 共享函数集 |
+| 内容 | 30–50 个最高频核心招式开箱即用（`catalog/commonMoves.ts`） | 完整官方招式包（1259 式：手册招式 968 + 规则书法术 291，覆盖 971 招与 293 法术）+ 房规示例包 + 共享函数集 |
 
 包里每个招式都是合法的 `MoveProgram`（IR schema 2），通过主仓库同一套 `validateProgram()`
 静态校验与 Acorn AST 沙箱检查，导入计算器招式库时零失败。
@@ -29,20 +29,25 @@ PMDnD-Move-Pack/
 │   ├── builtin-names.ts       # 内置状态名 / 伤害属性名单
 │   ├── pack-types.ts          # .pmove-pack.json / .pfn.json 容器类型
 │   ├── packs/
-│   │   ├── official/          # 官方《招式手册》招式（按章节归档：cantrips / gen1–gen9 / supplement / special）
+│   │   ├── official/          # 官方《招式手册》招式（cantrips / gen1–gen9 / supplement / special）与 spells/ring0–ring6 法术表
 │   │   ├── examples/          # 示例招式包（迁移自计算器 presets.ts，18 个演示招式）
 │   │   └── homebrew-example/  # 房规/团内示例包（演示参数、变量、自定义函数、自定义状态）
 │   └── shared-functions/      # 可复用的跨招式自定义函数（导出为 .pfn.json）
 ├── docs/
-│   ├── batch-generation-plan.md  # 971 招批量生成计划（Phase 0 → QA → v2.0.0）
-│   └── gen/                      # 解析结果、ID 冻结表、manifest、约定与进度（CONVENTIONS / PROGRESS）
+│   ├── batch-generation-plan.md      # 971 招批量生成计划（Phase 0 → QA → v2.0.0）
+│   ├── spell-batch-generation-plan.md # 规则书法术表 293 法批量生成计划
+│   ├── gen/                           # 招式解析结果、ID 冻结表、manifest、约定与进度
+│   └── gen-spells/                    # 法术解析结果、spell-ids、manifest、分级/进度/QA 报告
 ├── scripts/
 │   ├── build-packs.mjs        # 打包生成 dist/*.pmove-pack.json 与 *.pfn.json
 │   ├── validate-packs.mjs     # Schema + AST 安全 + 同名/ID 冲突 + 内置 API lint 校验
 │   ├── parse-moves.mjs        # 解析手册 md → docs/gen/parsed.json
 │   ├── gen-move-ids.mjs       # 生成冻结 id 映射与 manifest
 │   ├── check-move-api.mjs     # 招式脚本内置 API/字面量静态检查
-│   └── coverage.mjs           # 覆盖率与 meta 一致性核对（--strict 收尾验收）
+│   ├── coverage.mjs           # 招式覆盖率与 meta 一致性核对（--strict 收尾验收）
+│   ├── parse-spells.mjs       # 解析规则书法术表 md → docs/gen-spells/
+│   ├── classify-spells.mjs    # 重建法术难度分级（L1/L2/L3）
+│   └── coverage-spells.mjs    # 法术覆盖率与 meta 一致性核对（--strict 收尾验收）
 ├── dist/                      # 构建产物（GitHub Release 附件，不入库）
 └── .github/workflows/
     ├── ci.yml                 # push / PR 自动校验
@@ -62,7 +67,9 @@ npm run check    # = typecheck + validate + build
 | `npm run build` | 生成 `dist/*.pmove-pack.json` 与 `dist/*.pfn.json` |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint:api` | 招式脚本内置函数/状态/技能/属性字面量静态检查 |
-| `npm run coverage` | manifest 完整性与 meta 一致性核对（`npm run coverage -- --strict` 收尾验收） |
+| `npm run coverage` | 招式 manifest 完整性与 meta 一致性核对（`-- --strict` 收尾验收） |
+| `npm run coverage:spells` | 法术 manifest 完整性与 meta 一致性核对（`-- --strict` 收尾验收） |
+| `npm run classify:spells` / `parse:spells` | 重建法术分级 / 重新解析法术手册 |
 | `npm run parse` / `npm run ids` | 重新解析招式手册 / 重生成冻结 id 与 manifest（幂等） |
 
 ## 如何新增招式
@@ -95,6 +102,7 @@ npm run check    # = typecheck + validate + build
 
 ## 发布与导入
 
+- 当前官方包版本：`official-moves` **v2.1.0**（1259 式 = 手册招式 968 + 规则书法术 291）。
 - 推送 `vX.Y.Z` tag → GitHub Actions 自动校验、构建，并把 `dist/official-*.json` 附到 Release
   （tag 与包内 `packVersion` 不一致时给出警告）。
 - 用户在计算器「招式库 → 导入 `.pmove-pack.json`」：整包信任确认显示包名与招式数量，

@@ -132,8 +132,9 @@ for (const m of manifest) {
   }
 }
 
-// official.* 包内招式必须都在 manifest 中登记
+// official.* 包内招式必须都在 manifest 中登记（official.spell.* 属规则书法术表，由 coverage-spells.mjs 核对）
 for (const p of programs) {
+  if (String(p.id).startsWith('official.spell.')) continue
   if (String(p.id).startsWith('official.') && ![...seenIds.keys()].includes(p.id)) {
     err(`包内招式 ${p.id}（${p.name}）未在 manifest 中登记`)
   }

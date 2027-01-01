@@ -7,6 +7,9 @@
 | [manual-boundary.md](./manual-boundary.md) | 与主仓库同步 | 自动招式与人工裁定边界清单（什么时候用 `remind()` / `hint()`） |
 | [gap-audit-log.md](./gap-audit-log.md) | 历史审计存档 | 971/971 招全量缺口审计汇总（`D1–D60`，65 批去重记录） |
 | [batch-generation-plan.md](./batch-generation-plan.md) | 历史计划（已完成） | 971 招分批生成总体计划（已达成 v2.0.0 发布） |
+| [spell-batch-generation-plan.md](./spell-batch-generation-plan.md) | 计划（已完成） | 293 个规则书法术表批量生成计划、分级与验收 |
+| [gen-spells/CONVENTIONS.md](./gen-spells/CONVENTIONS.md) / [PROGRESS.md](./gen-spells/PROGRESS.md) / [QA-REPORT.md](./gen-spells/QA-REPORT.md) | 生成约定与验收 | 法术 meta/PP/伤害写法约定、批次进度与 QA 结果 |
+| `gen-spells/` | 生成与校验数据 | `parsed.json`、`spell-ids.json`（冻结法术 id）、`manifest.json`（293 条）、`tier-report.md` 与覆盖率报告 |
 | [gen/QA-REPORT.md](./gen/QA-REPORT.md) | 验收报告 | v2.0.0 QA 收尾与主仓库 headless 导入回归报告（968 式 `added 968 / failed 0`） |
 | [gen/CONVENTIONS.md](./gen/CONVENTIONS.md) | 编写约定 | id/manifest 规则、lint 约束与常见运行时坑 |
 | [gen/PROGRESS.md](./gen/PROGRESS.md) | 历史进度（已完成） | 批次生成历史进度表与 971 招覆盖统计（已归档至 `src/packs/official/` 12 个章节文件） |

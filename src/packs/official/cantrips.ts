@@ -1,5 +1,5 @@
 /**
- * PMDnD 官方招式包 · 种族戏法（45 式）
+ * PMDnD 官方招式包 · 种族戏法（43 式；圣火术、亡者丧钟已迁至 spells/ring0.ts）
  * 由 v2.0.0 batch-00~45 及原分类文件按《招式手册》章节归档整理。
  */
 import type { MoveProgram } from '../../ir'
@@ -734,30 +734,6 @@ export const CANTRIP_MOVES: MoveProgram[] = [
   },
   {
     "schema": 2,
-    "id": "official.sheng-huo-shu",
-    "name": "圣火术",
-    "description": "0 环（边界型）：手册仅注明参见《龙与地下城》法术列表，未给出自动化数值，按对应法术交 DM 人工裁定。",
-    "meta": {
-      "ring": 0,
-      "power": 0,
-      "elemType": "光耀",
-      "psType": "特殊",
-      "costPP": 0
-    },
-    "params": [],
-    "vars": [],
-    "target": {
-      "mode": "self"
-    },
-    "handlers": [
-      {
-        "on": "cast",
-        "code": "hint(\"圣火术：手册未给出具体规则（仅注「见《龙与地下城》法术列表」），无自动化数值；请由 DM 按对应 D&D 法术人工裁定伤害与效果。\")"
-      }
-    ]
-  },
-  {
-    "schema": 2,
     "id": "official.shu-ye",
     "name": "树叶",
     "description": "0 环草属性近战戏法（触及）：造成 60 威力物理挥砍伤害。",
@@ -825,30 +801,6 @@ export const CANTRIP_MOVES: MoveProgram[] = [
       {
         "on": "cast",
         "code": "const p = 60\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"水\", aspect: \"挥砍\" })\n}"
-      }
-    ]
-  },
-  {
-    "schema": 2,
-    "id": "official.wang-zhe-sang-zhong",
-    "name": "亡者丧钟",
-    "description": "0 环（边界型）：手册仅注明参见《龙与地下城》法术列表，未给出自动化数值，按对应法术交 DM 人工裁定。",
-    "meta": {
-      "ring": 0,
-      "power": 0,
-      "elemType": "黯蚀",
-      "psType": "特殊",
-      "costPP": 0
-    },
-    "params": [],
-    "vars": [],
-    "target": {
-      "mode": "self"
-    },
-    "handlers": [
-      {
-        "on": "cast",
-        "code": "hint(\"亡者丧钟：手册未给出具体规则（仅注「见《龙与地下城》法术列表」），无自动化数值；请由 DM 按对应 D&D 法术人工裁定伤害与效果。\")"
       }
     ]
   },

@@ -16,11 +16,18 @@ import { GEN8_MOVES } from './gen8'
 import { GEN9_MOVES } from './gen9'
 import { SUPPLEMENT_MOVES } from './supplement'
 import { SPECIAL_MOVES } from './special'
+import { SPELL_RING0_MOVES } from './spells/ring0'
+import { SPELL_RING1_MOVES } from './spells/ring1'
+import { SPELL_RING2_MOVES } from './spells/ring2'
+import { SPELL_RING3_MOVES } from './spells/ring3'
+import { SPELL_RING4_MOVES } from './spells/ring4'
+import { SPELL_RING5_MOVES } from './spells/ring5'
+import { SPELL_RING6_MOVES } from './spells/ring6'
 
 export const PACK_META: PackMeta = {
   packName: "PMDnD 官方招式包",
-  packVersion: "2.0.0",
-  description: "依据《招式手册》整理的高频自动化招式集合。",
+  packVersion: "2.1.0",
+  description: "依据《招式手册》与规则书法术表整理的官方自动化集合。",
   fileName: 'official-moves',
   idPrefix: 'official'
 }
@@ -37,5 +44,12 @@ export const PROGRAMS: MoveProgram[] = [
   ...GEN8_MOVES,
   ...GEN9_MOVES,
   ...SUPPLEMENT_MOVES,
-  ...SPECIAL_MOVES
+  ...SPECIAL_MOVES,
+  ...SPELL_RING0_MOVES,
+  ...SPELL_RING1_MOVES,
+  ...SPELL_RING2_MOVES,
+  ...SPELL_RING3_MOVES,
+  ...SPELL_RING4_MOVES,
+  ...SPELL_RING5_MOVES,
+  ...SPELL_RING6_MOVES
 ]

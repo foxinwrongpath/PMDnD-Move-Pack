@@ -14,9 +14,12 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run validate && npm run build",
     "parse": "node scripts/parse-moves.mjs",
+    "parse:spells": "node scripts/parse-spells.mjs",
     "ids": "node scripts/gen-move-ids.mjs",
     "lint:api": "node scripts/check-move-api.mjs",
-    "coverage": "node scripts/coverage.mjs"
+    "coverage": "node scripts/coverage.mjs",
+    "coverage:spells": "node scripts/coverage-spells.mjs",
+    "classify:spells": "node scripts/classify-spells.mjs"
   },
   "devDependencies": {
     "acorn": "^8.19.2",
