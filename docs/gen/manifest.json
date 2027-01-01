@@ -3587,10 +3587,10 @@
       "source": "您先请.md",
       "chapter": "第五世代",
       "id": "official.nin-xian-qing",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "消耗目标友方 1 反应并 hint 说明可立即施放的招式限制（6 环放宽至附赠动作/持续类）；每短休 1 次（6 环 2 次）。",
       "existing": false
     },
     {
@@ -3642,10 +3642,10 @@
       "source": "愤怒粉.md",
       "chapter": "第五世代",
       "id": "official.fen-nu-fen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「恼怒」状态 2 回合（5 环 10 回合）；4 环用「施法调整值」参数算命中降低（attrMod 命中）；6 环「群体撒粉」参数改 1 动作 3m 锥状全体且豁免劣势；其余嘲讽/攻击拆解/抗性用 hint。",
       "existing": false
     },
     {
@@ -3785,10 +3785,10 @@
       "source": "扫尾拍打.md",
       "chapter": "第五世代",
       "id": "official.sao-wei-pai-da",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "多段 1+1d4 / 1d3+1d4 / 2d4 + 首次威力升环 +10；2 环后伤害次数对应畏缩，3 环 ≥5 次豁免劣势，5 环 ×2，6 环对震慑 +1 并掷两次取高。",
       "existing": false
     },
     {
@@ -3796,10 +3796,10 @@
       "source": "找伙伴.md",
       "chapter": "第五世代",
       "id": "official.zhao-huo-ban",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "专注 + 自定义「找伙伴·连接」状态，onConcentrationEnd 清理；同步机制仅 hint。",
       "existing": false
     },
     {
@@ -3862,10 +3862,10 @@
       "source": "报仇.md",
       "chapter": "第五世代",
       "id": "official.bao-chou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "allCreatures 统计队友死亡/濒死/半血/满血状态按优先级计算修正表；属性与物理/特殊为参数，中立/敌方简化表为参数；每短休 3 次。",
       "existing": false
     },
     {
@@ -4073,10 +4073,10 @@
       "source": "换档.md",
       "chapter": "第五世代",
       "id": "official.huan-dang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "attrMod 物攻 +35 + 自定义「换档」状态 movMdf +4 10 回合；每短休 1 次。",
       "existing": false
     },
     {
@@ -4139,11 +4139,12 @@
       "source": "搏命.md",
       "chapter": "第五世代",
       "id": "official.bo-ming",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "濒死时可用（hint）；150 格斗物理伤害；使用后记失败死亡豁免/失去伤势稳定用 hint；每环位 0 PP（costPPCustom，costPP=0）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "摇尾巴",
@@ -4614,10 +4615,10 @@
       "source": "暗黑爆破.md",
       "chapter": "第五世代",
       "id": "official.an-hei-bao-po",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自身周围范围感知豁免；失败伤害 + 自定义「暗黑爆破·目眩」onAttackMdf -2 1 回合（3 环 +3 层恍惚），成功 -2；2 环起 zone.create 幻影场（rounds 2/3，maxPerOwner 1）与隐形/光照不足 hint。",
       "existing": false
     },
     {
@@ -4625,10 +4626,10 @@
       "source": "暴风.md",
       "chapter": "第五世代",
       "id": "official.bao-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷豁免 + env 风力≥6 劣势；4 环起 zone.create 暴风区域 10 回合 +「区域效果」参数（起风/气压上升 8/10 层，hint）；5 环力量失败 push 6m；6 环 setCooldown(caster, moveName, 5)。",
       "existing": false
     },
     {
@@ -4691,10 +4692,10 @@
       "source": "木角.md",
       "chapter": "第五世代",
       "id": "official.mu-jiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "伤害后按流血状态回复 50%/75%/100%；体质豁免失败 2/3 层流血（6 环成功也 1 层）；5 环流血目标物攻/特攻 -15。",
       "existing": false
     },
     {
@@ -4702,10 +4703,10 @@
       "source": "杂技.md",
       "chapter": "第五世代",
       "id": "official.za-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「敏捷检定」参数决定修正 +1/-1；成功时 4 环 adv:1、6 环 ignoreMissPenalty；2/3/5/6 环移动、回避与回避动作效果用 hint。",
       "existing": false
     },
     {
@@ -4746,22 +4747,24 @@
       "source": "极寒冰焰：攻击.md",
       "chapter": "第五世代",
       "id": "official.ji-han-bing-yan-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "冰 65+10/环 + 火 85→105 两段特殊伤害（敏捷豁免成功 -2），失败 5/10 层冻伤+灼伤（5 环成功也 5+5）；ignoreMissPenalty；15 PP/环（costPPCustom，costPP=45）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "极寒冷焰",
       "source": "极寒冷焰.md",
       "chapter": "第五世代",
       "id": "official.ji-han-leng-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "同冰冻伏特模板：专注 + 冷焰蓄力状态 + 4/6 环 shield(130/175) 与 onConcentrationEnd 清理；15 PP/环（costPPCustom，costPP=45）。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "极寒猛击",
@@ -4867,10 +4870,10 @@
       "source": "棉花防守.md",
       "chapter": "第五世代",
       "id": "official.mian-hua-fang-shou",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "attrMod 物防 +55；每短休 2 次。",
       "existing": false
     },
     {
@@ -4922,10 +4925,10 @@
       "source": "欺诈.md",
       "chapter": "第五世代",
       "id": "official.qi-zha",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "智力豁免失败：物攻等级低则 levelMod 补差（5 环 levelBaseOf 限制目标等量下降）；否则 nextAttackMod adv + hint（3 环优势/5 环延长与豁免劣势）；每短休 1 次（3 环 2 次）。",
       "existing": false
     },
     {
@@ -4999,10 +5002,10 @@
       "source": "毒液冲击.md",
       "chapter": "第五世代",
       "id": "official.du-ye-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "按目标中毒层数（剧毒按 20 层）+ 被下毒状态计算修正，上限 4/8；6 环威力 85。",
       "existing": false
     },
     {
@@ -5296,10 +5299,10 @@
       "source": "污泥波.md",
       "chapter": "第五世代",
       "id": "official.wu-ni-bo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自身周围 3m 敏捷豁免失败伤害 +3 层中毒，成功 -2；4 环按中毒层数 +0.1 最多 +1；5 环体质失败再 +3 层；6 环改为 tickStatus 中毒/剧毒后 +5 层。",
       "existing": false
     },
     {
@@ -5362,10 +5365,10 @@
       "source": "治愈波动.md",
       "chapter": "第五世代",
       "id": "official.zhi-yu-bo-dong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "heal power 表 80→140；「群体治疗」-2、「附赠施放」-2 并 resource bonusAction；4 环 removeStatus 负面累积 5 层；6 环 levelMod 低于基准向基准 10。",
       "existing": false
     },
     {
@@ -5714,10 +5717,10 @@
       "source": "清除之烟.md",
       "chapter": "第五世代",
       "id": "official.qing-chu-zhi-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "范围 3/4/6m；伤害 + 魅力豁免失败逐项 levelOf/levelBaseOf 朝基准回归 20/30/40 层；2 环 ignoreMissPenalty；3 环「不伤害友方」参数跳过友方。",
       "existing": false
     },
     {
@@ -5857,10 +5860,10 @@
       "source": "火之舞.md",
       "chapter": "第五世代",
       "id": "official.huo-zhi-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-17",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「敏捷检定」参数成功特攻 +35/+45 并施加「火之舞·无影」noOpportunity 1 回合；6 环「群体攻击」参数（触及全体，修正 -2）；5/6 环回避等 hint。",
       "existing": false
     },
     {
