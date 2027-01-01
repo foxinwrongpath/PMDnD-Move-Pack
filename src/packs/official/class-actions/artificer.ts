@@ -1116,5 +1116,50 @@ if (a1 === a2) {
   hint("魔素炼金：消耗 1 动作、" + pp + "PP（" + (2 + extra) + " 魔素）→ 获得 1 瓶实验性灵药（" + a1 + " + " + a2 + "）：需 1 附赠动作饮用/外用或投掷动作使用（炼成后可立刻免费投掷），下次长休后未使用则失效；敌方被药水效果影响需主动解除时可在回合开始免动作品豁免。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.mo-neng-pao-tai',
+    name: '魔能炮台',
+    desc: '魔炮师动作（1 动作，至少 60PP，触及）：召唤小型或微型魔能炮台（同时只能有 1 个，最多 1 小时，可 1 动作提早消失）；选一般/力场/岩石/钢/火/水/草/电/冰/护盾或 ≥30 属性一致加成的属性；复制你的六项能力/属性/战斗四项/STAB（HP=消耗PP×2），中甲天生护甲，毒+2/超能力+4抗性，酸+1/力场+1易伤；每回合 1 动作 3m 移动；可 1 动作发射（18m，75/90/105 威力属性特殊或护盾，智力）或 1m 宽 6m 远能量光束（敏捷豁免失败同效，成功无效）。',
+    ring: null,
+    costPP: 60,
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '召唤 / 发射 / 光束 / 消失', type: 'string', default: '召唤' },
+      { key: '炮台属性', label: '一般/力场/岩石/钢/火/水/草/电/冰/护盾/自定义', type: 'string', default: '力场' },
+      { key: '形态', label: '小型 / 微型', type: 'string', default: '小型' },
+      { key: '消耗PP', label: '召唤消耗的 PP（至少 60）', type: 'number', default: 60 },
+      { key: '等级', label: '角色等级（50/90 级威力阶梯）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const elem = String(炮台属性)
+const p = lv >= 90 ? 105 : lv >= 50 ? 90 : 75
+if (mode === "发射") {
+  for (const t of targets) {
+    if (elem === "护盾") shield(t, p, { power: true, attack: "智力" })
+    else damage(t, p, { type: elem, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+    hint("魔能炮台（发射）：消耗炮台 1 动作，对 18m 内有路径的 " + t.name + " 造成 " + p + " 威力" + (elem === "护盾" ? "护盾（任意属性，智力）" : elem + "属性特殊伤害（智力）") + "；受你受威胁状态影响。")
+  }
+} else if (mode === "光束") {
+  for (const t of targets) {
+    if (save(t, "敏捷").ok) {
+      hint("魔能炮台（光束）：" + t.name + " 敏捷豁免成功，不受影响。")
+    } else {
+      if (elem === "护盾") shield(t, p, { power: true, attack: "智力" })
+      else damage(t, p, { type: elem, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+      hint("魔能炮台（光束）：消耗炮台 1 动作，1m 宽 6m 远光束内 " + t.name + " 敏捷豁免失败 → 受到 " + p + " 威力" + (elem === "护盾" ? "护盾" : elem + "属性特殊伤害") + "（智力）。")
+    }
+  }
+} else if (mode === "消失") {
+  hint("魔能炮台：以 1 个动作提早让魔能炮台消失。")
+} else {
+  const pp = Math.max(60, Math.floor(Number(消耗PP) || 60))
+  resource(caster, "action", -1)
+  resource(caster, "pp", -pp)
+  hint("魔能炮台：消耗 1 动作与 " + pp + "PP 召唤" + 形态 + "魔能炮台（" + elem + "属性；HP/最大 HP = " + (pp * 2) + "，复制你的六项能力/属性/战斗四项/STAB，中甲天生护甲，毒 +2/超能力 +4 抗性、酸 +1/力场 +1 易伤；同时只能拥有 1 个、最多 1 小时；每回合 1 动作 3m 移动；可发射 18m " + p + " 威力" + elem + "特殊或护盾，或 1m 宽 6m 远光束敏捷豁免失败同效）。")
+}
+`
   })
 ]

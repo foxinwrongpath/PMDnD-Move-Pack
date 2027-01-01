@@ -9252,8 +9252,9 @@
       "id": "official.class.mo-neng-pao-tai",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作+PP；模式召唤/发射/光束/消失，damage/shield 75/90/105 智力 或 敏捷豁免。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：不谐低语",
@@ -9265,8 +9266,9 @@
       "id": "official.class.mo-neng-qi-huan-bu-xie-di-yu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环90PP；感知豁免 damage90 超能力特殊，失败 push maxMov；耳聋直接成功。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：交友术",
@@ -9278,8 +9280,9 @@
       "id": "official.class.mo-neng-qi-huan-jiao-you-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "0环；动作+concentrate，hint 机制。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：侦测善恶",
@@ -9291,8 +9294,9 @@
       "id": "official.class.mo-neng-qi-huan-zhen-ce-shan-e",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作+concentrate，hint 感测规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：侦测毒素",
@@ -9304,8 +9308,9 @@
       "id": "official.class.mo-neng-qi-huan-zhen-ce-du-su",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作+concentrate，hint 感测规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：侦测魔法",
@@ -9317,8 +9322,9 @@
       "id": "official.class.mo-neng-qi-huan-zhen-ce-mo-fa",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作+concentrate，hint 感测规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：加速术",
@@ -9330,8 +9336,9 @@
       "id": "official.class.mo-neng-qi-huan-jia-su-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环180PP每长休1次；concentrate+自定义加速术状态(actionMdf1)+hint 睡眠反噬。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：动物交谈",
@@ -9343,8 +9350,9 @@
       "id": "official.class.mo-neng-qi-huan-dong-wu-jiao-tan",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作，hint 沟通规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：医疗术",
@@ -9356,8 +9364,9 @@
       "id": "official.class.mo-neng-qi-huan-yi-liao-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "6环165威力360PP每长休1次；heal power 魅力 + removeStatus 目盲/耳聋，环位抛物线+10。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：变形术",
@@ -9369,8 +9378,9 @@
       "id": "official.class.mo-neng-qi-huan-bian-xing-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "4环240PP每长休1次；concentrate+魅力豁免+自定义变形术状态600回合+hint。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：回生术",
@@ -9382,8 +9392,9 @@
       "id": "official.class.mo-neng-qi-huan-hui-sheng-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环180PP每长休1次；heal180 威力 魅力。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：困惑术",
@@ -9395,8 +9406,9 @@
       "id": "official.class.mo-neng-qi-huan-kun-huo-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "4环240PP每长休1次；concentrate+环位半径 2+(r-4)，智力豁免失败 status混乱10。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：大步奔行",
@@ -9408,8 +9420,9 @@
       "id": "official.class.mo-neng-qi-huan-da-bu-ben-xing",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；自定义大步奔行状态 movMdf+2 持续600回合。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：强迫术",
@@ -9421,8 +9434,9 @@
       "id": "official.class.mo-neng-qi-huan-qiang-po-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "4环240PP每长休1次；concentrate+感知豁免失败 status魅惑10+hint。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：恶毒嘲笑",
@@ -9434,8 +9448,9 @@
       "id": "official.class.mo-neng-qi-huan-e-du-chao-xiao",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "0环40威力；感知豁免失败 damage40超能力特殊(魅力)+nextAttackMod dis1。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：无声幻影",
@@ -9447,8 +9462,9 @@
       "id": "official.class.mo-neng-qi-huan-wu-sheng-huan-ying",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作+concentrate，hint 幻影规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：易容术",
@@ -9460,8 +9476,9 @@
       "id": "official.class.mo-neng-qi-huan-yi-rong-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环0PP；动作，hint 易容规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：死云术",
@@ -9473,8 +9490,9 @@
       "id": "official.class.mo-neng-qi-huan-si-yun-shu",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环120威力300PP每长休1次；concentrate+zone死云术+onAnyTurnStart 体质豁免 damage/被下毒/中毒/溶解/腐蚀+onConcentrationEnd 清理。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：死者交谈",
@@ -9486,8 +9504,9 @@
       "id": "official.class.mo-neng-qi-huan-si-zhe-jiao-tan",
       "file": "class-actions/warlock.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环0PP；动作，hint 问答规则。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：死者复活",
@@ -9499,8 +9518,9 @@
       "id": "official.class.mo-neng-qi-huan-si-zhe-fu-huo",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "5环220威力300PP每长休1次；heal220 魅力 + restore高等 + hint。",
+      "batch": "extras-34"
     },
     {
       "name": "魔能祈唤：治疗祷言",
