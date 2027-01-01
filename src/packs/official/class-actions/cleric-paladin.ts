@@ -743,5 +743,35 @@ if (String(模式) === "戏法加值") {
   hint("赐福打击（祷告）：长休结束时选择② → 持续至下次长休结束：选择伤害属性「" + String(属性) + "」，每回合一次可使其中一次攻击掷骰额外附加 30 威力" + String(属性) + "属性特殊伤害（该属性一致加成，物攻或特攻自选，感知；不因攻击动作继承 -1 伤害修正；重新祷告也不能改变效果）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.feng-bao-kuang-nu',
+    name: '风暴狂怒',
+    desc: '风暴领域动作（1 反应，每长休次数 = 感知调整值至少 1）：受到一次攻击后，使攻击对象敏捷豁免，失败受到 50 威力风暴领域主属性特殊伤害（物攻或特攻自选，感知；40 级 65、70 级 80、100 级 95）。',
+    ring: null,
+    power: 50,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（40/70/100 级威力阶梯）', type: 'number', default: 1 },
+      { key: '领域属性', label: '你的风暴领域主属性', type: 'string', default: '电' },
+      { key: '攻击类型', label: '物攻 / 特攻', type: 'string', default: '特攻' }
+    ],
+    cast: `
+resource(caster, "reaction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 95 : lv >= 70 ? 80 : lv >= 40 ? 65 : 50
+const atk = String(攻击类型) === "物攻" ? "物攻" : "特攻"
+const wis = Math.max(1, Number(caster.mod("感知")) || 0)
+if (targets.length === 0) hint("风暴狂怒：请选择受到攻击后反击的攻击者。")
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) {
+    damage(t, p, { type: String(领域属性), attack: atk, noAttackRoll: true, upcastBonus: false })
+    hint("风暴狂怒：消耗 1 反应，" + t.name + " 敏捷豁免失败 → 受到 " + p + " 威力" + String(领域属性) + "属性特殊伤害（" + atk + "，感知）；每长休可用 " + wis + " 次。")
+  } else {
+    hint("风暴狂怒：" + t.name + " 敏捷豁免成功，不受伤害。")
+  }
+}
+`
   })
 ]

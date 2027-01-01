@@ -8972,8 +8972,9 @@
       "id": "official.class.sui-zhan-zhi-dao-xun-jie",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应/附赠动作；nextAttackMod adv1+modifier-1/-0.5。",
+      "batch": "extras-33"
     },
     {
       "name": "雷霆战拳",
@@ -8985,8 +8986,9 @@
       "id": "official.class.lei-ting-zhan-quan",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "攻击动作；damage 威力(85/100/115) 无属性/力场，命中 status 干扰脉冲。",
+      "batch": "extras-33"
     },
     {
       "name": "震慑拳",
@@ -8998,8 +9000,9 @@
       "id": "official.class.zhen-she-quan",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "冷却1；目标体质豁免失败 status震慑1。",
+      "batch": "extras-33"
     },
     {
       "name": "预兆",
@@ -9011,8 +9014,9 @@
       "id": "official.class.yu-zhao",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休2次冷却1；长休生成 randInt(1,20) 列表（100级其一低/高值），使用模式替换骰值 hint。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴之心",
@@ -9024,8 +9028,9 @@
       "id": "official.class.feng-bao-zhi-xin",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数等级；3m内选中目标 damage60/80 风暴属性特殊(魅力 noAttackRoll)。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴导向：召雷术",
@@ -9037,8 +9042,9 @@
       "id": "official.class.feng-bao-dao-xiang-zhao-lei-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环电90PP每短休1次专注；敏捷豁免 damage 130+10*(r-3) 电特殊，天气下雨 +1。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴导向：造水术/枯水术",
@@ -9050,8 +9056,9 @@
       "id": "official.class.feng-bao-dao-xiang-zao-shui-shu-ku-shui-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环水30PP每短休1次；四模式，降雨/区域给目标 status 潮湿/干燥 3+环差层。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴导向：造风术",
@@ -9063,8 +9070,9 @@
       "id": "official.class.feng-bao-dao-xiang-zao-feng-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "2环飞行60PP每短休1次专注；zone造风术 + onAnyTurnStart 力量豁免 push3 + onConcentrationEnd 清理。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴导向：雪雨暴",
@@ -9076,8 +9084,9 @@
       "id": "official.class.feng-bao-dao-xiang-xue-yu-bao",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "3环冰90PP每短休1次专注；zone雪雨暴 + onAnyTurnStart 敏捷豁免倒地 + onConcentrationEnd 清理。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴导向：雷鸣波",
@@ -9089,8 +9098,9 @@
       "id": "official.class.feng-bao-dao-xiang-lei-ming-bo",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环力场30PP每短休1次；力量豁免 damage 90+10*(r-1) 力场特殊，失败 push2。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴灵光：冻原",
@@ -9102,8 +9112,9 @@
       "id": "official.class.feng-bao-ling-guang-dong-yuan",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；shield 50/75/100 威力(体质)。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴灵光：海洋",
@@ -9115,8 +9126,9 @@
       "id": "official.class.feng-bao-ling-guang-hai-yang",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；敏捷豁免失败 damage 100/125/150 水/电特殊(体质)。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴灵光：荒漠",
@@ -9128,8 +9140,9 @@
       "id": "official.class.feng-bao-ling-guang-huang-mo",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；除自身外目标 damage 40/50/60 火/地面/岩石特殊(体质)。",
+      "batch": "extras-33"
     },
     {
       "name": "风暴狂怒",
@@ -9141,8 +9154,9 @@
       "id": "official.class.feng-bao-kuang-nu",
       "file": "class-actions/cleric-paladin.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休；反应；目标敏捷豁免失败 damage 50/65/80/95 领域属性特殊(物攻/特攻 感知)。",
+      "batch": "extras-33"
     },
     {
       "name": "风灵之翼",
@@ -9154,8 +9168,9 @@
       "id": "official.class.feng-ling-zhi-yi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "专注10分钟；环境风≥6免附赠动作；concentrate+status+补mov+onConcentrationEnd 移除。",
+      "batch": "extras-33"
     },
     {
       "name": "飞檐走壁",
@@ -9167,8 +9182,9 @@
       "id": "official.class.fei-yan-zou-bi",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+1气；撤离 setNoOpportunity 或疾走补 mov。",
+      "batch": "extras-33"
     },
     {
       "name": "饮命者",
@@ -9180,8 +9196,9 @@
       "id": "official.class.yin-ming-zhe",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage30 黯蚀特殊(魅力) 契约武器附伤。",
+      "batch": "extras-33"
     },
     {
       "name": "魔箭充能",
@@ -9193,8 +9210,9 @@
       "id": "official.class.mo-jian-chong-neng",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "meta maxCharge3 每短休；等级÷10 点 hint。",
+      "batch": "extras-33"
     },
     {
       "name": "魔素炼金",
@@ -9206,8 +9224,9 @@
       "id": "official.class.mo-su-lian-jin",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作；PP=(2+额外)*30；相同属性不稳定灵药映射招式，不同实验性灵药。",
+      "batch": "extras-33"
     },
     {
       "name": "魔能斩",
@@ -9219,8 +9238,9 @@
       "id": "official.class.mo-neng-zhan",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "1环力场60PP；环位计算威力30+30r/PP60+(r-1)90，物理挥砍或特殊。",
+      "batch": "extras-33"
     },
     {
       "name": "魔能炮台",

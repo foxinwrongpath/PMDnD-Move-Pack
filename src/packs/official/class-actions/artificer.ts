@@ -1060,5 +1060,61 @@ const times = lv >= 90 ? 3 : lv >= 50 ? 2 : 1
 shield(caster, p, { power: true, attack: "智力" })
 hint("防护场：消耗 1 附赠动作，给予自身 " + p + " 威力护盾（任意属性，智力）；每短休 " + times + " 次；脱下装甲将失去这部分护盾。")
 `
+  }),
+  extra({
+    id: 'official.class.lei-ting-zhan-quan',
+    name: '雷霆战拳',
+    desc: '装甲师动作（1 攻击动作，触及）：徒手普通攻击（不能是视为徒手攻击的招式或法术）的伤害属性可选力场（属性一致加成不变）；30 级威力 85、50 级 100、90 级 115；被命中的目标受干扰脉冲影响，对除你之外的目标攻击获得劣势 1 回合。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（30/50/90 级威力阶梯）', type: 'number', default: 1 },
+      { key: '属性', label: '无属性 / 力场', type: 'string', default: '无属性' },
+      { key: '性相', label: '伤害性相（如钝击）', type: 'string', default: '钝击' },
+      { key: '威力', label: '本次徒手普通攻击威力（0=按等级自动）', type: 'number', default: 0 }
+    ],
+    statuses: [st('雷霆战拳·干扰脉冲', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+resource(caster, "attackAction", -1)
+const lv = Number(等级) || 0
+const auto = lv >= 90 ? 115 : lv >= 50 ? 100 : lv >= 30 ? 85 : 0
+const p = Math.max(0, Number(威力) || 0) > 0 ? Math.max(0, Number(威力) || 0) : auto
+if (targets.length === 0) hint("雷霆战拳：请选择触及范围内一个目标（徒手普通攻击威力按等级自动 " + auto + "）。")
+for (const t of targets) {
+  const r = damage(t, p, { type: String(属性) === "力场" ? "力场" : "无属性", aspect: String(性相) || "钝击", def: "物防", upcastBonus: false })
+  if (r.hit) {
+    status(t, "雷霆战拳·干扰脉冲", 1)
+    hint("雷霆战拳：" + t.name + " 被装甲干扰脉冲影响 → 对除你之外的目标攻击获得劣势 1 回合（已附加状态；请手动排除对你的攻击）。")
+  }
+  hint("雷霆战拳：以奥能装甲自带简易近战武器进行徒手普通攻击，威力 " + p + "（" + (String(属性) === "力场" ? "力场" : "无属性") + "物理" + (String(性相) || "钝击") + "）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-su-lian-jin',
+    name: '魔素炼金',
+    desc: '炼金师动作（1 动作，自身，消耗 2 魔素，每魔素 30PP）：用触及内 ≥100ml 容器炼金出 100ml 灵药；两魔素属性不同 → 实验性灵药，相同 → 不稳定灵药（立刻可免费投掷，视为对应魔素招式，智力，1 回合、1 环、无专注，可额外消耗同属性魔素每份 +1 回合与 +1 环）；敌方被灵药效果影响需主动解除时可在回合开始免动作品豁免。',
+    ring: null,
+    costPP: 60,
+    target: { mode: 'self' },
+    params: [
+      { key: '魔素1属性', label: '第一份魔素属性（火 / 水 / 气 / 土）', type: 'string', default: '火' },
+      { key: '魔素2属性', label: '第二份魔素属性（火 / 水 / 气 / 土）', type: 'string', default: '水' },
+      { key: '额外魔素', label: '额外消耗的同属性魔素数', type: 'number', default: 0 }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const a1 = String(魔素1属性)
+const a2 = String(魔素2属性)
+const extra = Math.max(0, Math.floor(Number(额外魔素) || 0))
+const pp = (2 + extra) * 30
+resource(caster, "pp", -pp)
+if (a1 === a2) {
+  const map = a1 === "火" ? "火焰漩涡" : a1 === "水" ? "潮旋" : a1 === "气" ? "雷电囚笼" : "流沙深渊"
+  hint("魔素炼金：消耗 1 动作、" + pp + "PP（" + (2 + extra) + " 魔素）→ 获得 1 瓶不稳定灵药（" + a1 + "属性）：可立刻免费投掷，视为使用 1 环「" + map + "」（智力，持续 " + (1 + extra) + " 回合，无专注，不受受威胁影响；每额外 1 魔素 +1 回合且 +1 环）。")
+} else {
+  hint("魔素炼金：消耗 1 动作、" + pp + "PP（" + (2 + extra) + " 魔素）→ 获得 1 瓶实验性灵药（" + a1 + " + " + a2 + "）：需 1 附赠动作饮用/外用或投掷动作使用（炼成后可立刻免费投掷），下次长休后未使用则失效；敌方被药水效果影响需主动解除时可在回合开始免动作品豁免。")
+}
+`
   })
 ]

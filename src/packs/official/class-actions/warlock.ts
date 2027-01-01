@@ -548,5 +548,56 @@ resource(caster, "action", -1)
 status(caster, "隐形", 600)
 hint("融身入影：当你处于轻度或重度遮蔽时，消耗 1 动作进入持续到长休的隐形状态（离开轻度/重度遮蔽后仍持续；已附加 600 回合隐形近似长休）；攻击或施法时随即显形。")
 `
+  }),
+  extra({
+    id: 'official.class.yin-ming-zhe',
+    name: '饮命者',
+    desc: '契术师动作：你使用契约武器的武器攻击某个生物时，额外造成 30 威力黯蚀特殊伤害（黯蚀，魅力）。',
+    ring: null,
+    power: 30,
+    elemType: '黯蚀',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("饮命者：请选择被契约武器攻击命中的生物。")
+for (const t of targets) {
+  damage(t, 30, { type: "黯蚀", def: "特防", attack: "魅力", upcastBonus: false })
+  hint("饮命者：契约武器攻击 " + t.name + " 时额外造成 30 威力黯蚀特殊伤害（黯蚀，魅力；与契约武器攻击共用攻击掷骰）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-neng-zhan',
+    name: '魔能斩',
+    desc: '契术师动作（1 环起，60PP，近战武器攻击范围；魔能祈唤）：近战武器普通攻击（不含视为武器攻击的招式）时使用，环阶等于契术师法术最大环位一半向下取整；1 环 60PP、之后每环 +90PP；额外造成 30+30×环位 威力力场物理挥砍或力场特殊伤害（力场，武器攻击加值）；同一动作拆出的其他攻击发动魔能斩不再额外消耗 PP。',
+    ring: 1,
+    power: 60,
+    elemType: '力场',
+    psType: '物理',
+    costPP: 60,
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '魔能斩环位（1–5）', type: 'number', default: 1 },
+      { key: '形态', label: '物理挥砍 / 特殊', type: 'string', default: '物理挥砍' },
+      { key: '同动作续斩', label: '同一动作拆出的其他攻击（不再额外消耗 PP）', type: 'bool', default: false }
+    ],
+    cast: `
+const r = Math.max(1, Math.min(5, Math.floor(Number(环位) || 1)))
+const pp = 60 + (r - 1) * 90
+if (!同动作续斩) resource(caster, "pp", -pp)
+const p = 30 + 30 * r
+const special = String(形态) === "特殊"
+if (targets.length === 0) hint("魔能斩：请选择被此次近战武器普通攻击击中的目标。")
+for (const t of targets) {
+  const opts = { type: "力场", upcastBonus: false }
+  if (special) opts.def = "特防"
+  else {
+    opts.aspect = "挥砍"
+    opts.def = "物防"
+  }
+  damage(t, p, opts)
+  hint("魔能斩（" + r + " 环，PP " + pp + "，" + (同动作续斩 ? "同动作续斩不额外消耗 PP" : "已消耗 PP") + "）：对 " + t.name + " 额外造成 " + p + " 威力力场" + (special ? "特殊" : "物理挥砍") + "伤害（力场，武器攻击加值）。")
+}
+`
   })
 ]

@@ -1079,5 +1079,33 @@ for (const t of targets) {
   hint("险境求生：战斗中你使用猎人技巧时，可选择 6m 内友方 " + t.name + " 给予 " + p + " 威力治疗（任意属性，感知）；被你的猎人技巧攻击命中或被施加猎人印记的生物，直到其下下回合开始无法从撤离动作中获得收益。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.feng-ling-zhi-yi',
+    name: '风灵之翼',
+    desc: '风语旅者动作（1 附赠动作，自身，专注 10 分钟）：获得风灵之翼，可用 1 附赠动作免费对自己使用飞行术（0.5 倍移动力消耗飞行，最多离地 3m）；环境中至少有 6 层起风或气压上升时无需附赠动作即可触发（仍需专注）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('风灵之翼', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+const windy = (Number(env.get("起风")) || 0) >= 6 || (Number(env.get("气压上升")) || 0) >= 6
+if (!windy) resource(caster, "bonusAction", -1)
+concentrate(caster)
+status(caster, "风灵之翼", 1)
+const extraMov = Math.floor(Number(caster.maxMov()) || 0)
+resource(caster, "mov", extraMov)
+hint("风灵之翼：" + (windy ? "环境中至少 6 层起风/气压上升 → 无需附赠动作" : "消耗 1 附赠动作") + "获得风灵之翼（专注 10 分钟）：可免费对自己使用飞行术（0.5 倍移动力消耗飞行，最多离地 3m，视作高空生物；已补充 " + extraMov + " 移动力近似）；专注结束仍在空中则坠落。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  removeStatus(caster, "风灵之翼")
+  hint("风灵之翼：专注结束 → 失去飞行能力；若仍在空中请手动结算坠落。")
+}
+`
+      }
+    ]
   })
 ]

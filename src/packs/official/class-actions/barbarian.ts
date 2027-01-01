@@ -679,5 +679,77 @@ for (const t of targets) {
   hint("赐命之源（" + String(模式) + "）：狂暴激活期间每回合一次，对 " + t.name + " 进行一次 " + p + " 威力治疗（任意属性，感知）；冷却 1 回合。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.feng-bao-ling-guang-dong-yuan',
+    name: '风暴灵光：冻原',
+    desc: '风暴守卫动作（1 附赠动作，自身 3m）：此效应激活时，灵光中你选择的每个生物获得来自你的 50 威力护盾（任意属性，物防，体质；60 级 75、100 级 100），享受与你自身某一种属性的属性一致加成。',
+    ring: null,
+    power: 50,
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（60 级 75 / 100 级 100）', type: 'number', default: 1 }],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 100 : lv >= 60 ? 75 : 50
+if (targets.length === 0) hint("风暴灵光：冻原：请选择自身 3m 灵光内你选择的所有生物。")
+for (const t of targets) {
+  shield(t, p, { power: true, attack: "体质" })
+  hint("风暴灵光：冻原：" + t.name + " 获得来自你的 " + p + " 威力护盾（任意属性，物防，体质；该护盾享受你自身某一种属性的属性一致加成）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.feng-bao-ling-guang-hai-yang',
+    name: '风暴灵光：海洋',
+    desc: '风暴守卫动作（1 附赠动作，自身 3m）：此效应激活时，可选择灵光内一个你能看到的其他生物，敏捷豁免失败则受到来自你的 100 威力水/电属性（开启灵光时自选）特殊伤害（物攻，体质；60 级 125、100 级 150）。',
+    ring: null,
+    power: 100,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级 125 / 100 级 150）', type: 'number', default: 1 },
+      { key: '属性', label: '水 / 电', type: 'string', default: '水' }
+    ],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 150 : lv >= 60 ? 125 : 100
+const elem = String(属性) === "电" ? "电" : "水"
+if (targets.length === 0) hint("风暴灵光：海洋：请选择自身 3m 灵光内一个你能看到的其他生物。")
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) {
+    damage(t, p, { type: elem, def: "特防", attack: "体质", noAttackRoll: true, upcastBonus: false })
+    hint("风暴灵光：海洋：消耗 1 附赠动作，" + t.name + " 敏捷豁免失败 → 受到来自你的 " + p + " 威力" + elem + "属性特殊伤害（物攻，体质）。")
+  } else {
+    hint("风暴灵光：海洋：" + t.name + " 敏捷豁免成功，不受伤害。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.feng-bao-ling-guang-huang-mo',
+    name: '风暴灵光：荒漠',
+    desc: '风暴守卫动作（1 附赠动作，自身 3m）：此效应激活时，灵光中所有其他生物受到来自你的 40 威力火/地面/岩石属性（开启灵光时自选）特殊伤害（物攻，体质；60 级 50、100 级 60）。',
+    ring: null,
+    power: 40,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级 50 / 100 级 60）', type: 'number', default: 1 },
+      { key: '属性', label: '火 / 地面 / 岩石', type: 'string', default: '火' }
+    ],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 60 : lv >= 60 ? 50 : 40
+const elem = String(属性)
+if (targets.length === 0) hint("风暴灵光：荒漠：请选择自身 3m 灵光内所有其他生物。")
+for (const t of targets) {
+  if (t.code === caster.code) hint("风暴灵光：荒漠：不影响你自己。")
+  else {
+    damage(t, p, { type: elem, def: "特防", attack: "体质", noAttackRoll: true, upcastBonus: false })
+    hint("风暴灵光：荒漠：" + t.name + " 受到来自你的 " + p + " 威力" + elem + "属性特殊伤害（物攻，体质）。")
+  }
+}
+`
   })
 ]

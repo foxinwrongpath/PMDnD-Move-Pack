@@ -874,6 +874,58 @@ const h = Math.max(0, Number(坠落高度) || 0)
 const halfH = h / 2
 hint("轻身坠：消耗 1 反应，本次计算坠地伤害时坠落高度视作减半（" + h + "m → " + halfH + "m；降低到 3m 及以下即可不受坠落伤害），且本次坠地伤害获得 -2 修正。")
 `
+  }),
+  extra({
+    id: 'official.class.zhen-she-quan',
+    name: '震慑拳',
+    desc: '武斗家动作（1 气，冷却 1 回合）：每回合一次，近战徒手或武器普通攻击命中时，消耗 1 点气使目标体质豁免（力量或敏捷 DC 取最高），失败则获得 1 回合震慑。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("震慑拳：请选择被近战徒手或武器普通攻击命中的目标。")
+for (const t of targets) {
+  if (!save(t, "体质").ok) {
+    status(t, "震慑", 1)
+    hint("震慑拳：消耗 1 点气，" + t.name + " 体质豁免（力量或敏捷 DC 取最高）失败 → 震慑 1 回合；每回合一次、冷却 1 回合。")
+  } else {
+    hint("震慑拳：" + t.name + " 体质豁免成功，不受影响。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.fei-yan-zou-bi',
+    name: '飞檐走壁',
+    desc: '武斗家动作（1 附赠动作 + 1 点气，自身）：获得撤离或疾走效果，且本回合内跳跃不再消耗附赠动作。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '效果', label: '撤离 / 疾走', type: 'string', default: '撤离' }],
+    cast: `
+resource(caster, "bonusAction", -1)
+if (String(效果) === "疾走") {
+  const extraMov = Math.floor(Number(caster.maxMov()) || 0)
+  resource(caster, "mov", extraMov)
+  hint("飞檐走壁：消耗 1 附赠动作与 1 点气 → 获得疾走效果（已补充 " + extraMov + " 移动力），且本回合内跳跃不再消耗附赠动作。")
+} else {
+  setNoOpportunity(caster, true)
+  hint("飞檐走壁：消耗 1 附赠动作与 1 点气 → 获得撤离效果（不触发借机攻击已设置），且本回合内跳跃不再消耗附赠动作。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.mo-jian-chong-neng',
+    name: '魔箭充能',
+    desc: '魔射手动作（每短休 3/3）：每有 10 级魔射手，每长休或短休获得 1 点魔箭充能，未使用的不累加（如 30 级 3 点、40 级 4 点）。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '魔射手等级', label: '魔射手等级（每 10 级 1 点）', type: 'number', default: 30 }],
+    cast: `
+const lv = Math.max(0, Number(魔射手等级) || 0)
+const charges = Math.floor(lv / 10)
+hint("魔箭充能：每有 10 级魔射手，每长休或短休获得 1 点魔箭充能，未使用不累加（当前等级 " + lv + " → 每短休 " + charges + " 点，上限同）。")
+`
   })
 ]
 

@@ -609,5 +609,34 @@ hint("精通次级幻影：每短休 2 次；幻术系法术射程增加 50% 且
 shield(caster, 130, { power: true, attack: "智力" })
 hint("精通防护：短休或长休恢复 HP/PP 时，给予自身一个 130 威力护盾（任意属性，智力）；战斗开始时若身上没有护盾，可不消耗资源获得相同护盾（已结算护盾）。")
 `
+  }),
+  extra({
+    id: 'official.class.yu-zhao',
+    name: '预兆',
+    desc: '预言学派动作（每长休 2/2，冷却 1 回合，30m）：每次长休投 2 个 d20 作为预知骰（60 级 3 个且短休获 1 个；100 级其中一个 ≥16 或 ≤4）；每回合一次消耗 1 预知骰替代 30m 内任意一次由你或你能看见生物进行的攻击掷骰、技术检定或豁免检定（须检定开始前决定，所有优势/劣势骰全部换成该值）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休', cooldown: 1 },
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '长休生成 / 使用预知骰', type: 'string', default: '长休生成' },
+      { key: '等级', label: '角色等级（60/100 级强化）', type: 'number', default: 1 },
+      { key: '骰值', label: '使用预知骰时替代的 d20 值', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (String(模式) === "使用预知骰") {
+  const v = Math.max(1, Math.min(20, Math.floor(Number(骰值) || 0)))
+  hint("预兆：使用 1 个预知骰（值 " + v + "）替代 30m 内任意一次由你或你能看见的生物进行的攻击掷骰/技术检定/豁免检定（须在检定开始前决定）；所有优势与劣势骰全部变为该值 " + v + "；每回合一次、冷却 1 回合。")
+} else {
+  const n = lv >= 60 ? 3 : 2
+  const parts = []
+  for (let i = 0; i < n; i++) {
+    let r = randInt(1, 20)
+    if (lv >= 100 && i === 0) r = randInt(1, 5) <= 4 ? randInt(1, 4) : randInt(16, 20)
+    parts[parts.length] = r
+  }
+  hint("预兆：完成长休投 " + n + " 个 d20 作为预知骰 → [" + parts.join(", ") + "]，每长休获得数量即持有上限" + (lv >= 60 ? "；60 级起短休额外获得 1 个预知骰（不能超过上限）" : "") + (lv >= 100 ? "；100 级起 3 个预知骰中其中一个总是不小于 16 或不大于 4" : "") + "。")
+}
+`
   })
 ]

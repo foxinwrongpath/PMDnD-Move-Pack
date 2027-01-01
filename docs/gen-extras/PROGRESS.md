@@ -66,9 +66,11 @@
 
 | extras-32 | sorcerer.ts、monk.ts、artificer.ts、misc.ts、rogue-ranger.ts | 20 | 超魔法 5 条、轻身坠、辅助打击模块、闪电发射器、防护场、醉人之拳、醉拳技巧、醉汉机运、锋锐剑影、随战指导 5 条、鉴识之眼、险境求生 | 已生成、校验通过 |
 
+| extras-33 | misc.ts、artificer.ts、monk.ts、wizard.ts、sorcerer.ts、barbarian.ts、cleric-paladin.ts、rogue-ranger.ts、warlock.ts | 20 | 随战指导：迅捷、雷霆战拳、震慑拳、预兆、风暴之心、风暴导向 5 条、风暴灵光 3 条、风暴狂怒、风灵之翼、飞檐走壁、饮命者、魔箭充能、魔素炼金、魔能斩 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：640 / 700（generated 640）
-- 待生成：60
+- 已覆盖：660 / 700（generated 660）
+- 待生成：40
 - 排除：0

@@ -557,5 +557,196 @@ const base = Math.max(0, Number(原射程) || 0)
 const range = Math.max(6, Math.floor(base * 1.5))
 hint("超魔法：远程法术：消耗 1 术法点 → 该法术射程增加 50% 且至少 6m（原 " + base + "m → " + range + "m；含近战法术）。")
 `
+  }),
+  extra({
+    id: 'official.class.feng-bao-zhi-xin',
+    name: '风暴之心',
+    desc: '风暴术法动作：每当你开始施展 1 环或以上、属性为你的风暴属性的法术时，距离你 3m 内由你选择的所有可见生物受到 60 威力你的风暴属性特殊伤害（风暴属性，施法属性）；110 级起 80 威力。',
+    ring: null,
+    power: 60,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    params: [
+      { key: '风暴属性', label: '你的风暴属性', type: 'string', default: '无属性' },
+      { key: '等级', label: '角色等级（110 级起 80 威力）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 110 ? 80 : 60
+if (targets.length === 0) hint("风暴之心：请选择距离你 3m 内由你选择的所有可见生物。")
+for (const t of targets) {
+  damage(t, p, { type: String(风暴属性), def: "特防", attack: "魅力", noAttackRoll: true, upcastBonus: false })
+  hint("风暴之心：开始施展 1 环以上风暴属性法术 → 爆发，" + t.name + " 受到 " + p + " 威力" + String(风暴属性) + "特殊伤害（施法属性）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.feng-bao-dao-xiang-zhao-lei-shu',
+    name: '风暴导向：召雷术',
+    desc: '风暴导向（3 环，电属性，1 动作，90PP，24m，专注 10 分钟，每短休 1 次，V/S）：在可见高空生成高 2m 半径 12m 柱状雷云；指定雷云下一可见点，1.5m 内生物敏捷豁免失败受 130 威力电特殊伤害（成功 -2）；每回合可用动作（不耗 PP）再次发射闪电（受威胁时劣势）；室外且下雨≥10 层可操控暴雨云且伤害修正 +1；每升 1 环 +10 威力。',
+    ring: 3,
+    power: 130,
+    elemType: '电',
+    psType: '特殊',
+    costPP: 90,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '施放环位（3 环起，每环 +10 威力）', type: 'number', default: 3 },
+      { key: '天气下雨', label: '室外且下雨 ≥10 层（操控暴雨云，伤害修正 +1）', type: 'bool', default: false },
+      { key: '受威胁', label: '发射闪电时你受威胁（攻击劣势）', type: 'bool', default: false }
+    ],
+    cast: `
+concentrate(caster)
+const r = Math.max(3, Math.floor(Number(环位) || 3))
+const p = 130 + (r - 3) * 10
+const mod = 天气下雨 ? 1 : 0
+if (targets.length === 0) hint("风暴导向：召雷术：请选择雷击点 1.5m 范围内的目标（威力 " + p + "）。")
+for (const t of targets) {
+  const sv = save(t, "敏捷")
+  damage(t, p, { type: "电", def: "特防", noAttackRoll: true, modifier: (sv.ok ? -2 : 0) + mod, upcastBonus: false })
+  hint("风暴导向：召雷术（" + r + " 环，威力 " + p + "）：" + t.name + " 敏捷豁免" + (sv.ok ? "成功 → 伤害修正 -2" : "失败 → 受到 " + p + " 威力电特殊伤害") + (天气下雨 ? "；操控暴雨云伤害修正 +1" : "") + (受威胁 ? "；发射时受威胁 → 攻击劣势" : "") + "。")
+}
+hint("风暴导向：召雷术：在可见高空生成高 2m、半径 12m 柱状雷云（专注 10 分钟）；每回合可用动作（不耗 PP）再次向同一点或另一点发射闪电；若无法看到空中雷云位置则法术失败。")
+`
+  }),
+  extra({
+    id: 'official.class.feng-bao-dao-xiang-zao-shui-shu-ku-shui-shu',
+    name: '风暴导向：造水术/枯水术',
+    desc: '风暴导向（1 环，水属性，1 动作，30PP，6m，每短休 1 次，V/S）：造水可在开口容器造 40 升清水或以降雨在 3m 半径区域降水、浇灭未遮盖火苗并使物体获 3 层潮湿；枯水则使容器 40 升水枯竭或使 3m 半径 1m 高柱状区域水/雾消失并使物体获 3 层干燥；每升 1 环额外 40 升或半径 +1m 且层数 +1。',
+    ring: 1,
+    elemType: '水',
+    psType: '特殊',
+    costPP: 30,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '环位', label: '施放环位（1 环起）', type: 'number', default: 1 },
+      { key: '模式', label: '造水-容器 / 造水-降雨 / 枯水-容器 / 枯水-区域', type: 'string', default: '造水-降雨' }
+    ],
+    cast: `
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const up = r - 1
+const liters = 40 * (1 + up)
+const rad = 3 + up
+const lay = 3 + up
+const mode = String(模式)
+if (mode === "造水-容器") {
+  hint("风暴导向：造水术：在 6m 内一个打开的容器里创造 " + liters + " 升干净的水（" + r + " 环）。")
+} else if (mode === "枯水-容器") {
+  hint("风暴导向：枯水术：使 6m 内一个打开的容器里的 " + liters + " 升水分枯竭不见（" + r + " 环）。")
+} else if (mode === "枯水-区域") {
+  if (targets.length === 0) hint("风暴导向：枯水术：请选择 6m 内半径 " + rad + "m、高 1m 柱状区域内的物体/生物。")
+  for (const t of targets) {
+    status(t, "干燥", lay)
+    hint("风暴导向：枯水术：" + t.name + " 所在区域水面/浓雾消失，获得 " + lay + " 层干燥（区域半径 " + rad + "m）。")
+  }
+} else {
+  if (targets.length === 0) hint("风暴导向：造水术：请选择 6m 内半径 " + rad + "m 区域内的物体/生物。")
+  for (const t of targets) {
+    status(t, "潮湿", lay)
+    hint("风暴导向：造水术：" + t.name + " 所在区域降雨（浇灭未遮盖火苗），获得 " + lay + " 层潮湿（区域半径 " + rad + "m）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.feng-bao-dao-xiang-zao-feng-shu',
+    name: '风暴导向：造风术',
+    desc: '风暴导向（2 环，飞行属性，1 动作，60PP，自身 3m 宽 12m 远，专注 1 分钟，每短休 1 次，V/S）：吹出线状强风（8 级 62 km/h）；区域内开始回合的生物力量豁免失败沿风向被推开 3m；逆风移动多花 1 倍移动力；可吹散毒气雾气、吹熄无保护火焰（有保护火焰 50% 熄灭）；每回合可用 1 附赠动作改变风向或再次吹出强风。',
+    ring: 2,
+    elemType: '飞行',
+    psType: '特殊',
+    costPP: 60,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+concentrate(caster)
+zone.create({ name: "造风术", radius: 3, center: { x: caster.x, y: caster.y }, rounds: 10, maxPerOwner: 1 })
+hint("风暴导向：造风术：3m 宽 12m 远线状强风（8 级，62 km/h）从你吹向你指定方向，持续专注 1 分钟；区域内开始回合的生物力量豁免失败沿风向被推开 3m（已挂在区域回合开始处理器）；逆风移动多花 1 倍移动力；吹散毒气雾气、吹熄无保护火焰（有保护火焰 50% 熄灭）；每回合可用 1 附赠动作改变风向或再次吹出强风。")
+`,
+    handlers: [
+      {
+        on: 'onAnyTurnStart',
+        code: `
+if (target.code !== caster.code && zone.inZone(target, "造风术")) {
+  if (!save(target, "力量").ok) {
+    push(target, 3)
+    hint("风暴导向：造风术：" + target.name + " 力量豁免失败 → 沿风向被推开 3m。")
+  }
+}
+`
+      },
+      {
+        on: 'onConcentrationEnd',
+        code: `
+zone.remove("造风术", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.feng-bao-dao-xiang-xue-yu-bao',
+    name: '风暴导向：雪雨暴',
+    desc: '风暴导向（3 环，冰属性，1 动作，90PP，12m，专注 1 分钟，每短休 1 次，V/S）：以 12m 内一点为中心半径 6m 高 4m 区域降下冻雨冰雹：获得 5 层下雨与 5 层冰雹（冰雹伤害触发专注豁免 DC 从该法术 DC 起算）；重度遮蔽并浇熄明火；地面变困难地形；生物回合内首次进入或在区域内开始回合须敏捷豁免，失败倒地；专注结束后天气停止。',
+    ring: 3,
+    elemType: '冰',
+    psType: '特殊',
+    costPP: 90,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+concentrate(caster)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "雪雨暴", radius: 6, center: centerPt, rounds: 10, maxPerOwner: 1 })
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) status(t, "倒地", 1)
+}
+hint("风暴导向：雪雨暴：12m 内一点为中心、半径 6m 高 4m 区域获得 5 层下雨与 5 层冰雹（冰雹触发专注豁免 DC 从该法术 DC 起算），重度遮蔽、浇熄明火、地面困难地形；回合内首次进入或在区域内开始回合须敏捷豁免失败倒地；专注结束天气立刻停止。")
+`,
+    handlers: [
+      {
+        on: 'onAnyTurnStart',
+        code: `
+if (target.code !== caster.code && zone.inZone(target, "雪雨暴")) {
+  if (!save(target, "敏捷").ok) {
+    status(target, "倒地", 1)
+    hint("风暴导向：雪雨暴：" + target.name + " 在区域内开始回合 → 敏捷豁免失败，失足倒地。")
+  }
+}
+`
+      },
+      {
+        on: 'onConcentrationEnd',
+        code: `
+zone.remove("雪雨暴", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.feng-bao-dao-xiang-lei-ming-bo',
+    name: '风暴导向：雷鸣波',
+    desc: '风暴导向（1 环，力场属性，1 动作，30PP，自身面前 3m 宽 3m 远，每短休 1 次，V/S）：前方范围内每个生物力量豁免失败受 90 威力力场特殊伤害并被推离 2m（成功 -2 不推离）；未固定的物件被自动推离 2m；60m 内可听见巨响；每升 1 环 +10 威力。',
+    ring: 1,
+    power: 90,
+    elemType: '力场',
+    psType: '特殊',
+    costPP: 30,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [{ key: '环位', label: '施放环位（1 环起，每环 +10 威力）', type: 'number', default: 1 }],
+    cast: `
+const r = Math.max(1, Math.floor(Number(环位) || 1))
+const p = 90 + (r - 1) * 10
+if (targets.length === 0) hint("风暴导向：雷鸣波：请选择面前 3m 宽 3m 远范围内的生物（威力 " + p + "）。")
+for (const t of targets) {
+  const sv = save(t, "力量")
+  damage(t, p, { type: "力场", def: "特防", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })
+  if (!sv.ok) push(t, 2)
+  hint("风暴导向：雷鸣波（" + r + " 环，威力 " + p + "）：" + t.name + " 力量豁免" + (sv.ok ? "成功 → 伤害修正 -2，不被推离" : "失败 → 受到 " + p + " 威力力场特殊伤害并被推离 2m") + "；未固定物件被推离 2m，60m 内可听见巨响。")
+}
+`
   })
 ]

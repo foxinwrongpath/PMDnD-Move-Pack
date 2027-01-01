@@ -1204,5 +1204,27 @@ for (const t of targets) {
   hint("随战指导：超·迅捷：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 2 指导充能，" + t.name + " 本次/下次攻击获得 +2 优势与伤害修正 -0.5（已注入下一次攻击；若为当前攻击请手动应用）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.sui-zhan-zhi-dao-xun-jie',
+    name: '随战指导：迅捷',
+    desc: '教练动作（1 反应或 1 附赠动作 + 1 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得迅捷：+1 优势与伤害修正 -1（20/30 级强化迅捷后改为 -0.5）。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' },
+      { key: '强化迅捷', label: '已选择强化迅捷（伤害修正改为 -0.5）', type: 'bool', default: false }
+    ],
+    cast: `
+const reaction = String(方式) !== "附赠动作"
+if (reaction) resource(caster, "reaction", -1)
+else resource(caster, "bonusAction", -1)
+const mod = 强化迅捷 ? -0.5 : -1
+if (targets.length === 0) hint("随战指导：迅捷：请选择 3m 内一名友方生物（可为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, modifier: mod, uses: 1, tags: ["迅捷"] })
+  hint("随战指导：迅捷：消耗 1 " + (reaction ? "反应" : "附赠动作") + "与 1 指导充能，" + t.name + " 本次/下次攻击获得 +1 优势与伤害修正 " + mod + "（已注入下一次攻击；若为当前攻击请手动应用）。")
+}
+`
   })
 ]
