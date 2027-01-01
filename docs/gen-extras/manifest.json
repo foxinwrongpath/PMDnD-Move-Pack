@@ -2252,8 +2252,9 @@
       "id": "official.ability.sheng-li-zhi-xing",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "nextAttackMod naturalBonus 3 uses 1 给攻击者 + hint；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "能量点",
@@ -2265,8 +2266,9 @@
       "id": "official.ability.neng-liang-dian",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 nextAttackMod modifier 0.5 uses 1（排除自己）；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "脑核之力",
@@ -2278,8 +2280,9 @@
       "id": "official.ability.nao-he-zhi-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackModifier(0.5) + hint 属性克制≥1确认；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "自然回复",
@@ -2291,8 +2294,9 @@
       "id": "official.ability.zi-ran-hui-fu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "restore(caster, 次级) + hint；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "自由者",
@@ -2304,8 +2308,9 @@
       "id": "official.ability.zi-you-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 属性：stabMod +30 + remind 2 回合；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "舍身",
@@ -2317,8 +2322,9 @@
       "id": "official.ability.she-shen",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onBeforeAttack attackModifier(1) + hint 反伤也 +1；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "舞者",
@@ -2330,8 +2336,9 @@
       "id": "official.ability.wu-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 舞：resource mov -1；剑舞 attrMod 物攻+45 + nextAttackMod ignoreMissPenalty；龙之舞 物攻+35 + movMdf+2 状态 + hint 暴击+5；蝶舞 特攻/特防+35 + movMdf+2。",
+      "batch": "extras-09"
     },
     {
       "name": "花之礼",
@@ -2343,8 +2350,9 @@
       "id": "official.ability.hua-zhi-li",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "检查 env 强烈光照≥5 → 自身与 6m 内友方 attrMod 物攻/特防 +25；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "花幕",
@@ -2356,8 +2364,9 @@
       "id": "official.ability.hua-mu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「花幕·豁免优势」abilitySaveMdf 力/敏/体 +1 1 回合；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "芳香幕",
@@ -2369,8 +2378,9 @@
       "id": "official.ability.fang-xiang-mu",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「芳香幕·豁免优势」abilitySaveMdf 智/感/魅 +1 1 回合；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "苍白嘶鸣",
@@ -2382,8 +2392,9 @@
       "id": "official.ability.cang-bai-si-ming",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDeath 击杀 attrMod 物攻 +45 + hint；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "草之毛皮",
@@ -2395,8 +2406,9 @@
       "id": "official.ability.cao-zhi-mao-pi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked 青草场地≥5 时 attackDis(1) + hint；maxCharge 3 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "菌丝之力",
@@ -2408,8 +2420,9 @@
       "id": "official.ability.jun-si-zhi-li",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L2 hint：本次豁免忽略其他来源优势/劣势（手动）；maxCharge 2 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "蒸汽机",
@@ -2421,8 +2434,9 @@
       "id": "official.ability.zheng-qi-ji",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 水/火伤害 → status「蒸汽机·加速」movMdfPerStack 4 叠加；无次数。",
+      "batch": "extras-09"
     },
     {
       "name": "蓄电池",
@@ -2434,8 +2448,9 @@
       "id": "official.ability.xu-dian-chi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标 nextAttackMod adv 1 uses 1；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "薄雾制造者",
@@ -2447,8 +2462,9 @@
       "id": "official.ability.bo-wu-zhi-zao-zhe",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "env.set 薄雾场地 5 + remind 10 回合；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "虫族感应",
@@ -2460,8 +2476,9 @@
       "id": "official.ability.chong-zu-gan-ying",
       "file": "abilities/abilities.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "对目标：信息素给感知检定 dis、锁定自动成功；check 感知 vs 敏捷对抗成功 hint 揭示；L3。",
+      "batch": "extras-09"
     },
     {
       "name": "蜕皮",
@@ -2473,8 +2490,9 @@
       "id": "official.ability.tui-pi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同自然回复：restore(caster, 次级) + hint；costPP 0 / maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "螺旋尾鳍",
@@ -2486,8 +2504,9 @@
       "id": "official.ability.luo-xuan-wei-qi",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「螺旋尾鳍·冲刺」noOpportunity 1 回合 + hint 直线移动与耗移动力；maxCharge 1 每短休。",
+      "batch": "extras-09"
     },
     {
       "name": "诱爆",
@@ -2499,8 +2518,9 @@
       "id": "official.ability.you-bao",
       "file": "abilities/abilities.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "同引爆模板：onAttackRolled 暴击记录 → onDamaged 1.5m 内 statusDamage 100 无属性特防。",
+      "batch": "extras-09"
     },
     {
       "name": "负电",

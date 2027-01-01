@@ -3027,5 +3027,365 @@ if (target.hasType("幽灵")) {
 `
       }
     ]
+  }),
+  extra({
+    id: 'official.ability.sheng-li-zhi-xing',
+    name: '胜利之星',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：你或 6m 内可见友方发动攻击时，使其攻击掷骰 +3。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("胜利之星：请选择正在发动攻击的你或 6m 内可见友方。")
+for (const t of targets) {
+  nextAttackMod(t, { naturalBonus: 3, uses: 1 })
+  hint("胜利之星：" + t.name + " 本次攻击掷骰 +3（已注入下一次攻击 naturalBonus 3；请消耗 1 反应与 1 次次数，每短休 1 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.neng-liang-dian',
+    name: '能量点',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：选择触及内一个友方（不含自己），使其直到下下回合开始下一次攻击获得伤害修正 +0.5。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("能量点：请选择触及范围内除自己外的一个友方生物。")
+for (const t of targets) {
+  if (t.code === caster.code) continue
+  nextAttackMod(t, { modifier: 0.5, uses: 1 })
+  hint("能量点：" + t.name + " 直到其下下回合开始，下一次攻击获得伤害修正 +0.5（已注入下一次攻击修正）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.nao-he-zhi-li',
+    name: '脑核之力',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：发动攻击时，各段伤害中属性克制伤害修正 ≥1 的段获得伤害修正 +0.5。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("脑核之力：发动攻击时可消耗 1 反应：本次攻击各段伤害中若属性克制伤害修正 ≥1，则该段伤害修正 +0.5（每短休 2 次；攻击时会自动追加 +0.5 修正）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackModifier(0.5)
+hint("脑核之力：已为本次攻击追加伤害修正 +0.5；请确认是否满足属性克制修正 ≥1 并消耗 1 反应与 1 次次数（每短休 2 次；不满足请 DM 忽略）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.zi-ran-hui-fu',
+    name: '自然回复',
+    desc: '宝可梦特性（1 附赠动作或 1 反应，每短休 1 次，PP 0）：不消耗其他资源对自己施放 2 环次级复原术。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+const n = restore(caster, "次级")
+hint("自然回复：已对自己施放 2 环次级复原术（移除 " + n + " 项；可额外选择一项负面持续状态 / 累积状态 20 层 / 一项属性弱化向基准变化 15 / 移动力-命中-回避下降，请 DM 手动处理未自动移除项）。")
+`
+  }),
+  extra({
+    id: 'official.ability.zi-you-zhe',
+    name: '自由者',
+    desc: '宝可梦特性（每短休 2 次）：本回合下一次攻击可自选属性一致加成属性；直到下下回合开始除此攻击外其他动作属性一致加成不高于 0。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '属性', label: '下一次攻击选择的属性', type: 'string', default: '一般' }],
+    cast: `
+stabMod(caster, 属性, 30)
+remind("自由者：STAB 变更", "本回合下一次攻击可选择「" + 属性 + "」作为属性一致加成属性；直到你下下回合开始其他动作 STAB 不高于 0。到期后请手动恢复 STAB。", { turns: 2, unit: "round" })
+hint("自由者：已为「" + 属性 + "」临时增加 30 点属性一致加成（用于本回合下一次攻击）。")
+`
+  }),
+  extra({
+    id: 'official.ability.she-shen',
+    name: '舍身',
+    desc: '宝可梦特性（1 反应，每短休 1 次）：自己回合内使用会产生反作用力伤害的招式时，使该招式伤害修正 +1（含对自己的反伤；不含按造成伤害百分比扣血）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("舍身：自己回合内使用反伤招式时可消耗 1 反应使该招式伤害修正 +1（含对自己造成的反伤，不含百分比扣血；每短休 1 次；攻击时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onBeforeAttack',
+        code: `
+attackModifier(1)
+hint("舍身：已为本次攻击追加伤害修正 +1；若为反伤招式请同时给反伤 +1 并消耗 1 反应与 1 次次数（每短休 1 次；非反伤招式请 DM 忽略）。")
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.wu-zhe',
+    name: '舞者',
+    desc: '宝可梦特性（1 动作 + 1m 移动力，每短休 1 次，需姿势成分）：使用剑舞/龙之舞/蝶舞的最低环位版本。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    params: [{ key: '舞', label: '剑舞 / 龙之舞 / 蝶舞', type: 'string', default: '剑舞' }],
+    statuses: [
+      st('舞者·龙之舞', { lossOnTurn: 1, movMdf: 2, tags: ['增益'] }),
+      st('舞者·蝶舞', { lossOnTurn: 1, movMdf: 2, tags: ['增益'] })
+    ],
+    cast: `
+resource(caster, "mov", -1)
+if (String(舞) === "龙之舞") {
+  attrMod(caster, "物攻", 35)
+  status(caster, "舞者·龙之舞", 10)
+  hint("舞者·龙之舞：物攻 +35，1 分钟内移动力 +2m（已加状态）；1 分钟内第一个暴击攻击掷骰额外 +5（请手动处理一次后移除）。")
+} else if (String(舞) === "蝶舞") {
+  attrMod(caster, "特攻", 35)
+  attrMod(caster, "特防", 35)
+  status(caster, "舞者·蝶舞", 10)
+  hint("舞者·蝶舞：特攻 +35、特防 +35，1 分钟内移动力 +2m（已加状态）。")
+} else {
+  attrMod(caster, "物攻", 45)
+  nextAttackMod(caster, { ignoreMissPenalty: true, uses: 1 })
+  hint("舞者·剑舞：物攻 +45；直到你下下回合开始的第一次攻击命中减值无效（已注入）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.hua-zhi-li',
+    name: '花之礼',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：在 ≥5 层强烈光照下，使自身与 6m 内所有友方获得物攻 +25、特防 +25。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+if ((Number(env.get("强烈光照")) || 0) < 5) {
+  hint("花之礼：当前强烈光照不足 5 层，无法使用。")
+} else {
+  let n = 0
+  for (const c of allCreatures()) {
+    if (c.code === caster.code || (isAlly(caster, c) && distance(caster, c) <= 6)) {
+      attrMod(c, "物攻", 25)
+      attrMod(c, "特防", 25)
+      n++
+    }
+  }
+  hint("花之礼：强烈光照 ≥5 层 → 自身与 6m 内 " + n + " 名友方获得物攻 +25、特防 +25（已自动追加）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.hua-mu',
+    name: '花幕',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：自己或触及内友方即将进行力量/敏捷/体质豁免时，使该次豁免获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    statuses: [
+      st('花幕·豁免优势', { lossOnTurn: 1, abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+if (targets.length === 0) hint("花幕：请选择即将进行力量/敏捷/体质豁免的自己或触及内友方。")
+for (const t of targets) {
+  status(t, "花幕·豁免优势", 1)
+  hint("花幕：" + t.name + " 本次力量/敏捷/体质豁免获得优势（已附加 1 回合状态，请在该次豁免后手动移除；每短休 2 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.fang-xiang-mu',
+    name: '芳香幕',
+    desc: '宝可梦特性（1 反应，每短休 2 次）：自己或触及内友方即将进行智力/感知/魅力豁免时，使该次豁免获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    statuses: [
+      st('芳香幕·豁免优势', { lossOnTurn: 1, abilitySaveMdf: { 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] })
+    ],
+    cast: `
+if (targets.length === 0) hint("芳香幕：请选择即将进行智力/感知/魅力豁免的自己或触及内友方。")
+for (const t of targets) {
+  status(t, "芳香幕·豁免优势", 1)
+  hint("芳香幕：" + t.name + " 本次智力/感知/魅力豁免获得优势（已附加 1 回合状态，请在该次豁免后手动移除；每短休 2 次）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.cang-bai-si-ming',
+    name: '苍白嘶鸣',
+    desc: '宝可梦特性（每短休 2 次）：当你将一个生物的 HP 降到 0，你获得物攻 +45。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("苍白嘶鸣：当你将任意生物 HP 降至 0 时，获得物攻 +45（每短休 2 次；击杀时会自动追加）。")`,
+    handlers: [
+      {
+        on: 'onDeath',
+        code: `
+if (attacker && attacker.code === caster.code) {
+  attrMod(caster, "物攻", 45)
+  hint("苍白嘶鸣：你将 " + target.name + " 的 HP 降至 0 → 物攻 +45（请确认并扣除 1 次次数，每短休 2 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.cao-zhi-mao-pi',
+    name: '草之毛皮',
+    desc: '宝可梦特性（1 反应，每短休 3 次）：在 ≥5 层青草场地中受到攻击时，使本次攻击获得劣势。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("草之毛皮：在 ≥5 层青草场地中受到攻击时，可消耗 1 反应使本次攻击获得劣势（每短休 3 次；被攻击时会自动施加）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code && (Number(env.get("青草场地")) || 0) >= 5) {
+  attackDis(1)
+  hint("草之毛皮：青草场地 ≥5 层受击 → 本次攻击获得劣势（已施加；请消耗 1 反应与 1 次次数，每短休 3 次）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.jun-si-zhi-li',
+    name: '菌丝之力',
+    desc: '宝可梦特性（每短休 2 次）：即将让目标进行豁免检定时，使本次豁免无法被任何其他来源的豁免优势/劣势影响（仅保留该效果自身带来的优劣势）。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("菌丝之力：每短休 2 次，当你即将让目标进行豁免检定时，可选择让本次豁免忽略其他所有来源的豁免优势/劣势（仅保留该效果自身带来的优劣势；请 DM 手动处理）。")`
+  }),
+  extra({
+    id: 'official.ability.zheng-qi-ji',
+    name: '蒸汽机',
+    desc: '宝可梦特性：受到任意水属性或火属性伤害时，本回合或下回合开始时获得 +4m 移动力（不计入 1 倍移动力，多次触发可叠加）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('蒸汽机·加速', { lossOnTurn: 1, movMdfPerStack: 4, tags: ['增益'] })],
+    cast: `hint("蒸汽机：受到水属性或火属性伤害时，立刻获得 1 层「蒸汽机·加速」（每层移动力 +4m，不计入 1 倍移动力；可叠加，已挂在受伤后处理器）。")`,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && (ctx.damageType === "水" || ctx.damageType === "火")) {
+  status(caster, "蒸汽机·加速", 1)
+  hint("蒸汽机：受到" + ctx.damageType + "属性伤害 → 本回合/下回合获得 +4m 移动力（已叠加 1 层，每层 +4m）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.ability.xu-dian-chi',
+    name: '蓄电池',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：选择触及内一名友方（可为自己），使其直到下下回合开始下一次攻击获得优势。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+if (targets.length === 0) hint("蓄电池：请选择触及范围内一个友方（可以为自己）。")
+for (const t of targets) {
+  nextAttackMod(t, { adv: 1, uses: 1 })
+  hint("蓄电池：" + t.name + " 直到其下下回合开始，下一次攻击获得优势（已注入 1 次下一次攻击优势）。")
+}
+`
+  }),
+  extra({
+    id: 'official.ability.bo-wu-zhi-zao-zhe',
+    name: '薄雾制造者',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次，PP 0）：不消耗其他资源施放 2 环薄雾场地（30m/5 层/1 分钟）。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+env.set("薄雾场地", 5)
+remind("薄雾制造者·薄雾场地（1 分钟）", "30m 范围内（迷宫整层）获得 5 层薄雾场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
+hint("薄雾制造者：消耗 1 附赠动作与每短休 1 次，不消耗其他资源施放 2 环薄雾场地。")
+`
+  }),
+  extra({
+    id: 'official.ability.chong-zu-gan-ying',
+    name: '虫族感应',
+    desc: '宝可梦特性（1 动作或 1 附赠动作）：感知 12m 内躲藏/隐形的生物；战斗中感知对抗敏捷、战斗外察觉对抗隐匿，成功则感知位置并使其失去躲藏/隐形增益；每层信息素目标对抗 -1，拥有锁定则目标对抗直接失败。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+for (const t of targets) {
+  const pheromone = Number(t.status("信息素")) || 0
+  const locked = t.hasStatus("锁定")
+  const opts = {}
+  if (pheromone > 0) opts.dis = pheromone
+  const mine = check(caster, "感知", opts)
+  const theirs = locked ? 0 : check(t, "敏捷").total
+  if (locked || mine.total >= theirs) {
+    hint("虫族感应：对抗成功（你的感知 " + mine.total + " ≥ 目标 " + (locked ? "锁定直接失败" : theirs) + "）→ 感知到 " + t.name + " 的位置，其除非再次改变位置否则失去躲藏/隐形增益。")
+  } else {
+    hint("虫族感应：对抗失败（你的感知 " + mine.total + " < 目标 " + theirs + "），未能感知 " + t.name + "。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.ability.tui-pi',
+    name: '蜕皮',
+    desc: '宝可梦特性（1 附赠动作或 1 反应，每短休 1 次，PP 0）：不消耗其他资源对自己施放 2 环次级复原术。',
+    ring: null,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `
+const n = restore(caster, "次级")
+hint("蜕皮：已对自己施放 2 环次级复原术（移除 " + n + " 项；可额外选择一项负面持续状态 / 累积状态 20 层 / 一项属性弱化向基准变化 15 / 移动力-命中-回避下降，请 DM 手动处理未自动移除项）。")
+`
+  }),
+  extra({
+    id: 'official.ability.luo-xuan-wei-qi',
+    name: '螺旋尾鳍',
+    desc: '宝可梦特性（1 附赠动作，每短休 1 次）：消耗等量移动力，沿一个方向直线移动至多 1 倍每回合移动力，不招致借机攻击。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    statuses: [st('螺旋尾鳍·冲刺', { lossOnTurn: 1, noOpportunity: true, tags: ['增益'] })],
+    cast: `
+status(caster, "螺旋尾鳍·冲刺", 1)
+hint("螺旋尾鳍：消耗 1 附赠动作并消耗等量移动力，沿一个自选方向直线移动至多 " + caster.maxMov() + "m，期间不招致借机攻击（已附加 noOpportunity 状态；请手动移动棋子并扣除等量移动力）。")
+`
+  }),
+  extra({
+    id: 'official.ability.you-bao',
+    name: '诱爆',
+    desc: '宝可梦特性（1 反应）：当你受到产生暴击的攻击后，立即使自身触及范围内除自己外所有目标受到 100 威力无属性特殊状态伤害。',
+    ring: null,
+    power: 100,
+    elemType: '无属性',
+    psType: '特殊',
+    target: { mode: 'self' },
+    vars: [{ key: '诱爆暴击', label: '本次攻击是否暴击', scope: 'caster', initial: 0, lifetime: 'turn' }],
+    cast: `hint("诱爆：当你受到暴击攻击后，可消耗 1 反应使自身触及范围内（1.5m）除自己外所有目标受到 100 威力无属性特殊状态伤害（受到暴击时会自动记录并在结算后触发）。")`,
+    handlers: [
+      {
+        on: 'onAttackRolled',
+        code: `
+if (target.code === caster.code && ctx.crit) {
+  vars.诱爆暴击 = 1
+  hint("诱爆：本次攻击暴击 → 可在攻击结算后消耗 1 反应引爆（已记录；结算后自动对触及内目标结算状态伤害）。")
+}
+`
+      },
+      {
+        on: 'onDamaged',
+        code: `
+if (target.code === caster.code && Number(vars.诱爆暴击) === 1) {
+  vars.诱爆暴击 = 0
+  for (const c of allCreatures()) {
+    if (c.code === caster.code) continue
+    if (distance(caster, c) <= 1.5) statusDamage(c, 100, { type: "无属性", def: "特防" })
+  }
+  hint("诱爆：已对触及范围（1.5m）内除你之外的所有生物结算 100 威力无属性特殊状态伤害（请确认消耗反应）。")
+}
+`
+      }
+    ]
   })
 ]
