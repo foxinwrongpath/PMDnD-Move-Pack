@@ -7726,10 +7726,10 @@
       "source": "纹理.md",
       "chapter": "第一世代",
       "id": "official.wen-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注切换属性 STAB +30（stabMod）并在 onConcentrationEnd 回滚；上限 +40 与隐匿优势用 hint。",
       "existing": false
     },
     {
@@ -7814,10 +7814,10 @@
       "source": "绑紧.md",
       "chapter": "第一世代",
       "id": "official.bang-jin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "命中后运动对抗近似擒抱 + 自定义「绑紧」状态；onAnyTurnStart 周期伤害（修正 -2）与 6 环窒息；2 环物攻 -10 上限提示。",
       "existing": false
     },
     {
@@ -7869,10 +7869,10 @@
       "source": "缩入壳中.md",
       "chapter": "第一世代",
       "id": "official.suo-ru-ke-zhong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "attrMod 物防 + 刚毅状态；自定义「缩入壳中」5 回合；状态过期回滚物防；反应/移动消耗用 hint。",
       "existing": false
     },
     {
@@ -7913,10 +7913,10 @@
       "source": "翅膀攻击.md",
       "chapter": "第一世代",
       "id": "official.chi-bang-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；4 环倒地、5 环力量豁免击退；位移/借机提示。",
       "existing": false
     },
     {
@@ -8199,10 +8199,10 @@
       "source": "舌舔.md",
       "chapter": "第一世代",
       "id": "official.she-tian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "手写伤害 + 体质豁免 2 层恍惚；aspect 钝击。",
       "existing": false
     },
     {
@@ -8232,10 +8232,10 @@
       "source": "花瓣舞.md",
       "chapter": "第一世代",
       "id": "official.hua-ban-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4 环范围伤害；自定义「花瓣舞」状态（movMdf/underAttackMdf/noOpportunity/敏捷豁免优势）；状态结束混乱。",
       "existing": false
     },
     {
@@ -8419,10 +8419,10 @@
       "source": "藤鞭.md",
       "chapter": "第一世代",
       "id": "official.teng-bian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "模式参数（伤害/缠绕/交互）：缠绕用力量对抗近似远程擒抱；拖动/临时武器提示。",
       "existing": false
     },
     {
@@ -8430,10 +8430,10 @@
       "source": "蘑菇孢子.md",
       "chapter": "第一世代",
       "id": "official.mo-gu-bao-zi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4 环 zone 孢子区域；6 环保持专注参数；豁免/睡眠/瞌睡自动，6 环再豁免提示。",
       "existing": false
     },
     {
@@ -8650,10 +8650,10 @@
       "source": "蟹钳锤.md",
       "chapter": "第一世代",
       "id": "official.xie-qian-chui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环；自带优势；5 环对擒抱目标增伤与额外优势；6 环暴击震慑/畏缩。",
       "existing": false
     },
     {
@@ -8782,10 +8782,10 @@
       "source": "角撞.md",
       "chapter": "第一世代",
       "id": "official.jiao-zhuang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；2/4 环物防下降（上限提示）；3 环流血；5 环低物防等级优势；6 环豁免劣势与攻击动作提示。",
       "existing": false
     },
     {
@@ -8793,10 +8793,10 @@
       "source": "角钻.md",
       "chapter": "第一世代",
       "id": "official.jiao-zuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "makeSaveMove：dis:1、敏捷豁免成功 -2、aspect 穿刺。",
       "existing": false
     },
     {
@@ -8892,10 +8892,10 @@
       "source": "超音波.md",
       "chapter": "第一世代",
       "id": "official.chao-yin-bo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3/6 环；范围/听觉由 DM 选目标；6 环成功也给 5 层困惑 + 隐形探测提示。",
       "existing": false
     },
     {
@@ -8903,10 +8903,10 @@
       "source": "跃起.md",
       "chapter": "第一世代",
       "id": "official.yue-qi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「跃起」状态 noOpportunity + 提示跳跃增益。",
       "existing": false
     },
     {
@@ -8936,10 +8936,10 @@
       "source": "踢倒.md",
       "chapter": "第一世代",
       "id": "official.ti-dao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；敏捷豁免失败 fallDamage（6/9/12m 高）；4 环「令豁免成功」参数给踉跄；自定义「踉跄」状态。",
       "existing": false
     },
     {
@@ -8947,10 +8947,10 @@
       "source": "踩踏.md",
       "chapter": "第一世代",
       "id": "official.cai-ta",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；体型参数 + 6 环体重判定；4 环倒地；3/6 环跳跃提示。",
       "existing": false
     },
     {
@@ -9541,10 +9541,10 @@
       "source": "闪光.md",
       "chapter": "第一世代",
       "id": "official.shan-guang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2/4/6 环；4 环友方自动成功；黑暗/光照与仪式说明用 hint。",
       "existing": false
     },
     {
@@ -9772,10 +9772,10 @@
       "source": "雷电拳.md",
       "chapter": "第一世代",
       "id": "official.lei-dian-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "同火焰拳/冰冻拳模板：麻痹层数/3 环暴击阈值/4 与 6 环 naturalBonus；aspect 钝击。",
       "existing": false
     },
     {
@@ -10025,10 +10025,10 @@
       "source": "飞弹针.md",
       "chapter": "第一世代",
       "id": "official.fei-dan-zhen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-08",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环；多段 1+1d4；3 环敏捷检定（DC12+环位）给 +0.5；4 环信息素；5 环信息素给检定优势/自动成功；6 环分流提示。",
       "existing": false
     },
     {
@@ -10047,22 +10047,24 @@
       "source": "飞翔.md",
       "chapter": "第一世代",
       "id": "official.fei-xiang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-08",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "15 PP/环（costPPCustom）；自定义「飞翔（高空）」状态 + remind；规则用 hint。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "飞翔：俯冲攻击",
       "source": "飞翔：俯冲攻击.md",
       "chapter": "第一世代",
       "id": "official.fei-xiang-fu-chong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-08",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；15 PP/环（costPPCustom）；aspect 钝击。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "飞膝踢",
