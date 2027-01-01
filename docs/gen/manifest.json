@@ -6559,10 +6559,10 @@
       "source": "电光.md",
       "chapter": "第二世代",
       "id": "official.dian-guang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2 环 mod 参数（力量/敏捷）；3 环起电光护甲状态（5 环 10 回合、6 环护盾 shield power 110 电/体质）；接触反击与 5 环排除队友、4 环免受威胁用 hint。",
       "existing": false
     },
     {
@@ -6702,10 +6702,10 @@
       "source": "电磁炮.md",
       "chapter": "第二世代",
       "id": "official.dian-ci-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4–6 环威力表；敏捷豁免失败麻痹 10 层（6 环 1 回合完全麻痹，成功 5 层），成功修正 -2；施放后自身失能 2 回合；5 环可选 env.set 电气场地 5 层 + remind 10 回合。",
       "existing": false
     },
     {
@@ -6889,10 +6889,10 @@
       "source": "目标锁定.md",
       "chapter": "第二世代",
       "id": "official.mu-biao-suo-ding",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷豁免失败 5/10 层信息素；5 环失败 1 回合锁定、成功 5 层信息素；升环多目标与剧情效果提示。",
       "existing": false
     },
     {
@@ -6922,10 +6922,10 @@
       "source": "看穿.md",
       "chapter": "第二世代",
       "id": "official.kan-chuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "智力豁免失败 5/10 层看破；5 环失败 1 回合超会心、成功 5 层看破；升环多目标与剧情效果提示。",
       "existing": false
     },
     {
@@ -7131,10 +7131,10 @@
       "source": "碎岩.md",
       "chapter": "第二世代",
       "id": "official.sui-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2/4 环敏捷豁免失败物防 -20/-30；5 环专注发动参数（修正 = 已专注回合，运动检定优势）；6 环持盾豁免劣势/护盾 3 倍消耗提示/无盾强化魅力豁免降低物防特防等级 35/击破力场墙。",
       "existing": false
     },
     {
@@ -7197,10 +7197,10 @@
       "source": "礼物.md",
       "chapter": "第二世代",
       "id": "official.li-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "戏法：randInt d4 判定治疗或伤害 15 威力（mod 魅力），两枚 d4 乘积作为伤害/治疗修正；aspect 钝击。",
       "existing": false
     },
     {
@@ -7219,10 +7219,10 @@
       "source": "神圣之火.md",
       "chapter": "第二世代",
       "id": "official.shen-sheng-zhi-huo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；3 环光耀属性参数；体质失败 3 层灼伤、5 环加 3 层炎热、4 环魅力失败 3 层诅咒；6 环按目标状态自动计算暴击阈值 -1 与至少 3 项 +2 优势（距离条件用参数）。",
       "existing": false
     },
     {
@@ -7263,10 +7263,10 @@
       "source": "神秘守护.md",
       "chapter": "第二世代",
       "id": "official.shen-mi-shou-hu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注 + 自定义状态「神秘守护」六属性豁免劣势转优势（abilitySaveMdf +1）10 回合；onConcentrationEnd 清理全部友方；每短休 1/2/3 次用 maxChargeByRing。",
       "existing": false
     },
     {
@@ -7285,10 +7285,10 @@
       "source": "神速.md",
       "chapter": "第二世代",
       "id": "official.shen-su",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "附赠动作位移提示；3 环按未使用移动力每 2m 消耗换 nextAttackMod +0.3（上限 +1.5）；4 环额外消耗最多 6m 移动力延长距离；5 环跳跃与 6 环回避加值提示。",
       "existing": false
     },
     {
@@ -7440,10 +7440,10 @@
       "source": "章鱼桶炮.md",
       "chapter": "第二世代",
       "id": "official.zhang-yu-tong-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表 1/3/5 环（2/4/6 沿用）；体质失败获得自定义「章鱼桶炮·墨汁」3/5 回合（onAttackMdf -2）；5 环先敏捷豁免（已有墨汁则劣势）失败目盲 3 回合；墨水区域提示。",
       "existing": false
     },
     {
@@ -7737,10 +7737,10 @@
       "source": "纹理 2（纹理2）.md",
       "chapter": "第二世代",
       "id": "official.wen-li-2",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "反应边界：setType 临时改属性近似仅抗性变化（会同时改 STAB，已提示 DM 核对）；vars 记录原属性并在 onTurnStart 恢复；无攻击前事件上下文，需手动勾选反应施放。",
       "existing": false
     },
     {
@@ -7792,10 +7792,10 @@
       "source": "终焉之歌.md",
       "chapter": "第二世代",
       "id": "official.zhong-yan-zhi-ge",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「终焉之歌」状态 4 回合；onTurnStart 对自身 6m 内所有单位结算 80/110/130 黯蚀伤害（4 环起排除友方）；6 环叠加机制与咏唱 V 成分限制用 hint。",
       "existing": false
     },
     {
@@ -7825,10 +7825,10 @@
       "source": "绝处逢生.md",
       "chapter": "第二世代",
       "id": "official.jue-chu-feng-sheng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；按 hpRatio 计算 ≤25% +1（6 环 +1.5）、>50%（4 环起 >75%）-1；3 环低血暴击阈值 19；5 环上回合重伤参数视同 ≤25%。",
       "existing": false
     },
     {
@@ -8089,10 +8089,10 @@
       "source": "腹鼓.md",
       "chapter": "第二世代",
       "id": "official.fu-gu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "起手专注 + statusDamage 200 自伤 + attrMod 物攻 40；「鼓击方式」参数结算追加鼓击（statusDamage 150 + 物攻 +30/+15，返还 PP 120 并消耗动作/附赠）；自伤不中断专注提示。",
       "existing": false
     },
     {
@@ -8133,10 +8133,10 @@
       "source": "自我暗示.md",
       "chapter": "第二世代",
       "id": "official.zi-wo-an-shi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "参数四模式：复制能力等级（levelMod）、攻击优势（nextAttackMod）、技术检定/豁免优势提示；maxChargeByRing 2–6 环 1–5 次；剧情效果提示。",
       "existing": false
     },
     {
@@ -8441,10 +8441,10 @@
       "source": "虚张声势.md",
       "chapter": "第二世代",
       "id": "official.xu-zhang-sheng-shi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "智力豁免失败混乱 1/2/3 回合 + 物攻 +35/45；6 环敌方豁免劣势、友方改 15 层困惑；友方主动失败参数；每短休 1/2/3 次。",
       "existing": false
     },
     {
@@ -8562,10 +8562,10 @@
       "source": "蛛网.md",
       "chapter": "第二世代",
       "id": "official.zhu-wang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "meta 按解析取火/50（点燃蛛网的状态伤害），招式本身归类虫属性仪式；zone.create 蛛网区域（无 rounds 持久）+ 自定义「蛛网缠身」cannotMove 状态；挣脱/点燃/升环多区域用 hint。",
       "existing": false
     },
     {
@@ -8749,10 +8749,10 @@
       "source": "觉醒力量.md",
       "chapter": "第二世代",
       "id": "official.jue-xing-li-liang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "参数指定属性；威力 1–6 环每环 +15、>6 环每环 +10（自定义公式，upcastBonus:false）；可重复学习不同属性提示。",
       "existing": false
     },
     {
@@ -8881,10 +8881,10 @@
       "source": "超级角击.md",
       "chapter": "第二世代",
       "id": "official.chao-ji-jiao-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "4–6 环威力表；5 环体质失败 3 层流血（上限 10）；力量豁免失败 push 6/9/12m + 倒地，6 环豁免劣势可自选方向；可选是否击退参数。",
       "existing": false
     },
     {
@@ -9101,10 +9101,10 @@
       "source": "连斩.md",
       "chapter": "第二世代",
       "id": "official.lian-zhan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-11",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1 动作 + 1 附赠动作；按「连斩次数」参数循环 damage（85/85/95/100/105），大失败自动中断；3 环结束后体质失败每次命中 2 层流血（上限 5）；5 环每次受击豁免失败 3 层/成功 1 层；6 环上限 10 且流血 >5 时优势；每击累计 -5 命中减值与升环 +1 攻击无法自动体现，用 hint 说明。",
       "existing": false
     },
     {
