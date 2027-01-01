@@ -5481,10 +5481,10 @@
       "source": "泪眼汪汪.md",
       "chapter": "第七世代",
       "id": "official.lei-yan-wang-wang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "感知失败物攻/特攻 -25/-35；反应施放参数（6 环自动失败）；5 环豁免劣势；每短休 1/2/3 次；对你的攻击劣势用 hint；剧情效果提示。",
       "existing": false
     },
     {
@@ -5580,10 +5580,10 @@
       "source": "流星闪冲.md",
       "chapter": "第七世代",
       "id": "official.liu-xing-shan-chong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；noPreAttackReactions；3 环光耀参数；4 环高空冲锋参数（扣附赠+每环 15 PP，12m 敌方感知失败目盲 1/3 回合，6 环友方 3 层祝福）；5 环高空冲撞非主目标修正 -2；6 环目盲目标优势+ignoreMissPenalty；高地加值 hint。",
       "existing": false
     },
     {
@@ -5690,10 +5690,10 @@
       "source": "深渊突刺.md",
       "chapter": "第七世代",
       "id": "official.shen-yuan-tu-ci",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；3 环施法属性参数(mod)；体质失败禁言 1/2 回合（体力复原差别提示）；6 环反应打断参数修正 -6 并用 hint 说明打断与资源不返还。",
       "existing": false
     },
     {
@@ -5965,10 +5965,10 @@
       "source": "火焰鞭.md",
       "chapter": "第七世代",
       "id": "official.huo-yan-bian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；ignoreMissPenalty（不受受威胁影响）；敏捷失败物防 -20；4 环拉近参数→力量失败 pull 2m；6 环两类豁免劣势；5 环攻击动作提示。",
       "existing": false
     },
     {
@@ -6141,10 +6141,10 @@
       "source": "热带踢.md",
       "chapter": "第七世代",
       "id": "official.re-dai-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；力量失败物攻 -20/-30；2/5/6 环迷离 2/3/5 层（6 环物攻下降参数给感知豁免劣势）；对迷离 +0.5 / 6 环对魅惑 +1。",
       "existing": false
     },
     {
@@ -6240,10 +6240,10 @@
       "source": "燃尽.md",
       "chapter": "第七世代",
       "id": "official.ran-jin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3 环 115 / 6 环 150；吸收自身与目标群体灼伤/严重灼伤(×20)/炎热并清除（上限各 10）；消耗火 STAB 参数（每 5 点 +3/+5 层，stabMod 扣减 + remind 恢复）；锥状敏捷失败附加记录层数、成功修正 -2；6 环至少 3 层。",
       "existing": false
     },
     {
@@ -6372,10 +6372,10 @@
       "source": "狂舞挥打.md",
       "chapter": "第七世代",
       "id": "official.kuang-wu-hui-da",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；2/5 环感知失败恍惚 2/3 层；4 环禁反应用 hint；6 环追加挥打参数（附赠动作 + 返还 PP，修正 -4）；3 环攻击动作提示。",
       "existing": false
     },
     {
@@ -6405,10 +6405,10 @@
       "source": "猛扑.md",
       "chapter": "第七世代",
       "id": "official.meng-pu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环威力表；力量失败物攻 -20；4 环感知失败恐慌 1 回合；6 环改为敏捷失败物攻 -30、感知豁免劣势、攻击恐慌目标 +1 与优势；疾走强制移动用 hint。",
       "existing": false
     },
     {
@@ -7120,10 +7120,10 @@
       "source": "碉堡.md",
       "chapter": "第七世代",
       "id": "official.diao-bao-2",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义「碉堡」状态 underAttackMdf -20 + lockDefense（回避 +20 近似）；onAttacked 检查触及内攻击者并体质豁免失败 5 层中毒；每短休 1 次，与守住类共用次数用 hint。",
       "existing": false
     },
     {
@@ -7462,10 +7462,10 @@
       "source": "等离子闪电拳.md",
       "chapter": "第七世代",
       "id": "official.deng-li-zi-shan-dian-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；敏捷失败伤害并（5 环起）5 层麻痹、成功修正 -2；ignoreMissPenalty；env.set 等离子场 3 回合 + remind（易伤 +1/+2、麻痹不衰减、4 环减速/困难地形提示）；固有普通攻击用 hint。",
       "existing": false
     },
     {
@@ -7473,10 +7473,10 @@
       "source": "等离子闪电拳：普通攻击.md",
       "chapter": "第七世代",
       "id": "official.deng-li-zi-shan-dian-quan-pu-tong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "3–6 环威力表；4 环对麻痹 +0.5 / 完全麻痹 +1；env.get(等离子场) 近似目标处于场内，受伤后附加 1/2 层麻痹；范围扩大提示。",
       "existing": false
     },
     {
@@ -7539,10 +7539,10 @@
       "source": "精神之牙.md",
       "chapter": "第七世代",
       "id": "official.jing-shen-zhi-ya",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；damage shieldRatio 2/3 实现护盾消耗；4 环感知失败破防 2/5 层（击破参数）；6 环 HP 减少且物防/特防等级 >0 时体质豁免失败归 0（击破时劣势）；屏障对抗用 hint。",
       "existing": false
     },
     {
@@ -7616,10 +7616,10 @@
       "source": "精神场地.md",
       "chapter": "第七世代",
       "id": "official.jing-shen-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 精神场地 5/10 层 + remind 1 分钟；迷宫房间/走廊规则 hint。",
       "existing": false
     },
     {
@@ -7847,10 +7847,10 @@
       "source": "缝影.md",
       "chapter": "第七世代",
       "id": "official.feng-ying",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；敏捷失败束缚 2/3 回合；蓄力射击参数（2 环起穿透箭 -1 修正，3 环首目标束缚、6 环全目标束缚）；5 环射程延长 12m 参数（修正 +1 抵消为 0，豁免劣势）；拉弓专注/挣脱用 hint。",
       "existing": false
     },
     {
@@ -8155,10 +8155,10 @@
       "source": "自然之怒.md",
       "chapter": "第七世代",
       "id": "official.zi-ran-zhi-nu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自身周围 6m 敌方；魅力豁免失败受伤、成功修正 -2；按 hpRatio 每 10% 修正 +0.2；HP>50% 豁免劣势。",
       "existing": false
     },
     {
@@ -8221,10 +8221,10 @@
       "source": "花朵加农炮.md",
       "chapter": "第七世代",
       "id": "official.hua-duo-jia-nong-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环威力表；敏捷失败 5 层迷离（4 环改感知失败 5 层、成功 3 层）；5 环 statusConvertCheck(迷离→魅惑)；使用后 attrMod 特攻 -60（可叠加）；6 环操控移动 hint。",
       "existing": false
     },
     {
@@ -8243,10 +8243,10 @@
       "source": "花疗.md",
       "chapter": "第七世代",
       "id": "official.hua-liao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环治疗值；参数：属性、消耗鲜花（3 环起，每朵 +0.5，5 环起与场地叠加）、在场地内 +0.5、目标在触及内 +0.5、能力/能力2 → levelMod 恢复弱化 20（6 环可第二项）；初始鲜花数用 hint。",
       "existing": false
     },
     {
@@ -8254,10 +8254,10 @@
       "source": "花粉团.md",
       "chapter": "第七世代",
       "id": "official.hua-fen-tuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；友方治疗（mod 感知）/敌方伤害（aspect 钝击）；2/5 环敌方敏捷失败信息素 3/5 层；3 环友方参数驱散状态 -3 层；4 环保存提示；6 环爆炸范围参数修正 -1。",
       "existing": false
     },
     {
@@ -8386,10 +8386,10 @@
       "source": "薄雾场地.md",
       "chapter": "第七世代",
       "id": "official.bo-wu-chang-di",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "env.set 薄雾场地 5/10 层 + remind 1 分钟；迷宫房间/走廊规则 hint。",
       "existing": false
     },
     {
@@ -8738,10 +8738,10 @@
       "source": "觉醒之舞.md",
       "chapter": "第七世代",
       "id": "official.jue-xing-zhi-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-14",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "vars 记录属性与加成；stabMod 对无属性 +30 近似普通攻击受该属性 STAB，onConcentrationEnd 回滚；4 环改变伤害属性提示；不同属性版本可重复学习提示。",
       "existing": false
     },
     {
