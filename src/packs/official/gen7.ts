@@ -80,7 +80,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 85, 110, 135, 150, 165, 175][ring] ?? 85\nfor (const t of targets) {\n  const heavy = ring >= 6 && t.status(\"恍惚\") >= 10\n  const svOpts = {}\n  if (heavy) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  const r = damage(t, p, { type: \"幽灵\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (!sv.ok) attrMod(t, \"物防\", ring >= 3 ? -30 : -20)\n  if (ring >= 2 && r.damage > 0) {\n    let ratio = ring >= 5 ? 0.5 : 0.25\n    if (heavy) ratio = 1\n    heal(caster, Math.floor(r.damage * ratio))\n  }\n  if (ring >= 6 && !save(t, \"感知\").ok) status(t, \"恍惚\", 5)\n}"
+        "code": "const p = [0, 85, 110, 135, 150, 165, 175][ring] ?? 85\nfor (const t of targets) {\n  const heavy = ring >= 6 && t.status(\"恍惚\") >= 10\n  const svOpts = {}\n  if (heavy) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  const r = damage(t, p, { type: \"幽灵\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (!sv.ok) levelMod(t, \"物防\", ring >= 3 ? -30 : -20)\n  if (ring >= 2 && r.damage > 0) {\n    let ratio = ring >= 5 ? 0.5 : 0.25\n    if (heavy) ratio = 1\n    heal(caster, Math.floor(r.damage * ratio))\n  }\n  if (ring >= 6 && !save(t, \"感知\").ok) status(t, \"恍惚\", 5)\n}"
       }
     ]
   },
@@ -712,7 +712,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nhint(\"花朵加农炮：前方 3m 宽 12m\" + (ring >= 6 ? \" / 20m\" : \"\") + \" 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  const sv = save(t, \"敏捷\")\n  const r = damage(t, p, { type: \"妖精\", modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!r.hit) continue\n  let gained = false\n  if (!sv.ok) {\n    if (ring >= 4) {\n      if (!save(t, \"感知\").ok) {\n        status(t, \"迷离\", 5)\n        gained = true\n      }\n    } else {\n      status(t, \"迷离\", 5)\n      gained = true\n    }\n  } else if (ring >= 4) {\n    status(t, \"迷离\", 3)\n    gained = true\n  }\n  if (gained && ring >= 5) statusConvertCheck(t, \"迷离\", \"魅惑\")\n}\nattrMod(caster, \"特攻\", -60)\nhint(\"花朵加农炮：使用后自身获得可叠加的特攻 -60（已施加）。\" + (ring >= 6 ? \"6 环：可消耗附赠动作或在该目标回合开始后自由移动前以反应，令其感知豁免失败则操控其移动（最长 = 迷离层数 m，消耗等量移动力、招致借机、不可前往明显危险地点），请手动处理。\" : \"\"))"
+        "code": "const p = [0, 0, 0, 170, 190, 200, 215][ring] ?? 170\nhint(\"花朵加农炮：前方 3m 宽 12m\" + (ring >= 6 ? \" / 20m\" : \"\") + \" 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  const sv = save(t, \"敏捷\")\n  const r = damage(t, p, { type: \"妖精\", modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!r.hit) continue\n  let gained = false\n  if (!sv.ok) {\n    if (ring >= 4) {\n      if (!save(t, \"感知\").ok) {\n        status(t, \"迷离\", 5)\n        gained = true\n      }\n    } else {\n      status(t, \"迷离\", 5)\n      gained = true\n    }\n  } else if (ring >= 4) {\n    status(t, \"迷离\", 3)\n    gained = true\n  }\n  if (gained && ring >= 5) statusConvertCheck(t, \"迷离\", \"魅惑\")\n}\nlevelMod(caster, \"特攻\", -60)\nhint(\"花朵加农炮：使用后自身获得可叠加的特攻 -60（已施加）。\" + (ring >= 6 ? \"6 环：可消耗附赠动作或在该目标回合开始后自由移动前以反应，令其感知豁免失败则操控其移动（最长 = 迷离层数 m，消耗等量移动力、招致借机、不可前往明显危险地点），请手动处理。\" : \"\"))"
       }
     ]
   },
@@ -841,7 +841,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 120, 130, 140, 150][ring] ?? 120\nhint(\"火焰鞭：施法距离 4m\" + (ring >= 6 ? \" / 6m\" : \"\") + \" 单体；本招式攻击不受受威胁状态影响\" + (ring >= 5 ? \"；5 环起可用攻击动作施放\" : \"\") + \"。\")\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"火\", aspect: \"挥砍\", ignoreMissPenalty: true, upcastBonus: false })\n  if (!r.hit) continue\n  const dexOpts = {}\n  if (ring >= 6) dexOpts.dis = 1\n  if (!save(t, \"敏捷\", dexOpts).ok) attrMod(t, \"物防\", -20)\n  if (ring >= 4 && 拉近) {\n    const strOpts = {}\n    if (ring >= 6) strOpts.dis = 1\n    if (!save(t, \"力量\", strOpts).ok) {\n      pull(t, 2)\n      hint(t.name + \" 力量豁免失败：被拉至你的触及范围内（请手动核对位置与体型/重量条件）。\")\n    }\n  }\n}"
+        "code": "const p = [0, 0, 0, 120, 130, 140, 150][ring] ?? 120\nhint(\"火焰鞭：施法距离 4m\" + (ring >= 6 ? \" / 6m\" : \"\") + \" 单体；本招式攻击不受受威胁状态影响\" + (ring >= 5 ? \"；5 环起可用攻击动作施放\" : \"\") + \"。\")\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"火\", aspect: \"挥砍\", ignoreMissPenalty: true, upcastBonus: false })\n  if (!r.hit) continue\n  const dexOpts = {}\n  if (ring >= 6) dexOpts.dis = 1\n  if (!save(t, \"敏捷\", dexOpts).ok) levelMod(t, \"物防\", -20)\n  if (ring >= 4 && 拉近) {\n    const strOpts = {}\n    if (ring >= 6) strOpts.dis = 1\n    if (!save(t, \"力量\", strOpts).ok) {\n      pull(t, 2)\n      hint(t.name + \" 力量豁免失败：被拉至你的触及范围内（请手动核对位置与体型/重量条件）。\")\n    }\n  }\n}"
       }
     ]
   },
@@ -1160,7 +1160,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 4 ? 35 : 25\nhint(\"泪眼汪汪：12m 内能看见你的单体目标（目标也需能看见你）；剧情上以卖可怜/博同情进行游说检定时可获得优势（可选是否产生实际效果）。\")\nfor (const t of targets) {\n  let fail = false\n  if (ring >= 6 && 反应施放) {\n    fail = true\n  } else {\n    const svOpts = {}\n    if (ring >= 5) svOpts.dis = 1\n    fail = !save(t, \"感知\", svOpts).ok\n  }\n  if (fail) {\n    attrMod(t, \"物攻\", -drop)\n    attrMod(t, \"特攻\", -drop)\n    hint(t.name + \" 感知豁免失败：物攻与特攻 -\" + drop + \"；对你的攻击具有劣势，持续 \" + (ring >= 6 ? \"1 分钟（每回合开始可再进行感知豁免，成功解除但至少持续 1 回合）\" : \"1 回合\") + \"（请手动追踪）。\")\n  }\n}\nif (ring >= 6 && 反应施放) hint(\"6 环反应施放：目标的感知豁免自动失败。\")"
+        "code": "const drop = ring >= 4 ? 35 : 25\nhint(\"泪眼汪汪：12m 内能看见你的单体目标（目标也需能看见你）；剧情上以卖可怜/博同情进行游说检定时可获得优势（可选是否产生实际效果）。\")\nfor (const t of targets) {\n  let fail = false\n  if (ring >= 6 && 反应施放) {\n    fail = true\n  } else {\n    const svOpts = {}\n    if (ring >= 5) svOpts.dis = 1\n    fail = !save(t, \"感知\", svOpts).ok\n  }\n  if (fail) {\n    levelMod(t, \"物攻\", -drop)\n    levelMod(t, \"特攻\", -drop)\n    hint(t.name + \" 感知豁免失败：物攻与特攻 -\" + drop + \"；对你的攻击具有劣势，持续 \" + (ring >= 6 ? \"1 分钟（每回合开始可再进行感知豁免，成功解除但至少持续 1 回合）\" : \"1 回合\") + \"（请手动追踪）。\")\n  }\n}\nif (ring >= 6 && 反应施放) hint(\"6 环反应施放：目标的感知豁免自动失败。\")"
       }
     ]
   },
@@ -1227,7 +1227,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 105, 130, 140, 155, 170][ring] ?? 105\nconst type = ring >= 3 && 龙属性 ? \"龙\" : \"力场\"\nconst physical = ring >= 4 && (施法属性 === \"力量\" || 施法属性 === \"敏捷\")\nconst radius = ring >= 4 ? 9 : 6\nlet damaged = 0\nhint(\"鳞片噪音：自身前方 \" + radius + \"m 锥状范围内所有目标（请选中范围目标）；无法听到声音的目标自动通过豁免；使用后自身获得物防 -45（可叠加）。\")\nfor (const t of targets) {\n  if (ring >= 3 && 不影响友方 && isAlly(caster, t) && t.code !== caster.code) continue\n  const sv = save(t, \"感知\")\n  const opts = { type: type, modifier: sv.ok ? -2 : 0, upcastBonus: false }\n  if (physical) opts.attack = \"物攻\"\n  if (ring >= 4) opts.mod = 施法属性\n  const r = damage(t, p, opts)\n  if (r.damage > 0) damaged += 1\n  if (!sv.ok && r.hit) {\n    if (ring >= 5) status(t, \"震慑\", 1)\n    else status(t, \"畏缩\", 2)\n  }\n}\nattrMod(caster, \"物防\", -45)\nif (ring >= 6 && damaged >= 1) {\n  const bonus = Math.min(4, damaged - 1)\n  shield(caster, 85, { power: true, type: \"龙\", mod: \"体质\", modifier: bonus })\n  hint(\"鳞片噪音 6 环：对 \" + damaged + \" 个生物造成伤害，获得 85 威力护盾（龙，体质，修正 +\" + bonus + \"，持续 3 回合）。\")\n}"
+        "code": "const p = [0, 0, 105, 130, 140, 155, 170][ring] ?? 105\nconst type = ring >= 3 && 龙属性 ? \"龙\" : \"力场\"\nconst physical = ring >= 4 && (施法属性 === \"力量\" || 施法属性 === \"敏捷\")\nconst radius = ring >= 4 ? 9 : 6\nlet damaged = 0\nhint(\"鳞片噪音：自身前方 \" + radius + \"m 锥状范围内所有目标（请选中范围目标）；无法听到声音的目标自动通过豁免；使用后自身获得物防 -45（可叠加）。\")\nfor (const t of targets) {\n  if (ring >= 3 && 不影响友方 && isAlly(caster, t) && t.code !== caster.code) continue\n  const sv = save(t, \"感知\")\n  const opts = { type: type, modifier: sv.ok ? -2 : 0, upcastBonus: false }\n  if (physical) opts.attack = \"物攻\"\n  if (ring >= 4) opts.mod = 施法属性\n  const r = damage(t, p, opts)\n  if (r.damage > 0) damaged += 1\n  if (!sv.ok && r.hit) {\n    if (ring >= 5) status(t, \"震慑\", 1)\n    else status(t, \"畏缩\", 2)\n  }\n}\nlevelMod(caster, \"物防\", -45)\nif (ring >= 6 && damaged >= 1) {\n  const bonus = Math.min(4, damaged - 1)\n  shield(caster, 85, { power: true, type: \"龙\", mod: \"体质\", modifier: bonus })\n  hint(\"鳞片噪音 6 环：对 \" + damaged + \" 个生物造成伤害，获得 85 威力护盾（龙，体质，修正 +\" + bonus + \"，持续 3 回合）。\")\n}"
       }
     ]
   },
@@ -1374,7 +1374,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] ?? 90\nhint(\"猛扑：消耗 1 动作与 3m 移动力，向 3m\" + (ring >= 5 ? \" / 6m\" : ring >= 3 ? \" / 4m\" : \"\") + \" 内目标猛扑（本次移动不招致周围目标借机攻击；请手动移动）。\")\nfor (const t of targets) {\n  const opts = { type: \"虫\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"恐慌\")) {\n    opts.modifier = 1\n    opts.adv = 1\n  }\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 6) {\n    if (!save(t, \"敏捷\").ok) attrMod(t, \"物攻\", -30)\n    const svOpts = { dis: 1 }\n    if (!save(t, \"感知\", svOpts).ok) status(t, \"恐慌\", 1)\n  } else {\n    if (!save(t, \"力量\").ok) attrMod(t, \"物攻\", -20)\n    if (ring >= 4 && !save(t, \"感知\").ok) status(t, \"恐慌\", 1)\n  }\n}\nif (ring >= 4) hint(\"4 环起恐慌目标每回合中必须使用疾走并消耗所有移动力沿安全路线远离你，不能进行其他操作。\")"
+        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] ?? 90\nhint(\"猛扑：消耗 1 动作与 3m 移动力，向 3m\" + (ring >= 5 ? \" / 6m\" : ring >= 3 ? \" / 4m\" : \"\") + \" 内目标猛扑（本次移动不招致周围目标借机攻击；请手动移动）。\")\nfor (const t of targets) {\n  const opts = { type: \"虫\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"恐慌\")) {\n    opts.modifier = 1\n    opts.adv = 1\n  }\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 6) {\n    if (!save(t, \"敏捷\").ok) levelMod(t, \"物攻\", -30)\n    const svOpts = { dis: 1 }\n    if (!save(t, \"感知\", svOpts).ok) status(t, \"恐慌\", 1)\n  } else {\n    if (!save(t, \"力量\").ok) levelMod(t, \"物攻\", -20)\n    if (ring >= 4 && !save(t, \"感知\").ok) status(t, \"恐慌\", 1)\n  }\n}\nif (ring >= 4) hint(\"4 环起恐慌目标每回合中必须使用疾走并消耗所有移动力沿安全路线远离你，不能进行其他操作。\")"
       }
     ]
   },
@@ -1606,7 +1606,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 85, 110, 135, 150, 165, 175][ring] ?? 85\nfor (const t of targets) {\n  const opts = { type: \"草\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"魅惑\")) opts.modifier = 1\n  else if (ring >= 2 && t.hasStatus(\"迷离\")) opts.modifier = 0.5\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (!save(t, \"力量\").ok) attrMod(t, \"物攻\", ring >= 3 ? -30 : -20)\n  if (ring >= 2) {\n    const svOpts = {}\n    if (ring >= 6 && 目标物攻下降) svOpts.dis = 1\n    if (!save(t, \"感知\", svOpts).ok) {\n      const layers = ring >= 6 ? 5 : ring >= 5 ? 3 : 2\n      status(t, \"迷离\", layers)\n    }\n  }\n}\nif (ring >= 4) hint(\"热带踢 4 环起可用攻击动作施放。\")"
+        "code": "const p = [0, 85, 110, 135, 150, 165, 175][ring] ?? 85\nfor (const t of targets) {\n  const opts = { type: \"草\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"魅惑\")) opts.modifier = 1\n  else if (ring >= 2 && t.hasStatus(\"迷离\")) opts.modifier = 0.5\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (!save(t, \"力量\").ok) levelMod(t, \"物攻\", ring >= 3 ? -30 : -20)\n  if (ring >= 2) {\n    const svOpts = {}\n    if (ring >= 6 && 目标物攻下降) svOpts.dis = 1\n    if (!save(t, \"感知\", svOpts).ok) {\n      const layers = ring >= 6 ? 5 : ring >= 5 ? 3 : 2\n      status(t, \"迷离\", layers)\n    }\n  }\n}\nif (ring >= 4) hint(\"热带踢 4 环起可用攻击动作施放。\")"
       }
     ]
   },
@@ -1698,7 +1698,7 @@ export const GEN7_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 110, 120, 130, 140][ring] ?? 110\nhint(\"水流裂破：向 4m 内目标直线冲刺至其触及内（消耗等量移动力，不招致借机攻击；请手动移动）。\")\nfor (const t of targets) {\n  const lowDef = levelOf(t, \"物防\") <= -20\n  const opts = { type: \"水\", aspect: \"钝击\", upcastBonus: false }\n  let adv = 0\n  if (ring >= 5 && lowDef) adv += 1\n  if (ring >= 6 && 目标在触及内) adv += 1\n  if (adv > 0) opts.adv = adv\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  let dis = 0\n  if (ring >= 5 && lowDef) dis += 1\n  if (ring >= 6 && 目标在触及内) dis += 1\n  const svOpts = {}\n  if (dis > 0) svOpts.dis = dis\n  if (!save(t, \"敏捷\", svOpts).ok) {\n    attrMod(t, \"物防\", ring >= 6 ? -30 : ring >= 4 ? -20 : -10)\n  }\n}"
+        "code": "const p = [0, 0, 0, 110, 120, 130, 140][ring] ?? 110\nhint(\"水流裂破：向 4m 内目标直线冲刺至其触及内（消耗等量移动力，不招致借机攻击；请手动移动）。\")\nfor (const t of targets) {\n  const lowDef = levelOf(t, \"物防\") <= -20\n  const opts = { type: \"水\", aspect: \"钝击\", upcastBonus: false }\n  let adv = 0\n  if (ring >= 5 && lowDef) adv += 1\n  if (ring >= 6 && 目标在触及内) adv += 1\n  if (adv > 0) opts.adv = adv\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  let dis = 0\n  if (ring >= 5 && lowDef) dis += 1\n  if (ring >= 6 && 目标在触及内) dis += 1\n  const svOpts = {}\n  if (dis > 0) svOpts.dis = dis\n  if (!save(t, \"敏捷\", svOpts).ok) {\n    levelMod(t, \"物防\", ring >= 6 ? -30 : ring >= 4 ? -20 : -10)\n  }\n}"
       }
     ]
   },

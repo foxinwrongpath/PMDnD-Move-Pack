@@ -392,7 +392,7 @@ remind("死者交谈", "持续 10 分钟（至多 5 个问题）。", { turns: 1
 concentrate(caster)
 for (const t of targets) {
   status(t, "气化形体", 600, { source: caster.code })
-  attrMod(t, "特防", 70)
+  levelMod(t, "特防", 70)
   hint(t.name + "：变为云雾形态（HP 归 0 终止）——移动力 2m、只能飞行、特防 +70（已加）、力量/敏捷/体质豁免优势、可穿过小缝、不落坠；不能说话/操作物件/攻击/施法。")
 }
 `,
@@ -403,7 +403,7 @@ for (const t of targets) {
 if (target.code === caster.code) {
   for (const c of allCreatures()) {
     if (c.hasStatus("气化形体")) {
-      attrMod(c, "特防", -70)
+      levelMod(c, "特防", -70)
       removeStatusBySource(c, { caster: caster.code, move: "气化形体" })
     }
   }

@@ -478,7 +478,7 @@ hint("生物定位术：专注至多 1 小时，感知 200m 内熟悉生物或�
 concentrate(caster)
 for (const t of targets) {
   status(t, "石肤术", 600, { source: caster.code })
-  attrMod(t, "物防", 70)
+  levelMod(t, "物防", 70)
   hint(t.name + "：物防 +70（请同时将物防变化等级设为 +70 并将基准 +70，由 DM 手动调整）。")
 }
 `,
@@ -489,7 +489,7 @@ for (const t of targets) {
 if (target.code === caster.code) {
   for (const c of allCreatures()) {
     if (c.hasStatus("石肤术")) {
-      attrMod(c, "物防", -70)
+      levelMod(c, "物防", -70)
       removeStatusBySource(c, { caster: caster.code, move: "石肤术" })
     }
   }

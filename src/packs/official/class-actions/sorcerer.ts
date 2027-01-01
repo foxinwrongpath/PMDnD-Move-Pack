@@ -315,7 +315,7 @@ for (const t of targets) {
   if (count < 3) {
     count = count + 1
     if (!save(t, "感知").ok) {
-      attrMod(t, "物攻", -pen)
+      levelMod(t, "物攻", -pen)
       nextAttackMod(t, { dis: 1, uses: 99, tags: ["撒娇"] })
       hint("狂野魔法浪涌：撒娇：" + t.name + " 感知豁免失败 → 物攻 -" + pen + "；接下来 1 回合内对你的攻击获得劣势（已注入攻击劣势）。")
     } else {

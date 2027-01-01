@@ -400,7 +400,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 6 ? 55 : 35\nconst okDrop = ring >= 6 ? 25 : 15\nhint(\"魑魅魍魉：指定地点周围 \" + (ring >= 4 ? \"4\" : \"3\") + \"m 内所有敌方目标。\")\nfor (const t of targets) {\n  const svOpts = {}\n  if (ring >= 6) svOpts.dis = 1\n  const sv = save(t, \"智力\", svOpts)\n  attrMod(t, \"特攻\", sv.ok ? -okDrop : -drop)\n}"
+        "code": "const drop = ring >= 6 ? 55 : 35\nconst okDrop = ring >= 6 ? 25 : 15\nhint(\"魑魅魍魉：指定地点周围 \" + (ring >= 4 ? \"4\" : \"3\") + \"m 内所有敌方目标。\")\nfor (const t of targets) {\n  const svOpts = {}\n  if (ring >= 6) svOpts.dis = 1\n  const sv = save(t, \"智力\", svOpts)\n  levelMod(t, \"特攻\", sv.ok ? -okDrop : -drop)\n}"
       }
     ]
   },
@@ -732,7 +732,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "if (单体目标) {\n  const t = targets.length > 0 ? targets[0] : caster\n  const amt = ring >= 6 ? 65 : 45\n  attrMod(t, \"物攻\", amt)\n  hint(\"斗气战魂：仅强化 \" + t.name + \"，物攻 +\" + amt + \"。\")\n} else {\n  const amt = ring >= 6 ? 55 : 35\n  attrMod(caster, \"物攻\", amt)\n  for (const t of targets) {\n    if (t.code !== caster.code && isAlly(caster, t)) attrMod(t, \"物攻\", amt)\n  }\n  hint(\"斗气战魂：你与范围内 \" + (ring >= 4 ? 6 : 3) + \"m 所有友方物攻 +\" + amt + \"（请选中范围内友方）。\")\n}"
+        "code": "if (单体目标) {\n  const t = targets.length > 0 ? targets[0] : caster\n  const amt = ring >= 6 ? 65 : 45\n  levelMod(t, \"物攻\", amt)\n  hint(\"斗气战魂：仅强化 \" + t.name + \"，物攻 +\" + amt + \"。\")\n} else {\n  const amt = ring >= 6 ? 55 : 35\n  levelMod(caster, \"物攻\", amt)\n  for (const t of targets) {\n    if (t.code !== caster.code && isAlly(caster, t)) levelMod(t, \"物攻\", amt)\n  }\n  hint(\"斗气战魂：你与范围内 \" + (ring >= 4 ? 6 : 3) + \"m 所有友方物攻 +\" + amt + \"（请选中范围内友方）。\")\n}"
       }
     ]
   },
@@ -791,7 +791,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "for (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"魅力\", { dis: ring >= 6 ? 1 : 0 })\n  const down = ring >= 6 ? (sv.ok ? -25 : -55) : (sv.ok ? -15 : -35)\n  attrMod(t, \"特防\", down)\n}\nhint(\"毒雨：6m 指定点周围 \" + (ring >= 4 ? 4 : 3) + \"m 内所有敌方目标（请选中）；6 环魅力豁免劣势。\")"
+        "code": "for (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"魅力\", { dis: ring >= 6 ? 1 : 0 })\n  const down = ring >= 6 ? (sv.ok ? -25 : -55) : (sv.ok ? -15 : -35)\n  levelMod(t, \"特防\", down)\n}\nhint(\"毒雨：6m 指定点周围 \" + (ring >= 4 ? 4 : 3) + \"m 内所有敌方目标（请选中）；6 环魅力豁免劣势。\")"
       }
     ]
   },
@@ -819,7 +819,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "for (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"力量\", { dis: ring >= 6 ? 1 : 0 })\n  const down = ring >= 6 ? (sv.ok ? -25 : -55) : (sv.ok ? -15 : -35)\n  attrMod(t, \"物攻\", down)\n}\nhint(\"恶意满贯：6m 指定点周围 \" + (ring >= 4 ? 4 : 3) + \"m 范围内所有敌方目标（请选中）；6 环目标力量豁免劣势。\")"
+        "code": "for (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"力量\", { dis: ring >= 6 ? 1 : 0 })\n  const down = ring >= 6 ? (sv.ok ? -25 : -55) : (sv.ok ? -15 : -35)\n  levelMod(t, \"物攻\", down)\n}\nhint(\"恶意满贯：6m 指定点周围 \" + (ring >= 4 ? 4 : 3) + \"m 范围内所有敌方目标（请选中）；6 环目标力量豁免劣势。\")"
       }
     ]
   },
@@ -1046,7 +1046,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const up = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  attrMod(t, \"物防\", up)\n  if (ring >= 4) nextAttackMod(t, { dis: 1, uses: 1 })\n  hint(\"钢铁祝福：\" + t.name + \" 物防 +\" + up + (ring >= 4 ? \"；本场战斗其受到的下一次攻击具有劣势（已注入下一次攻击修正）。\" : \"。\"))\n}\nif (ring >= 6) hint(\"6 环：施法距离改为 12m。\")"
+        "code": "const up = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  levelMod(t, \"物防\", up)\n  if (ring >= 4) nextAttackMod(t, { dis: 1, uses: 1 })\n  hint(\"钢铁祝福：\" + t.name + \" 物防 +\" + up + (ring >= 4 ? \"；本场战斗其受到的下一次攻击具有劣势（已注入下一次攻击修正）。\" : \"。\"))\n}\nif (ring >= 6) hint(\"6 环：施法距离改为 12m。\")"
       }
     ]
   },
@@ -1255,7 +1255,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  if (!save(t, \"智力\").ok) {\n    attrMod(t, \"特攻\", -drop)\n    if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其下一次攻击具有劣势。\")\n  } else {\n    hint(t.name + \" 智力豁免成功：本招式本次使用次数不会被消耗（请手动返还次数）。\")\n  }\n}"
+        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  if (!save(t, \"智力\").ok) {\n    levelMod(t, \"特攻\", -drop)\n    if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其下一次攻击具有劣势。\")\n  } else {\n    hint(t.name + \" 智力豁免成功：本招式本次使用次数不会被消耗（请手动返还次数）。\")\n  }\n}"
       }
     ]
   },
@@ -1303,7 +1303,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nconst maxN = ring >= 6 ? Math.min(3, targets.length) : 1\nfor (let i = 0; i < maxN; i++) {\n  const t = targets[i]\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const mod = ring >= 6 ? -2 * i : 0\n  damage(t, p, { type: \"钢\", aspect: \"穿刺\", modifier: mod, upcastBonus: false })\n  const failCon = ring >= 2 && !save(t, \"体质\").ok\n  if (failCon) status(t, \"共振\", ring >= 6 ? 5 : 2)\n  const failStr = ring >= 4 && !save(t, \"力量\").ok\n  if (failStr) attrMod(t, \"物攻\", -20)\n  if (ring >= 5 && (failCon || failStr)) attrMod(t, \"物防\", -20)\n}\nif (ring >= 6 && targets.length > 1) hint(\"合金箭 6 环：箭矢命中后可继续飞行至最远处，穿透最多 2 个后续目标（列表前 3 个依次受击，修正 0 / -2 / -4）。\")"
+        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nconst maxN = ring >= 6 ? Math.min(3, targets.length) : 1\nfor (let i = 0; i < maxN; i++) {\n  const t = targets[i]\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const mod = ring >= 6 ? -2 * i : 0\n  damage(t, p, { type: \"钢\", aspect: \"穿刺\", modifier: mod, upcastBonus: false })\n  const failCon = ring >= 2 && !save(t, \"体质\").ok\n  if (failCon) status(t, \"共振\", ring >= 6 ? 5 : 2)\n  const failStr = ring >= 4 && !save(t, \"力量\").ok\n  if (failStr) levelMod(t, \"物攻\", -20)\n  if (ring >= 5 && (failCon || failStr)) levelMod(t, \"物防\", -20)\n}\nif (ring >= 6 && targets.length > 1) hint(\"合金箭 6 环：箭矢命中后可继续飞行至最远处，穿透最多 2 个后续目标（列表前 3 个依次受击，修正 0 / -2 / -4）。\")"
       }
     ]
   },
@@ -1445,7 +1445,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const down = ring >= 6 ? -70 : ring >= 3 ? -45 : -35\nfor (const t of targets) {\n  if (!save(t, \"敏捷\").ok) {\n    attrMod(t, \"物防\", down)\n    if (ring >= 4) hint(t.name + \"：本场战斗下一次攻击具有劣势（请手动记录）。\")\n  } else {\n    hint(t.name + \"：敏捷豁免成功，本招式使用次数不消耗（请手动返还）。\")\n  }\n}"
+        "code": "const down = ring >= 6 ? -70 : ring >= 3 ? -45 : -35\nfor (const t of targets) {\n  if (!save(t, \"敏捷\").ok) {\n    levelMod(t, \"物防\", down)\n    if (ring >= 4) hint(t.name + \"：本场战斗下一次攻击具有劣势（请手动记录）。\")\n  } else {\n    hint(t.name + \"：敏捷豁免成功，本招式使用次数不消耗（请手动返还）。\")\n  }\n}"
       }
     ]
   },
@@ -2167,7 +2167,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const amt = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  attrMod(t, \"特防\", amt)\n  if (ring >= 4) status(t, \"流水祝福·庇佑\", 1)\n}\nhint(\"流水祝福：目标特防 +\" + amt + \"；距离 \" + (ring >= 6 ? 12 : 6) + \"m。\" + (ring >= 4 ? \"4 环：目标本场战斗受到的下一次攻击具有劣势（已施加受击修正 -5，触发后请手动移除）。\" : \"\"))"
+        "code": "const amt = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  levelMod(t, \"特防\", amt)\n  if (ring >= 4) status(t, \"流水祝福·庇佑\", 1)\n}\nhint(\"流水祝福：目标特防 +\" + amt + \"；距离 \" + (ring >= 6 ? 12 : 6) + \"m。\" + (ring >= 4 ? \"4 环：目标本场战斗受到的下一次攻击具有劣势（已施加受击修正 -5，触发后请手动移除）。\" : \"\"))"
       }
     ]
   },
@@ -2400,7 +2400,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "if (单体目标) {\n  const t = targets.length > 0 ? targets[0] : caster\n  const amt = ring >= 6 ? 65 : 45\n  attrMod(t, \"特攻\", amt)\n  hint(\"能量涌动：仅强化 \" + t.name + \"，特攻 +\" + amt + \"。\")\n} else {\n  const amt = ring >= 6 ? 55 : 35\n  attrMod(caster, \"特攻\", amt)\n  for (const t of targets) {\n    if (t.code !== caster.code && isAlly(caster, t)) attrMod(t, \"特攻\", amt)\n  }\n  hint(\"能量涌动：你与 \" + (ring >= 4 ? 6 : 3) + \"m 内所有友方特攻 +\" + amt + \"（请选中范围内友方）。\")\n}"
+        "code": "if (单体目标) {\n  const t = targets.length > 0 ? targets[0] : caster\n  const amt = ring >= 6 ? 65 : 45\n  levelMod(t, \"特攻\", amt)\n  hint(\"能量涌动：仅强化 \" + t.name + \"，特攻 +\" + amt + \"。\")\n} else {\n  const amt = ring >= 6 ? 55 : 35\n  levelMod(caster, \"特攻\", amt)\n  for (const t of targets) {\n    if (t.code !== caster.code && isAlly(caster, t)) levelMod(t, \"特攻\", amt)\n  }\n  hint(\"能量涌动：你与 \" + (ring >= 4 ? 6 : 3) + \"m 内所有友方特攻 +\" + amt + \"（请选中范围内友方）。\")\n}"
       }
     ]
   },
@@ -2930,7 +2930,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"酸\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"体质\").ok) status(t, \"腐蚀\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"体质\").ok) status(t, \"溶解\", 3)\n  if (ring >= 6 && !save(t, \"体质\").ok) {\n    attrMod(t, \"物防\", -20)\n    hint(\"酸蚀打击 6 环：\" + t.name + \" 物防 -20，且 2 回合内所有体质豁免具有劣势（请手动处理）。\")\n  }\n}\nhint(\"酸蚀打击视为一次近战徒手/武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"酸\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"体质\").ok) status(t, \"腐蚀\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"体质\").ok) status(t, \"溶解\", 3)\n  if (ring >= 6 && !save(t, \"体质\").ok) {\n    levelMod(t, \"物防\", -20)\n    hint(\"酸蚀打击 6 环：\" + t.name + \" 物防 -20，且 2 回合内所有体质豁免具有劣势（请手动处理）。\")\n  }\n}\nhint(\"酸蚀打击视为一次近战徒手/武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
       }
     ]
   },
@@ -3046,7 +3046,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nif (targets.length > 0) {\n  const main = targets[0]\n  const pre = main.hasStatus(\"腐蚀\") && main.hasStatus(\"溶解\")\n  const r = damage(main, p, { type: \"酸\", aspect: \"穿刺\", upcastBonus: false })\n  if (r.hit) {\n    if (ring >= 2 && !save(main, \"体质\").ok) status(main, \"腐蚀\", 2)\n    if (ring >= 4 && !save(main, \"体质\").ok) status(main, \"溶解\", 2)\n    if (ring >= 5 && pre) attrMod(main, \"物防\", -10)\n  }\n}\nif (ring >= 6 && 飞溅 && targets.length > 1) {\n  hint(\"酸液箭 6 环：飞溅 1.5m 内除主目标外所有目标（修正 -4）。\")\n  for (let i = 1; i < targets.length; i++) {\n    damage(targets[i], p, { type: \"酸\", aspect: \"穿刺\", modifier: -4, upcastBonus: false })\n  }\n}\nhint(\"酸液箭视为一次远程武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
+        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nif (targets.length > 0) {\n  const main = targets[0]\n  const pre = main.hasStatus(\"腐蚀\") && main.hasStatus(\"溶解\")\n  const r = damage(main, p, { type: \"酸\", aspect: \"穿刺\", upcastBonus: false })\n  if (r.hit) {\n    if (ring >= 2 && !save(main, \"体质\").ok) status(main, \"腐蚀\", 2)\n    if (ring >= 4 && !save(main, \"体质\").ok) status(main, \"溶解\", 2)\n    if (ring >= 5 && pre) levelMod(main, \"物防\", -10)\n  }\n}\nif (ring >= 6 && 飞溅 && targets.length > 1) {\n  hint(\"酸液箭 6 环：飞溅 1.5m 内除主目标外所有目标（修正 -4）。\")\n  for (let i = 1; i < targets.length; i++) {\n    damage(targets[i], p, { type: \"酸\", aspect: \"穿刺\", modifier: -4, upcastBonus: false })\n  }\n}\nhint(\"酸液箭视为一次远程武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
       }
     ]
   },
@@ -3099,7 +3099,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 6 ? 55 : 35\nconst okDrop = ring >= 6 ? 25 : 15\nhint(\"酸雨：指定地点周围 \" + (ring >= 4 ? \"4\" : \"3\") + \"m 内所有敌方目标。\")\nfor (const t of targets) {\n  const svOpts = {}\n  if (ring >= 6) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  attrMod(t, \"物防\", sv.ok ? -okDrop : -drop)\n}"
+        "code": "const drop = ring >= 6 ? 55 : 35\nconst okDrop = ring >= 6 ? 25 : 15\nhint(\"酸雨：指定地点周围 \" + (ring >= 4 ? \"4\" : \"3\") + \"m 内所有敌方目标。\")\nfor (const t of targets) {\n  const svOpts = {}\n  if (ring >= 6) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  levelMod(t, \"物防\", sv.ok ? -okDrop : -drop)\n}"
       }
     ]
   },
@@ -3328,7 +3328,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const opts = { type: \"恶\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"恍惚\")) {\n    const n = Math.min(15, Number(t.status(\"恍惚\")) || 0)\n    if (n > 0) opts.naturalFloor = n\n  }\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"感知\").ok) status(t, \"恍惚\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"智力\").ok) attrMod(t, \"特攻\", -20)\n  if (ring >= 6 && !save(t, \"力量\").ok) attrMod(t, \"物攻\", -20)\n}\nhint(\"邪影猛击视为一次近战徒手/武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const opts = { type: \"恶\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && t.hasStatus(\"恍惚\")) {\n    const n = Math.min(15, Number(t.status(\"恍惚\")) || 0)\n    if (n > 0) opts.naturalFloor = n\n  }\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"感知\").ok) status(t, \"恍惚\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"智力\").ok) levelMod(t, \"特攻\", -20)\n  if (ring >= 6 && !save(t, \"力量\").ok) levelMod(t, \"物攻\", -20)\n}\nhint(\"邪影猛击视为一次近战徒手/武器普通攻击\" + (ring >= 3 ? \"；3 环起可用攻击动作施放\" : \"\") + \"。\")"
       }
     ]
   },
@@ -3621,7 +3621,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: \"妖精\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6) {\n    const lay = Math.min(15, Number(t.status(\"迷离\")) || 0)\n    if (lay > 0) opts.naturalFloor = lay\n  }\n  damage(t, p, opts)\n  if (ring >= 2 && !save(t, \"感知\").ok) status(t, \"迷离\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"敏捷\").ok) attrMod(t, \"物防\", -20)\n  if (ring >= 6 && !save(t, \"魅力\").ok) attrMod(t, \"特防\", -20)\n}\nhint(\"妖媚打击：视为一次近战徒手或武器普通攻击；3 环起可用 1 个攻击动作施放。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: \"妖精\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6) {\n    const lay = Math.min(15, Number(t.status(\"迷离\")) || 0)\n    if (lay > 0) opts.naturalFloor = lay\n  }\n  damage(t, p, opts)\n  if (ring >= 2 && !save(t, \"感知\").ok) status(t, \"迷离\", ring >= 5 ? 5 : 3)\n  if (ring >= 4 && !save(t, \"敏捷\").ok) levelMod(t, \"物防\", -20)\n  if (ring >= 6 && !save(t, \"魅力\").ok) levelMod(t, \"特防\", -20)\n}\nhint(\"妖媚打击：视为一次近战徒手或武器普通攻击；3 环起可用 1 个攻击动作施放。\")"
       }
     ]
   },
@@ -3650,7 +3650,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  if (!save(t, \"魅力\").ok) {\n    attrMod(t, \"特防\", -drop)\n    if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其受到的下一次攻击获得优势。\")\n  } else {\n    hint(t.name + \" 魅力豁免成功：本招式本次使用次数不会被消耗（请手动返还次数）。\")\n  }\n}"
+        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  if (!save(t, \"魅力\").ok) {\n    levelMod(t, \"特防\", -drop)\n    if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其受到的下一次攻击获得优势。\")\n  } else {\n    hint(t.name + \" 魅力豁免成功：本招式本次使用次数不会被消耗（请手动返还次数）。\")\n  }\n}"
       }
     ]
   },
@@ -3735,7 +3735,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (save(t, \"力量\").ok) {\n    hint(\"阴燃诅咒：\" + t.name + \" 通过力量豁免，本次使用次数不消耗。\")\n    continue\n  }\n  attrMod(t, \"物攻\", -drop)\n  if (ring >= 4) nextAttackMod(t, { dis: 1, uses: 1 })\n  hint(\"阴燃诅咒：\" + t.name + \" 物攻 -\" + drop + (ring >= 4 ? \"，且本场战斗下一次攻击具有劣势（已注入下一次攻击修正）。\" : \"。\"))\n}\nif (ring >= 6) hint(\"6 环：施法距离改为 12m。\")"
+        "code": "const drop = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (save(t, \"力量\").ok) {\n    hint(\"阴燃诅咒：\" + t.name + \" 通过力量豁免，本次使用次数不消耗。\")\n    continue\n  }\n  levelMod(t, \"物攻\", -drop)\n  if (ring >= 4) nextAttackMod(t, { dis: 1, uses: 1 })\n  hint(\"阴燃诅咒：\" + t.name + \" 物攻 -\" + drop + (ring >= 4 ? \"，且本场战斗下一次攻击具有劣势（已注入下一次攻击修正）。\" : \"。\"))\n}\nif (ring >= 6) hint(\"6 环：施法距离改为 12m。\")"
       }
     ]
   },
@@ -3819,7 +3819,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const up = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  attrMod(t, \"物攻\", up)\n  if (ring >= 4) nextAttackMod(t, { adv: 1, uses: 1 })\n}\nhint(\"英勇祝福：目标物攻 +\" + up + \"；距离 \" + (ring >= 6 ? 12 : 6) + \"m。\" + (ring >= 4 ? \"4 环：本场战斗下一次攻击获得优势。\" : \"\"))"
+        "code": "const up = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  levelMod(t, \"物攻\", up)\n  if (ring >= 4) nextAttackMod(t, { adv: 1, uses: 1 })\n}\nhint(\"英勇祝福：目标物攻 +\" + up + \"；距离 \" + (ring >= 6 ? 12 : 6) + \"m。\" + (ring >= 4 ? \"4 环：本场战斗下一次攻击获得优势。\" : \"\"))"
       }
     ]
   },
@@ -3905,7 +3905,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nconst daze = ring >= 6 ? 5 : ring >= 3 ? 3 : 2\nhint(\"幽冥光束：自身前方 1m 宽 12m 远范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"幽灵\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"恍惚\", daze)\n    if (ring >= 4 && !save(t, \"魅力\").ok) attrMod(t, \"特防\", -20)\n    if (ring >= 6) {\n      const total = Number(t.status(\"恍惚\")) || 0\n      if (total > 0 && !save(t, \"感知\", { dc: total + 15 }).ok) hint(t.name + \"：恍惚转恐慌感知豁免（DC \" + (total + 15) + \"）失败 → 进入恐慌（层数不足 20 时恍惚全部消失，请手动处理）。\")\n    }\n  }\n}\nif (ring >= 5) hint(\"5 环：光束附近 2m（距中心线直线距离）的目标也进行感知豁免，失败获得 2 层恍惚（不受伤害；请手动选择这些目标）。\")"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nconst daze = ring >= 6 ? 5 : ring >= 3 ? 3 : 2\nhint(\"幽冥光束：自身前方 1m 宽 12m 远范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"幽灵\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"恍惚\", daze)\n    if (ring >= 4 && !save(t, \"魅力\").ok) levelMod(t, \"特防\", -20)\n    if (ring >= 6) {\n      const total = Number(t.status(\"恍惚\")) || 0\n      if (total > 0 && !save(t, \"感知\", { dc: total + 15 }).ok) hint(t.name + \"：恍惚转恐慌感知豁免（DC \" + (total + 15) + \"）失败 → 进入恐慌（层数不足 20 时恍惚全部消失，请手动处理）。\")\n    }\n  }\n}\nif (ring >= 5) hint(\"5 环：光束附近 2m（距中心线直线距离）的目标也进行感知豁免，失败获得 2 层恍惚（不受伤害；请手动选择这些目标）。\")"
       }
     ]
   },
@@ -4289,7 +4289,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 2) {\n    if (!save(t, \"智力\").ok) status(t, \"看破\", ring >= 5 ? 5 : 3)\n  }\n  if (ring >= 4) {\n    if (!save(t, \"力量\").ok) push(t, 3)\n  }\n  if (ring >= 6) {\n    if (!save(t, \"体质\").ok) {\n      attrMod(t, \"物防\", -20)\n      hint(t.name + \"：2 回合内体质豁免具有劣势（请手动记录）。\")\n    }\n  }\n}\nif (ring >= 3) hint(\"真气猛击：3 环起可使用 1 个攻击动作施放。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 2) {\n    if (!save(t, \"智力\").ok) status(t, \"看破\", ring >= 5 ? 5 : 3)\n  }\n  if (ring >= 4) {\n    if (!save(t, \"力量\").ok) push(t, 3)\n  }\n  if (ring >= 6) {\n    if (!save(t, \"体质\").ok) {\n      levelMod(t, \"物防\", -20)\n      hint(t.name + \"：2 回合内体质豁免具有劣势（请手动记录）。\")\n    }\n  }\n}\nif (ring >= 3) hint(\"真气猛击：3 环起可使用 1 个攻击动作施放。\")"
       }
     ]
   },
@@ -4436,7 +4436,7 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const buff = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  attrMod(t, \"特攻\", buff)\n  if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其下一次攻击获得优势。\")\n}\nhint(\"征服预言：使目标特攻 +\" + buff + \"（每短休次数随环位 1/2/3；6 环施法距离 12m）。\")"
+        "code": "const buff = ring >= 6 ? 70 : ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  levelMod(t, \"特攻\", buff)\n  if (ring >= 4) hint(t.name + \"：4 环 — 本场战斗其下一次攻击获得优势。\")\n}\nhint(\"征服预言：使目标特攻 +\" + buff + \"（每短休次数随环位 1/2/3；6 环施法距离 12m）。\")"
       }
     ]
   },

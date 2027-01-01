@@ -205,7 +205,7 @@ hint("元素凝身：圣剑：普通攻击：本次攻击视为一次近战徒�
     cast: `
 for (const t of targets) {
   const r = damage(t, 85, { type: "格斗", aspect: "钝击", upcastBonus: false })
-  if (r.hit) attrMod(caster, "物攻", 25)
+  if (r.hit) levelMod(caster, "物攻", 25)
 }
 hint("元素凝身：增强拳：招式结束后自身物攻 +25（命中时已自动追加）。")
 `
@@ -227,7 +227,7 @@ for (const t of targets) {
 }
 const ck = check(caster, "力量", { dc: 15 })
 if (ck.ok) {
-  attrMod(caster, "物攻", 35)
+  levelMod(caster, "物攻", 35)
   hint("元素凝身：彗星拳：DC 15 力量技术检定成功（" + ck.total + "）→ 物攻 +35（每短休 1 次；已追加）。")
 } else {
   hint("元素凝身：彗星拳：DC 15 力量技术检定失败（" + ck.total + "），不获得物攻增益（不消耗每短休次数）。")
@@ -445,8 +445,8 @@ for (const t of targets) {
   damage(t, 200, { type: "格斗", aspect: "钝击", upcastBonus: false })
   if (!save(t, "智力").ok) status(t, "看破", 5)
 }
-attrMod(caster, "物防", -45)
-attrMod(caster, "特防", -45)
+levelMod(caster, "物防", -45)
+levelMod(caster, "特防", -45)
 `
   }),
   extra({
@@ -482,7 +482,7 @@ const elem = String(属性) === "电" ? "电" : "格斗"
 for (const t of targets) {
   damage(t, 165, { type: elem, aspect: "钝击", upcastBonus: false })
   if (!save(t, "体质").ok) {
-    attrMod(t, "物防", -20)
+    levelMod(t, "物防", -20)
     if (elem === "电") status(t, "麻痹", 3)
     else status(t, "看破", 3)
   }

@@ -372,7 +372,7 @@ hint("朦胧术：针对你的攻击具有劣势（已用 underAttackMdf -2 近�
 concentrate(caster)
 for (const t of targets) {
   status(t, "树肤术", 600, { source: caster.code })
-  attrMod(t, "物防", 30)
+  levelMod(t, "物防", 30)
   hint(t.name + "：物防 +30，持续至多 1 小时。")
 }
 `,
@@ -383,7 +383,7 @@ for (const t of targets) {
 if (target.code === caster.code) {
   for (const c of allCreatures()) {
     if (c.hasStatus("树肤术")) {
-      attrMod(c, "物防", -30)
+      levelMod(c, "物防", -30)
       removeStatusBySource(c, { caster: caster.code, move: "树肤术" })
     }
   }

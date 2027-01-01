@@ -32,7 +32,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nif (范围伤害 && ring < 3) hint(\"范围伤害需 3 环起（3 环 1.5m、6 环 3m）。\")\nfor (let i = 0; i < targets.length; i++) {\n  const t = targets[i]\n  const main = i === 0\n  const opts = { type: \"幽灵\", upcastBonus: false }\n  if (范围伤害 && ring >= 3) opts.modifier = -2\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2) {\n    const svOpts = {}\n    if (ring >= 5 && main) svOpts.dis = 1\n    if (!save(t, \"魅力\", svOpts).ok) {\n      attrMod(t, \"特防\", ring >= 5 && main ? -30 : -20)\n      if (ring >= 4) status(t, \"恍惚\", ring >= 5 && main ? 4 : 2)\n    }\n  }\n}\nhint(\"暗影球：请把直接命中的主目标放在目标列表第一位；\" + (ring >= 6 ? \"6 环范围 3m\" : \"3 环范围 1.5m\") + \" 内的溅射目标请一并选中（范围伤害时本次伤害修正 -2）。5 环起施法距离 18m（受威胁）且可用攻击动作施放。\")"
+        "code": "const p = [0, 80, 90, 110, 120, 130, 140][ring] ?? 80\nif (范围伤害 && ring < 3) hint(\"范围伤害需 3 环起（3 环 1.5m、6 环 3m）。\")\nfor (let i = 0; i < targets.length; i++) {\n  const t = targets[i]\n  const main = i === 0\n  const opts = { type: \"幽灵\", upcastBonus: false }\n  if (范围伤害 && ring >= 3) opts.modifier = -2\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2) {\n    const svOpts = {}\n    if (ring >= 5 && main) svOpts.dis = 1\n    if (!save(t, \"魅力\", svOpts).ok) {\n      levelMod(t, \"特防\", ring >= 5 && main ? -30 : -20)\n      if (ring >= 4) status(t, \"恍惚\", ring >= 5 && main ? 4 : 2)\n    }\n  }\n}\nhint(\"暗影球：请把直接命中的主目标放在目标列表第一位；\" + (ring >= 6 ? \"6 环范围 3m\" : \"3 环范围 1.5m\") + \" 内的溅射目标请一并选中（范围伤害时本次伤害修正 -2）。5 环起施法距离 18m（受威胁）且可用攻击动作施放。\")"
       }
     ]
   },
@@ -294,7 +294,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const hasGhost = caster.types.indexOf(\"幽灵\") >= 0 || caster.types.indexOf(\"黯蚀\") >= 0\nif (!hasGhost) {\n  attrMod(caster, \"物攻\", 45)\n  attrMod(caster, \"物防\", 45)\n  status(caster, \"迟缓诅咒·自降\", 10)\n  hint(\"迟缓诅咒：你不具有幽灵或黯蚀属性，获得物攻 +45、物防 +45，但接下来 1 分钟（10 回合）移动力下降 2m。\")\n} else {\n  damage(caster, 100, { type: \"无属性\", upcastBonus: false })\n  const st = 诅咒属性 === \"黯蚀\" ? \"迟缓诅咒·黯蚀\" : \"迟缓诅咒·幽灵\"\n  for (const t of targets) {\n    if (!save(t, \"魅力\").ok) status(t, st, 10)\n  }\n  hint(\"迟缓诅咒：先对自己造成 100 威力无属性特殊伤害，再对 12m（受威胁）内目标施咒（魅力豁免失败陷入 10 回合「迟缓诅咒」）：每回合开始受 85 威力\" + (诅咒属性 === \"黯蚀\" ? \"黯蚀\" : \"幽灵\") + \"属性特殊伤害（已由状态自动结算）、移动力 -2m、敏捷豁免劣势；可被高等复原术/移除诅咒解除；施咒者死亡则立即解除。\")\n}"
+        "code": "const hasGhost = caster.types.indexOf(\"幽灵\") >= 0 || caster.types.indexOf(\"黯蚀\") >= 0\nif (!hasGhost) {\n  levelMod(caster, \"物攻\", 45)\n  levelMod(caster, \"物防\", 45)\n  status(caster, \"迟缓诅咒·自降\", 10)\n  hint(\"迟缓诅咒：你不具有幽灵或黯蚀属性，获得物攻 +45、物防 +45，但接下来 1 分钟（10 回合）移动力下降 2m。\")\n} else {\n  damage(caster, 100, { type: \"无属性\", upcastBonus: false })\n  const st = 诅咒属性 === \"黯蚀\" ? \"迟缓诅咒·黯蚀\" : \"迟缓诅咒·幽灵\"\n  for (const t of targets) {\n    if (!save(t, \"魅力\").ok) status(t, st, 10)\n  }\n  hint(\"迟缓诅咒：先对自己造成 100 威力无属性特殊伤害，再对 12m（受威胁）内目标施咒（魅力豁免失败陷入 10 回合「迟缓诅咒」）：每回合开始受 85 威力\" + (诅咒属性 === \"黯蚀\" ? \"黯蚀\" : \"幽灵\") + \"属性特殊伤害（已由状态自动结算）、移动力 -2m、敏捷豁免劣势；可被高等复原术/移除诅咒解除；施咒者死亡则立即解除。\")\n}"
       }
     ]
   },
@@ -491,7 +491,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "if (鼓击方式 === \"动作\" || 鼓击方式 === \"附赠\") {\n  resource(caster, \"pp\", 120)\n  if (鼓击方式 === \"动作\") resource(caster, \"action\", -1)\n  else resource(caster, \"bonusAction\", -1)\n  statusDamage(caster, 150, { type: \"无属性\", aspect: \"钝击\" })\n  attrMod(caster, \"物攻\", 鼓击方式 === \"动作\" ? 30 : 15)\n  hint(\"腹鼓追加鼓击（\" + 鼓击方式 + \"）：已对自身造成 150 威力无属性物理状态钝击伤害并获得物攻 +\" + (鼓击方式 === \"动作\" ? 30 : 15) + \"（可叠加，不消耗 PP；需仍在专注期间）。\")\n} else {\n  concentrate(caster)\n  statusDamage(caster, 200, { type: \"无属性\", aspect: \"钝击\" })\n  attrMod(caster, \"物攻\", 40)\n  hint(\"腹鼓：专注至多 3 回合，起手对自身造成 200 威力无属性物理状态钝击伤害并获得物攻 +40；接下来保持专注的回合（含本回合）可用 1 动作或附赠动作（不耗 PP）追加鼓击：对自己造成 150 威力无属性物理状态钝击伤害，并获得可叠加物攻 +30（动作）或 +15（附赠）。该自伤不会中断你对本招式的专注（请以「鼓击方式」参数再次施放结算追加鼓击）。\")\n}"
+        "code": "if (鼓击方式 === \"动作\" || 鼓击方式 === \"附赠\") {\n  resource(caster, \"pp\", 120)\n  if (鼓击方式 === \"动作\") resource(caster, \"action\", -1)\n  else resource(caster, \"bonusAction\", -1)\n  statusDamage(caster, 150, { type: \"无属性\", aspect: \"钝击\" })\n  levelMod(caster, \"物攻\", 鼓击方式 === \"动作\" ? 30 : 15)\n  hint(\"腹鼓追加鼓击（\" + 鼓击方式 + \"）：已对自身造成 150 威力无属性物理状态钝击伤害并获得物攻 +\" + (鼓击方式 === \"动作\" ? 30 : 15) + \"（可叠加，不消耗 PP；需仍在专注期间）。\")\n} else {\n  concentrate(caster)\n  statusDamage(caster, 200, { type: \"无属性\", aspect: \"钝击\" })\n  levelMod(caster, \"物攻\", 40)\n  hint(\"腹鼓：专注至多 3 回合，起手对自身造成 200 威力无属性物理状态钝击伤害并获得物攻 +40；接下来保持专注的回合（含本回合）可用 1 动作或附赠动作（不耗 PP）追加鼓击：对自己造成 150 威力无属性物理状态钝击伤害，并获得可叠加物攻 +30（动作）或 +15（附赠）。该自伤不会中断你对本招式的专注（请以「鼓击方式」参数再次施放结算追加鼓击）。\")\n}"
       }
     ]
   },
@@ -528,7 +528,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 4 && 使用物防) opts.attack = \"物防\"\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 3 && !save(t, \"体质\").ok) status(t, \"共振\", ring >= 6 ? 5 : 3)\n}\nif (ring >= 2 && 力量检定) {\n  if (check(caster, \"力量\", { dc: 12 + ring }).ok) {\n    attrMod(caster, \"物防\", 35)\n    hint(\"钢翼：力量检定成功（DC \" + (12 + ring) + \"），获得物防 +35（每短休仅首次成功生效）。\")\n  } else {\n    hint(\"钢翼：力量检定失败（DC \" + (12 + ring) + \"），不消耗每短休触发次数。\")\n  }\n}\nif (ring >= 5) hint(\"钢翼 5 环起：你的借机攻击可以使用本招式进行，即使其环位大于 1 环。\")\nif (ring >= 6) hint(\"钢翼 6 环：使用后视为无消耗地对自己使用了 1 环护盾术（本工具未自动添加，请手动施放护盾术或添加对应护盾）。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 4 && 使用物防) opts.attack = \"物防\"\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 3 && !save(t, \"体质\").ok) status(t, \"共振\", ring >= 6 ? 5 : 3)\n}\nif (ring >= 2 && 力量检定) {\n  if (check(caster, \"力量\", { dc: 12 + ring }).ok) {\n    levelMod(caster, \"物防\", 35)\n    hint(\"钢翼：力量检定成功（DC \" + (12 + ring) + \"），获得物防 +35（每短休仅首次成功生效）。\")\n  } else {\n    hint(\"钢翼：力量检定失败（DC \" + (12 + ring) + \"），不消耗每短休触发次数。\")\n  }\n}\nif (ring >= 5) hint(\"钢翼 5 环起：你的借机攻击可以使用本招式进行，即使其环位大于 1 环。\")\nif (ring >= 6) hint(\"钢翼 6 环：使用后视为无消耗地对自己使用了 1 环护盾术（本工具未自动添加，请手动施放护盾术或添加对应护盾）。\")"
       }
     ]
   },
@@ -995,7 +995,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"钢\", aspect: \"挥砍\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 4 && !save(t, \"敏捷\").ok) {\n    if (ring >= 6 && 已有物防弱化) attrMod(t, \"物防\", -10)\n    else attrMod(t, \"物防\", -20)\n  }\n  if (ring >= 5 && !save(t, \"体质\").ok) {\n    const cur = t.status(\"流血\")\n    const add = Math.min(3, Math.max(0, 5 - cur))\n    if (add > 0) status(t, \"流血\", add)\n  }\n}\nif (ring >= 2 && 力量检定) {\n  if (check(caster, \"力量\", { dc: 12 + ring }).ok) {\n    attrMod(caster, \"物攻\", 35)\n    hint(\"金属爪：力量检定成功（DC \" + (12 + ring) + \"），获得物攻 +35（每短休仅首次成功生效）。\")\n  } else {\n    hint(\"金属爪：力量检定失败（DC \" + (12 + ring) + \"），不消耗每短休触发次数。\")\n  }\n}\nif (ring >= 3) hint(\"金属爪 3 环起可用攻击动作施放；6 环起施法距离改为 3m。\" + (ring >= 6 && 已有物防弱化 ? \"已按 6 环改为使物防 -10（可叠加）。\" : \"\"))"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"钢\", aspect: \"挥砍\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 4 && !save(t, \"敏捷\").ok) {\n    if (ring >= 6 && 已有物防弱化) levelMod(t, \"物防\", -10)\n    else levelMod(t, \"物防\", -20)\n  }\n  if (ring >= 5 && !save(t, \"体质\").ok) {\n    const cur = t.status(\"流血\")\n    const add = Math.min(3, Math.max(0, 5 - cur))\n    if (add > 0) status(t, \"流血\", add)\n  }\n}\nif (ring >= 2 && 力量检定) {\n  if (check(caster, \"力量\", { dc: 12 + ring }).ok) {\n    levelMod(caster, \"物攻\", 35)\n    hint(\"金属爪：力量检定成功（DC \" + (12 + ring) + \"），获得物攻 +35（每短休仅首次成功生效）。\")\n  } else {\n    hint(\"金属爪：力量检定失败（DC \" + (12 + ring) + \"），不消耗每短休触发次数。\")\n  }\n}\nif (ring >= 3) hint(\"金属爪 3 环起可用攻击动作施放；6 环起施法距离改为 3m。\" + (ring >= 6 && 已有物防弱化 ? \"已按 6 环改为使物防 -10（可叠加）。\" : \"\"))"
       }
     ]
   },
@@ -1695,7 +1695,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "hint(\"撒娇：施法距离 6m 单体；4 环起可改为反应（当施法距离内生物要攻击你时，在其攻击前施放）；6 环若目标被魅惑成功，则该次攻击失效且不消耗其原本要消耗的施法资源。\")\nconst drop = ring >= 3 ? 55 : 45\nfor (const t of targets) {\n  if (!save(t, \"感知\").ok) {\n    attrMod(t, \"物攻\", -drop)\n    if (ring >= 3) hint(t.name + \" 接下来 1 回合内对你的攻击具有劣势（若被范围攻击波及，仅针对你的攻击掷骰劣势，请手动处理）。\")\n    if (ring >= 6) status(t, \"魅惑\", 3)\n  }\n}"
+        "code": "hint(\"撒娇：施法距离 6m 单体；4 环起可改为反应（当施法距离内生物要攻击你时，在其攻击前施放）；6 环若目标被魅惑成功，则该次攻击失效且不消耗其原本要消耗的施法资源。\")\nconst drop = ring >= 3 ? 55 : 45\nfor (const t of targets) {\n  if (!save(t, \"感知\").ok) {\n    levelMod(t, \"物攻\", -drop)\n    if (ring >= 3) hint(t.name + \" 接下来 1 回合内对你的攻击具有劣势（若被范围攻击波及，仅针对你的攻击掷骰劣势，请手动处理）。\")\n    if (ring >= 6) status(t, \"魅惑\", 3)\n  }\n}"
       }
     ]
   },
@@ -2023,7 +2023,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nlet mod = 0\nlet skillAdv = false\nif (专注发动) {\n  if (ring < 5) {\n    hint(\"专注蓄力发动需 5 环起。\")\n  } else {\n    const held = Math.max(0, Number(已专注回合) || 0)\n    if (held < 1) {\n      hint(\"需保持至少 1 回合专注后才能发动。\")\n    } else {\n      mod = held\n      skillAdv = true\n    }\n  }\n}\nfor (const t of targets) {\n  const hadShield = t.tempHP > 0\n  const svOpts = {}\n  if (ring >= 6 && hadShield) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  const beforeShield = t.tempHP\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (ring >= 6 && beforeShield > 0) hint(\"碎岩 6 环：本招式每 1 点伤害会消耗护盾/屏障 3 点 HP，护盾不足 3 点时溢出不转移到本体（请核对护盾扣减）。\")\n  if (!sv.ok) {\n    attrMod(t, \"物防\", ring >= 4 ? -30 : -20)\n  }\n  if (ring >= 6 && r.hit && !hadShield) {\n    const dLevel = levelOf(t, \"物防\")\n    const sLevel = levelOf(t, \"特防\")\n    if (dLevel > 0 || sLevel > 0) {\n      if (!save(t, \"魅力\").ok) {\n        if (dLevel > 0) levelMod(t, \"物防\", -Math.min(35, dLevel))\n        if (sLevel > 0) levelMod(t, \"特防\", -Math.min(35, sLevel))\n        hint(\"碎岩 6 环：\" + t.name + \" 魅力豁免失败，物防/特防能力强化向 0 变化 35（等级下降）。\")\n      }\n    }\n  }\n}\nif (ring >= 3) hint(\"碎岩 3 环起：可粉碎岩石或 1m 宽 1m 深 2m 高的岩墙（需运动检定，DC 由 DM 决定，迷宫内岩墙 DC 不低于 30）。\")\nif (ring >= 5) hint(\"碎岩 5 环：可花 1 附赠动作并消耗本招式 PP 开始专注（至多 5 回合）；保持至少 1 回合专注后可用 1 动作（不耗 PP）发动：请勾选「专注发动」并填写已专注回合数，伤害修正 = 已专注回合数\" + (skillAdv ? \"，本次运动检定具有优势\" : \"，运动检定具有优势\") + \"；专注被打断则无法发动。\")\nif (ring >= 6) hint(\"碎岩 6 环：可直接击破力场墙及类似效应。\")"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nlet mod = 0\nlet skillAdv = false\nif (专注发动) {\n  if (ring < 5) {\n    hint(\"专注蓄力发动需 5 环起。\")\n  } else {\n    const held = Math.max(0, Number(已专注回合) || 0)\n    if (held < 1) {\n      hint(\"需保持至少 1 回合专注后才能发动。\")\n    } else {\n      mod = held\n      skillAdv = true\n    }\n  }\n}\nfor (const t of targets) {\n  const hadShield = t.tempHP > 0\n  const svOpts = {}\n  if (ring >= 6 && hadShield) svOpts.dis = 1\n  const sv = save(t, \"敏捷\", svOpts)\n  const beforeShield = t.tempHP\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (ring >= 6 && beforeShield > 0) hint(\"碎岩 6 环：本招式每 1 点伤害会消耗护盾/屏障 3 点 HP，护盾不足 3 点时溢出不转移到本体（请核对护盾扣减）。\")\n  if (!sv.ok) {\n    levelMod(t, \"物防\", ring >= 4 ? -30 : -20)\n  }\n  if (ring >= 6 && r.hit && !hadShield) {\n    const dLevel = levelOf(t, \"物防\")\n    const sLevel = levelOf(t, \"特防\")\n    if (dLevel > 0 || sLevel > 0) {\n      if (!save(t, \"魅力\").ok) {\n        if (dLevel > 0) levelMod(t, \"物防\", -Math.min(35, dLevel))\n        if (sLevel > 0) levelMod(t, \"特防\", -Math.min(35, sLevel))\n        hint(\"碎岩 6 环：\" + t.name + \" 魅力豁免失败，物防/特防能力强化向 0 变化 35（等级下降）。\")\n      }\n    }\n  }\n}\nif (ring >= 3) hint(\"碎岩 3 环起：可粉碎岩石或 1m 宽 1m 深 2m 高的岩墙（需运动检定，DC 由 DM 决定，迷宫内岩墙 DC 不低于 30）。\")\nif (ring >= 5) hint(\"碎岩 5 环：可花 1 附赠动作并消耗本招式 PP 开始专注（至多 5 回合）；保持至少 1 回合专注后可用 1 动作（不耗 PP）发动：请勾选「专注发动」并填写已专注回合数，伤害修正 = 已专注回合数\" + (skillAdv ? \"，本次运动检定具有优势\" : \"，运动检定具有优势\") + \"；专注被打断则无法发动。\")\nif (ring >= 6) hint(\"碎岩 6 环：可直接击破力场墙及类似效应。\")"
       }
     ]
   },
@@ -2134,7 +2134,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nvars.铁尾可反应 = ring >= 3 ? 1 : 0\nif (ring >= 6 && 全体攻击) hint(\"铁尾 6 环：你选择攻击触及范围内的所有生物，本次攻击伤害修正 -1。\")\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"挥砍\", upcastBonus: false }\n  if (ring >= 6 && 全体攻击) opts.modifier = -1\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"力量\").ok) attrMod(t, \"物攻\", ring >= 4 ? -30 : -20)\n  if (ring >= 5 && !save(t, \"体质\").ok) status(t, \"共振\", 5)\n}"
+        "code": "const p = [0, 100, 110, 135, 150, 165, 175][ring] ?? 100\nvars.铁尾可反应 = ring >= 3 ? 1 : 0\nif (ring >= 6 && 全体攻击) hint(\"铁尾 6 环：你选择攻击触及范围内的所有生物，本次攻击伤害修正 -1。\")\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"挥砍\", upcastBonus: false }\n  if (ring >= 6 && 全体攻击) opts.modifier = -1\n  const r = damage(t, p, opts)\n  if (!r.hit) continue\n  if (ring >= 2 && !save(t, \"力量\").ok) levelMod(t, \"物攻\", ring >= 4 ? -30 : -20)\n  if (ring >= 5 && !save(t, \"体质\").ok) status(t, \"共振\", 5)\n}"
       },
       {
         "on": "onAttacked",
@@ -2477,7 +2477,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const turns = ring >= 5 ? 3 : ring >= 3 ? 2 : 1\nconst atk = ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  const ally = t.code !== caster.code && isAlly(caster, t)\n  let failed = false\n  if (ally && 友方主动失败) {\n    failed = true\n  } else {\n    const svOpts = {}\n    if (ring >= 6 && !ally) svOpts.dis = 1\n    failed = !save(t, \"智力\", svOpts).ok\n  }\n  if (failed) {\n    attrMod(t, \"物攻\", atk)\n    if (ring >= 6 && ally) status(t, \"困惑\", 15)\n    else status(t, \"混乱\", turns)\n  }\n}"
+        "code": "const turns = ring >= 5 ? 3 : ring >= 3 ? 2 : 1\nconst atk = ring >= 3 ? 45 : 35\nfor (const t of targets) {\n  const ally = t.code !== caster.code && isAlly(caster, t)\n  let failed = false\n  if (ally && 友方主动失败) {\n    failed = true\n  } else {\n    const svOpts = {}\n    if (ring >= 6 && !ally) svOpts.dis = 1\n    failed = !save(t, \"智力\", svOpts).ok\n  }\n  if (failed) {\n    levelMod(t, \"物攻\", atk)\n    if (ring >= 6 && ally) status(t, \"困惑\", 15)\n    else status(t, \"混乱\", turns)\n  }\n}"
       }
     ]
   },
@@ -2631,7 +2631,7 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 70, 90, 110, 120, 130, 140][ring] ?? 70\nconst area = ring >= 2 && 范围攻击\nfor (const t of targets) {\n  if (area && ring >= 4 && t.code !== caster.code && isAlly(caster, t)) continue\n  const opts = { type: \"岩石\", upcastBonus: false }\n  if (area) opts.modifier = -2\n  const r = damage(t, p, opts)\n  if (r.damage > 0 && ring >= 3) {\n    const svOpts = {}\n    if (ring >= 4 && !area && 触及内单体) svOpts.dis = 1\n    if (!save(t, \"体质\", svOpts).ok) status(t, \"干燥\", ring >= 5 ? 3 : 2)\n  }\n}\nconst dc = ring >= 6 ? Math.max(1, Number(vars.原始之力DC) || 99) : 99\nconst techOpts = { dc: dc }\nif (ring >= 4 && !area && 触及内单体) techOpts.adv = 1\nconst tech = check(caster, castStat, techOpts)\nif (tech.ok) {\n  if (!vars.原始之力已获得) {\n    vars.原始之力已获得 = true\n    attrMod(caster, \"物攻\", 35)\n    attrMod(caster, \"物防\", 35)\n    attrMod(caster, \"特攻\", 35)\n    attrMod(caster, \"特防\", 35)\n    status(caster, \"原始之力增益\", 10)\n    hint(\"原始之力：技术检定成功（DC \" + dc + \"），获得物攻/物防/特攻/特防 +35 与 1 分钟移动力 +2（每长休仅一次）。\")\n  }\n  if (ring >= 6) vars.原始之力DC = 99\n} else if (ring >= 6) {\n  vars.原始之力DC = Math.max(1, dc - 20)\n}"
+        "code": "const p = [0, 70, 90, 110, 120, 130, 140][ring] ?? 70\nconst area = ring >= 2 && 范围攻击\nfor (const t of targets) {\n  if (area && ring >= 4 && t.code !== caster.code && isAlly(caster, t)) continue\n  const opts = { type: \"岩石\", upcastBonus: false }\n  if (area) opts.modifier = -2\n  const r = damage(t, p, opts)\n  if (r.damage > 0 && ring >= 3) {\n    const svOpts = {}\n    if (ring >= 4 && !area && 触及内单体) svOpts.dis = 1\n    if (!save(t, \"体质\", svOpts).ok) status(t, \"干燥\", ring >= 5 ? 3 : 2)\n  }\n}\nconst dc = ring >= 6 ? Math.max(1, Number(vars.原始之力DC) || 99) : 99\nconst techOpts = { dc: dc }\nif (ring >= 4 && !area && 触及内单体) techOpts.adv = 1\nconst tech = check(caster, castStat, techOpts)\nif (tech.ok) {\n  if (!vars.原始之力已获得) {\n    vars.原始之力已获得 = true\n    levelMod(caster, \"物攻\", 35)\n    levelMod(caster, \"物防\", 35)\n    levelMod(caster, \"特攻\", 35)\n    levelMod(caster, \"特防\", 35)\n    status(caster, \"原始之力增益\", 10)\n    hint(\"原始之力：技术检定成功（DC \" + dc + \"），获得物攻/物防/特攻/特防 +35 与 1 分钟移动力 +2（每长休仅一次）。\")\n  }\n  if (ring >= 6) vars.原始之力DC = 99\n} else if (ring >= 6) {\n  vars.原始之力DC = Math.max(1, dc - 20)\n}"
       }
     ]
   },

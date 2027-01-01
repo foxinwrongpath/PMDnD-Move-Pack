@@ -64,10 +64,10 @@ hint("一般皮肤：进入 1 分钟「一般皮肤」状态。期间原本使�
 if (targets.length === 0) hint("下载：请先选择 12m 内一个可见目标。")
 for (const t of targets) {
   if (Number(t.attr("物防")) < Number(t.attr("特防"))) {
-    attrMod(caster, "物攻", 20)
+    levelMod(caster, "物攻", 20)
     hint("下载：" + t.name + " 的物防低于特防 → 你获得物攻 +20（可叠加，直到离场）。")
   } else {
-    attrMod(caster, "特攻", 20)
+    levelMod(caster, "特攻", 20)
     hint("下载：" + t.name + " 的物防不低于特防 → 你获得特攻 +20（可叠加，直到离场）。")
   }
 }
@@ -122,7 +122,7 @@ if (
     ring: null,
     target: { mode: 'self' },
     cast: `
-attrMod(caster, "物防", 25)
+levelMod(caster, "物防", 25)
 hint("不屈之盾（被动）：进入战斗时不会被突袭，并获得物防 +25（已自动追加）。第二次获得该特性后，每场战斗第一轮你开始自己的回合时获得物防 +35（请按需手动追加）。")
 `
   }),
@@ -133,7 +133,7 @@ hint("不屈之盾（被动）：进入战斗时不会被突袭，并获得物�
     ring: null,
     target: { mode: 'self' },
     cast: `
-attrMod(caster, "物攻", 25)
+levelMod(caster, "物攻", 25)
 hint("不挠之剑（被动）：进入战斗时不会被突袭，并获得物攻 +25（已自动追加）。第二次获得该特性后，每场战斗第一轮你开始自己的回合时获得物攻 +35（请按需手动追加）。")
 `
   }),
@@ -145,7 +145,7 @@ hint("不挠之剑（被动）：进入战斗时不会被突袭，并获得物�
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `
-attrMod(caster, "物攻", 35)
+levelMod(caster, "物攻", 35)
 hint("不服输：某项能力变化等级被其他生物降低后，可消耗 1 反应使你获得物攻 +35（已自动追加；每短休 1 次）。")
 `
   }),
@@ -303,10 +303,10 @@ if (target.code === caster.code && ctx.damageDef === "特防") {
 if (targets.length === 0) hint("分析：请先选择 12m 内一个可见目标。")
 for (const t of targets) {
   if (Number(t.attr("物防")) < Number(t.attr("特防"))) {
-    attrMod(caster, "物攻", 20)
+    levelMod(caster, "物攻", 20)
     hint("分析：" + t.name + " 的物防低于特防 → 你获得物攻 +20（可叠加，直到离场）。")
   } else {
-    attrMod(caster, "特攻", 20)
+    levelMod(caster, "特攻", 20)
     hint("分析：" + t.name + " 的物防不低于特防 → 你获得特攻 +20（可叠加，直到离场）。")
   }
 }
@@ -849,7 +849,7 @@ for (const t of targets) {
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     cast: `
-attrMod(caster, "特攻", 35)
+levelMod(caster, "特攻", 35)
 hint("好胜：某项能力变化等级被其他生物降低后，可消耗 1 反应使你获得特攻 +35（已自动追加；每短休 1 次）。")
 `
   }),
@@ -897,7 +897,7 @@ hint("始源之海：使用 1 附赠动作与 120PP 施放 4 环求雨（60m 或
 if (targets.length === 0) hint("威吓：请选择 6m 内能看见你或听见你的生物。")
 for (const t of targets) {
   if (!save(t, "感知").ok) {
-    attrMod(t, "物攻", -25)
+    levelMod(t, "物攻", -25)
     hint("威吓：" + t.name + " 感知豁免失败 → 物攻 -25。")
   } else {
     hint("威吓：" + t.name + " 感知豁免成功，不受影响。")
@@ -1134,7 +1134,7 @@ if (String(模式) === "特攻+25" || String(模式) === "特攻") {
   if ((Number(env.get("电气场地")) || 0) < 5) {
     hint("强子引擎：当前电气场地不足 5 层，无法获得特攻 +25。")
   } else {
-    attrMod(caster, "特攻", 25)
+    levelMod(caster, "特攻", 25)
     hint("强子引擎：电气场地 ≥5 层 → 特攻 +25（已自动追加；每长休 1 次）。")
   }
 } else {
@@ -1393,13 +1393,13 @@ hint("慢出：战斗开始先攻检定时消耗 1 反应使本次先攻 -20；�
     cast: `
 attrMod(caster, "先攻", -20)
 if (String(加成) === "特攻") {
-  attrMod(caster, "特攻", 35)
+  levelMod(caster, "特攻", 35)
   hint("慢启动：先攻 -20，获得特攻 +35（1）") 
 } else if (String(加成) === "移动力") {
   status(caster, "慢启动·移动力", 10)
   hint("慢启动：先攻 -20，获得 1 分钟移动力 +3m。")
 } else {
-  attrMod(caster, "物攻", 35)
+  levelMod(caster, "物攻", 35)
   hint("慢启动：先攻 -20，获得物攻 +35（1）")
 }
 `
@@ -2198,7 +2198,7 @@ hint("湿润之声：本回合下一个含 V 成分招式/法术的水属性一�
         on: 'onDeath',
         code: `
 if (attacker && attacker.code === caster.code) {
-  attrMod(caster, "特攻", 45)
+  levelMod(caster, "特攻", 45)
   hint("漆黑嘶鸣：你将 " + target.name + " 的 HP 降至 0 → 特攻 +45（请确认并扣除 1 次次数，每短休 2 次）。")
 }
 `
@@ -2264,7 +2264,7 @@ if (caster.hasStatus("终焉之歌")) {
     cast: `
 if (targets.length === 0) hint("灾祸之剑：请选择你即将攻击的生物。")
 for (const t of targets) {
-  attrMod(t, "物防", -25)
+  levelMod(t, "物防", -25)
   hint("灾祸之剑：攻击前 → " + t.name + " 物防 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -2278,7 +2278,7 @@ for (const t of targets) {
     cast: `
 if (targets.length === 0) hint("灾祸之玉：请选择你即将攻击的生物。")
 for (const t of targets) {
-  attrMod(t, "特防", -25)
+  levelMod(t, "特防", -25)
   hint("灾祸之玉：攻击前 → " + t.name + " 特防 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -2292,7 +2292,7 @@ for (const t of targets) {
     cast: `
 if (targets.length === 0) hint("灾祸之简：请选择即将对你发动攻击的生物。")
 for (const t of targets) {
-  attrMod(t, "物攻", -25)
+  levelMod(t, "物攻", -25)
   hint("灾祸之简：对手攻击前 → " + t.name + " 物攻 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -2306,7 +2306,7 @@ for (const t of targets) {
     cast: `
 if (targets.length === 0) hint("灾祸之鼎：请选择即将对你发动攻击的生物。")
 for (const t of targets) {
-  attrMod(t, "特攻", -25)
+  levelMod(t, "特攻", -25)
   hint("灾祸之鼎：对手攻击前 → " + t.name + " 特攻 -25（已应用；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -2345,7 +2345,7 @@ if (target.code === caster.code && ctx.damageType === "火") {
         on: 'onDamaged',
         code: `
 if (target.code === caster.code && ctx.damageType === "火") {
-  attrMod(caster, "物防", 45)
+  levelMod(caster, "物防", 45)
   hint("焦香之躯：受到火属性伤害 → 物防 +45（已自动追加；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -2977,7 +2977,7 @@ if (String(模式) === "物攻+25" || String(模式) === "物攻") {
   const bright = Math.max(Number(env.get("强烈光照")) || 0, Number(env.get("暴晒")) || 0)
   if (bright < 5) hint("绯红脉动：当前强烈光照不足 5 层，无法获得物攻 +25。")
   else {
-    attrMod(caster, "物攻", 25)
+    levelMod(caster, "物攻", 25)
     hint("绯红脉动：强烈光照 ≥5 层 → 物攻 +25（已自动追加；每长休 1 次）。")
   }
 } else {
@@ -3135,16 +3135,16 @@ hint("舍身：已为本次攻击追加伤害修正 +1；若为反伤招式请�
     cast: `
 resource(caster, "mov", -1)
 if (String(舞) === "龙之舞") {
-  attrMod(caster, "物攻", 35)
+  levelMod(caster, "物攻", 35)
   status(caster, "舞者·龙之舞", 10)
   hint("舞者·龙之舞：物攻 +35，1 分钟内移动力 +2m（已加状态）；1 分钟内第一个暴击攻击掷骰额外 +5（请手动处理一次后移除）。")
 } else if (String(舞) === "蝶舞") {
-  attrMod(caster, "特攻", 35)
-  attrMod(caster, "特防", 35)
+  levelMod(caster, "特攻", 35)
+  levelMod(caster, "特防", 35)
   status(caster, "舞者·蝶舞", 10)
   hint("舞者·蝶舞：特攻 +35、特防 +35，1 分钟内移动力 +2m（已加状态）。")
 } else {
-  attrMod(caster, "物攻", 45)
+  levelMod(caster, "物攻", 45)
   nextAttackMod(caster, { ignoreMissPenalty: true, uses: 1 })
   hint("舞者·剑舞：物攻 +45；直到你下下回合开始的第一次攻击命中减值无效（已注入）。")
 }
@@ -3164,8 +3164,8 @@ if ((Number(env.get("强烈光照")) || 0) < 5) {
   let n = 0
   for (const c of allCreatures()) {
     if (c.code === caster.code || (isAlly(caster, c) && distance(caster, c) <= 6)) {
-      attrMod(c, "物攻", 25)
-      attrMod(c, "特防", 25)
+      levelMod(c, "物攻", 25)
+      levelMod(c, "特防", 25)
       n++
     }
   }
@@ -3220,7 +3220,7 @@ for (const t of targets) {
         on: 'onDeath',
         code: `
 if (attacker && attacker.code === caster.code) {
-  attrMod(caster, "物攻", 45)
+  levelMod(caster, "物攻", 45)
   hint("苍白嘶鸣：你将 " + target.name + " 的 HP 降至 0 → 物攻 +45（请确认并扣除 1 次次数，每短休 2 次）。")
 }
 `
@@ -3516,8 +3516,8 @@ hint("蹒跚：已获得 10 层困惑；当前累计 " + layers + " 层（混乱
 if (caster.hpRatio > 0.5) {
   hint("软弱：当前 HP 高于 50%，不满足触发条件。")
 } else {
-  attrMod(caster, "物攻", -15)
-  attrMod(caster, "特攻", -15)
+  levelMod(caster, "物攻", -15)
+  levelMod(caster, "特攻", -15)
   hint("软弱：HP ≤ 50% → 获得「" + 动作 + "」动作效果（请手动处理）；同时获得可叠加的物攻与特攻 -15（已自动追加）。")
 }
 `
@@ -3641,7 +3641,7 @@ if (String(模式) !== "受击爆发") {
         on: 'onDamaged',
         code: `
 if (target.code === caster.code && ctx.damageType === "水") {
-  attrMod(caster, "物防", 35)
+  levelMod(caster, "物防", 35)
   hint("遇水凝固：受到水属性伤害 → 物防 +35（已自动追加；请消耗 1 反应与 1 次次数，每短休 1 次）。")
 }
 `
@@ -3988,13 +3988,13 @@ if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
     params: [{ key: '面具', label: '碧草面具 / 水井面具 / 火灶面具 / 础石面具', type: 'string', default: '碧草面具' }],
     cast: `
 if (String(面具) === "水井面具") {
-  attrMod(caster, "特防", 25)
+  levelMod(caster, "特防", 25)
   hint("面影辉映（水井面具）：特防 +25。")
 } else if (String(面具) === "火灶面具") {
-  attrMod(caster, "物攻", 25)
+  levelMod(caster, "物攻", 25)
   hint("面影辉映（火灶面具）：物攻 +25。")
 } else if (String(面具) === "础石面具") {
-  attrMod(caster, "物防", 25)
+  levelMod(caster, "物防", 25)
   hint("面影辉映（础石面具）：物防 +25。")
 } else {
   const extraMov = Math.floor(caster.maxMov() * 0.5)
@@ -4202,7 +4202,7 @@ if (target.code === caster.code && Number(vars.饱了又饿形态) === 1) attack
         on: 'onDeath',
         code: `
 if (distance(caster, target) <= 12) {
-  attrMod(caster, "特攻", 35)
+  levelMod(caster, "特攻", 35)
   hint("魂心：" + target.name + " 在 12m 内 HP 降至 0 → 特攻 +35（请确认并扣除 1 次次数，每短休 2 次）。")
 }
 `
