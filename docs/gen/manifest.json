@@ -4634,10 +4634,10 @@
       "source": "暴风雪.md",
       "chapter": "第一世代",
       "id": "official.bao-feng-xue",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环；气温下降判定豁免劣势；4 环起 zone 暴风雪 + remind；6 环冷却提示；zone 按普通场地状态人工结算。",
       "existing": false
     },
     {
@@ -4645,10 +4645,10 @@
       "source": "替身.md",
       "chapter": "第一世代",
       "id": "official.ti-shen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "扣 25% 最大 HP + 自定义阈值说明；vars.替身数量；onAttacked 提示；2/3/6 环差异与 HP/复原用 hint。",
       "existing": false
     },
     {
@@ -4733,10 +4733,10 @@
       "source": "极光束.md",
       "chapter": "第一世代",
       "id": "official.ji-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；2 环物攻 -20、4 环特攻 -20；3 环护盾用 hint。",
       "existing": false
     },
     {
@@ -4788,10 +4788,10 @@
       "source": "极落钳.md",
       "chapter": "第一世代",
       "id": "official.ji-luo-qian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "使用条件（擒抱/束缚）检查；队友擒抱给豁免劣势；aspect 挥砍。",
       "existing": false
     },
     {
@@ -4909,10 +4909,10 @@
       "source": "模仿.md",
       "chapter": "第一世代",
       "id": "official.mo-fang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "边界复制类：仅 hint + remind。",
       "existing": false
     },
     {
@@ -5019,10 +5019,10 @@
       "source": "毒瓦斯.md",
       "chapter": "第一世代",
       "id": "official.du-wa-si",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "zone 重度遮蔽；4 环保持专注参数 + onConcentrationEnd 移除；区域效果 hint。",
       "existing": false
     },
     {
@@ -5041,10 +5041,10 @@
       "source": "毒针.md",
       "chapter": "第一世代",
       "id": "official.du-zhen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "手写伤害 + 体质豁免 3 层中毒；aspect 穿刺。",
       "existing": false
     },
     {
@@ -5250,10 +5250,10 @@
       "source": "水炮.md",
       "chapter": "第一世代",
       "id": "official.shui-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环；击退 6m 与 5 环潮湿；撞墙/持续击退/6 环冷却 hint。",
       "existing": false
     },
     {
@@ -5283,10 +5283,10 @@
       "source": "污泥攻击.md",
       "chapter": "第一世代",
       "id": "official.wu-ni-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义状态「污泥」onAnyTurnStart +2/+5 层中毒；4/5/6 环提示；vars.污泥强度。",
       "existing": false
     },
     {
@@ -5316,10 +5316,10 @@
       "source": "汲取.md",
       "chapter": "第一世代",
       "id": "official.ji-qu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环；流血目标优势+75% 治疗；3/5 环流血/信息素；6 环高/低 HP 分支。",
       "existing": false
     },
     {
@@ -5404,10 +5404,10 @@
       "source": "泡沫光线.md",
       "chapter": "第一世代",
       "id": "official.pao-mo-guang-xian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；泡沫减速 2/4 自定义状态；泡泡破裂/4 环路径提示。",
       "existing": false
     },
     {
@@ -5492,10 +5492,10 @@
       "source": "泰山压顶.md",
       "chapter": "第一世代",
       "id": "official.tai-shan-ya-ding",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环；体型参数 + 6 环体重比较；豁免失败麻痹。",
       "existing": false
     },
     {
@@ -5514,10 +5514,10 @@
       "source": "泼沙.md",
       "chapter": "第一世代",
       "id": "official.po-sha",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义命中 -2 状态 10 回合；专注目标额外 concentrationSave；每短休次数随环成长。",
       "existing": false
     },
     {
@@ -5635,10 +5635,10 @@
       "source": "浊雾.md",
       "chapter": "第一世代",
       "id": "official.zhuo-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "手写豁免分支：失败伤害 + 2 层中毒，成功修正 -2。",
       "existing": false
     },
     {
@@ -5701,10 +5701,10 @@
       "source": "深渊翻滚.md",
       "chapter": "第一世代",
       "id": "official.shen-yuan-fan-gun",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "运动对抗用 check 近似；自伤无属性物理修正 -4；6 环保留擒抱+倒地。",
       "existing": false
     },
     {
@@ -5745,10 +5745,10 @@
       "source": "溶化.md",
       "chapter": "第一世代",
       "id": "official.rong-hua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义状态 typeMdf 抗性近似 + 敏捷豁免优势；attrMod 物防；4 环不专注参数；onConcentrationEnd 回滚。",
       "existing": false
     },
     {
@@ -5888,10 +5888,10 @@
       "source": "火焰拳.md",
       "chapter": "第一世代",
       "id": "official.huo-yan-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "同冰冻拳模板：灼伤层数/3 环暴击阈值/4 与 6 环 naturalBonus。",
       "existing": false
     },
     {
@@ -5899,10 +5899,10 @@
       "source": "火焰旋涡.md",
       "chapter": "第一世代",
       "id": "official.huo-yan-xuan-wo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注 zone 火焰旋涡（半径参数）；onConcentrationEnd 移除；区域重复结算 hint。",
       "existing": false
     },
     {
@@ -6108,10 +6108,10 @@
       "source": "烟幕.md",
       "chapter": "第一世代",
       "id": "official.yan-mu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自定义命中 -2 状态；zone 烟幕（重度遮蔽）；4 环进入豁免提示。",
       "existing": false
     },
     {
@@ -6427,10 +6427,10 @@
       "source": "玉石俱碎.md",
       "chapter": "第一世代",
       "id": "official.yu-shi-ju-sui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-06",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2–6 环；自伤 noAttackRoll；3 环物防/特防 -35；4 环体质豁免昏迷；6 环豁免劣势。",
       "existing": false
     },
     {
