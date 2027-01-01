@@ -225,5 +225,204 @@ const uses = lv >= 60 ? 2 : 1
 if (kind === "攻击") nextAttackMod(caster, { adv: 1, uses: 1 })
 hint("混乱之潮：消耗 1 次使用（每长休 " + uses + " 次）；使本次" + kind + "获得优势" + (kind === "攻击" ? "（已注入下一次攻击）" : "，请在对应检定/豁免中手动选择优势") + "。剩余使用次数不满时，d20 掷出不大于 10 即触发狂野魔法浪涌；触发浪涌时恢复 1 次使用（不超过上限）。")
 `
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-yun-wu-shu',
+    name: '狂野魔法浪涌：云雾术',
+    desc: '狂野魔法浪涌：以自身为中心施展云雾术，半径 4m 球状浓雾（重度遮蔽，持续 1 回合，可被至少 4 级风力吹散）。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+zone.create({ name: "云雾术", radius: 4, center: { x: caster.x, y: caster.y }, rounds: 1, maxPerOwner: 5 })
+hint("狂野魔法浪涌：云雾术：以自身为中心产生半径 4m 球状浓雾（重度遮蔽），持续 1 回合；可被至少 4 级风力（20 km/h）吹散。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-bian-xing-shu',
+    name: '狂野魔法浪涌：变形术',
+    desc: '狂野魔法浪涌：对自身施展变形术，若豁免失败则到下回合开始前变为蹬蹬果（非橙橙果）；变形规则见原文（种族值/特性替换、保留职业心智个性、装备失效等）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('变形术', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+status(caster, "变形术", 1)
+hint("狂野魔法浪涌：变形术：对自身施展变形术，持续至你的下回合开始前（已附加 1 回合状态）；变形期间种族值/种族特性替换为新形态（此处为蹬蹬果），保留职业/心智/个性，无法使用职业法术与职业动作，装备失效（上下身防御增益改为新形态固有防御增益）；可用 1 动作解除专注及变形。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-kun-huo-shu',
+    name: '狂野魔法浪涌：困惑术',
+    desc: '狂野魔法浪涌：以自身为中心施展困惑术，2m 半径内生物智力豁免失败陷入混乱状态；混乱目标回合开始掷 d10 决定行为（1 随机方向耗尽移动、2–6 停滞、7–8 随机近战攻击、9–10 随机攻击招式）。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+for (const t of allCreatures()) {
+  if (distance(caster, t) <= 2) {
+    if (!save(t, "智力").ok) {
+      status(t, "混乱", 1)
+      hint("狂野魔法浪涌：困惑术：" + t.name + " 智力豁免失败 → 陷入混乱 1 回合（回合开始掷 d10 决定行为：1 随机方向耗尽移动力；2–6 停滞；7–8 随机近战普通攻击；9–10 随机招式/法术）。")
+    } else {
+      hint("狂野魔法浪涌：困惑术：" + t.name + " 智力豁免成功，不受影响。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-shou-zhu',
+    name: '狂野魔法浪涌：守住',
+    desc: '狂野魔法浪涌：立即获得「守住」增益（不计算使用次数限制），并结束自己的回合；守状态下回避 +30，物防与特防能力变化等级不会下降。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('守住', { lossOnTurn: 1, underAttackMdf: -30, lockDefense: true, tags: ['增益'] })],
+    cast: `
+status(caster, "守住", 1)
+endTurn()
+hint("狂野魔法浪涌：守住：立即获得 1 回合「守住」（回避 +30、物防与特防能力变化等级不会下降，不计算使用次数限制），并立即结束自己的回合。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-bao-xiang-zhui-luo',
+    name: '狂野魔法浪涌：宝箱坠落',
+    desc: '狂野魔法浪涌（120 威力无属性物理钝击）：以你为原点，在 1d360-1 度方向、1d6-1 m 远处的 3m 高空出现一个空宝箱，坠落时视为你对目标造成 120 威力无属性物理钝击伤害（施法关键属性），宝箱坠落后消失。',
+    ring: null,
+    power: 120,
+    elemType: '无属性',
+    psType: '物理',
+    target: { mode: 'manual' },
+    cast: `
+const dir = randInt(1, 360) - 1
+const dist = randInt(1, 6) - 1
+hint("狂野魔法浪涌：宝箱坠落：以你为原点，方向 " + dir + " 度、距离 " + dist + "m 处的 3m 高空出现空宝箱；请选中落点下方目标。")
+for (const t of targets) {
+  damage(t, 120, { type: "无属性", aspect: "钝击", def: "物防", noAttackRoll: true, upcastBonus: false })
+  hint("狂野魔法浪涌：宝箱坠落：" + t.name + " 受到 120 威力无属性物理钝击伤害（施法关键属性）；宝箱坠落后消失。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-sa-jiao',
+    name: '狂野魔法浪涌：撒娇',
+    desc: '狂野魔法浪涌（6m）：指定至多 3 个 6m 内生物，对其使用 3 环撒娇：感知豁免失败则物攻 -45（高阶版本 -55），且目标接下来 1 回合内对你的攻击获得劣势。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '强化版', label: '使用物攻 -55 的高阶版本', type: 'bool', default: false }],
+    cast: `
+const pen = 强化版 ? 55 : 45
+if (targets.length === 0) hint("狂野魔法浪涌：撒娇：请选择至多 3 个 6m 内的生物。")
+let count = 0
+for (const t of targets) {
+  if (count < 3) {
+    count = count + 1
+    if (!save(t, "感知").ok) {
+      attrMod(t, "物攻", -pen)
+      nextAttackMod(t, { dis: 1, uses: 99, tags: ["撒娇"] })
+      hint("狂野魔法浪涌：撒娇：" + t.name + " 感知豁免失败 → 物攻 -" + pen + "；接下来 1 回合内对你的攻击获得劣势（已注入攻击劣势）。")
+    } else {
+      hint("狂野魔法浪涌：撒娇：" + t.name + " 感知豁免成功。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-ji-teng-bang',
+    name: '狂野魔法浪涌：棘藤棒',
+    desc: '狂野魔法浪涌（12m，130 威力草物理穿刺，6 环）：对 12m 内一个生物施展棘藤棒（攻击优势、视作近战武器普通攻击）；命中且目标体质豁免失败获得 2 层流血（至多 10 层），并按属性追加 6 环效果（草倒地 / 火 3 炎热 / 水 3 潮湿 / 岩石 3 干燥）。',
+    ring: null,
+    power: 130,
+    elemType: '草',
+    psType: '物理',
+    target: { mode: 'manual' },
+    params: [{ key: '属性', label: '棘藤棒属性（草 / 火 / 水 / 岩石）', type: 'string', default: '草' }],
+    cast: `
+if (targets.length === 0) hint("狂野魔法浪涌：棘藤棒：请选择 12m 内一个生物。")
+for (const t of targets) {
+  const r = damage(t, 130, { type: 属性, aspect: "穿刺", def: "物防", adv: 1, upcastBonus: false })
+  if (r.hit) {
+    if (!save(t, "体质").ok) {
+      status(t, "流血", 2)
+      if (String(属性) === "火") status(t, "炎热", 3)
+      else if (String(属性) === "水") status(t, "潮湿", 3)
+      else if (String(属性) === "岩石") status(t, "干燥", 3)
+      else status(t, "倒地", 1)
+      hint("狂野魔法浪涌：棘藤棒：" + t.name + " 受到 130 威力" + String(属性) + "物理穿刺伤害（攻击优势、视作近战武器普通攻击），体质豁免失败 → 2 层流血（至多 10 层）并追加 6 环效果（草倒地 / 火 3 炎热 / 水 3 潮湿 / 岩石 3 干燥）。")
+    } else {
+      hint("狂野魔法浪涌：棘藤棒：" + t.name + " 受到 130 威力" + String(属性) + "物理穿刺伤害，体质豁免成功，未附加流血与属性效果。")
+    }
+  } else {
+    hint("狂野魔法浪涌：棘藤棒：对 " + t.name + " 的攻击未命中。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-you-ni-shu',
+    name: '狂野魔法浪涌：油腻术',
+    desc: '狂野魔法浪涌：以自身为中心施展油腻术，3m 半径区域变为困难地形（不会燃烧，持续 1 回合）；出现时范围内生物敏捷豁免失败倒地；进入或在区域内开始回合也需敏捷豁免失败倒地。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+zone.create({ name: "油腻术", radius: 3, center: { x: caster.x, y: caster.y }, rounds: 1, maxPerOwner: 5 })
+for (const t of allCreatures()) {
+  if (distance(caster, t) <= 3) {
+    if (!save(t, "敏捷").ok) {
+      status(t, "倒地", 1)
+      hint("狂野魔法浪涌：油腻术：" + t.name + " 敏捷豁免失败 → 失足倒地。")
+    } else {
+      hint("狂野魔法浪涌：油腻术：" + t.name + " 敏捷豁免成功。")
+    }
+  }
+}
+hint("狂野魔法浪涌：油腻术：以自身为中心 3m 半径区域变为困难地形（不会燃烧，持续 1 回合）。")
+`,
+    handlers: [
+      {
+        on: 'onAnyTurnStart',
+        code: `
+if (target.code !== caster.code && zone.inZone(target, "油腻术")) {
+  if (!save(target, "敏捷").ok) {
+    status(target, "倒地", 1)
+    hint("狂野魔法浪涌：油腻术：" + target.name + " 在油脂区域内开始回合 → 敏捷豁免失败，倒地。")
+  }
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-fu-kong-shu',
+    name: '狂野魔法浪涌：浮空术',
+    desc: '狂野魔法浪涌：对自身施展浮空术，垂直上升至多 4m 并悬浮至持续时间结束（1 回合）；可悬浮至多 250kg；可每回合改变高度至多 4m；法术终止时若仍在空中则缓缓飘落（2m/s）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('浮空术', { lossOnTurn: 1, tags: ['状态'] })],
+    cast: `
+setElevation(caster, 4)
+status(caster, "浮空术", 1)
+hint("狂野魔法浪涌：浮空术：对自身施展浮空术，垂直上升至多 4m（已设为 4m 高度）并悬浮 1 回合；可移动时以 1 倍速度消耗改变高度至多 4m；法术终止时若仍在空中则缓缓飘落（2m/s）；可悬浮总重至多 250kg。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-mo-fa-lang-yong-huo-qiu-shu',
+    name: '狂野魔法浪涌：火球术',
+    desc: '狂野魔法浪涌：以自身为爆发中心施放火球术（环位 = 最大环位且至少 3 环），半径 4m 内每个生物敏捷豁免失败受 130 威力火特殊伤害（每比 3 环高 1 环 +10），成功伤害修正 -2。',
+    ring: null,
+    power: 130,
+    elemType: '火',
+    psType: '特殊',
+    target: { mode: 'self' },
+    cast: `
+const r = Math.max(3, Number(maxRing()) || 3)
+const p = 130 + (r - 3) * 10
+for (const t of allCreatures()) {
+  if (distance(caster, t) <= 4) {
+    const sv = save(t, "敏捷")
+    damage(t, p, { type: "火", def: "特防", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })
+    hint("狂野魔法浪涌：火球术（" + r + " 环，威力 " + p + "）：" + t.name + " 敏捷豁免" + (sv.ok ? "成功 → 伤害修正 -2，受到 " + p + " 威力伤害减半结算" : "失败 → 受到 " + p + " 威力火特殊伤害") + "。")
+  }
+}
+hint("狂野魔法浪涌：火球术：以自身为爆发中心，半径 4m 内所有生物进行敏捷豁免（含你自身）；环位 = 最大环位 " + r + "（至少 3 环），每比 3 环高 1 环威力 +10；当前威力 " + p + " 火特殊伤害，成功伤害修正 -2；会点燃区域内未被着装或携带的可燃物件。")
+`
   })
 ]

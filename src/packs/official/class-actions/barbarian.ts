@@ -363,5 +363,241 @@ if (mode === "延长") {
   hint("狂怒：消耗 1 附赠动作进入 1 分钟狂怒：使用力量的动作获得优势（已注入下一次攻击优势；持续攻击请按优势结算）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放以智力/感知/魅力为施法属性的招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束（迫使敌人豁免或附赠动作可延续至下下回合）；每长休可用 " + uses + " 次；期间可用 1 附赠动作发动近战武器/徒手/临时武器普通攻击（含投掷）或施放环位 0 种族戏法。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.kuang-bao',
+    name: '狂暴',
+    desc: '狂战士动作（1 附赠动作，自身，1 分钟，每长休 2 次起阶梯）：进入狂暴：未着装重甲时力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束；可用附赠动作延长或迫使敌人豁免延续至下下回合；10/30/60/120 级每长休 2/3/4/5 次。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（10/30/60/120 提升可用次数）', type: 'number', default: 1 },
+      { key: '模式', label: '进入 / 延长 / 结束', type: 'string', default: '进入' }
+    ],
+    statuses: [
+      st('狂暴', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1 },
+        abilityCheckMdf: { 力量: 1 },
+        typeMdf: { 钝击: -1, 挥砍: -1, 穿刺: -1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const uses = lv >= 120 ? 5 : lv >= 60 ? 4 : lv >= 30 ? 3 : lv >= 10 ? 2 : 1
+if (mode === "延长") {
+  resource(caster, "bonusAction", -1)
+  hint("狂暴：消耗 1 附赠动作延长狂暴，持续至你的下下回合开始（期间仍需避免整回合未攻击也未受伤）。")
+} else if (mode === "结束") {
+  removeStatus(caster, "狂暴")
+  hint("狂暴：消耗 1 附赠动作主动结束狂暴状态。")
+} else {
+  resource(caster, "bonusAction", -1)
+  status(caster, "狂暴", 10)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("狂暴：消耗 1 附赠动作进入 1 分钟狂暴：未着装重甲时使用力量的动作获得优势（已注入下一次攻击优势；持续攻击请按优势结算）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放以智力/感知/魅力为施法属性的招式与专注；除首回合外整回合未攻击敌对生物也未受伤或陷入昏迷则提前结束（迫使敌人豁免或附赠动作可延续至下下回合）；每长休可用 " + uses + " 次。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-bao-huo-li-zhi-yong',
+    name: '狂暴：活力之涌',
+    desc: '世界树动作（1 附赠动作，自身，1 分钟，每长休 3 次起阶梯）：进入狂暴并立即获得 120 威力治疗（任意属性，体质；60 级 150 / 100 级 180）；狂暴期间整回合内有对任意生物造成治疗则不会提前结束；狂暴期间可用 1 附赠动作与 1 次狂暴次数再次获得该治疗；10/30/60/120 级每长休 2/3/4/5 次狂暴。',
+    ring: null,
+    power: 120,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（60 级 150 / 100 级 180）', type: 'number', default: 1 },
+      { key: '模式', label: '进入狂暴 / 再次治疗 / 延长 / 结束', type: 'string', default: '进入狂暴' }
+    ],
+    statuses: [
+      st('狂暴', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1 },
+        abilityCheckMdf: { 力量: 1 },
+        typeMdf: { 钝击: -1, 挥砍: -1, 穿刺: -1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const hp = lv >= 100 ? 180 : lv >= 60 ? 150 : 120
+const uses = lv >= 120 ? 5 : lv >= 60 ? 4 : lv >= 30 ? 3 : lv >= 10 ? 2 : 1
+if (mode === "再次治疗") {
+  if (!caster.hasStatus("狂暴")) hint("狂暴：活力之涌：需处于狂暴状态才能再次获得该治疗。")
+  else {
+    resource(caster, "bonusAction", -1)
+    heal(caster, hp, { power: true, attack: "体质" })
+    hint("狂暴：活力之涌：消耗 1 附赠动作与 1 次狂暴次数 → 再次获得 " + hp + " 威力治疗（任意属性，体质）。")
+  }
+} else if (mode === "延长") {
+  resource(caster, "bonusAction", -1)
+  hint("狂暴：活力之涌：消耗 1 附赠动作延长狂暴，持续至你的下下回合开始。")
+} else if (mode === "结束") {
+  removeStatus(caster, "狂暴")
+  hint("狂暴：活力之涌：消耗 1 附赠动作主动结束狂暴。")
+} else {
+  resource(caster, "bonusAction", -1)
+  status(caster, "狂暴", 10)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  heal(caster, hp, { power: true, attack: "体质" })
+  hint("狂暴：活力之涌：消耗 1 附赠动作进入 1 分钟狂暴并立即获得 " + hp + " 威力治疗（任意属性，体质）：未着装重甲时力量动作优势（已注入下一次攻击优势）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注；整回合内对任意生物造成过治疗则不会提前结束，否则除首回合外整回合未攻击也未受伤则提前结束；每长休 " + uses + " 次狂暴；狂暴期间可用 1 附赠动作与 1 次狂暴次数再次获得该治疗。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-re-wei-yi',
+    name: '狂热威仪',
+    desc: '狂热者动作（1 附赠动作，自身 12m，每长休 1 次）：选择至多 10 名位于你 12m 内的生物，直至你的下个回合开始，他们的攻击掷骰与豁免检定具有优势；可消耗一次狂暴使用次数（无需动作）获得一次该特性的使用次数（不能超过上限）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [{ key: '模式', label: '施放 / 用狂暴次数补充', type: 'string', default: '施放' }],
+    statuses: [st('狂热威仪', { lossOnTurn: 1, onAttackMdf: 1, abilitySaveMdf: { 力量: 1, 敏捷: 1, 体质: 1, 智力: 1, 感知: 1, 魅力: 1 }, tags: ['增益'] })],
+    cast: `
+if (String(模式) === "用狂暴次数补充") {
+  hint("狂热威仪：消耗一次狂暴使用次数（无需动作）→ 获得一次本特性使用次数（不能超过上限 1 次；请手动调整次数面板）。")
+} else {
+  resource(caster, "bonusAction", -1)
+  if (targets.length === 0) hint("狂热威仪：请选择至多 10 名位于你 12m 内的生物。")
+  let count = 0
+  for (const t of targets) {
+    if (count < 10) {
+      count = count + 1
+      nextAttackMod(t, { adv: 1, uses: 99, tags: ["狂热威仪"] })
+      status(t, "狂热威仪", 1)
+      hint("狂热威仪：" + t.name + " 直至你的下个回合开始，攻击掷骰具有优势（已注入攻击优势），豁免检定具有优势（请手动应用；已附加状态近似 +1）。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao',
+    name: '狂野浪潮',
+    desc: '狂野魔法动作（进入狂暴时）：投掷 1d8，按狂野魔法：狂野浪潮表触发其中一种效应；所有效应使用体质调整值作为攻击加值和豁免 DC，属性一致加成与造成伤害的属性相同。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+const con = Number(caster.mod("体质")) || 0
+const d = randInt(1, 8)
+hint("狂野浪潮：进入狂暴时投 1d8 = " + d + "，按表格触发对应的一种魔法效应（1 传送 / 2 射线 / 3 武器附魔 / 4 爆破 / 5 阴暗卷须 / 6 魔法反击 / 7-8 由 DM 按表确定）；所有效应使用体质调整值（" + con + "）作为攻击加值与豁免 DC，属性一致加成与造成伤害的属性相同。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-chuan-song',
+    name: '狂野浪潮：传送',
+    desc: '狂野浪潮（1 附赠动作，12m）：直至狂暴结束，每回合可用 1 附赠动作传送至多 12m 远一个未被占据且可见的空间；进入狂暴时可触发一次。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "bonusAction", -1)
+if (ctx.aimPoint) teleportToFree(caster, ctx.aimPoint.x, ctx.aimPoint.y, { noOpportunity: true })
+hint("狂野浪潮：传送：消耗 1 附赠动作，传送至多 12m 远一个未被占据且你可见的空间（已按瞄准点传送；若未瞄准请手动移动棋子）；进入狂暴时可免费触发一次，直至狂暴结束每回合可用 1 附赠动作再次传送。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-she-xian',
+    name: '狂野浪潮：射线',
+    desc: '狂野浪潮（1 附赠动作，6m，30 威力光耀特殊）：从胸前射出一道光芒，对一个 6m 内目标造成 30 威力光耀特殊伤害（物攻，体质），目标体质豁免失败则获得 1 回合目盲；进入狂暴时可触发一次，直至狂暴结束每回合可用 1 附赠动作再次使用。',
+    ring: null,
+    power: 30,
+    elemType: '光耀',
+    psType: '特殊',
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "bonusAction", -1)
+if (targets.length === 0) hint("狂野浪潮：射线：请选择 6m 内的一个目标。")
+for (const t of targets) {
+  damage(t, 30, { type: "光耀", attack: "物攻", def: "特防", upcastBonus: false })
+  if (!save(t, "体质").ok) {
+    status(t, "目盲", 1)
+    hint("狂野浪潮：射线：" + t.name + " 受到 30 威力光耀特殊伤害（物攻，体质），体质豁免失败 → 目盲 1 回合。")
+  } else {
+    hint("狂野浪潮：射线：" + t.name + " 受到 30 威力光耀特殊伤害（物攻，体质），体质豁免成功，未目盲。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-wu-qi-fu-mo',
+    name: '狂野浪潮：武器附魔',
+    desc: '狂野浪潮：直至狂暴结束，你手中的武器获得轻型和投掷标签，且武器攻击额外造成 30 威力力场特殊伤害（物攻，体质）；进入狂暴时可触发。',
+    ring: null,
+    power: 30,
+    elemType: '力场',
+    psType: '特殊',
+    target: { mode: 'self' },
+    cast: `hint("狂野浪潮：武器附魔：直至狂暴结束，你手中武器获得轻型与投掷标签，且武器攻击额外造成 30 威力力场特殊伤害（物攻，体质调整值 " + (Number(caster.mod("体质")) || 0) + "；请为每次武器攻击追加该附伤）。") `
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-bao-po',
+    name: '狂野浪潮：爆破',
+    desc: '狂野浪潮（1 附赠动作，9m，30 威力力场物理）：在 9m 内可见位置产生半径 1.5m 爆炸，对范围内目标造成 30 威力力场物理伤害；进入狂暴时可触发一次，直至狂暴结束每回合可用 1 附赠动作再次使用。',
+    ring: null,
+    power: 30,
+    elemType: '力场',
+    psType: '物理',
+    target: { mode: 'manual' },
+    cast: `
+resource(caster, "bonusAction", -1)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+hint("狂野浪潮：爆破：在 " + centerPt.x + ", " + centerPt.y + " 产生半径 1.5m 爆炸，请选中范围内所有目标。")
+for (const t of targets) {
+  damage(t, 30, { type: "力场", def: "物防", noAttackRoll: true, upcastBonus: false })
+  hint("狂野浪潮：爆破：" + t.name + " 受到 30 威力力场物理伤害（半径 1.5m 爆炸）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-yin-an-juan-xu',
+    name: '狂野浪潮：阴暗卷须',
+    desc: '狂野浪潮：你能看到的 6m 内所有生物进行体质豁免，失败受到 60 威力黯蚀物理钝击伤害；你获得 120 威力护盾（黯蚀，体质）；进入狂暴时可触发。',
+    ring: null,
+    power: 60,
+    elemType: '黯蚀',
+    psType: '物理',
+    target: { mode: 'self' },
+    cast: `
+shield(caster, 120, { power: true, type: "黯蚀", attack: "体质" })
+for (const t of allCreatures()) {
+  if (t.code !== caster.code && distance(caster, t) <= 6) {
+    if (!save(t, "体质").ok) {
+      damage(t, 60, { type: "黯蚀", aspect: "钝击", def: "物防", noAttackRoll: true, upcastBonus: false })
+      hint("狂野浪潮：阴暗卷须：" + t.name + " 体质豁免失败 → 受到 60 威力黯蚀物理钝击伤害。")
+    } else {
+      hint("狂野浪潮：阴暗卷须：" + t.name + " 体质豁免成功，不受伤害。")
+    }
+  }
+}
+hint("狂野浪潮：阴暗卷须：你获得 120 威力护盾（黯蚀，体质）；6m 内所有可见生物的体质豁免已结算。")
+`
+  }),
+  extra({
+    id: 'official.class.kuang-ye-lang-chao-mo-fa-fan-ji',
+    name: '狂野浪潮：魔法反击',
+    desc: '狂野浪潮：直至狂暴结束，每当一个生物的攻击掷骰击中你，其受到 30 威力力场物理伤害（无论其身处何方）；一次攻击内的每个多段攻击掷骰都会分别触发一次。',
+    ring: null,
+    power: 30,
+    elemType: '力场',
+    psType: '物理',
+    target: { mode: 'self' },
+    cast: `hint("狂野浪潮：魔法反击：直至狂暴结束，每当一个生物的攻击掷骰击中你，其受到 30 威力力场物理伤害（无论其身处何方；多段攻击的每个攻击掷骰分别触发，已挂在受到伤害后的处理器上）。") `,
+    handlers: [
+      {
+        on: 'onDamaged',
+        code: `
+if (attacker && attacker.code && attacker.code !== caster.code) {
+  damage(attacker, 30, { type: "力场", def: "物防", noAttackRoll: true, upcastBonus: false })
+  hint("狂野浪潮：魔法反击：" + attacker.name + " 的攻击命中你 → 对其造成 30 威力力场物理伤害。")
+}
+`
+      }
+    ]
   })
 ]

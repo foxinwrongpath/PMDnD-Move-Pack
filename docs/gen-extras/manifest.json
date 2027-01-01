@@ -7572,8 +7572,9 @@
       "id": "official.class.kuang-bao",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每长休2次起阶梯；自定义狂暴状态+nextAttackMod属性T，延长/结束模式。",
+      "batch": "extras-28"
     },
     {
       "name": "狂暴：活力之涌",
@@ -7585,8 +7586,9 @@
       "id": "official.class.kuang-bao-huo-li-zhi-yong",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每长休3次；进入即 heal120(体质) power，再次治疗消耗附赠动作，狂暴状态同源。",
+      "batch": "extras-28"
     },
     {
       "name": "狂热威仪",
@@ -7598,8 +7600,9 @@
       "id": "official.class.kuang-re-wei-yi",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每长休1次；至多10个12m内目标 nextAttackMod adv+状态，可消耗狂暴次数充能。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮",
@@ -7611,8 +7614,9 @@
       "id": "official.class.kuang-ye-lang-chao",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "randInt(1,8) 投表并列出效应，体质调整值作为攻击/DC hint。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：传送",
@@ -7624,8 +7628,9 @@
       "id": "official.class.kuang-ye-lang-chao-chuan-song",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；ctx.aimPoint teleportToFree 不招致借机。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：射线",
@@ -7637,8 +7642,9 @@
       "id": "official.class.kuang-ye-lang-chao-she-xian",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；damage30 光耀特殊(物攻,体质) + 体质豁免失败目盲1。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：武器附魔",
@@ -7650,8 +7656,9 @@
       "id": "official.class.kuang-ye-lang-chao-wu-qi-fu-mo",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "hint 追加30力场特殊附伤与轻型/投掷标签。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：爆破",
@@ -7663,8 +7670,9 @@
       "id": "official.class.kuang-ye-lang-chao-bao-po",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；目标 30 力场物理 noAttackRoll，瞄准点 hint。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：阴暗卷须",
@@ -7676,8 +7684,9 @@
       "id": "official.class.kuang-ye-lang-chao-yin-an-juan-xu",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "shield120(黯蚀,体质)；allCreatures 6m 内体质豁免失败受60黯蚀钝击。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野浪潮：魔法反击",
@@ -7689,8 +7698,9 @@
       "id": "official.class.kuang-ye-lang-chao-mo-fa-fan-ji",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onDamaged 对攻击者 damage30 力场物理。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：云雾术",
@@ -7702,8 +7712,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-yun-wu-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 半径4m 云雾术1回合。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：变形术",
@@ -7715,8 +7726,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-bian-xing-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义变形术状态1回合 + 变形规则 hint。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：困惑术",
@@ -7728,8 +7740,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-kun-huo-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "2m内 allCreatures 智力豁免失败 status混乱1；d10行为表 hint。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：守住",
@@ -7741,8 +7754,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-shou-zhu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义守住状态(underAttackMdf-30/lockDefense)+endTurn()。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：宝箱坠落",
@@ -7754,8 +7768,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-bao-xiang-zhui-luo",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "randInt方向距离；damage120 无属性钝击 noAttackRoll。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：撒娇",
@@ -7767,8 +7782,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-sa-jiao",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "至多3目标感知豁免失败 attrMod物攻-45(-55)+nextAttackMod劣势。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：棘藤棒",
@@ -7780,8 +7796,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-ji-teng-bang",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "damage130 草物理穿刺 adv；命中体质豁免失败流血2+属性状态。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：油腻术",
@@ -7793,8 +7810,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-you-ni-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 半径3m；范围内敏捷豁免倒地，onAnyTurnStart 区域触发。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：浮空术",
@@ -7806,8 +7824,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-fu-kong-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "setElevation(caster,4)+自定义浮空术状态1。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：火球术",
@@ -7819,8 +7838,9 @@
       "id": "official.class.kuang-ye-mo-fa-lang-yong-huo-qiu-shu",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "maxRing() 至少3环；4m内 allCreatures 敏捷豁免，130+10*(r-3) 火星特殊。",
+      "batch": "extras-28"
     },
     {
       "name": "狂野魔法浪涌：飞行术",
