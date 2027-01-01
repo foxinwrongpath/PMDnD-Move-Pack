@@ -137,7 +137,7 @@ export const BATCH_00: MoveProgram[] = [
       {
         on: 'onConcentrationEnd',
         code: [
-          'if (target.hasStatus("聚气")) {',
+          'if (target.code === caster.code && target.hasStatus("聚气")) {',
           '  removeStatus(target, "聚气")',
           '  log(target.name + " 的聚气随专注结束而解除")',
           '}'

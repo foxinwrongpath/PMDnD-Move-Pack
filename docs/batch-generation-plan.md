@@ -10,10 +10,10 @@
 | --- | --- |
 | 手册源文件 | 971 个 `.md`；结构固定：frontmatter（章节/类型/施法资源/施法距离/法术成分/持续时间/施法关键属性）+ 「2环/3环…」分环正文 |
 | 章节分布 | 补充招式 148、第一世代 140、第四世代 102、第三世代 98、第八世代 94、第五世代 85、第二世代 76、第九世代 69、第七世代 57、第六世代 52、种族戏法 45、已弃用 3、特殊 2 |
-| 已有招式 | official 26 式（cantrips 5 / attacks 3 / saves 8 / buffs 6 / env 3 / reactions 1），手动编写 |
-| 引擎 API | 已随 971 招审计落地 17/17 P1 + 25 项 P2；剩 18 项低频 P2 按 `manual-boundary.md` 用 `hint()` / `remind()` 收口 |
-| 校验能力 | `npm run check` = typecheck + validate（语法/AST 沙箱/参数变量名/meta/目标规则）+ build；**尚不能拦截**「调用了不存在的内置函数」「状态/技能字面量拼错」等语义错误 |
-| 缺口审计 | `gap-audit-log.md` 已审计 165/971 招，65 份 batch 报告可作生成时的参考 |
+| 已有招式 | official 31 式（既有 26 式 + M1 试跑 `batch-00` 5 式） |
+| 引擎 API | 已随 971 招审计落地 17/17 P1 + 25 项 P2（含 `D6/D16/D23/D28/D39/D46/D49/D50`）；剩 18 项 P2（12 项明确不做 + 5 项低频候补）按 `manual-boundary.md` 用 `hint()` / `remind()` 收口 |
+| 校验能力 | `npm run check` = typecheck + validate（语法/AST 沙箱/API 白名单 lint/字面量校验/meta/目标规则）+ build |
+| 缺口审计 | `gap-audit-log.md` 已完成 **971/971** 招全量审计（65 份 batch 报告，去重归纳 `D1–D60`） |
 
 ---
 
@@ -175,7 +175,7 @@ scripts/
 
 | 阶段 | 产出 | 验收 |
 | --- | --- | --- |
-| M0 工具就绪 | 解析/lint/覆盖率三脚本 + manifest + 冻结 id 映射 + 基线报告 | `npm run check` 通过，解析无失败 |
-| M1 试跑批 | batch-00（5 招）+ 模板与规范定稿 | 全绿 + 人工抽检通过 |
+| M0 工具就绪 | 解析/lint/覆盖率三脚本 + manifest + 冻结 id 映射 + 基线报告 | ✅ 已完成（`npm run check` 通过，解析 971/971） |
+| M1 试跑批 | batch-00（5 招）+ 模板与规范定稿 | ✅ 已完成（`光剑斩 / 剧毒牙 / 三连踢 / 聚气 / 写生` 通过校验与抽检） |
 | M2 主体完成 | batch-01…batch-NN，manifest 全部 `generated` | 覆盖 945/945（或含 excluded 说明） |
 | M3 验收发布 | 全量核对 + 一致性审查 + v2.0.0 tag | `npm run check` + Release 产物可导入 |

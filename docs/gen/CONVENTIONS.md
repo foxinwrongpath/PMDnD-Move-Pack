@@ -62,3 +62,16 @@
 - `src/ir.ts`、`src/script-scope.ts`、`src/validate.ts` 已同步至 `PMDnD-Calculator` 最新版（新增 `onAttackRolled`、`onConcentrationEnd`、`onAnyTurnStart`、`onRest`、`onStatusApplied` 事件；`incomingDamageMod`、`movMdfPerStack` 状态字段；全部 P2 内置函数与 `castStat`、`zone` 上下文绑定）。
 - `src/builtin-names.ts` 增补 `ABILITY_NAMES` / `SKILL_NAMES` / `CHECK_SKILL_NAMES` 供 lint 使用；内置状态 53 项、伤害属性 23 项与主仓库核对一致。
 - 主仓库更新上述文件或 `ai-move-prompt.md` 后，请同步更新本仓库对应文件并重跑 `npm run check`。
+
+## 七、常见运行时坑与省 Token 写作守则
+
+### 运行时必避坑
+1. **`onConcentrationEnd` 必须加 `target.code === caster.code` 守卫**：运行时不会自动按持有者过滤该事件；不加守卫时，场上多名角色同持该状态（如「聚气」）时，一人断专注会触发其他人的处理器并产生重复日志。
+2. **明确写明挥砍 / 穿刺 / 钝击的物理招式**：若目标可能拥有物理性相抗性/易伤，在 `damage()` 的 `opts` 中传入 `aspect: "挥砍" | "穿刺" | "钝击"`。
+3. **默认 `stack: 0` 的持续型/进阶状态**：如 `剧毒`、`完全麻痹` 等，调用 `status()` 时显式传入层数（如 `status(t, "剧毒", 1)`）。
+
+### 省 Token 批量写作法
+1. **L1 招式一律用 `src/factory.ts`**（5–8 行配置），不要展开手写完整 `MoveProgram`。
+2. **禁止全量读取 `gap-audit-log.md`（255KB）与 `gap-reports/`**：每批只读本批招式的 `parsed.json` 摘要、本文件与 `ai-move-prompt.md`。
+3. **分档威力用查表代替长 `if-else`**：例如 `const p = [0, 55, 75, 90, 100, 110, 115][ring] ?? 55`。
+4. **整批写完再跑 1 次 `npm run check`**：减少工具调用轮数，避免反复重发对话上下文。

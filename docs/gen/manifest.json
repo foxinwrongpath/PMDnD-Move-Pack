@@ -75,7 +75,7 @@
       "id": "official.san-lian-ti",
       "batch": "batch-00",
       "tier": "L2",
-      "status": "generated",
+      "status": "verified",
       "notes": "第 1/2/3 次踢击依次对应所选前 3 个目标，不足时回落到已选目标；运动检定由参数开关控制（默认关）；升环仅第三次踢击威力 +20 且 DC +2。",
       "existing": false
     },
@@ -216,10 +216,10 @@
       "source": "亡者丧钟.md",
       "chapter": "种族戏法（黯蚀属性）",
       "id": "official.wang-zhe-sang-zhong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "L3 边界：手册仅注「见《龙与地下城》法术列表」，无自动化数值，仅 hint。",
       "existing": false
     },
     {
@@ -326,10 +326,10 @@
       "source": "侵蚀.md",
       "chapter": "种族戏法（黯蚀属性）",
       "id": "official.qin-shi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 穿刺。",
       "existing": false
     },
     {
@@ -471,7 +471,7 @@
       "id": "official.guang-jian-zhan",
       "batch": "batch-00",
       "tier": "L1",
-      "status": "generated",
+      "status": "verified",
       "notes": "L1 工厂生成；施法距离「触及」未用 range 建模，靠 manual 选目标。",
       "existing": false
     },
@@ -579,10 +579,10 @@
       "source": "共振.md",
       "chapter": "种族戏法（力场属性）",
       "id": "official.gong-zhen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；手册未写性相，未传 aspect。",
       "existing": false
     },
     {
@@ -614,7 +614,7 @@
       "id": "official.xie-sheng",
       "batch": "batch-00",
       "tier": "L3",
-      "status": "generated",
+      "status": "verified",
       "notes": "边界型：复制招式不改写招式库，仅 hint + remind；手册施法资源栏「1 附赠动作」与正文「1 个动作」冲突，已提示 DM 确认；任意属性→meta 用无属性。",
       "existing": false
     },
@@ -920,10 +920,10 @@
       "source": "出奇一击.md",
       "chapter": "种族戏法（恶属性）",
       "id": "official.chu-qi-yi-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "借机攻击伤害修正 +1 用参数开关「借机攻击」实现；aspect 穿刺。",
       "existing": false
     },
     {
@@ -1010,7 +1010,7 @@
       "id": "official.ju-du-ya",
       "batch": "batch-00",
       "tier": "L2",
-      "status": "generated",
+      "status": "verified",
       "notes": "升环仅豁免 DC +2（upcastBonus:false）；命中后体质豁免：失败→剧毒，成功→5 层中毒。",
       "existing": false
     },
@@ -1459,10 +1459,10 @@
       "source": "叶绿光束.md",
       "chapter": "种族戏法（草属性）",
       "id": "official.ye-l-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -1866,10 +1866,10 @@
       "source": "嘲笑.md",
       "chapter": "种族戏法（恶属性）",
       "id": "official.chao-xiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "makeSaveMove：先豁免再伤害，成功伤害修正 -2；可见可闻条件写入描述。",
       "existing": false
     },
     {
@@ -2020,10 +2020,10 @@
       "source": "圣火术.md",
       "chapter": "种族戏法（光耀属性）",
       "id": "official.sheng-huo-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "L3 边界：手册仅注「见《龙与地下城》法术列表」，无自动化数值，仅 hint。",
       "existing": false
     },
     {
@@ -2119,10 +2119,10 @@
       "source": "坚硬冲击.md",
       "chapter": "种族戏法（钢属性）",
       "id": "official.jian-ying-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -2504,10 +2504,10 @@
       "source": "妖精之风.md",
       "chapter": "种族戏法（妖精属性）",
       "id": "official.yao-jing-zhi-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -2592,10 +2592,10 @@
       "source": "宝石闪耀.md",
       "chapter": "种族戏法（岩石属性）",
       "id": "official.bao-shi-shan-yao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -2680,10 +2680,10 @@
       "source": "寒气斩.md",
       "chapter": "种族戏法（冰属性）",
       "id": "official.han-qi-zhan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 挥砍。",
       "existing": false
     },
     {
@@ -3362,10 +3362,10 @@
       "source": "心灵冲击.md",
       "chapter": "种族戏法（超能力属性）",
       "id": "official.xin-ling-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 穿刺。",
       "existing": false
     },
     {
@@ -3736,10 +3736,10 @@
       "source": "打闹.md",
       "chapter": "种族戏法（妖精属性）",
       "id": "official.da-nao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -4099,10 +4099,10 @@
       "source": "掷泥.md",
       "chapter": "种族戏法（地面属性）",
       "id": "official.zhi-ni",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "伤害 + 敏捷豁免失败附加自定义状态「泥糊」（1 回合命中 -1，onAttackMdf -1）；aspect 钝击。",
       "existing": false
     },
     {
@@ -4495,10 +4495,10 @@
       "source": "暗影击.md",
       "chapter": "种族戏法（幽灵属性）",
       "id": "official.an-ying-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -4803,10 +4803,10 @@
       "source": "树叶.md",
       "chapter": "种族戏法（草属性）",
       "id": "official.shu-ye",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 挥砍。手册施法距离字段为「触及」而正文写「施法距离内」，按字段触及处理。",
       "existing": false
     },
     {
@@ -4968,10 +4968,10 @@
       "source": "毒性冲击.md",
       "chapter": "种族戏法（毒属性）",
       "id": "official.du-xing-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；徒手打击，默认 aspect 钝击（手册注明性相可随肢体变化）。",
       "existing": false
     },
     {
@@ -5133,10 +5133,10 @@
       "source": "水之鞭.md",
       "chapter": "种族戏法（水属性）",
       "id": "official.shui-zhi-bian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 挥砍。",
       "existing": false
     },
     {
@@ -5419,10 +5419,10 @@
       "source": "波动拳.md",
       "chapter": "种族戏法（格斗属性）",
       "id": "official.bo-dong-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -5441,10 +5441,10 @@
       "source": "波导冲击.md",
       "chapter": "种族戏法（一般属性）",
       "id": "official.bo-dao-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-01",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -7929,7 +7929,7 @@
       "id": "official.ju-qi",
       "batch": "batch-00",
       "tier": "L2",
-      "status": "generated",
+      "status": "verified",
       "notes": "复杂型：自定义状态「聚气」2 层每回合 -1 近似「至下下回合开始」；onConcentrationEnd 清理状态；onBeforeAttack 被动对全部攻击加优势（需招式已挂载）。",
       "existing": false
     },

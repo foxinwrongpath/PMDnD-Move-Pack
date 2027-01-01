@@ -58,6 +58,8 @@ export interface AttackMoveSpec {
   noFumble?: boolean
   noAttackRoll?: boolean
   modifier?: number
+  /** 物理性相：挥砍 / 穿刺 / 钝击（手册明确写明时传入 damage 的 aspect） */
+  aspect?: string
   /** 设为 false 时关闭临时升环默认首次伤害 +10（适合自定义升环效果的招式） */
   upcastBonus?: boolean
   /** 命中后无条件施加的状态 */
@@ -76,6 +78,7 @@ export function makeAttackMove(spec: AttackMoveSpec): MoveProgram {
   const basePower = spec.meta.power ?? 50
   const dmgOpts: string[] = []
   if (spec.meta.elemType) dmgOpts.push(`type: ${jsStr(spec.meta.elemType)}`)
+  if (spec.aspect) dmgOpts.push(`aspect: ${jsStr(spec.aspect)}`)
   if (spec.adv) dmgOpts.push(`adv: ${spec.adv}`)
   if (spec.dis) dmgOpts.push(`dis: ${spec.dis}`)
   if (spec.critThreshold !== undefined) dmgOpts.push(`critThreshold: ${spec.critThreshold}`)
@@ -153,6 +156,7 @@ export function makeSaveMove(spec: SaveMoveSpec): MoveProgram {
   lines.push(`  const sv = save(t, ${jsStr(spec.save.skill)})`)
   const optsBase: string[] = []
   if (spec.meta.elemType) optsBase.push(`type: ${jsStr(spec.meta.elemType)}`)
+  if (spec.aspect) optsBase.push(`aspect: ${jsStr(spec.aspect)}`)
   if (spec.noAttackRoll) optsBase.push('noAttackRoll: true')
   if (spec.adv) optsBase.push(`adv: ${spec.adv}`)
   if (spec.dis) optsBase.push(`dis: ${spec.dis}`)
