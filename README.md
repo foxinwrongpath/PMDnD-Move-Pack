@@ -29,16 +29,17 @@ PMDnD-Move-Pack/
 │   ├── builtin-names.ts       # 内置状态名 / 伤害属性名单
 │   ├── pack-types.ts          # .pmove-pack.json / .pfn.json 容器类型
 │   ├── packs/
-│   │   ├── official/          # 官方《招式手册》招式（cantrips / gen1–gen9 / supplement / special）与 spells/ring0–ring6 法术表
+│   │   ├── official/          # 官方包：招式（cantrips / gen1–gen9 / supplement / special）、法术（spells/ring0–ring6）、特性（abilities/）、职业动作（class-actions/）
 │   │   ├── examples/          # 示例招式包（迁移自计算器 presets.ts，18 个演示招式）
 │   │   └── homebrew-example/  # 房规/团内示例包（演示参数、变量、自定义函数、自定义状态）
 │   └── shared-functions/      # 可复用的跨招式自定义函数（导出为 .pfn.json）
 ├── docs/
-│   ├── batch-generation-plan.md      # 971 招批量生成计划（Phase 0 → QA → v2.0.0）
-│   ├── spell-batch-generation-plan.md # 规则书法术表 293 法批量生成计划
-│   ├── gen/                           # 招式解析结果、ID 冻结表、manifest、约定与进度
-│   ├── gen-spells/                    # 法术解析结果、spell-ids、manifest、分级/进度/QA 报告
-│   └── gen-extras/                    # 宝可梦特性与职业动作解析、extra-ids、manifest、分级与约定
+│   ├── ai-move-prompt.md      # 从主仓库同步的 IR / 内置 API 速查（勿手动改）
+│   ├── move-pack-spec.md      # 招式包规范
+│   ├── manual-boundary.md     # 自动化与人工裁定边界
+│   ├── gen/                   # 招式解析快照、冻结 ID、manifest、约定与 QA 报告
+│   ├── gen-spells/            # 法术解析快照、spell-ids、manifest、约定与 QA 报告
+│   └── gen-extras/            # 特性与职业动作解析快照、extra-ids、manifest、约定与 QA 报告
 ├── scripts/
 │   ├── build-packs.mjs        # 打包生成 dist/*.pmove-pack.json 与 *.pfn.json
 │   ├── validate-packs.mjs     # Schema + AST 安全 + 同名/ID 冲突 + 内置 API lint 校验
