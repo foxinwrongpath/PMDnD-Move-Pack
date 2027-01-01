@@ -635,8 +635,7 @@ if (roll <= threshold) {
 resource(caster, "bonusAction", -1)
 const cha = Number(caster.mod("魅力")) || 0
 const uses = Math.max(1, cha + 1)
-nextAttackMod(caster, { adv: 1, uses: 1, tags: ["神圣感知"] })
-hint("神圣感知：消耗 1 附赠动作，感测周围 12m 内所有对你来说不是重度遮蔽的宿敌位置与模糊种类；你本回合内下一次对宿敌的攻击具有优势（已注入下一次攻击）；每长休可用 " + uses + " 次。")
+hint("神圣感知：消耗 1 附赠动作，感测周围 12m 内所有对你来说不是重度遮蔽的宿敌位置与模糊种类；你本回合内下一次对宿敌的攻击具有优势（需按目标是否为宿敌人工裁定，攻击时手动添加优势）；每长休可用 " + uses + " 次。")
 `
   }),
   extra({
@@ -661,8 +660,8 @@ for (const t of targets) {
     power: 30,
     elemType: '光耀',
     target: { mode: 'self' },
-    params: [{ key: '形态', label: '物理挥砍 / 特殊', type: 'string', default: '物理挥砍' }],
-    cast: `hint("精通至圣斩：近战武器普通攻击总是额外造成 30 威力光耀" + (String(形态) === "特殊" ? "特殊" : "物理挥砍") + "伤害（由你选择形态；光耀，武器攻击加值）；请为每次近战武器普通攻击追加该附伤。") `
+    params: [{ key: '光耀特殊', label: '光耀特殊（不勾=光耀物理挥砍）', type: 'bool', default: false }],
+    cast: `hint("精通至圣斩：近战武器普通攻击总是额外造成 30 威力光耀" + (光耀特殊 ? "特殊" : "物理挥砍") + "伤害（由你选择形态；光耀，武器攻击加值）；请为每次近战武器普通攻击追加该附伤。") `
   }),
   extra({
     id: 'official.class.zhi-sheng-zhan',
@@ -676,7 +675,7 @@ for (const t of targets) {
     target: { mode: 'manual' },
     params: [
       { key: '环位', label: '至圣斩环位（1–5）', type: 'number', default: 1 },
-      { key: '形态', label: '物理挥砍 / 特殊', type: 'string', default: '物理挥砍' },
+      { key: '光耀特殊', label: '光耀特殊（不勾=光耀物理挥砍）', type: 'bool', default: false },
       { key: '宿敌', label: '目标是你的宿敌（伤害修正 +1）', type: 'bool', default: false },
       { key: '同动作续斩', label: '同一动作拆出的其他攻击（不再额外消耗 PP）', type: 'bool', default: false }
     ],
@@ -685,15 +684,18 @@ const r = Math.max(1, Math.min(5, Math.floor(Number(环位) || 1)))
 const pp = 60 + (r - 1) * 90
 if (!同动作续斩) resource(caster, "pp", -pp)
 const p = 30 + 30 * r
-const special = String(形态) === "特殊"
+const special = Boolean(光耀特殊)
 const mod = 宿敌 ? 1 : 0
 if (targets.length === 0) hint("至圣斩：请选择被此次近战武器普通攻击击中的目标（需在武器攻击范围内）。")
 for (const t of targets) {
   const opts = { type: "光耀", modifier: mod, upcastBonus: false }
-  if (special) opts.def = "特防"
-  else {
-    opts.aspect = "挥砍"
+  if (special) {
+    opts.attack = "特攻"
+    opts.def = "特防"
+  } else {
+    opts.attack = "物攻"
     opts.def = "物防"
+    opts.aspect = "挥砍"
   }
   damage(t, p, opts)
   hint("至圣斩（" + r + " 环，PP " + pp + "，" + (同动作续斩 ? "同一动作续斩不额外消耗 PP" : "已消耗 PP") + "）：对 " + t.name + " 额外造成 " + p + " 威力光耀" + (special ? "特殊" : "物理挥砍") + "伤害（光耀，武器攻击加值）" + (宿敌 ? "；目标为宿敌 → 本次攻击伤害修正 +1" : "") + "。")

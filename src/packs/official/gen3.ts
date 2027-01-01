@@ -1564,7 +1564,7 @@ export const GEN3_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = ring >= 6 ? 175 : ring >= 5 ? 165 : ring >= 4 ? 150 : ring >= 3 ? 135 : ring >= 2 ? 110 : 100\nif (ring >= 3) hint(\"3 环起可使用攻击动作施放龙爪（攻击动作伤害修正 -1）。\")\nif (ring >= 4 && ring < 6) hint(\"4 环起生成龙翼：本回合可用附赠动作飞行至多 4m。\")\nif (ring >= 6) hint(\"6 环龙爪：本回合可用 1 倍移动力消耗进行飞行。\")\nconst mod = ring >= 6 && 顺劈模式 ? -2 : 0\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"龙\", modifier: mod, upcastBonus: false })\n  if (ring >= 2 && r.hit) {\n    if (!save(t, \"体质\").ok) {\n      const cur = t.status(\"流血\")\n      const add = Math.max(0, Math.min(2, 5 - cur))\n      if (add > 0) status(t, \"流血\", add)\n    }\n  }\n  if (ring >= 5 && r.hit) {\n    if (!save(t, \"感知\").ok) status(t, \"畏缩\", 3)\n  }\n}"
+        "code": "const p = ring >= 6 ? 175 : ring >= 5 ? 165 : ring >= 4 ? 150 : ring >= 3 ? 135 : ring >= 2 ? 110 : 100\nconst usedAtk = ring >= 3 && Boolean(ctx.usedAttackAction)\nif (ring >= 3) hint(usedAtk ? \"3 环起以攻击动作施放龙爪：已应用伤害修正 -1。\" : \"3 环起可使用攻击动作施放龙爪（攻击动作伤害修正 -1）。\")\nif (ring >= 4 && ring < 6) hint(\"4 环起生成龙翼：本回合可用附赠动作飞行至多 4m。\")\nif (ring >= 6) hint(\"6 环龙爪：本回合可用 1 倍移动力消耗进行飞行。\")\nconst mod = (ring >= 6 && 顺劈模式 ? -2 : 0) + (usedAtk ? -1 : 0)\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"龙\", modifier: mod, upcastBonus: false })\n  if (ring >= 2 && r.hit) {\n    if (!save(t, \"体质\").ok) {\n      const cur = t.status(\"流血\")\n      const add = Math.max(0, Math.min(2, 5 - cur))\n      if (add > 0) status(t, \"流血\", add)\n    }\n  }\n  if (ring >= 5 && r.hit) {\n    if (!save(t, \"感知\").ok) status(t, \"畏缩\", 3)\n  }\n}"
       }
     ]
   },
