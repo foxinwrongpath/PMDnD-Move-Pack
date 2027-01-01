@@ -178,5 +178,52 @@ hint("扭曲幸运：消耗 1 反应与 " + n + " 点术法点，掷 " + n + "d4
     metaExtra: { maxCharge: 2, chargeAt: '每长休' },
     target: { mode: 'self' },
     cast: `hint("术法点：20 级起每长休获得 2 点（每 10 级 +1；未用不累加，也是上限；请查看次数面板）。") `
+  }),
+  extra({
+    id: 'official.class.bo-dao-qi-chang',
+    name: '波导气场',
+    desc: '先祖血脉动作（1 附赠动作，自身，专注 10 分钟）：获得飞行能力，最多停留于脚下地面 3m 高（视作高空生物）；可用 1 附赠动作不消耗资源对自身使用飞行术（0.5 倍移动力消耗飞行，终止时仍在空中则坠落）。',
+    ring: null,
+    target: { mode: 'self' },
+    statuses: [st('波导气场', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+concentrate(caster)
+status(caster, "波导气场", 1)
+const extraMov = Math.floor(Number(caster.maxMov()) || 0)
+resource(caster, "mov", extraMov)
+remind("波导气场（专注 10 分钟）", caster.name + " 获得贴地飞行（最多离脚下地面 3m 高，视作高空生物）；可用 1 附赠动作免费对自身使用飞行术（0.5 倍移动力消耗飞行，等效移动力翻倍）；专注结束或到期时仍在空中则坠落。", { turns: 100, unit: "round", targets: [caster] })
+hint("波导气场：消耗 1 附赠动作并开始专注（至多 10 分钟），获得飞行能力，常规飞行最多停留于脚下地面 3m 高（视作高空生物）；可用 1 附赠动作不消耗其他资源对自己使用飞行术（已补充 " + extraMov + " 移动力近似 0.5 倍消耗；请手动标记飞行）。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  removeStatus(caster, "波导气场")
+  hint("波导气场：专注结束 → 失去飞行能力；若仍在空中请手动结算坠落。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.hun-luan-zhi-chao',
+    name: '混乱之潮',
+    desc: '狂野魔法动作（每长休 1 次，60 级 2 次）：使一次攻击掷骰、技术检定或豁免检定获得优势；剩余使用次数不满时，d20 掷出不大于 10 即触发狂野魔法浪涌；触发浪涌时恢复 1 次使用（不超过上限）。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '类型', label: '攻击 / 检定 / 豁免', type: 'string', default: '攻击' },
+      { key: '等级', label: '角色等级（60 级每长休 2 次）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const kind = String(类型)
+const uses = lv >= 60 ? 2 : 1
+if (kind === "攻击") nextAttackMod(caster, { adv: 1, uses: 1 })
+hint("混乱之潮：消耗 1 次使用（每长休 " + uses + " 次）；使本次" + kind + "获得优势" + (kind === "攻击" ? "（已注入下一次攻击）" : "，请在对应检定/豁免中手动选择优势") + "。剩余使用次数不满时，d20 掷出不大于 10 即触发狂野魔法浪涌；触发浪涌时恢复 1 次使用（不超过上限）。")
+`
   })
 ]

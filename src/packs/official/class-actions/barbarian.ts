@@ -251,5 +251,117 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.ji-ang',
+    name: '激昂',
+    desc: '蓄能重击动作（1 附赠动作，自身，1 分钟，每长休 3 次起阶梯）：进入激昂：力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束；可用附赠动作延长或迫使敌人豁免延续至下下回合；专注豁免优势（60 级原始掷骰≥10，100 级专注期间不结束，每长休 2 次可将失败改为成功）。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（10/30/60/120 提升可用次数）', type: 'number', default: 1 },
+      { key: '模式', label: '进入 / 延长 / 结束 / 专注豁免改成功', type: 'string', default: '进入' }
+    ],
+    statuses: [
+      st('激昂', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1 },
+        abilityCheckMdf: { 力量: 1 },
+        typeMdf: { 钝击: -1, 挥砍: -1, 穿刺: -1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const uses = lv >= 120 ? 5 : lv >= 60 ? 4 : lv >= 30 ? 3 : lv >= 10 ? 2 : 1
+if (mode === "延长") {
+  resource(caster, "bonusAction", -1)
+  hint("激昂：消耗 1 附赠动作延长激昂，持续至你的下下回合开始（期间仍需避免整回合未攻击也未受伤）。")
+} else if (mode === "结束") {
+  removeStatus(caster, "激昂")
+  hint("激昂：消耗 1 附赠动作主动结束激昂状态。")
+} else if (mode === "专注豁免改成功") {
+  resource(caster, "reaction", -1)
+  hint("激昂（100 级）：消耗 1 反应（每长休 2 次），将本次专注豁免失败改为成功。")
+} else {
+  resource(caster, "bonusAction", -1)
+  status(caster, "激昂", 10)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("激昂：消耗 1 附赠动作进入 1 分钟激昂：使用力量的动作获得优势（已注入下一次攻击优势；持续攻击请按优势结算）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放以智力/感知/魅力为施法属性的招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束（迫使敌人豁免或附赠动作可延续至下下回合）；专注豁免具有优势" + (lv >= 60 ? "且原始掷骰不小于 10" : "") + "，" + (lv >= 100 ? "专注期间不因时间结束，且每长休 2 次可将专注豁免失败改为成功" : "100 级起专注期间不结束") + "；每长休可用 " + uses + " 次。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ling-shu-zhi-cha',
+    name: '灵树枝杈',
+    desc: '世界树动作（1 反应，6m）：狂暴激活期间，每当你可见且位于 6m 内的生物回合开始时，可召唤世界树灵体枝条：目标力量豁免（力量或感知 DC 自选）失败则被传送至距你 1.5m 内一处可见未占据空间（目标可令豁免自动失败；无空位则最近空位），随后可令其失去当前所有移动力。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '目标主动失败', label: '目标令此次豁免自动失败', type: 'bool', default: false },
+      { key: '夺移动力', label: '传送后令其失去当前所有移动力', type: 'bool', default: true }
+    ],
+    cast: `
+resource(caster, "reaction", -1)
+if (targets.length === 0) hint("灵树枝杈：请选择 6m 内一名可见且回合刚开始的生物（需狂暴激活）。")
+for (const t of targets) {
+  const autoFail = Boolean(目标主动失败)
+  const failed = autoFail || !save(t, "力量").ok
+  if (failed) {
+    moveAdjacent(t, caster.code, { noOpportunity: true })
+    const lost = Math.max(0, Number(t.currentMov) || 0)
+    if (夺移动力 && lost > 0) resource(t, "mov", -lost)
+    hint("灵树枝杈：消耗 1 反应 → " + t.name + " " + (autoFail ? "主动放弃" : "力量豁免失败") + " → 被传送至距你 1.5m 内一处可见未占据空间（已移动至你身旁，请按地图确认落点）" + (夺移动力 ? "，并失去当前所有移动力（" + lost + "m）" : "") + "。")
+  } else {
+    hint("灵树枝杈：" + t.name + " 力量豁免成功，未被传送。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.kuang-nu',
+    name: '狂怒',
+    desc: '无畏斗士动作（1 附赠动作，自身，1 分钟，每长休 3 次起阶梯）：进入狂怒：力量动作优势、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束；可用附赠动作发动近战武器/徒手/临时武器普通攻击（含投掷）或施放环位 0 的种族戏法。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（10/30/60/120 提升可用次数）', type: 'number', default: 1 },
+      { key: '模式', label: '进入 / 延长 / 结束 / 附赠攻击 / 种族戏法', type: 'string', default: '进入' }
+    ],
+    statuses: [
+      st('狂怒', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: 1 },
+        abilityCheckMdf: { 力量: 1 },
+        typeMdf: { 钝击: -1, 挥砍: -1, 穿刺: -1 },
+        tags: ['增益']
+      })
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const mode = String(模式)
+const uses = lv >= 120 ? 5 : lv >= 60 ? 4 : lv >= 30 ? 3 : lv >= 10 ? 2 : 1
+if (mode === "延长") {
+  resource(caster, "bonusAction", -1)
+  hint("狂怒：消耗 1 附赠动作延长狂怒，持续至你的下下回合开始（期间仍需避免整回合未攻击也未受伤）。")
+} else if (mode === "结束") {
+  removeStatus(caster, "狂怒")
+  hint("狂怒：消耗 1 附赠动作主动结束狂怒状态。")
+} else if (mode === "附赠攻击") {
+  resource(caster, "bonusAction", -1)
+  hint("狂怒：消耗 1 附赠动作作为 1 个攻击动作，发动一次近战武器普通攻击、近战徒手普通攻击或临时武器普通攻击（包括投掷普通攻击）。")
+} else if (mode === "种族戏法") {
+  resource(caster, "bonusAction", -1)
+  hint("狂怒：消耗 1 附赠动作作为 1 个动作，发动一次种族戏法（环位为 0 的种族招式）。")
+} else {
+  resource(caster, "bonusAction", -1)
+  status(caster, "狂怒", 10)
+  nextAttackMod(caster, { adv: 1, uses: 99 })
+  hint("狂怒：消耗 1 附赠动作进入 1 分钟狂怒：使用力量的动作获得优势（已注入下一次攻击优势；持续攻击请按优势结算）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放以智力/感知/魅力为施法属性的招式与专注；除首回合外整回合未攻击敌对生物也未受伤则提前结束（迫使敌人豁免或附赠动作可延续至下下回合）；每长休可用 " + uses + " 次；期间可用 1 附赠动作发动近战武器/徒手/临时武器普通攻击（含投掷）或施放环位 0 种族戏法。")
+}
+`
   })
 ]

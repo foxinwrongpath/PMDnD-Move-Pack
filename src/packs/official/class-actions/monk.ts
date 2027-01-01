@@ -683,6 +683,116 @@ hint("极致穿刺：本次只能指定一个目标的武器攻击同时攻击�
 const d = Math.max(0, Number(波导骰) || 0)
 hint("波导力：庇护力场：消耗 1 反应与 1 波导骰（" + d + "）→ 使该攻击掷骰降低 " + d + "（如同瞬间念力盾牌；请重新结算伤害）。")
 `
+  }),
+  extra({
+    id: 'official.class.bo-dao-li-nian-li-kong-wu',
+    name: '波导力：念力控物',
+    desc: '波导战士动作（1 动作，消耗 1 波导骰，6m）：将 6m 内可见的非自身自愿生物或至多大型未固定物件移动至多 6m 至可见未占据空间（不招致借机攻击）；70 级起可对非自愿生物使用，目标力量豁免（智力/感知/魅力 DC 自选）失败则被强制移动。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（70 级起可对非自愿目标使用）', type: 'number', default: 1 },
+      { key: '自愿', label: '目标是自愿生物 / 物件', type: 'bool', default: true },
+      { key: '距离', label: '移动距离（至多 6m）', type: 'number', default: 6 },
+      { key: '方向角度', label: '地图方向角（0=东，顺时针；仅地图控制下生效）', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const dist = Math.max(0, Math.min(6, Number(距离) || 6))
+const dir = Number(方向角度) || 0
+if (targets.length === 0) hint("波导力：念力控物：消耗 1 波导骰，选择 6m 内可见的非自身自愿生物或至多大型的未固定物件移动至多 6m（不招致借机攻击；微型物件可自由给出或收回手中）。")
+for (const t of targets) {
+  if (!自愿) {
+    if (lv < 70) {
+      hint("波导力：念力控物：70 级前只能移动自愿生物或物件；若 " + t.name + " 为自愿目标请勾选「自愿」。")
+    } else if (!save(t, "力量").ok) {
+      push(t, dist, { noOpportunity: true, dir: dir })
+      hint("波导力：念力控物（70 级）：" + t.name + " 力量豁免失败 → 被强制移动至多 " + dist + "m 至你可见的未占据空间（已按方向角 " + dir + " 位移，请按地图确认落点；不招致借机攻击）。")
+    } else {
+      hint("波导力：念力控物（70 级）：" + t.name + " 力量豁免成功，未被移动。")
+    }
+  } else {
+    push(t, dist, { noOpportunity: true, dir: dir })
+    hint("波导力：念力控物：消耗 1 波导骰，" + t.name + " 可移动至多 " + dist + "m 至你可见的未占据空间（已按方向角 " + dir + " 位移，请按地图确认落点；不招致借机攻击；若是微型物件可自由给出或收回手中）。")
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.bo-dao-li-bo-dao-gong-ming',
+    name: '波导力：波导共鸣',
+    desc: '波导战士动作（额外消耗 1 波导骰）：在使用任意动作（含其他波导力）时额外消耗 1 波导骰，使该次动作期间获得效应强度 +2。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '结束', label: '结束本次动作并移除效应强度加成', type: 'bool', default: false }],
+    cast: `
+if (结束) {
+  attrMod(caster, "效应强度", -2)
+  hint("波导力：波导共鸣：本次动作结束，移除效应强度 +2。")
+} else {
+  attrMod(caster, "效应强度", 2)
+  remind("波导共鸣（本次动作）", "消耗 1 波导骰：本次动作期间（含其他波导力）获得效应强度 +2；动作结束后请移除（可用本招式「结束」开关移除）。", { turns: 1, unit: "turn", targets: [caster] })
+  hint("波导力：波导共鸣：额外消耗 1 波导骰，使本次动作（含其他波导力）期间获得效应强度 +2（已追加固定属性；动作结束请移除）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.bo-dao-li-bo-dao-da-ji',
+    name: '波导力：波导打击',
+    desc: '波导战士动作（消耗 1 波导骰，冷却 1 回合）：每回合一次，用武器命中 6m 内目标并造成伤害时，消耗 1 波导骰使该攻击掷骰获得等同波导骰结果的加值；70 级起可令目标力量豁免（智力/感知/魅力 DC 自选），失败则倒地或水平移动至多 2m。',
+    ring: null,
+    metaExtra: { cooldown: 1 },
+    params: [
+      { key: '波导骰', label: '本次消耗的波导骰结果', type: 'number', default: 4 },
+      { key: '等级', label: '角色等级（70 级起追加豁免效果）', type: 'number', default: 1 },
+      { key: '效果', label: '70 级：倒地 / 移位', type: 'string', default: '倒地' },
+      { key: '方向', label: '移位方向：击退 / 牵引', type: 'string', default: '击退' }
+    ],
+    cast: `
+const d = Math.max(0, Number(波导骰) || 0)
+const lv = Number(等级) || 0
+nextAttackMod(caster, { naturalBonus: d, uses: 1, tags: ["波导打击"] })
+hint("波导力：波导打击：消耗 1 波导骰（" + d + "），使本次武器攻击掷骰 +" + d + "（已注入下一次攻击）；每回合一次、冷却 1 回合。")
+if (lv >= 70) {
+  if (targets.length === 0) hint("波导力：波导打击（70 级）：请选择被该武器攻击命中的 6m 内目标。")
+  for (const t of targets) {
+    if (!save(t, "力量").ok) {
+      if (String(效果) === "移位") {
+        if (String(方向) === "牵引") pull(t, 2)
+        else push(t, 2)
+        hint("波导力：波导打击（70 级）：" + t.name + " 力量豁免失败 → 沿" + String(方向) + "方向水平移动至多 2m（不消耗额外波导骰）。")
+      } else {
+        status(t, "倒地", 1)
+        hint("波导力：波导打击（70 级）：" + t.name + " 力量豁免失败 → 倒地（不消耗额外波导骰）。")
+      }
+    } else {
+      hint("波导力：波导打击（70 级）：" + t.name + " 力量豁免成功。")
+    }
+  }
+}
+`
+  }),
+  extra({
+    id: 'official.class.bo-dao-li-ling-li-yue-dong',
+    name: '波导力：灵力跃动',
+    desc: '波导战士动作（1 附赠动作，消耗 1 波导骰）：本回合内可以 0.5 倍移动力消耗来飞行。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `
+resource(caster, "bonusAction", -1)
+const extraMov = Math.floor(Number(caster.maxMov()) || 0)
+resource(caster, "mov", extraMov)
+hint("波导力：灵力跃动：消耗 1 附赠动作与 1 波导骰，本回合内可以 0.5 倍移动力消耗来飞行（等效可用移动力翻倍，已补充 " + extraMov + " 移动力；请手动标记飞行）。")
+`
+  }),
+  extra({
+    id: 'official.class.bo-dao-tou-ji-shu-bo-dao-zhan-shi',
+    name: '波导骰计数（波导战士）',
+    desc: '波导战士动作（4/4 枚 d4，每短休）：波导骰共 4 枚 d4，完成短休或长休时重获所有已消耗的波导骰。',
+    ring: null,
+    metaExtra: { maxCharge: 4, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("波导骰计数（波导战士）：共有 4 枚 d4 波导骰（每枚消耗后掷 1d4 用于波导力）；完成短休或长休时重获所有已消耗的波导骰（剩余次数见次数面板）。") `
   })
 ]
 

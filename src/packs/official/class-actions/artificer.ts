@@ -909,5 +909,44 @@ for (const t of targets) {
   hint("治疗防护模块：消耗 1 附赠动作与 30PP，" + t.name + " 获得 30 威力" + (String(模式) === "护盾" ? "护盾" : "治疗") + "（任意属性，智力）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.ling-guang-yi-shan',
+    name: '灵光一闪',
+    desc: '奇械师动作（1 反应，6m，每长休次数 = 智力调整值至少 1）：当你或 6m 内可见生物进行技术检定或豁免时，将智力调整值加到该次检定掷骰中。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [
+      { key: '检定属性', label: '技术检定 / 豁免的属性', type: 'string', default: '力量' },
+      { key: '检定类型', label: '技术检定 / 豁免', type: 'string', default: '技术' }
+    ],
+    cast: `
+resource(caster, "reaction", -1)
+const intMod = Number(caster.mod("智力")) || 0
+const bonus = Math.max(1, intMod)
+hint("灵光一闪：消耗 1 反应，将智力调整值 +" + bonus + " 加到本次" + String(检定类型) + "（" + String(检定属性) + "）检定掷骰中；每长休可用次数 = 智力调整值（至少 1）= " + bonus + " 次。")
+`
+  }),
+  extra({
+    id: 'official.class.wu-pin-zhu-fa',
+    name: '物品注法',
+    desc: '奇械师动作（1 动作，触及，每长休 3 次；60 级 4 次、100 级 5 次）：消耗 1 个可用奇械师注法与 1 个非魔法物件，触摸以注入注法使其成为魔法物品；可立即同调；注法持续无限，你死亡后于智力调整值天数后消失；每种注法同一时间只能存在于 1 件物品上，同时存在上限 = 每长休次数，超出时最旧注法立即结束。',
+    ring: null,
+    metaExtra: { maxCharge: 3, chargeAt: '每长休' },
+    target: { mode: 'manual' },
+    params: [
+      { key: '等级', label: '角色等级（60 级 4 次 / 100 级 5 次）', type: 'number', default: 1 },
+      { key: '注法名称', label: '使用的奇械师注法', type: 'string', default: '' },
+      { key: '物件', label: '目标非魔法物件', type: 'string', default: '' },
+      { key: '同调', label: '立即与物品同调', type: 'bool', default: false }
+    ],
+    cast: `
+resource(caster, "action", -1)
+const lv = Number(等级) || 0
+const limit = lv >= 100 ? 5 : lv >= 60 ? 4 : 3
+const intMod = Math.max(1, Number(caster.mod("智力")) || 0)
+hint("物品注法：消耗 1 动作与 1 个可用奇械师注法，触摸「" + String(物件 || "目标物件") + "」注入「" + String(注法名称 || "所选注法") + "」使其成为魔法物品；每长休 " + limit + " 次（同时存在上限同为 " + limit + "，超出时最旧注法立即结束；每种注法同一时间只能存在于 1 件物品）；" + (同调 ? "已选择立即与其同调。" : "如需同调须按通常短休/长休程序。") + "你死亡后注法将在 " + intMod + " 天后消失（至少 1 天）。")
+`
   })
 ]

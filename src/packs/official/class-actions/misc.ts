@@ -785,5 +785,64 @@ if (String(模式) === "PP转气") {
   hint("气术转化（气转PP）：消耗 1 附赠动作与 " + n + " 点气 → 回复 " + gain + " PP（每点气 20 PP）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.hun-yuan-ti',
+    name: '混元体',
+    desc: '散打宗动作（1 动作，每长休 1 次，自身）：获得一次 150 威力治疗（任意属性，感知），恢复一半气点（向下取整），并进入 3 回合「混元体」状态：每回合开始获得 1 个额外附赠动作并恢复 1 点气。',
+    ring: null,
+    power: 150,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    statuses: [st('混元体', { lossOnTurn: 1, tags: ['增益'] })],
+    cast: `
+resource(caster, "action", -1)
+heal(caster, 150, { power: true, attack: "感知" })
+status(caster, "混元体", 3)
+hint("混元体：消耗 1 动作（每长休 1 次），获得 150 威力治疗（任意属性，感知）；恢复一半气点（向下取整，请手动调整气点）；进入 3 回合「混元体」：每回合开始获得 1 个额外附赠动作并恢复 1 点气。")
+`,
+    handlers: [
+      {
+        on: 'onTurnStart',
+        code: `
+if (target.code === caster.code && caster.hasStatus("混元体")) {
+  resource(caster, "bonusAction", 1)
+  hint("混元体：回合开始 → 获得 1 个额外附赠动作，并恢复 1 点气（请手动增加气点）。")
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.you-ren-you-yu',
+    name: '游刃有余',
+    desc: '兵圣宗动作：30 级起持握近战兵圣武器且本回合以徒手打击（90 级起也含近战兵圣武器攻击）作为攻击动作的一部分后，直到下回合开始回避 +2（需仍持握武器且未失能，不叠加）；30 级起可 1 附赠动作使本回合兵圣武器远程攻击攻击掷骰 +1 且原始掷骰至少 5，90 级起不消耗附赠动作、始终生效且改为 +2。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '等级', label: '角色等级（30/90 级阶梯）', type: 'number', default: 1 },
+      { key: '模式', label: '防御（回避 +2）/ 远程强化', type: 'string', default: '防御' },
+      { key: '触发方式', label: '防御触发：徒手 / 近战兵圣武器攻击', type: 'string', default: '徒手' }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (lv < 30) {
+  hint("游刃有余：30 级起生效。")
+} else if (String(模式) === "防御") {
+  const byWeapon = String(触发方式) === "近战兵圣武器攻击"
+  if (byWeapon && lv < 90) {
+    hint("游刃有余（防御）：30 级仅徒手打击可触发回避 +2；90 级起近战兵圣武器攻击也能触发。")
+  } else {
+    attrMod(caster, "闪避", 2)
+    remind("游刃有余·回避 +2", caster.name + " 持握近战兵圣武器且本回合以" + (byWeapon ? "近战兵圣武器攻击" : "徒手打击") + "作为攻击动作的一部分 → 直到下回合开始回避 +2（需仍持握该武器且未失能，不叠加）。", { turns: 1, unit: "round", targets: [caster] })
+    hint("游刃有余（防御）：" + (byWeapon ? "90 级" : "30 级") + " → 直到下回合开始回避 +2（已追加固定属性；需仍持握近战兵圣武器且未失能，不叠加）。")
+  }
+} else {
+  const bonus = lv >= 90 ? 2 : 1
+  if (lv < 90) resource(caster, "bonusAction", -1)
+  nextAttackMod(caster, { naturalBonus: bonus, naturalFloor: 5, uses: 99, tags: ["游刃有余"] })
+  hint("游刃有余（远程强化）：" + (lv >= 90 ? "90 级起不消耗附赠动作且始终生效：攻击掷骰 +2" : "消耗 1 附赠动作：本回合兵圣武器远程攻击（含招式与法术）攻击掷骰 +1 且攻击原始掷骰至少为 5") + "，持续到你的下一回合开始（已注入下一次攻击修正）。")
+}
+`
   })
 ]

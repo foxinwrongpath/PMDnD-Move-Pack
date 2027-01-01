@@ -7292,8 +7292,9 @@
       "id": "official.class.bo-dao-li-nian-li-kong-wu",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作1+1波导骰；自愿/70级起非自愿力量豁免，push 不招致借机。",
+      "batch": "extras-27"
     },
     {
       "name": "波导力：波导共鸣",
@@ -7305,8 +7306,9 @@
       "id": "official.class.bo-dao-li-bo-dao-gong-ming",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "额外1波导骰；attrMod 效应强度+2，remind/结束开关移除。",
+      "batch": "extras-27"
     },
     {
       "name": "波导力：波导打击",
@@ -7318,8 +7320,9 @@
       "id": "official.class.bo-dao-li-bo-dao-da-ji",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "冷却1；nextAttackMod naturalBonus=波导骰，70级起力量豁免倒地或2m移位。",
+      "batch": "extras-27"
     },
     {
       "name": "波导力：灵力跃动",
@@ -7331,8 +7334,9 @@
       "id": "official.class.bo-dao-li-ling-li-yue-dong",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+1波导骰；补满移动力近似0.5倍飞行消耗。",
+      "batch": "extras-27"
     },
     {
       "name": "波导斗篷",
@@ -7344,8 +7348,9 @@
       "id": "official.class.bo-dao-dou-peng",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；隐形600回合，长休1次免费否则消耗波导骰。",
+      "batch": "extras-27"
     },
     {
       "name": "波导气场",
@@ -7357,8 +7362,9 @@
       "id": "official.class.bo-dao-qi-chang",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+专注10分钟；concentrate/status/remind，专注结束移除。",
+      "batch": "extras-27"
     },
     {
       "name": "波导看破",
@@ -7370,8 +7376,9 @@
       "id": "official.class.bo-dao-kan-po",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作每短休；自定义诅咒状态10回合+nextAttackMod暴击阈值-1。",
+      "batch": "extras-27"
     },
     {
       "name": "波导骰计数（波导之刃）",
@@ -7383,8 +7390,9 @@
       "id": "official.class.bo-dao-tou-ji-shu-bo-dao-zhi-ren",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "meta maxCharge4 每长休；短休恢复1枚以 hint 说明。",
+      "batch": "extras-27"
     },
     {
       "name": "波导骰计数（波导战士）",
@@ -7396,8 +7404,9 @@
       "id": "official.class.bo-dao-tou-ji-shu-bo-dao-zhan-shi",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "meta maxCharge4 每短休；4枚d4。",
+      "batch": "extras-27"
     },
     {
       "name": "混乱之潮",
@@ -7409,8 +7418,9 @@
       "id": "official.class.hun-luan-zhi-chao",
       "file": "class-actions/sorcerer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "每长休1次（60级2次）；nextAttackMod adv 或提示手动优势，浪涌规则 hint。",
+      "batch": "extras-27"
     },
     {
       "name": "混元体",
@@ -7422,8 +7432,9 @@
       "id": "official.class.hun-yuan-ti",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作每长休1次；heal150 power+status混元体3回合，onTurnStart 补附赠动作与气。",
+      "batch": "extras-27"
     },
     {
       "name": "游刃有余",
@@ -7435,8 +7446,9 @@
       "id": "official.class.you-ren-you-yu",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "等级/模式参数；attrMod 闪避+2 或 nextAttackMod naturalBonus/naturalFloor5。",
+      "batch": "extras-27"
     },
     {
       "name": "潇洒气质",
@@ -7448,8 +7460,9 @@
       "id": "official.class.xiao-sa-qi-zhi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "魅力对抗感知/游说对抗洞悉；自定义被魅惑状态10回合或内置魅惑。",
+      "batch": "extras-27"
     },
     {
       "name": "激励光环",
@@ -7461,8 +7474,9 @@
       "id": "official.class.ji-li-guang-huan",
       "file": "class-actions/bard-fighter.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作+诗人激励；zone.create 光环3回合，shield 护盾+attrMod 效应强度+干扰状态。",
+      "batch": "extras-27"
     },
     {
       "name": "激昂",
@@ -7474,8 +7488,9 @@
       "id": "official.class.ji-ang",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；自定义激昂状态+nextAttackMod 优势，延长/结束/专注改成功模式。",
+      "batch": "extras-27"
     },
     {
       "name": "灵光一闪",
@@ -7487,8 +7502,9 @@
       "id": "official.class.ling-guang-yi-shan",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；将智力调整值加入技术检定/豁免 hint。",
+      "batch": "extras-27"
     },
     {
       "name": "灵树枝杈",
@@ -7500,8 +7516,9 @@
       "id": "official.class.ling-shu-zhi-cha",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "反应；moveAdjacent 传送至身旁并 resource mov 清空当前移动力。",
+      "batch": "extras-27"
     },
     {
       "name": "熵光结界",
@@ -7513,8 +7530,9 @@
       "id": "official.class.shang-guang-jie-jie",
       "file": "class-actions/warlock.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "onAttacked attackDis(1)+nextAttackMod adv，cast 提示手动。",
+      "batch": "extras-27"
     },
     {
       "name": "物品注法",
@@ -7526,8 +7544,9 @@
       "id": "official.class.wu-pin-zhu-fa",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "动作每长休3次（60级4/100级5）；参数注法/物件/同调 hint。",
+      "batch": "extras-27"
     },
     {
       "name": "狂怒",
@@ -7539,8 +7558,9 @@
       "id": "official.class.kuang-nu",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "附赠动作；自定义狂怒状态+nextAttackMod 优势，附赠攻击/种族戏法模式。",
+      "batch": "extras-27"
     },
     {
       "name": "狂暴",

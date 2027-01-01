@@ -560,5 +560,57 @@ else {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.bo-dao-dou-peng',
+    name: '波导斗篷',
+    desc: '波导之刃动作（1 附赠动作，隐形至多 1 小时）：进入隐形，攻击或施法时显形；每长休免费 1 次，此外每次使用需消耗 1 枚波导骰。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    params: [{ key: '消耗波导骰', label: '已用尽每长休免费次数，改为消耗 1 枚波导骰', type: 'bool', default: false }],
+    cast: `
+resource(caster, "bonusAction", -1)
+status(caster, "隐形", 600)
+if (消耗波导骰) hint("波导斗篷：消耗 1 附赠动作与 1 枚波导骰，进入隐形（至多 1 小时 / 600 回合）；攻击或施法时随即显形（可主动解除，无需动作）。")
+else hint("波导斗篷：消耗 1 附赠动作，使用每长休 1 次的免费次数进入隐形（至多 1 小时 / 600 回合）；攻击或施法时随即显形（可主动解除，无需动作）；免费次数用尽后每次须消耗 1 枚波导骰。")
+`
+  }),
+  extra({
+    id: 'official.class.bo-dao-tou-ji-shu-bo-dao-zhi-ren',
+    name: '波导骰计数（波导之刃）',
+    desc: '波导之刃动作（4/4 枚 d4，每长休）：波导骰共 4 枚 d4；完成长休时重获所有已消耗的波导骰，完成短休时重获 1 枚已消耗的波导骰。',
+    ring: null,
+    metaExtra: { maxCharge: 4, chargeAt: '每长休' },
+    target: { mode: 'self' },
+    cast: `hint("波导骰计数（波导之刃）：共有 4 枚 d4 波导骰；完成长休时重获全部已消耗波导骰，完成短休时重获 1 枚已消耗波导骰（剩余次数见次数面板）。") `
+  }),
+  extra({
+    id: 'official.class.xiao-sa-qi-zhi',
+    name: '潇洒气质',
+    desc: '风流剑客动作（1 动作，12m）：对 12m 内能听到并理解你的生物进行魅力对抗感知（战斗外可改为游说对抗洞悉）；成功则敌方陷入 10 回合「潇洒气质：被魅惑」（否则非敌方陷入 10 回合魅惑）：对除你之外的目标攻击劣势且不能对其借机；队友攻击/法术影响它或你与其距离超过 12m 时提前结束，提前结束时变为 10 层迷离。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '模式', label: '战斗（魅力对抗感知）/ 战斗外（游说对抗洞悉）', type: 'string', default: '战斗' }],
+    statuses: [st('潇洒气质：被魅惑', { lossOnTurn: 1, tags: ['负面', '魅惑'] })],
+    cast: `
+if (targets.length === 0) hint("潇洒气质：请选择 12m 内一名能听到并理解你的生物。")
+for (const t of targets) {
+  const outOfCombat = String(模式) === "战斗外"
+  const mine = check(caster, outOfCombat ? "游说" : "魅力")
+  const theirs = check(t, outOfCombat ? "洞悉" : "感知")
+  if (mine.total >= theirs.total) {
+    if (isEnemy(caster, t)) {
+      status(t, "潇洒气质：被魅惑", 10)
+      hint("潇洒气质：" + (outOfCombat ? "游说对抗洞悉" : "魅力对抗感知") + "成功（" + mine.total + " ≥ " + theirs.total + "）→ " + t.name + " 陷入 10 回合「潇洒气质：被魅惑」：对除你之外其他目标的攻击具有劣势，且不能对除你之外的目标进行借机攻击；队友攻击或用法术影响它、或你与其距离超过 12m 时提前结束，自然结束/提前结束时变为 10 层迷离。")
+    } else {
+      status(t, "魅惑", 10)
+      hint("潇洒气质：" + (outOfCombat ? "游说对抗洞悉" : "魅力对抗感知") + "成功（" + mine.total + " ≥ " + theirs.total + "）→ 非敌方目标 " + t.name + " 陷入 10 回合魅惑。")
+    }
+  } else {
+    hint("潇洒气质：" + (outOfCombat ? "游说对抗洞悉" : "魅力对抗感知") + "失败（你 " + mine.total + " < 对方 " + theirs.total + "），无效果。")
+  }
+}
+`
   })
 ]

@@ -54,9 +54,11 @@
 
 | extras-26 | artificer.ts、barbarian.ts、rogue-ranger.ts、wizard.ts、monk.ts、misc.ts、warlock.ts | 20 | 校零、根击千钧、梁上君子、次级咒术 6 条、气、气共振 2 条、气息精通、气术转化、治愈之光、治疗防护模块、法师之手·诈术 3 条、波导力：庇护力场 | 已生成、校验通过 |
 
+| extras-27 | monk.ts、rogue-ranger.ts、sorcerer.ts、warlock.ts、misc.ts、bard-fighter.ts、barbarian.ts、artificer.ts | 20 | 波导力：念力控物/波导共鸣/波导打击/灵力跃动、波导斗篷、波导气场、波导看破、波导骰计数 2 条、混乱之潮、混元体、游刃有余、潇洒气质、激励光环、激昂、灵光一闪、灵树枝杈、熵光结界、物品注法、狂怒 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：520 / 700（generated 520）
-- 待生成：180
+- 已覆盖：540 / 700（generated 540）
+- 待生成：160
 - 排除：0

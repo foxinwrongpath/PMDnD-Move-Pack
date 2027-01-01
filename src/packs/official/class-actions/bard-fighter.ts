@@ -210,5 +210,47 @@ const cha = Math.max(1, Number(caster.mod("魅力")) || 0)
 const d = randInt(1, 20)
 hint("构颂史诗充能：每长休获得 " + cha + " 点（上限同 = 魅力调整值至少 1）；使用诗人激励时可投 d20 = " + d + " 决定附加的史诗风格；仅成功赋予风格时才消耗次数。")
 `
+  }),
+  extra({
+    id: 'official.class.ji-li-guang-huan',
+    name: '激励光环',
+    desc: '迷惑学院动作（1 附赠动作 + 1 诗人激励充能，自身周围 3m，3 回合）：范围内我方（含自己）效应强度 +1（100 级 +2，诗人激励类加成）；开启时范围内友方获得 40 威力护盾（60 级 50 / 100 级 60，任意属性，魅力）直到长休；持盾者被攻击时若护盾未耗尽，攻击者感知豁免（魅力 DC）失败则被魅惑 1 回合；60 级起回合开始给范围内其他友方诗人激励（强度 -1）；100 级光环半径 6m；60 级起范围内敌方效应强度与所有豁免 -1（100 级 -2）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（60/100 级强化）', type: 'number', default: 1 }],
+    statuses: [
+      st('激励光环·干扰', {
+        lossOnTurn: 1,
+        abilitySaveMdf: { 力量: -1, 敏捷: -1, 体质: -1, 智力: -1, 感知: -1, 魅力: -1 },
+        tags: ['负面']
+      })
+    ],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const rad = lv >= 100 ? 6 : 3
+const aura = lv >= 100 ? 2 : 1
+const sp = lv >= 100 ? 60 : lv >= 60 ? 50 : 40
+zone.create({ name: "激励光环", radius: rad, center: { x: caster.x, y: caster.y }, rounds: 3, maxPerOwner: 1 })
+for (const a of allies(caster)) {
+  if (distance(caster, a) <= rad) {
+    attrMod(a, "效应强度", aura)
+    shield(a, sp, { power: true, attack: "魅力" })
+    hint("激励光环：" + a.name + " 获得 " + sp + " 威力护盾（任意属性，魅力，直到长休），并在此期间效应强度 +" + aura + "（诗人激励类加成）。")
+  }
+}
+if (lv >= 60) {
+  for (const e of enemies(caster)) {
+    if (distance(caster, e) <= rad) {
+      const pen = lv >= 100 ? 2 : 1
+      attrMod(e, "效应强度", -pen)
+      status(e, "激励光环·干扰", 1)
+      hint("激励光环（60 级）：范围内敌方 " + e.name + " 效应强度 -" + pen + "，所有豁免检定 -" + pen + "（已附加干扰状态 -1 与效应强度 -" + pen + "；100 级请按 -2 应用）。")
+    }
+  }
+}
+remind("激励光环（3 回合）", "自身周围 " + rad + "m 激励光环持续 3 回合：范围内我方效应强度 +" + aura + "（含自己，诗人激励类加成）；60 级起范围内敌方效应强度与所有豁免 -" + (lv >= 100 ? 2 : 1) + "。持盾者被攻击且护盾未耗尽时，攻击者感知豁免（你的魅力 DC）失败被魅惑 1 回合。光环到期请移除对应修正。" + (lv >= 60 ? "60 级起每回合开始给予光环内其他友方 1 次强度为当前诗人激励强度 -1 的诗人激励。" : ""), { turns: 3, unit: "round", targets: [caster] })
+hint("激励光环：消耗 1 附赠动作与 1 诗人激励充能，开启 " + rad + "m 光环（3 回合）；范围内友方（含自己）效应强度 +" + aura + "，并给予 " + sp + " 威力护盾（魅力）直到长休；持盾者被攻击时若护盾在攻击开始前未耗尽，攻击者攻击后感知豁免（你的魅力 DC）失败则被魅惑 1 回合。")
+`
   })
 ]

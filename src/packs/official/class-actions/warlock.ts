@@ -332,8 +332,49 @@ if (targets.length === 0) hint("治愈之光：请选择 12m 内可见的一名�
 for (const t of targets) {
   if (String(模式) === "护盾") shield(t, p, { power: true, modifier: extra })
   else heal(t, p, { power: true, modifier: extra })
-  hint("治愈之光：" + t.name + " 获得 " + p + " 威力" + (String(模式) === "护盾" ? "护盾" : "治疗") + "（光耀，魅力；修正 +" + extra + "）；每长休充能 = 契术师等级÷10 +1。")
+    hint("治愈之光：" + t.name + " 获得 " + p + " 威力" + (String(模式) === "护盾" ? "护盾" : "治疗") + "（光耀，魅力；修正 +" + extra + "）；每长休充能 = 契术师等级÷10 +1。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.bo-dao-kan-po',
+    name: '波导看破',
+    desc: '波导之眼动作（1 附赠动作，每短休 1 次；60 级 2 次、100 级 3 次）：对 12m 内可察觉的敌人施加 1 分钟「波导看破」诅咒：你对其获得真实视觉、攻击其暴击阈值 -1（可叠加）；目标 HP 归零、你死亡或失能时提前结束；状态提前结束或被驱散时恢复 1 次使用。',
+    ring: null,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    params: [{ key: '等级', label: '角色等级（60 级 2 次 / 100 级 3 次）', type: 'number', default: 1 }],
+    statuses: [st('波导看破', { lossOnTurn: 1, tags: ['诅咒', '负面'] })],
+    cast: `
+resource(caster, "bonusAction", -1)
+const lv = Number(等级) || 0
+const uses = lv >= 100 ? 3 : lv >= 60 ? 2 : 1
+if (targets.length === 0) hint("波导看破：请选择 12m 内一个可察觉的敌人。")
+for (const t of targets) {
+  status(t, "波导看破", 10)
+  nextAttackMod(caster, { critThreshold: -1, uses: 99, tags: ["波导看破"] })
+  hint("波导看破：消耗 1 附赠动作，" + t.name + " 获得 10 回合「波导看破」诅咒：你仅对该目标获得真实视觉（不视为目盲；可用 1 附赠动作向队友指示其位置，目标未移动则队友也不因躲藏/隐身获益）；你攻击其远程施法距离恢复正常但仍会被阻挡，暴击阈值 -1（已注入攻击修正，可与类似效应叠加）；目标 HP 归零、你死亡或失能时提前结束；提前结束或被高等复原术驱散时恢复 1 次使用。每短休 " + uses + " 次。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.shang-guang-jie-jie',
+    name: '熵光结界',
+    desc: '悠远神祇动作（1 反应）：一个生物攻击你时，使该次攻击获得劣势；且你本回合（若现在是你的回合）或下一回合内对该生物的下一次攻击获得优势。',
+    ring: null,
+    target: { mode: 'self' },
+    cast: `hint("熵光结界：当有生物攻击你时，消耗 1 反应 → 该次攻击获得劣势，且你本回合（若现在是你的回合）或下一回合内对其下一次攻击获得优势（已挂载受击处理器自动施加；若手动结算请按此执行）。")`,
+    handlers: [
+      {
+        on: 'onAttacked',
+        code: `
+if (attacker && attacker.code) {
+  attackDis(1)
+  nextAttackMod(caster, { adv: 1, uses: 1, tags: ["熵光结界"] })
+  hint("熵光结界：消耗 1 反应，使 " + attacker.name + " 本次攻击获得劣势（已施加），且你对其下一次攻击获得优势（已注入下一次攻击）。")
+}
+`
+      }
+    ]
   })
 ]
