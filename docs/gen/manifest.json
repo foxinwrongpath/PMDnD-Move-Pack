@@ -95,10 +95,10 @@
       "source": "三重攻击.md",
       "chapter": "第一世代",
       "id": "official.san-chong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "三道光束独立掷骰+体质豁免；威力按 35+5×升环（6 环正文 45 与升环冲突已 hint）；4 环改属性用两参数；5 环同目标固定 5/4/3 层并 hint；6 环后续光束用 remind+hint。",
       "existing": false
     },
     {
@@ -161,10 +161,10 @@
       "source": "乱击.md",
       "chapter": "第一世代",
       "id": "official.luan-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1/2/3/4 环威力表取自手册，5/6 环手册未给威力保持 50（存疑）；6 环物防下降按 5×(命中+暴击×2) 并 clamp 20–70（手册「最低 -20，最多 -70」表述存疑）；3 环 critThreshold 随物防等级；5 环攻击前敏捷豁免给优势。",
       "existing": false
     },
     {
@@ -172,10 +172,10 @@
       "source": "乱抓.md",
       "chapter": "第一世代",
       "id": "official.luan-zhua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表 1/2/4 环取手册，3/5/6 环未给按最近值（存疑）；流血上限 5/10 与 DC 加成、5 环翻倍、6 环 d6 实现；4 环「不触发受击流血衰减」无法拦截全局状态衰减，用 hint 交 DM。",
       "existing": false
     },
     {
@@ -194,10 +194,10 @@
       "source": "二连踢.md",
       "chapter": "第一世代",
       "id": "official.er-lian-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表按手册 1–6 环；2 环全命中后敏捷豁免 attrMod 物防 -20（手册未写持续回合）；4/6 环暴击用 vars.额外攻击次数（lifetime turn）记每回合上限并 resource attackAction；5 环用参数开关消耗 1 附赠动作 + 1 倍 maxMov() 换优势。",
       "existing": false
     },
     {
@@ -425,10 +425,10 @@
       "source": "催眠术.md",
       "chapter": "第一世代",
       "id": "official.cui-mian-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "专注用 vars.专注中 跟踪；onConcentrationEnd 加 target.code===caster.code 守卫并按来源 removeStatusBySource 清理（caster 传 caster.code）；3 环豁免成功 5 层瞌睡；4 环自然结束补层数用 hint；5 环再施放用 hint；6 环首次目标参数控制 dis 且 DC+瞌睡层数。",
       "existing": false
     },
     {
@@ -5760,10 +5760,10 @@
       "source": "溶解液.md",
       "chapter": "种族戏法（酸属性）",
       "id": "official.rong-jie-ye",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -6002,10 +6002,10 @@
       "source": "灼热拳.md",
       "chapter": "种族戏法（火属性）",
       "id": "official.zhuo-re-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -6717,10 +6717,10 @@
       "source": "电脉冲.md",
       "chapter": "种族戏法（电属性）",
       "id": "official.dian-mai-chong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -6970,10 +6970,10 @@
       "source": "真空斩.md",
       "chapter": "种族戏法（飞行属性）",
       "id": "official.zhen-kong-zhan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 挥砍。",
       "existing": false
     },
     {
@@ -7377,10 +7377,10 @@
       "source": "空手劈.md",
       "chapter": "种族戏法（格斗属性）",
       "id": "official.kong-shou-pi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 挥砍；手册写明 1 攻击动作且视为徒手打击，写入描述。",
       "existing": false
     },
     {
@@ -7751,10 +7751,10 @@
       "source": "细雪.md",
       "chapter": "种族戏法（冰属性）",
       "id": "official.xi-xue",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -8048,10 +8048,10 @@
       "source": "腐蚀冲击.md",
       "chapter": "种族戏法（酸属性）",
       "id": "official.fu-shi-chong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击；手册注明性相可随肢体变化。",
       "existing": false
     },
     {
@@ -8334,10 +8334,10 @@
       "source": "落石.md",
       "chapter": "种族戏法（岩石属性）",
       "id": "official.luo-shi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击；不受受威胁状态影响写入描述。",
       "existing": false
     },
     {
@@ -8532,10 +8532,10 @@
       "source": "虫蛀.md",
       "chapter": "种族戏法（虫属性）",
       "id": "official.chong-zhu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 穿刺。",
       "existing": false
     },
     {
@@ -8906,10 +8906,10 @@
       "source": "践踏.md",
       "chapter": "种族戏法（地面属性）",
       "id": "official.jian-ta",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
@@ -8961,10 +8961,10 @@
       "source": "身体硬化.md",
       "chapter": "种族戏法（钢属性）",
       "id": "official.shen-ti-ying-hua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "以 caster.raceLevel 近似「种族等级」附加刚毅层数（最低 1）；持续至下回合开始依赖刚毅状态自身衰减。",
       "existing": false
     },
     {
@@ -9324,10 +9324,10 @@
       "source": "金属闪光.md",
       "chapter": "种族戏法（钢属性）",
       "id": "official.jin-shu-shan-guang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -9918,10 +9918,10 @@
       "source": "音爆.md",
       "chapter": "种族戏法（力场属性）",
       "id": "official.yin-bao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "damage 传 attack: 特攻 实现「力场物理伤害（特攻）」。",
       "existing": false
     },
     {
@@ -10523,10 +10523,10 @@
       "source": "龙之怒.md",
       "chapter": "种族戏法（龙属性）",
       "id": "official.long-zhi-nu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成。",
       "existing": false
     },
     {
@@ -10534,10 +10534,10 @@
       "source": "龙之拳.md",
       "chapter": "种族戏法（龙属性）",
       "id": "official.long-zhi-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-02",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "工厂生成；aspect 钝击。",
       "existing": false
     },
     {
