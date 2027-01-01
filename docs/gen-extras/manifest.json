@@ -7012,8 +7012,9 @@
       "id": "official.class.xiao-ling",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "costPP120；hint 记录位置/驱散对抗规则。",
+      "batch": "extras-26"
     },
     {
       "name": "根击千钧",
@@ -7025,8 +7026,9 @@
       "id": "official.class.gen-ji-qian-jun",
       "file": "class-actions/barbarian.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 方向：力量豁免失败 push/pull 3m + hint。",
+      "batch": "extras-26"
     },
     {
       "name": "梁上君子",
@@ -7038,8 +7040,9 @@
       "id": "official.class.liang-shang-jun-zi",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 移动力：resource 双方移动力转移 + hint。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术",
@@ -7051,8 +7054,9 @@
       "id": "official.class.ci-ji-zhou-shu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 模式/等级：hint 物件或障碍物规则。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术：云雾术",
@@ -7064,8 +7068,9 @@
       "id": "official.class.ci-ji-zhou-shu-yun-wu-shu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 costPP0 maxCharge1 每短休；zone.create 云雾术 半径4 rounds600 + concentrate/清理。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术：冰刃",
@@ -7077,8 +7082,9 @@
       "id": "official.class.ci-ji-zhou-shu-bing-ren",
       "file": "class-actions/wizard.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 power40 冰物理 costPP0 maxCharge1 每短休；主目标伤害40（特攻/物防/穿刺）+ 全部目标敏捷豁免失败伤害50（特攻）；hint。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术：创生",
@@ -7090,8 +7096,9 @@
       "id": "official.class.ci-ji-zhou-shu-chuang-sheng",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 等级：hint 障碍物规则。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术：油腻术",
@@ -7103,8 +7110,9 @@
       "id": "official.class.ci-ji-zhou-shu-you-ni-shu",
       "file": "class-actions/wizard.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 costPP0 maxCharge1 每短休；zone.create 油腻术 半径3 rounds10 + 初始敏捷豁免倒地 + onAnyTurnStart 区域内敏捷豁免倒地。",
+      "batch": "extras-26"
     },
     {
       "name": "次级咒术：造水术",
@@ -7116,8 +7124,9 @@
       "id": "official.class.ci-ji-zhou-shu-zao-shui-shu",
       "file": "class-actions/wizard.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "ring1 costPP0 maxCharge1 每短休；参数 模式：status 潮湿/干燥 3 层或 hint 容器；L3。",
+      "batch": "extras-26"
     },
     {
       "name": "气",
@@ -7129,8 +7138,9 @@
       "id": "official.class.qi",
       "file": "class-actions/monk.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：maxCharge2 每短休；hint 气点规则。",
+      "batch": "extras-26"
     },
     {
       "name": "气共振：拳击",
@@ -7142,8 +7152,9 @@
       "id": "official.class.qi-gong-zhen-quan-ji",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「气共振」状态 10 回合 + damage 参数威力（若填）；power0。",
+      "batch": "extras-26"
     },
     {
       "name": "气共振：爆破",
@@ -7155,8 +7166,9 @@
       "id": "official.class.qi-gong-zhen-bao-po",
       "file": "class-actions/misc.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power90 力场物理；移除气共振 + damage 90 力场（感知/物防 noAttackRoll）+ hint 连锁。",
+      "batch": "extras-26"
     },
     {
       "name": "气息精通",
@@ -7168,8 +7180,9 @@
       "id": "official.class.qi-xi-jing-tong",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：hint 气息转移与附赠分配规则。",
+      "batch": "extras-26"
     },
     {
       "name": "气术转化",
@@ -7181,8 +7194,9 @@
       "id": "official.class.qi-shu-zhuan-hua",
       "file": "class-actions/misc.ts",
       "tier": "L3",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "L3：参数 模式/数量：resource pp ±n×20/30×n + hint。",
+      "batch": "extras-26"
     },
     {
       "name": "治愈之光",
@@ -7194,8 +7208,9 @@
       "id": "official.class.zhi-yu-zhi-guang",
       "file": "class-actions/warlock.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power40 无属性；参数 模式/等级/额外充能：heal/shield 40/60/80 威力 modifier+extra；maxCharge2 每长休。",
+      "batch": "extras-26"
     },
     {
       "name": "治疗防护模块",
@@ -7207,8 +7222,9 @@
       "id": "official.class.zhi-liao-fang-hu-mo-kuai",
       "file": "class-actions/artificer.ts",
       "tier": "L1",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "power30 无属性 costPP30；参数 模式：heal/shield 30 威力。",
+      "batch": "extras-26"
     },
     {
       "name": "法师之手·诈术",
@@ -7220,8 +7236,9 @@
       "id": "official.class.fa-shi-zhi-shou-zha-shu",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "自定义「法师之手·诈术」状态 + 参数 威力：hint 法师之手规则。",
+      "batch": "extras-26"
     },
     {
       "name": "法师之手·诈术：干扰",
@@ -7233,8 +7250,9 @@
       "id": "official.class.fa-shi-zhi-shou-zha-shu-gan-rao",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "target nextAttackMod dis 1 uses 1 + hint 显形。",
+      "batch": "extras-26"
     },
     {
       "name": "法师之手·诈术：摔绊",
@@ -7246,8 +7264,9 @@
       "id": "official.class.fa-shi-zhi-shou-zha-shu-shuai-ban",
       "file": "class-actions/rogue-ranger.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 手显形/等级：敏捷豁免失败 status 倒地 1 + hint。",
+      "batch": "extras-26"
     },
     {
       "name": "波导力：庇护力场",
@@ -7259,8 +7278,9 @@
       "id": "official.class.bo-dao-li-bi-hu-li-chang",
       "file": "class-actions/monk.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "参数 波导骰：hint 攻击掷骰降低 d（念力盾）。",
+      "batch": "extras-26"
     },
     {
       "name": "波导力：念力控物",

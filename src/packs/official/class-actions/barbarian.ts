@@ -231,5 +231,25 @@ env.set("青草场地", 10)
 remind("树界降诞：高级·青草场地（1 分钟）", "30m 范围内（迷宫整层）获得 10 层青草场地，持续 1 分钟；到期请手动移除。", { turns: 10, unit: "round" })
 hint("树界降诞：高级：激活狂暴时额外消耗 1 动作与 150PP，同时施放 5 环青草场地（30m 内 10 层，持续 1 分钟）。")
 `
+  }),
+  extra({
+    id: 'official.class.gen-ji-qian-jun',
+    name: '根击千钧',
+    desc: '世界树动作：以世界树卷须延长的武器攻击命中后，令目标力量豁免（力量或感知 DC 自选），失败则击退或牵引至多 3m；若该攻击已有击退/牵引，则改为距离额外 +3m。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '方向', label: '击退 / 牵引', type: 'string', default: '击退' }],
+    cast: `
+if (targets.length === 0) hint("根击千钧：请选择被世界树卷须延长武器命中的目标。")
+for (const t of targets) {
+  if (!save(t, "力量").ok) {
+    if (String(方向) === "牵引") pull(t, 3)
+    else push(t, 3)
+    hint("根击千钧：" + t.name + " 力量豁免失败 → 被" + (String(方向) === "牵引" ? "牵引" : "击退") + "至多 3m" + (t.hasStatus("倒地") ? "" : "") + "；若该攻击本身已有击退/牵引，请改为距离额外 +3m。")
+  } else {
+    hint("根击千钧：" + t.name + " 力量豁免成功。")
+  }
+}
+`
   })
 ]

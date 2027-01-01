@@ -663,6 +663,26 @@ for (const t of targets) {
 nextAttackMod(caster, { tags: ["极致穿刺"], uses: 1 })
 hint("极致穿刺：本次只能指定一个目标的武器攻击同时攻击你面前 1m 宽 3m 远范围内所有目标；对触及内目标不因骑枪特性获得劣势（请按范围选中目标）。")
 `
+  }),
+  extra({
+    id: 'official.class.qi',
+    name: '气',
+    desc: '武斗家动作（每短休 2 点，不累加；10 级起，每 10 级 +1）：每短休或长休获得气；每长休一次可在战斗开始时立即回复所有气点。',
+    ring: null,
+    metaExtra: { maxCharge: 2, chargeAt: '每短休' },
+    target: { mode: 'self' },
+    cast: `hint("气：10 级起每短休或长休获得 2 点气（每 10 级 +1，如 20 级 3 点/30 级 4 点；未用不累加）；每长休一次可在战斗开始时立即回复所有气点。") `
+  }),
+  extra({
+    id: 'official.class.bo-dao-li-bi-hu-li-chang',
+    name: '波导力：庇护力场',
+    desc: '波导战士动作（1 反应，消耗 1 波导骰，6m）：你或 6m 内可见生物受到攻击掷骰伤害时，使该攻击掷骰获得等同波导骰结果的减值。',
+    ring: null,
+    params: [{ key: '波导骰', label: '本次消耗的波导骰结果', type: 'number', default: 4 }],
+    cast: `
+const d = Math.max(0, Number(波导骰) || 0)
+hint("波导力：庇护力场：消耗 1 反应与 1 波导骰（" + d + "）→ 使该攻击掷骰降低 " + d + "（如同瞬间念力盾牌；请重新结算伤害）。")
+`
   })
 ]
 

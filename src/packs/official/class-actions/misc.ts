@@ -725,5 +725,65 @@ for (const t of targets) {
 nextAttackMod(caster, { adv: 1, uses: 1 })
 hint("暗影步：消耗 1 附赠动作与 3 点气，传送至 12m 内可见且处于微光/黑暗的区域（请手动移动棋子）；随后本回合下一次近战攻击获得优势（已注入）。")
 `
+  }),
+  extra({
+    id: 'official.class.qi-gong-zhen-quan-ji',
+    name: '气共振：拳击',
+    desc: '散打宗动作（1 攻击动作，消耗 1 气，触及）：对触及内目标进行一次主手徒手普通攻击，并使其获得「气共振」状态 10 回合。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '威力', label: '本次徒手攻击威力', type: 'number', default: 0 }],
+    statuses: [st('气共振', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+const p = Math.max(0, Number(威力) || 0)
+for (const t of targets) {
+  if (p > 0) damage(t, p, { type: "无属性", aspect: "钝击", upcastBonus: false })
+  status(t, "气共振", 10)
+  hint("气共振：拳击：消耗 1 气；对 " + t.name + " 进行主手徒手普通攻击" + (p > 0 ? "（威力 " + p + "）" : "（请在威力参数填写）") + " 并附加 10 回合「气共振」状态。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.qi-gong-zhen-bao-po',
+    name: '气共振：爆破',
+    desc: '散打宗动作（消耗 1 气，12m）：选择 12m 内拥有「气共振」的生物，移除其气共振，对附近 2m 内所有敌对生物造成 90 威力力场物理伤害（格斗，感知），并对他们也可触发连锁爆破（需先有气共振）。',
+    ring: null,
+    power: 90,
+    elemType: '力场',
+    psType: '物理',
+    target: { mode: 'manual' },
+    statuses: [st('气共振', { lossOnTurn: 1, tags: ['负面'] })],
+    cast: `
+if (targets.length === 0) hint("气共振：爆破：请选择 12m 内拥有气共振的目标及其附近 2m 内敌对生物。")
+for (const t of targets) {
+  if (t.hasStatus("气共振")) removeStatus(t, "气共振")
+  damage(t, 90, { type: "力场", aspect: "钝击", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+  hint("气共振：爆破：已移除 " + t.name + " 的气共振并造成 90 威力力场物理伤害（格斗，感知）；附近 2m 内敌对生物同样受影响，若其也有气共振可触发连锁爆破（请手动处理）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.qi-shu-zhuan-hua',
+    name: '气术转化',
+    desc: '万法宗动作（1 附赠动作，自身）：消耗若干点气，每点气回复 20 PP；或使用最多 90PP，每 30PP 恢复 1 点气（每场战斗最多回复等同于气上限）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '气转PP / PP转气', type: 'string', default: '气转PP' },
+      { key: '数量', label: '消耗气点数 或 消耗 30PP 的倍数（1–3）', type: 'number', default: 1 }
+    ],
+    cast: `
+const n = Math.max(1, Math.floor(Number(数量) || 1))
+if (String(模式) === "PP转气") {
+  const k = Math.min(3, n)
+  const pp = k * 30
+  resource(caster, "pp", -pp)
+  hint("气术转化（PP转气）：消耗 1 附赠动作与 " + pp + " PP → 恢复 " + k + " 点气（每 30PP 1 点；每场战斗最多回复气上限）。")
+} else {
+  const gain = n * 20
+  resource(caster, "pp", gain)
+  hint("气术转化（气转PP）：消耗 1 附赠动作与 " + n + " 点气 → 回复 " + gain + " PP（每点气 20 PP）。")
+}
+`
   })
 ]

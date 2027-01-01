@@ -477,5 +477,88 @@ for (const t of targets) {
 status(caster, "极效潜行", 10)
 hint("极效潜行：消耗 1 附赠动作进入隐形状态 10 回合；攻击或施法时隐形终止；受到伤害不会终止（90 级每短休 2 次）。")
 `
+  }),
+  extra({
+    id: 'official.class.liang-shang-jun-zi',
+    name: '梁上君子',
+    desc: '盗贼动作（1 附赠动作，触及）：触碰一名友方，消耗至多等于其最大移动力的移动力，给予其等量移动力（不计入 1 倍移动力）；目标回合中立即获得，否则下回合开始获得。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [{ key: '移动力', label: '要转移的移动力（不超过目标最大移动力）', type: 'number', default: 0 }],
+    cast: `
+const d = Math.max(0, Math.floor(Number(移动力) || 0))
+if (targets.length === 0) hint("梁上君子：请选择触及范围内一名友方。")
+for (const t of targets) {
+  if (d > 0) {
+    resource(caster, "mov", -d)
+    resource(t, "mov", d)
+  }
+  hint("梁上君子：" + t.name + " 获得额外 " + d + " 点移动力（不计入其 1 倍移动力；目标回合中立即获得，否则下回合开始获得；消耗你等量移动力，不超过目标最大移动力）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.qi-xi-jing-tong',
+    name: '气息精通',
+    desc: '气息纵者动作（1 附赠动作，12m）：12m 内拥有你气息的目标 HP 归 0 时，可立即将其全部气息层数转移给 12m 内可见的若干目标（无需动作）；自己回合可用 1 附赠动作将一名拥有你气息的目标的任意层数分配给 12m 内若干可见目标。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `hint("气息精通：12m 内拥有你气息的目标 HP 归 0 时，可立即将其身上全部气息层数转移给 12m 内可见的若干目标（无需动作）；自己回合内也可用 1 附赠动作将一名拥有你气息的目标的任意层数分配给 12m 内若干可见目标（请手动调整气息层数）。") `
+  }),
+  extra({
+    id: 'official.class.fa-shi-zhi-shou-zha-shu',
+    name: '法师之手·诈术',
+    desc: '诡术师动作（1 附赠动作，12m）：生成隐形法师之手（微型、触及 1.5m、力 = 10+智力调整值；90 级改用智力；基础移动力 = 智力调整值至少 3m；距你 ≤12m）；可附赠动作移动并执行拾放、盗贼工具、徒手/武器普通攻击、协助或重新隐形；40 级起可持轻型近战武器（仅用其力量）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '威力', label: '法师之手武器/徒手攻击威力', type: 'number', default: 0 }],
+    statuses: [st('法师之手·诈术', { lossOnTurn: 0, tags: ['状态'] })],
+    cast: `
+status(caster, "法师之手·诈术", 1)
+const str = Math.max(10, 10 + Math.floor((Number(caster.mod("智力")) || 0)))
+const mov = Math.max(3, Number(caster.mod("智力")) || 3)
+hint("法师之手·诈术：生成隐形法师之手（微型，触及 1.5m，力量 " + str + "（90 级起改用智力且至少 10），基础移动力 " + mov + "m，距你 ≤12m）；可用 1 附赠动作移动并执行：拾取/放置物件、盗贼工具撬锁/解陷阱、徒手/武器普通攻击或协助（威力参数：" + 威力 + "）、重新隐形；40 级起可持轻型近战武器（仅用其力量）；视为永久近地飞行、无敌状态，攻击命中/范围伤害会解除其隐形；你死亡或失去意识则消失。")
+`
+  }),
+  extra({
+    id: 'official.class.fa-shi-zhi-shou-zha-shu-gan-rao',
+    name: '法师之手·诈术：干扰',
+    desc: '诡术师动作（1 反应）：法师之手触及内目标即将攻击或使用招式/法术时，令其攻击获得劣势（或该招式豁免目标获得优势）；使用后法师之手显形；90 级起显形时仍可使用。',
+    ring: null,
+    target: { mode: 'manual' },
+    cast: `
+if (targets.length === 0) hint("法师之手·诈术：干扰：请选择法师之手触及范围内即将行动的目标。")
+for (const t of targets) {
+  nextAttackMod(t, { dis: 1, uses: 1 })
+  hint("法师之手·诈术：干扰：消耗 1 反应，使 " + t.name + " 的攻击获得劣势（已注入下一次攻击；若为招式/法术则其豁免目标具有优势，请手动应用）；使用后法师之手显形（显形时不可用，90 级起可用）。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.fa-shi-zhi-shou-zha-shu-shuai-ban',
+    name: '法师之手·诈术：摔绊',
+    desc: '诡术师动作（1 反应）：敌方移动或使用冲刺类招式经过法师之手触及时，令其敏捷豁免（法师之手力量 DC），失败则倒地且冲刺招式被打断（不返还资源）；使用后法师之手显形；90 级起显形可用但目标豁免优势。',
+    ring: null,
+    target: { mode: 'manual' },
+    params: [
+      { key: '手显形', label: '法师之手已显形（90 级起可用但目标豁免优势）', type: 'bool', default: false },
+      { key: '等级', label: '角色等级（90 级强化）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (手显形 && lv < 90) hint("法师之手·诈术：摔绊：显形状态下 90 级前无法使用。")
+else {
+  for (const t of targets) {
+    const svOpts = {}
+    if (手显形 && lv >= 90) svOpts.adv = 1
+    if (!save(t, "敏捷", svOpts).ok) {
+      status(t, "倒地", 1)
+      hint("法师之手·诈术：摔绊：" + t.name + " 敏捷豁免失败 → 倒地；若其正在使用冲刺类招式则被打断且不返还资源（法师之手显形）。")
+    } else {
+      hint("法师之手·诈术：摔绊：" + t.name + " 敏捷豁免成功。")
+    }
+  }
+}
+`
   })
 ]

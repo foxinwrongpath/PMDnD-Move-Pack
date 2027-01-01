@@ -309,5 +309,31 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.zhi-yu-zhi-guang',
+    name: '治愈之光',
+    desc: '至高之界动作（1 附赠动作，12m，每长休 2 充能）：给予 12m 内可见生物 40 威力治疗或护盾（光耀，魅力；60 级 60/100 级 80）；可额外消耗最多 floor(魅力调整值/2) 充能使修正 +1；60 级起未消耗充能时获得 1 充能（不超上限）。',
+    ring: null,
+    power: 40,
+    elemType: '无属性',
+    psType: '物理',
+    metaExtra: { maxCharge: 2, chargeAt: '每长休' },
+    params: [
+      { key: '模式', label: '治疗 / 护盾', type: 'string', default: '治疗' },
+      { key: '等级', label: '角色等级（60/100 提升威力）', type: 'number', default: 1 },
+      { key: '额外充能', label: '额外消耗的治愈之光充能数', type: 'number', default: 0 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+const p = lv >= 100 ? 80 : lv >= 60 ? 60 : 40
+const extra = Math.max(0, Math.floor(Number(额外充能) || 0))
+if (targets.length === 0) hint("治愈之光：请选择 12m 内可见的一名生物（40/60/80 威力治疗或护盾）。")
+for (const t of targets) {
+  if (String(模式) === "护盾") shield(t, p, { power: true, modifier: extra })
+  else heal(t, p, { power: true, modifier: extra })
+  hint("治愈之光：" + t.name + " 获得 " + p + " 威力" + (String(模式) === "护盾" ? "护盾" : "治疗") + "（光耀，魅力；修正 +" + extra + "）；每长休充能 = 契术师等级÷10 +1。")
+}
+`
   })
 ]

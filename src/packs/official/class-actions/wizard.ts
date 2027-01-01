@@ -409,5 +409,127 @@ for (const t of targets) {
   }
 }
 `
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu',
+    name: '次级咒术',
+    desc: '咒法学派动作：1 动作在手中或 2m 内未占据空间召唤物件（每边 ≤1m、≤5kg，1 小时，微光 1.5m，受击/造成伤害/再次使用消失）；或 1 附赠动作创造至多 1 块 1×1×3m 障碍物 1 分钟（最多 3 块，50 级 2 块/6 块，90 级 3 块/9 块）。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [
+      { key: '模式', label: '物件 / 障碍物', type: 'string', default: '障碍物' },
+      { key: '等级', label: '角色等级（50/90 强化障碍物）', type: 'number', default: 1 }
+    ],
+    cast: `
+const lv = Number(等级) || 0
+if (String(模式) === "物件") {
+  hint("次级咒术（物件）：使用 1 动作在手中或 2m 内可见未占据空间召唤一件无生命物件（每边 ≤1m，≤5kg，1 小时，发散 1.5m 微光；受伤害或造成伤害/再次使用时消失）。")
+} else {
+  hint("次级咒术（障碍物）：使用 1 附赠动作创造至多 " + (lv >= 90 ? 3 : lv >= 50 ? 2 : 1) + " 块 1×1×3m 魔法障碍物，最多持续 1 分钟；最多同时存在 " + (lv >= 90 ? 9 : lv >= 50 ? 6 : 3) + " 块；可透明/不透明、受重力/不受、任意可行形状；直接攻击可摧毁，范围伤害可掩护后方；可用附赠动作/回合外反应解除。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu-yun-wu-shu',
+    name: '次级咒术：云雾术',
+    desc: '1 环咒法（1 动作，PP 0，12m，专注 1 小时，每短休 1 次）：半径 4m 球状浓雾，重度遮蔽，可被至少 4 级风势吹散。',
+    ring: 1,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+concentrate(caster)
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "次级咒术·云雾术", radius: 4, center: centerPt, rounds: 600, maxPerOwner: 1 })
+hint("次级咒术：云雾术：以指定点为中心半径 4m 球状浓雾（重度遮蔽），专注至多 1 小时；可被至少 4 级风势（20 km/h）吹散。")
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) zone.remove("次级咒术·云雾术", { caster: caster.code })
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu-bing-ren',
+    name: '次级咒术：冰刃',
+    desc: '1 环咒法（1 动作，PP 0，12m，每短休 1 次）：远程攻击 40 威力冰物理穿刺（特攻）；随后目标与周围 1.5m 生物敏捷豁免失败受 50 威力冰物理穿刺（特攻）；升环每环两部分各 +5。',
+    ring: 1,
+    power: 40,
+    elemType: '冰',
+    psType: '物理',
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    target: { mode: 'manual' },
+    cast: `
+let first = true
+for (const t of targets) {
+  if (first) {
+    damage(t, 40, { type: "冰", aspect: "穿刺", attack: "特攻", def: "物防", upcastBonus: false })
+    first = false
+  }
+  if (!save(t, "敏捷").ok) damage(t, 50, { type: "冰", aspect: "穿刺", attack: "特攻", def: "物防", noAttackRoll: true, upcastBonus: false })
+}
+hint("次级咒术：冰刃：对主目标远程攻击 40 威力冰物理穿刺（特攻）；随后目标与周围 1.5m 内生物敏捷豁免失败受 50 威力（特攻）；升环每环两部分各 +5。")
+`
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu-chuang-sheng',
+    name: '次级咒术：创生',
+    desc: '咒法学派动作（1 附赠动作）：创造至多 1 块 1×1×3m 魔法障碍物，最多 1 分钟；最多同时存在 3 块（50 级 2 块/6 块，90 级 3 块/9 块）；可被直接攻击摧毁，范围伤害可掩护后方。',
+    ring: null,
+    target: { mode: 'self' },
+    params: [{ key: '等级', label: '角色等级（50/90 强化障碍物）', type: 'number', default: 1 }],
+    cast: `
+const lv = Number(等级) || 0
+hint("次级咒术：创生：使用 1 附赠动作创造至多 " + (lv >= 90 ? 3 : lv >= 50 ? 2 : 1) + " 块 1×1×3m 魔法障碍物，持续至多 1 分钟；同时最多存在 " + (lv >= 90 ? 9 : lv >= 50 ? 6 : 3) + " 块；可透明/不透明、受重力/不受、任意可行形状；直接攻击可摧毁，范围伤害可掩护后方；可用附赠/反应解除。")
+`
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu-you-ni-shu',
+    name: '次级咒术：油腻术',
+    desc: '1 环咒法（1 动作，PP 0，12m，1 分钟，每短休 1 次）：半径 3m 油腻区域（困难地形，不燃烧）；出现时范围内生物敏捷豁免失败倒地；进入或在区域内开始回合也需敏捷豁免。',
+    ring: 1,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    cast: `
+const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
+zone.create({ name: "次级咒术·油腻术", radius: 3, center: centerPt, rounds: 10, maxPerOwner: 1 })
+hint("次级咒术：油腻术：以指定点为中心半径 3m 区域（困难地形、不燃烧，持续 1 分钟）。")
+for (const t of targets) {
+  if (!save(t, "敏捷").ok) status(t, "倒地", 1)
+}
+`,
+    handlers: [
+      {
+        on: 'onAnyTurnStart',
+        code: `
+if (target.code !== caster.code && zone.inZone(target, "次级咒术·油腻术")) {
+  if (!save(target, "敏捷").ok) status(target, "倒地", 1)
+}
+`
+      }
+    ]
+  }),
+  extra({
+    id: 'official.class.ci-ji-zhou-shu-zao-shui-shu',
+    name: '次级咒术：造水术',
+    desc: '1 环变化（1 动作，PP 0，6m，每短休 1 次）：造水/枯水：容器 40 升水，或 3m 半径区域降雨（3 层潮湿）/枯水（3 层干燥）；升环每环 +40 升或半径 +1m 且层数 +1。',
+    ring: 1,
+    costPP: 0,
+    metaExtra: { maxCharge: 1, chargeAt: '每短休' },
+    params: [{ key: '模式', label: '造水容器 / 造水降雨 / 枯水容器 / 枯水区域', type: 'string', default: '造水降雨' }],
+    cast: `
+if (String(模式) === "造水容器") hint("次级咒术：造水术：在施法距离内一个打开的容器里创造 40 升干净的水（升环每环 +40 升）。")
+else if (String(模式) === "枯水容器") hint("次级咒术：造水术：使容器里 40 升水分枯竭（升环每环 +40 升）。")
+else if (String(模式) === "枯水区域") {
+  for (const t of targets) status(t, "干燥", 3)
+  hint("次级咒术：造水术（枯水区域）：3m 半径 1m 高柱状区域水面/浓雾消失；区域内物体获得 3 层干燥。")
+} else {
+  for (const t of targets) status(t, "潮湿", 3)
+  hint("次级咒术：造水术（造水降雨）：3m 半径区域降雨并浇灭未遮盖火苗；区域内物体获得 3 层潮湿。")
+}
+`
   })
 ]

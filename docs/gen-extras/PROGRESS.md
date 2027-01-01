@@ -52,9 +52,11 @@
 
 | extras-25 | wizard.ts、misc.ts、artificer.ts、sorcerer.ts、rogue-ranger.ts、monk.ts、bard-fighter.ts、barbarian.ts | 20 | 星辰指引、显灵体、暗影一击、暗影技艺 5 条、暗影步、术式改进 3 条、术法点、机械之心 2 条、极效潜行、极致穿刺、构颂史诗充能、树界降诞 2 条 | 已生成、校验通过 |
 
+| extras-26 | artificer.ts、barbarian.ts、rogue-ranger.ts、wizard.ts、monk.ts、misc.ts、warlock.ts | 20 | 校零、根击千钧、梁上君子、次级咒术 6 条、气、气共振 2 条、气息精通、气术转化、治愈之光、治疗防护模块、法师之手·诈术 3 条、波导力：庇护力场 | 已生成、校验通过 |
+
 ## 累计
 
 - 条目总数：700（宝可梦特性 230 + 职业动作与特性 470）
-- 已覆盖：500 / 700（generated 500）
-- 待生成：200
+- 已覆盖：520 / 700（generated 520）
+- 待生成：180
 - 排除：0

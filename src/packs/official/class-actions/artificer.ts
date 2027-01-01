@@ -877,5 +877,37 @@ for (const t of targets) {
   hint("机械之心：辅助打击：" + t.name + " 额外受到 30 威力无属性" + (物理 ? "物理穿刺" : "特殊") + "伤害（智力；每回合最多三次；继承本次攻击的优劣势/修正/加成但用你的参数计算，请手动核对）。")
 }
 `
+  }),
+  extra({
+    id: 'official.class.xiao-ling',
+    name: '校零',
+    desc: '钟表匠动作（1 附赠动作，120PP，3 回合）：记录任意一个单位的当前位置（最多同时 1 个，3 回合后丢弃）；记录期间其受到驱散类效果时可提前结束记录，令其魅力豁免（智力 DC）失败则该次驱散不生效。',
+    ring: null,
+    costPP: 120,
+    cast: `
+if (targets.length === 0) hint("校零：请选择要记录当前位置的 1 个单位。")
+for (const t of targets) {
+  hint("校零：消耗 1 附赠动作与 120PP，记录 " + t.name + " 当前位置（最多 3 回合，最多同时 1 个单位）；记录期间其受到次级/高等复原等驱散效果时可提前结束记录：其魅力豁免（智力 DC）失败则该次驱散不生效且不返还资源。")
+}
+`
+  }),
+  extra({
+    id: 'official.class.zhi-liao-fang-hu-mo-kuai',
+    name: '治疗防护模块',
+    desc: '奇械师动作（1 附赠动作，30PP，3m）：给予 3m 内一名友方（可自己）30 威力治疗或护盾（任意属性，智力）。',
+    ring: null,
+    power: 30,
+    elemType: '无属性',
+    psType: '物理',
+    costPP: 30,
+    params: [{ key: '模式', label: '治疗 / 护盾', type: 'string', default: '治疗' }],
+    cast: `
+if (targets.length === 0) hint("治疗防护模块：请选择 3m 内一名友方（可以是自己）。")
+for (const t of targets) {
+  if (String(模式) === "护盾") shield(t, 30, { power: true })
+  else heal(t, 30, { power: true })
+  hint("治疗防护模块：消耗 1 附赠动作与 30PP，" + t.name + " 获得 30 威力" + (String(模式) === "护盾" ? "护盾" : "治疗") + "（任意属性，智力）。")
+}
+`
   })
 ]
