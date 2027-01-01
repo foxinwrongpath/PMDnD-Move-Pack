@@ -10,7 +10,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pinyin } from 'pinyin-pro'
 
-const DEFAULT_SRC = 'c:/Games/跑团/pmdnd/宝可梦特性与职业动作md'
+const DEFAULT_SRC = 'c:/Games/跑团/pmdnd/资料/规则与文档/宝可梦特性与职业动作md'
 const ROOT = process.cwd()
 const OUT_DIR = path.join(ROOT, 'docs', 'gen-extras')
 const IDS_FILE = path.join(OUT_DIR, 'extra-ids.json')

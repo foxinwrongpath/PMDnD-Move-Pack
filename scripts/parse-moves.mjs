@@ -1,12 +1,12 @@
 /**
  * 解析《招式手册》单招式 md → docs/gen/parsed.json 与 docs/gen/coverage-report.md
  * 用法：node scripts/parse-moves.mjs [--src <目录>]
- * 默认源目录：C:/Games/跑团/pmdnd/招式md/单招式
+ * 默认源目录：C:/Games/跑团/pmdnd/资料/规则与文档/招式md/单招式
  */
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 
-const DEFAULT_SRC = 'C:/Games/跑团/pmdnd/招式md/单招式'
+const DEFAULT_SRC = 'C:/Games/跑团/pmdnd/资料/规则与文档/招式md/单招式'
 const ROOT = process.cwd()
 const OUT_DIR = path.join(ROOT, 'docs', 'gen')
 

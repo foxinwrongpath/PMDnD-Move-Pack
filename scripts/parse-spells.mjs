@@ -10,7 +10,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pinyin } from 'pinyin-pro'
 
-const DEFAULT_SRC = 'C:/Games/跑团/pmdnd/法术md/单法术'
+const DEFAULT_SRC = 'C:/Games/跑团/pmdnd/资料/规则与文档/法术md/单法术'
 const ROOT = process.cwd()
 const OUT_DIR = path.join(ROOT, 'docs', 'gen-spells')
 const IDS_FILE = path.join(OUT_DIR, 'spell-ids.json')
