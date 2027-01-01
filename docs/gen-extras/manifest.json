@@ -3372,8 +3372,9 @@
       "id": "official.class.4-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring3 80 水特殊 PP120 持续3回合 半径1.5–3m 束缚1回合 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "4重不稳定灵药：火",
@@ -3385,8 +3386,9 @@
       "id": "official.class.4-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring3 80 火特殊 PP120 持续3回合 半径1.5–3m 束缚1回合 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "5重不稳定灵药：土",
@@ -3398,8 +3400,9 @@
       "id": "official.class.5-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring4 power 90 地面物理钝击 PP150 持续4回合 半径1.5–3m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "5重不稳定灵药：气",
@@ -3411,8 +3414,9 @@
       "id": "official.class.5-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring4 power 90 电特殊 PP150 持续4回合 半径1.5–3m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "5重不稳定灵药：水",
@@ -3424,8 +3428,9 @@
       "id": "official.class.5-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring4 power 90 水特殊 PP150 持续4回合 半径1.5–3m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "5重不稳定灵药：火",
@@ -3437,8 +3442,9 @@
       "id": "official.class.5-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring4 power 90 火特殊 PP150 持续4回合 半径1.5–3m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "6重不稳定灵药：土",
@@ -3450,8 +3456,9 @@
       "id": "official.class.6-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring5 power 100 地面物理钝击 PP180 持续5回合 半径1.5–5m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "6重不稳定灵药：气",
@@ -3463,8 +3470,9 @@
       "id": "official.class.6-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring5 power 100 电特殊 PP180 持续5回合 半径1.5–5m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "6重不稳定灵药：水",
@@ -3476,8 +3484,9 @@
       "id": "official.class.6-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring5 power 100 水特殊 PP180 持续5回合 半径1.5–5m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "6重不稳定灵药：火",
@@ -3489,8 +3498,9 @@
       "id": "official.class.6-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring5 power 100 火特殊 PP180 持续5回合 半径1.5–5m 束缚+拉向中心1.5m + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "7重不稳定灵药：土",
@@ -3502,8 +3512,9 @@
       "id": "official.class.7-zhong-bu-wen-ding-ling-yao-tu",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring6 power 110 地面物理钝击 PP210 持续6回合 半径1.5–5m 束缚+拉向中心3m + 伤害附3层状态 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "7重不稳定灵药：气",
@@ -3515,8 +3526,9 @@
       "id": "official.class.7-zhong-bu-wen-ding-ling-yao-qi",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring6 power 110 电特殊 PP210 持续6回合 半径1.5–5m 束缚+拉向中心3m + 伤害附3层状态 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "7重不稳定灵药：水",
@@ -3528,8 +3540,9 @@
       "id": "official.class.7-zhong-bu-wen-ding-ling-yao-shui",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring6 power 110 水特殊 PP210 持续6回合 半径1.5–5m 束缚+拉向中心3m + 伤害附3层状态 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "7重不稳定灵药：火",
@@ -3541,8 +3554,9 @@
       "id": "official.class.7-zhong-bu-wen-ding-ling-yao-huo",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "elixir 工厂：ring6 power 110 火特殊 PP210 持续6回合 半径1.5–5m 束缚+拉向中心3m + 伤害附3层状态 + 回合结算。",
+      "batch": "extras-13"
     },
     {
       "name": "上位机关秘术：异常陷阱",
@@ -3554,8 +3568,9 @@
       "id": "official.class.shang-wei-ji-guan-mi-shu-yi-chang-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标魅力豁免失败 status 8 层所选状态；costPP 90 / ring2。",
+      "batch": "extras-13"
     },
     {
       "name": "上位机关秘术：引力陷阱",
@@ -3567,8 +3582,9 @@
       "id": "official.class.shang-wei-ji-guan-mi-shu-yin-li-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标力量豁免失败 pull 3m；≥2 被牵引时对未失能者体质豁免失败 status 失能 1 回合；costPP 90。",
+      "batch": "extras-13"
     },
     {
       "name": "上位机关秘术：重力陷阱",
@@ -3580,8 +3596,9 @@
       "id": "official.class.shang-wei-ji-guan-mi-shu-zhong-li-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 重力场 radius3 rounds1 + 力量豁免失败 status 束缚 1 回合 + hint 2g 规则；costPP 90。",
+      "batch": "extras-13"
     },
     {
       "name": "上位机关秘术：驱散陷阱",
@@ -3593,8 +3610,9 @@
       "id": "official.class.shang-wei-ji-guan-mi-shu-qu-san-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标魅力豁免失败逐项 levelMod 向基准 35；costPP 90。",
+      "batch": "extras-13"
     },
     {
       "name": "下位机关秘术：云雾陷阱",
@@ -3606,8 +3624,9 @@
       "id": "official.class.xia-wei-ji-guan-mi-shu-yun-wu-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "zone.create 云雾陷阱 radius4 rounds2 + hint 重度遮蔽；costPP 30 / ring1。",
+      "batch": "extras-13"
     },
     {
       "name": "下位机关秘术：吹飞陷阱",
@@ -3619,8 +3638,9 @@
       "id": "official.class.xia-wei-ji-guan-mi-shu-chui-fei-xian-jing",
       "file": "class-actions/artificer.ts",
       "tier": "L2",
-      "status": "pending",
-      "notes": ""
+      "status": "generated",
+      "notes": "目标力量豁免失败 push 3 + hint 方向；costPP 30 / ring1。",
+      "batch": "extras-13"
     },
     {
       "name": "下位机关秘术：油腻陷阱",
