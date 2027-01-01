@@ -10,8 +10,8 @@
 1. **引擎与内容解耦**
    - `PMDnD-Calculator` 负责：IR 规范、沙箱执行、内核 API、工厂契约、UI 与 `.pmove-pack.json` 导入导出。
    - `PMDnD-Move-Pack` 负责：海量招式数据、参数化定义、常用共享函数库（`.pfn.json`）、版本发布与勘误。
-2. **主仓库仅保留轻量核心包**
-   - 主仓库 `src/renderer/src/automation/catalog/commonMoves.ts` 可长期保留 30–50 个最高频的核心招式作为开箱体验；完整招式包与各房规包由 `PMDnD-Move-Pack` 通过 Release 产物分发。
+2. **主仓库仅保留轻量核心包与回归用例**
+   - 主仓库 `src/renderer/src/automation/catalog/commonMoves.ts` 与 `presets.ts` 仅保留作为开箱离线回退与 headless 回归测试；完整官方招式包、示例招式包（`src/packs/examples/`）与各房规包由 `PMDnD-Move-Pack` 统一维护并通过 Release 产物分发。
 3. **单一真相源**
    - 招式包里的每个招式都必须是合法的 `MoveProgram`（`schema: 2`），能通过主仓库 `validateProgram()` 静态校验和 Acorn AST 沙箱检查。
 
@@ -34,6 +34,7 @@ PMDnD-Move-Pack/
 │   │   │   ├── env.ts             # 天气 / 气候 / 场地 / 地表
 │   │   │   ├── reactions.ts       # 防御 / 反击 / 反应拦截
 │   │   │   └── index.ts
+│   │   ├── examples/              # 示例招式包（迁移自计算器 presets.ts）
 │   │   └── homebrew-example/      # 房规/团内示例包（可选）
 │   └── shared-functions/          # 可复用的跨招式自定义函数（导出为 .pfn.json）
 ├── scripts/
@@ -95,7 +96,8 @@ PMDnD-Move-Pack/
 - `packVersion`：语义化版本号（如 `"1.2.0"`），用于更新比对与 Release tag 对应。
 - `description`：可选，包的适用规则版本/范围说明。
 - `programs`：`MoveProgram[]` 数组（每项 `schema` 必须为 `2`）。
-- **可选地图瞄准声明 `aim`**：方向性或范围招式（如冲刺 `dash`、锥形 `cone`、直线 `line`、圆形 `circle`、矩形 `rect`）可附带 `aim: { shape, range?, width?, angle?, side?, directionParam? }`，主仓库地图会在瞄准/预览时绘制对应形状，并将鼠标选定的方向与落点写入 `ctx.aimDir / ctx.aimPoint / ctx.aimLength`。
+- **可选地图瞄准声明 `aim`**：方向性或范围招式（如冲刺 `dash`、锥形 `cone`、直线 `line`、圆形 `circle`、矩形 `rect`）可附带 `aim: { shape, range?, width?, angle?, side?, directionParam?, centered?, castRange? }`，主仓库地图会在瞄准/预览时绘制对应形状，并将鼠标选定的方向与落点写入 `ctx.aimDir / ctx.aimPoint / ctx.aimLength`。
+- **可选环位次数与共享次数池**：`meta` 支持 `maxChargeByRing`（按环位缩放使用次数）与 `chargeGroup`（跨招式共享次数池，如守住类共用 `protect`）。
 - **向后兼容**：主仓库导入器同时兼容直接传入纯 `MoveProgram[]` JSON 数组。
 
 ---

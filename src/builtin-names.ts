@@ -57,7 +57,11 @@ export const BUILTIN_STATUS_NAMES: ReadonlySet<string> = new Set([
   '腐化',
   '锁定',
   '超会心',
-  '震荡'
+  '震荡',
+  '倒地',
+  '隐形',
+  '窒息',
+  '擒抱'
 ])
 
 export function isBuiltinStatusName(name: string): boolean {

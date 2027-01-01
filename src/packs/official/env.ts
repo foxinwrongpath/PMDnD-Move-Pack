@@ -11,7 +11,16 @@ export const ENV_MOVES: MoveProgram[] = [
     id: 'official.rain-dance',
     name: '求雨',
     description: '1 环起（每短休 1 次）：露天/迷宫设为 5 层「下雨」（4 环 10 层），否则设为「光照不足」。',
-    meta: { ring: 1, power: 0, elemType: '水', psType: '特殊', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '水',
+      psType: '特殊',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '5': 3 },
+      chargeAt: '每短休'
+    },
     params: [
       { key: '露天或迷宫', label: '露天环境或不可思议迷宫内', type: 'bool', default: true }
     ],
@@ -35,7 +44,16 @@ export const ENV_MOVES: MoveProgram[] = [
     id: 'official.sandstorm',
     name: '沙暴',
     description: '1 环起（每短休 1 次）：设为 5 层「沙尘暴」及「光照不足」（4 环 10 层），并自带 6~8 层「起风」。',
-    meta: { ring: 1, power: 0, elemType: '岩石', psType: '特殊', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '岩石',
+      psType: '特殊',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '5': 3 },
+      chargeAt: '每短休'
+    },
     params: [],
     vars: [],
     target: { mode: 'self' },

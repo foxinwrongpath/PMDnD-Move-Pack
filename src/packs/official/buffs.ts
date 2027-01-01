@@ -10,7 +10,16 @@ export const BUFF_MOVES: MoveProgram[] = [
     id: 'official.dragon-dance',
     name: '龙之舞',
     description: '1 环起（每短休 1 次）：耗 1m 移动力，物攻 +35（4 环 +45）、移动力 +2m（4 环 +4m），首暴 +5；3 环起下次攻击优势。',
-    meta: { ring: 1, power: 0, elemType: '龙', psType: '物理', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '龙',
+      psType: '物理',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '5': 3 },
+      chargeAt: '每短休'
+    },
     params: [],
     vars: [
       { key: '下次攻击优势', scope: 'caster', initial: 0, min: 0, max: 1, lifetime: 'encounter' },
@@ -87,7 +96,16 @@ export const BUFF_MOVES: MoveProgram[] = [
     id: 'official.swords-dance',
     name: '剑舞',
     description: '1 环起（每短休 1 次）：耗 1m 移动力，物攻 +45（3 环 +55，5 环 +65），下次攻击命中减值无效。',
-    meta: { ring: 1, power: 0, elemType: '一般', psType: '物理', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '一般',
+      psType: '物理',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '4': 3 },
+      chargeAt: '每短休'
+    },
     params: [],
     vars: [
       { key: '免劣势', scope: 'caster', initial: 0, min: 0, max: 1, lifetime: 'encounter' },
@@ -134,7 +152,16 @@ export const BUFF_MOVES: MoveProgram[] = [
     id: 'official.bulk-up',
     name: '健美',
     description: '1 环起（每短休 1 次）：先抵消物攻/物防弱化（至多 20，3 环 40），再各 +35（4 环 +45）。',
-    meta: { ring: 1, power: 0, elemType: '格斗', psType: '物理', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '格斗',
+      psType: '物理',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '5': 3 },
+      chargeAt: '每短休'
+    },
     params: [],
     vars: [],
     target: { mode: 'self' },
@@ -179,7 +206,16 @@ export const BUFF_MOVES: MoveProgram[] = [
     id: 'official.iron-defense',
     name: '铁壁',
     description: '1 环起（每短休 1 次）：物防 +45（3 环 +55，5 环 +65），并获得种族等级层「刚毅」。',
-    meta: { ring: 1, power: 0, elemType: '钢', psType: '物理', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '钢',
+      psType: '物理',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '4': 3 },
+      chargeAt: '每短休'
+    },
     params: [
       { key: '种族等级', label: '获取本招式的种族等级', type: 'number', default: 1 }
     ],
@@ -223,7 +259,16 @@ export const BUFF_MOVES: MoveProgram[] = [
     id: 'official.calm-mind',
     name: '冥想',
     description: '1 环起（每短休 1 次）：特攻特防 +35（4 环 +45）并移除困惑/畏缩/恍惚各 10 层；3 环起可选专注模式。',
-    meta: { ring: 1, power: 0, elemType: '超能力', psType: '特殊', costPP: 30, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 1,
+      power: 0,
+      elemType: '超能力',
+      psType: '特殊',
+      costPP: 30,
+      maxCharge: 1,
+      maxChargeByRing: { '1': 1, '2': 2, '5': 3 },
+      chargeAt: '每短休'
+    },
     params: [
       { key: '专注模式', label: '3 环起使用专注蓄力模式', type: 'bool', default: false }
     ],

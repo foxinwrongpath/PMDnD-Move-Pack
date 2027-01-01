@@ -43,6 +43,7 @@ export const SAVE_MOVES: MoveProgram[] = [
     params: [],
     vars: [],
     target: { mode: 'manual' },
+    aim: { shape: 'line', range: 12, width: 1, side: 'enemy' },
     handlers: [
       {
         on: 'cast',
@@ -145,6 +146,7 @@ export const SAVE_MOVES: MoveProgram[] = [
     params: [],
     vars: [],
     target: { mode: 'manual' },
+    aim: { shape: 'line', range: 12, width: 1, side: 'enemy' },
     handlers: [
       {
         on: 'cast',
@@ -193,6 +195,7 @@ export const SAVE_MOVES: MoveProgram[] = [
     params: [],
     vars: [],
     target: { mode: 'inRange', side: 'any', range: 12 },
+    aim: { shape: 'circle', range: 12, centered: true, side: 'any' },
     handlers: [
       {
         on: 'cast',

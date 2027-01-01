@@ -30,6 +30,7 @@ PMDnD-Move-Pack/
 │   ├── pack-types.ts          # .pmove-pack.json / .pfn.json 容器类型
 │   ├── packs/
 │   │   ├── official/          # 官方《招式手册》招式（cantrips/attacks/saves/buffs/env/reactions）
+│   │   ├── examples/          # 示例招式包（迁移自计算器 presets.ts，18 个演示招式）
 │   │   └── homebrew-example/  # 房规/团内示例包（演示参数、变量、自定义函数、自定义状态）
 │   └── shared-functions/      # 可复用的跨招式自定义函数（导出为 .pfn.json）
 ├── scripts/

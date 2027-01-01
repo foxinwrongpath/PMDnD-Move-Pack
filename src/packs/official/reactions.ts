@@ -10,7 +10,16 @@ export const REACTION_MOVES: MoveProgram[] = [
     id: 'official.protect',
     name: '守住',
     description: '2 环（每短休 1 次，所有守住类共用）：以反应进入「守住」状态（回避 +30，双防无法下降），持续至下回合开始。',
-    meta: { ring: 2, power: 0, elemType: '一般', psType: '特殊', costPP: 60, maxCharge: 1, chargeAt: '每短休' },
+    meta: {
+      ring: 2,
+      power: 0,
+      elemType: '一般',
+      psType: '特殊',
+      costPP: 60,
+      maxCharge: 1,
+      chargeAt: '每短休',
+      chargeGroup: 'protect'
+    },
     statuses: [
       {
         name: '守住',
