@@ -29,10 +29,10 @@
       "source": "万圣夜.md",
       "chapter": "第六世代",
       "id": "official.wan-sheng-ye",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "魅力豁免失败施加自定义「万圣夜」状态 10 回合（属性相克追加一次幽灵修正用 hint）。",
       "existing": false
     },
     {
@@ -40,10 +40,10 @@
       "source": "万有引力.md",
       "chapter": "第八世代",
       "id": "official.wan-you-yin-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力表 1–6 环；敏捷失败 attrMod 物防 -20；2 环体质失败 3/5 层困惑，对困惑 +0.5；3/4 环高抛/专注巨型苹果用 hint。",
       "existing": false
     },
     {
@@ -51,10 +51,10 @@
       "source": "三旋击.md",
       "chapter": "第八世代",
       "id": "official.san-xuan-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "连续 3 次伤害（20/40/50→115），中断逻辑；3/5 环全命中敏捷失败物防 -20/-30；4 环第 3 击 +3 层寒冷；6 环多目标与 +1 优势/+0.5 修正。",
       "existing": false
     },
     {
@@ -62,10 +62,10 @@
       "source": "三连箭.md",
       "chapter": "第八世代",
       "id": "official.san-lian-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "腿技 35→65 钝击 + 智力豁免看破；3 箭各 10→25 穿刺（adv 1，5 环全射主目标 adv 2），4 环可分流目标，6 环流血/看破 5 层/暴击阈值。",
       "existing": false
     },
     {
@@ -84,10 +84,10 @@
       "source": "三连钻.md",
       "chapter": "第九世代",
       "id": "official.san-lian-zuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3 次水物理穿刺 30→60（升环 +5）；2 环体质失败 2 层潮湿；3 环物防 -10×受击次数；4 环可打不同目标；5 环潮湿 2×次数。",
       "existing": false
     },
     {
@@ -106,10 +106,10 @@
       "source": "上菜.md",
       "chapter": "第九世代",
       "id": "official.shang-cai",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "龙物理钝击或治疗友方（2 环）；「目标类型」「检定成功」「姿势」参数控制增益（物攻/物防 +25/35、移动力 +2/4）；6 环能力向 0 变化 20 与自疗 hint。",
       "existing": false
     },
     {
@@ -117,10 +117,10 @@
       "source": "下压踢.md",
       "chapter": "第九世代",
       "id": "official.xia-ya-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "rollAttackNatural 低骰自伤/4 环改为 -2 命中目标；2 环敏捷检定免自伤；3 环看破+困惑；5 环无法移动目标 +1 优势；6 环跳跃高度参数。",
       "existing": false
     },
     {
@@ -139,10 +139,10 @@
       "source": "丛林治疗.md",
       "chapter": "第八世代",
       "id": "official.cong-lin-zhi-liao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环 80→110 群体治疗；「驱散状态」removeStatus 3+ 层；「附赠扩展」消耗附赠并 hint；5/6 环树林与优势用 hint。",
       "existing": false
     },
     {
@@ -150,10 +150,10 @@
       "source": "临别礼物.md",
       "chapter": "第三世代",
       "id": "official.lin-bie-li-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "魅力豁免劣势失败：逐项 levelMod 归基准 + attrMod 物攻/特攻 -45；施放后自身 status 昏迷 2 回合（hint 无法驱散）。",
       "existing": false
     },
     {
@@ -183,10 +183,10 @@
       "source": "二连击.md",
       "chapter": "第四世代",
       "id": "official.er-lian-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "2 次一般物理钝击 50/75/95（3/5 环）；「借机攻击」参数 3–4 环修正 -1、5 环无惩罚。",
       "existing": false
     },
     {
@@ -205,10 +205,10 @@
       "source": "亚空裂斩.md",
       "chapter": "第四世代",
       "id": "official.ya-kong-lie-zhan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "敏捷豁免失败伤害 -2；4 环追加魅力失败束缚 1 回合；zone.create 空间裂缝 5 回合（maxPerOwner 1/3，宽度参数）；其余裂缝规则 hint。",
       "existing": false
     },
     {
@@ -260,10 +260,10 @@
       "source": "以牙还牙.md",
       "chapter": "第四世代",
       "id": "official.yi-ya-huan-ya",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "反应反击 60→100+5/环恶物理钝击；「远程反击」参数与每短休次数=环位 hint。",
       "existing": false
     },
     {
@@ -271,10 +271,10 @@
       "source": "仪仗魅剑.md",
       "chapter": "补充招式",
       "id": "official.yi-zhang-mei-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "85→175 妖精物理穿刺 + 感知失败 2/3 层迷离；「易伤叠加」参数每层 +2 修正；6 环 resource attackAction 1；3/4 环机制 hint。",
       "existing": false
     },
     {
@@ -282,10 +282,10 @@
       "source": "仪仗魅剑：普通攻击.md",
       "chapter": "补充招式",
       "id": "official.yi-zhang-mei-jian-pu-tong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "2–6 环 110→175 妖精物理穿刺；视为近战普通攻击。",
       "existing": false
     },
     {
@@ -293,10 +293,10 @@
       "source": "伏特攻击.md",
       "chapter": "第三世代",
       "id": "official.fu-te-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "主目标伤害 + 额外目标（3 环 2 个/6 环 4 个，修正 -6/-8）与主目标 -1×数量；命中自伤 noAttackRoll -4；5 环 3 层麻痹豁免劣势；「延长移动力」参数。",
       "existing": false
     },
     {
@@ -315,10 +315,10 @@
       "source": "佯攻.md",
       "chapter": "第四世代",
       "id": "official.yang-gong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "智力豁免失败 nextAttackMod adv+ignoreMissPenalty（4 环多次）；成功 1 环 dis、2 环起无劣势。",
       "existing": false
     },
     {
@@ -337,10 +337,10 @@
       "source": "信号光束.md",
       "chapter": "第三世代",
       "id": "official.xin-hao-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "80→140 虫特殊；2 环敏捷失败 2 层信息素；3 环智力失败 2 层困惑；5 环直接 +1/+1；4/6 环下次攻击优势与寻路 hint。",
       "existing": false
     },
     {
@@ -348,10 +348,10 @@
       "source": "信号打击.md",
       "chapter": "补充招式",
       "id": "official.xin-hao-da-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "100→175 虫物理钝击；2 环敏捷失败 3/5 层信息素；4/6 环魅力失败命中保底 10/15 与寻路 hint。",
       "existing": false
     },
     {
@@ -381,10 +381,10 @@
       "source": "假哭.md",
       "chapter": "第三世代",
       "id": "official.jia-ku",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "智力豁免失败 attrMod 特防 -35/-45；4 环感知失败庇护效果 hint；5 环豁免劣势且成功 -25；6 环反应参数；次数 1/2/3。",
       "existing": false
     },
     {
@@ -392,10 +392,10 @@
       "source": "假跪真撞.md",
       "chapter": "第八世代",
       "id": "official.jia-gui-zhen-zhuang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-19",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「对抗成功」「目标失能」「激进破绽」参数控制 adv/dis；2/4/6 环恍惚/困惑 3/5 层；5 环 ignoreMissPenalty 与禁反应 hint。",
       "existing": false
     },
     {
@@ -414,10 +414,10 @@
       "source": "偷懒.md",
       "chapter": "第三世代",
       "id": "official.tou-lan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "heal 165，「附赠动作」参数修正 -1 并 resource bonusAction。",
       "existing": false
     },
     {
@@ -447,10 +447,10 @@
       "source": "充电.md",
       "chapter": "第三世代",
       "id": "official.chong-dian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "concentrate + 自定义「充电」状态 10 回合；onConcentrationEnd 清理；触发规则 hint。",
       "existing": false
     },
     {
@@ -458,10 +458,10 @@
       "source": "充电光束.md",
       "chapter": "第四世代",
       "id": "official.chong-dian-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "威力 50/85/100；「检定结果」「检定掷骰」参数，成功 attrMod 特攻 +15/20 上限 35/50（vars 累计）；5 环掷骰≥20 施加「充电·瞬发」状态。",
       "existing": false
     },
     {
@@ -535,10 +535,10 @@
       "source": "光能脉冲.md",
       "chapter": "补充招式",
       "id": "official.guang-neng-mai-chong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环 150→190 光耀特殊；敏捷失败 +3 层破防；4 环起 zone.create 耀光区域 5 回合；onAnyTurnStart 区域内结算 50 伤害 + 感知失败破防；6 环 setCooldown 5。",
       "existing": false
     },
     {
@@ -546,10 +546,10 @@
       "source": "克命爪.md",
       "chapter": "第八世代",
       "id": "official.ke-ming-zhua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "85→175 毒物理挥砍；体质失败按「状态1」「状态2」参数附加 2/3/5 层；3 环成功则下次体质豁免劣势 hint。",
       "existing": false
     },
     {
@@ -557,10 +557,10 @@
       "source": "全开猛撞.md",
       "chapter": "第九世代",
       "id": "official.quan-kai-meng-zhuang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "主目标冲撞 +「属性克制加成大于0」参数 +0.5；4 环起爆炸对列表其余目标 -6（6 环 3m 不伤友方）；5 环智力失败 5 层看破。",
       "existing": false
     },
     {
@@ -568,10 +568,10 @@
       "source": "公正裁决.md",
       "chapter": "补充招式",
       "id": "official.gong-zheng-cai-jue",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "5 环 180 光耀特殊；感知豁免失败严重破防、成功 -2 且 10 层破防；阵营限制 hint。",
       "existing": false
     },
     {
@@ -590,10 +590,10 @@
       "source": "共振牵引.md",
       "chapter": "补充招式",
       "id": "official.gong-zhen-qian-yin",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "体质失败 5/10 层共振（3 环）；5 环失败震荡 1 回合、成功 5 层共振；翻倍多目标 hint。",
       "existing": false
     },
     {
@@ -623,10 +623,10 @@
       "source": "冤冤相报.md",
       "chapter": "第八世代",
       "id": "official.yuan-yuan-xiang-bao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "力量失败物攻 -20；2/6 环感知失败恍惚 3/5 层；多参数（记录/重创/负面层数/范围/反应）组合计算修正与优劣势。",
       "existing": false
     },
     {
@@ -645,10 +645,10 @@
       "source": "冰冷视线.md",
       "chapter": "第八世代",
       "id": "official.bing-leng-shi-xian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "超能力/冰属性参数；智力失败 3/5 层寒冷 + 4 环困惑；3 环专注与「强化攻击」参数；5 环 vars.视线连击层数 +0.5 至 +2；onConcentrationEnd 清零。",
       "existing": false
     },
     {
@@ -713,10 +713,10 @@
       "source": "冰冻牙.md",
       "chapter": "第四世代",
       "id": "official.bing-dong-ya",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "85→175 冰物理穿刺；对畏缩 +0.5；感知失败 2/4 层畏缩 + 2 环体质失败 2/4 层流血；6 环流血+畏缩 ≥10 优势；3/5 环飞扑 hint。",
       "existing": false
     },
     {
@@ -735,10 +735,10 @@
       "source": "冰山风.md",
       "chapter": "第八世代",
       "id": "official.bing-shan-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "范围敏捷豁免失败伤害 +2/5 层畏缩与 2/5 层寒冷、成功 -2、对畏缩 +0.5；4 环力量失败 push 3m；「冰山形态」「不伤友方」参数。",
       "existing": false
     },
     {
@@ -757,10 +757,10 @@
       "source": "冰旋.md",
       "chapter": "第九世代",
       "id": "official.bing-xuan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "冲撞路径伤害 50→85、ignoreMissPenalty；6 环体质失败 5 层寒冷与滑冰参数 adv；滑冰地表/消场地 hint。",
       "existing": false
     },
     {
@@ -779,10 +779,10 @@
       "source": "冰球.md",
       "chapter": "第三世代",
       "id": "official.bing-qiu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "戏法：自定义「冰球」状态（noOpportunity）+ vars 回合数；onTurnStart 计数、onEnterReach 伤害（变圆 +1 优势）、onStatusExpire 清零。",
       "existing": false
     },
     {
@@ -790,10 +790,10 @@
       "source": "冰砾.md",
       "chapter": "第四世代",
       "id": "official.bing-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "戏法 35 冰物理挥砍 + 体质失败 1 层寒冷。",
       "existing": false
     },
     {
@@ -812,10 +812,10 @@
       "source": "冰锥.md",
       "chapter": "第三世代",
       "id": "official.bing-zhui",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "数量 1+1d4（4 环 2+1d4）× 威力 25+5/环；「储存数量」参数；3 环敏捷失败流血、5 环体质失败寒冷。",
       "existing": false
     },
     {
@@ -856,10 +856,10 @@
       "source": "冷冻干燥.md",
       "chapter": "第六世代",
       "id": "official.leng-dong-gan-zao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "90→140 冰特殊；对水属性自动 +2 修正、干燥目标 +0.5；「转为干燥」「消耗潮湿」「消耗层数」参数移除潮湿并追加寒冷/干燥与修正；6 环规则 hint。",
       "existing": false
     },
     {
@@ -867,10 +867,10 @@
       "source": "冷笑话.md",
       "chapter": "第九世代",
       "id": "official.leng-xiao-hua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "感知失败 5 层寒冷 + 2 环自定义「冷笑话·冻僵」movMdf -4；3 环 concentrationSave；4/6 环禁反应与检定劣势 hint；5 环 resource mov +3 与 setNoOpportunity。",
       "existing": false
     },
     {
@@ -878,10 +878,10 @@
       "source": "冷锋.md",
       "chapter": "补充招式",
       "id": "official.leng-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "85→175 冰物理穿刺 + 体质失败 2/3 层寒冷；2–6 环普通攻击联动规则 hint。",
       "existing": false
     },
     {
@@ -889,10 +889,10 @@
       "source": "冷锋：普通攻击.md",
       "chapter": "补充招式",
       "id": "official.leng-feng-pu-tong-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-20",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "2–6 环 110→175 冰物理穿刺；视为近战普通攻击。",
       "existing": false
     },
     {
@@ -900,10 +900,10 @@
       "source": "冻寒冲锋.md",
       "chapter": "补充招式",
       "id": "official.dong-han-chong-feng",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "主目标黯蚀物理钝击 + 魅力失败 3 层溶解；命中自伤 noAttackRoll -4；5 环起列表其余目标敏捷失败 -2 且自伤改 -6；6 环 hint。",
       "existing": false
     },
     {
@@ -933,10 +933,10 @@
       "source": "击掌奇袭.md",
       "chapter": "第三世代",
       "id": "official.ji-zhang-qi-xi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "65 一般物理钝击；「战斗第一轮」「借机攻击」参数触发感知豁免（曾被命中过优势）失败震慑 1 回合 hint。",
       "existing": false
     },
     {
@@ -955,10 +955,10 @@
       "source": "制裁光砾.md",
       "chapter": "第四世代",
       "id": "official.zhi-cai-guang-li",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "多参数控制属性/攻击能力/伤害类别/性相；ignoreMissPenalty；attack/def 按类别组合传入。",
       "existing": false
     },
     {
@@ -966,10 +966,10 @@
       "source": "刷刷茶炮.md",
       "chapter": "第九世代",
       "id": "official.shua-shua-cha-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "范围敏捷失败伤害 + 2/3/5 层灼伤、成功 -2；按有效伤害 50%/100% 治疗自身；「不伤友方」「转移治疗」参数；6 环灼伤池 ≥6 优势。",
       "existing": false
     },
     {
@@ -1043,10 +1043,10 @@
       "source": "劈瓦.md",
       "chapter": "第三世代",
       "id": "official.pi-wa",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "shieldRatio 2/3；3/5 环按物防/特防超基准 +0.5；6 环 HP 伤害后体质失败清空正向等级（shieldAbsorbed>0 劣势）；屏障规则 hint。",
       "existing": false
     },
     {
@@ -1054,10 +1054,10 @@
       "source": "力场护盾.md",
       "chapter": "补充招式",
       "id": "official.li-chang-hu-dun",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "shield(power, 力场, modifier +2 若「消耗力场一致」)；4/6 环减伤/抗性与恢复 hint；range 3/6m hint。",
       "existing": false
     },
     {
@@ -1065,10 +1065,10 @@
       "source": "力量宝石.md",
       "chapter": "第四世代",
       "id": "official.li-liang-bao-shi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "岩石特殊钝击 +「强化属性」「强化生效」参数追加该属性伤害（-8）；岩石专属 +0.5；6 环按属性映射 stMap 附加状态（魅力豁免）；3–5 环 STAB 规则 hint。",
       "existing": false
     },
     {
@@ -1087,10 +1087,10 @@
       "source": "力量戏法.md",
       "chapter": "第四世代",
       "id": "official.li-liang-xi-fa",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "concentrate + 自定义「力量戏法」状态 10 回合；onConcentrationEnd 清理；物攻/物防互换 hint。",
       "existing": false
     },
     {
@@ -1098,10 +1098,10 @@
       "source": "力量转换.md",
       "chapter": "第八世代",
       "id": "official.li-liang-zhuan-huan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "「组」参数选择物攻物防/特攻特防；目标两项 levelOf 平均取 5 倍数 levelMod；魅力豁免抵抗。",
       "existing": false
     },
     {
@@ -1109,10 +1109,10 @@
       "source": "加农光炮.md",
       "chapter": "第四世代",
       "id": "official.jia-nong-guang-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "80→140 钢特殊；2/5 环感知失败共振 3/5 层；3 环魅力失败 attrMod 特防 -20；6 环「自身强化合计」参数按 +20 阶梯增加层数与减益。",
       "existing": false
     },
     {
@@ -1120,10 +1120,10 @@
       "source": "加农水炮.md",
       "chapter": "第三世代",
       "id": "official.jia-nong-shui-pao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "5/6 环 200/215 水特殊，敏捷豁免失败 -2；env.set 湿度上升 5；自身 status 失能 2；6 环失败 5 层寒冷。",
       "existing": false
     },
     {
@@ -1131,10 +1131,10 @@
       "source": "勇气填充.md",
       "chapter": "第八世代",
       "id": "official.yong-qi-tian-chong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "移除自身 10 种状态合计 20 层 + attrMod 特攻/特防 +35/45；3 环自定义「勇气填充·定力」；6 环对列表友方同样移除并 hint；次数 1/2/3。",
       "existing": false
     },
     {
@@ -1142,10 +1142,10 @@
       "source": "勇鸟猛攻.md",
       "chapter": "第四世代",
       "id": "official.yong-niao-meng-gong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "直线突击多目标（「撞击次数」「自伤累计修正」参数）：每多撞 1 个 -2（6 环 -1），自伤 noAttackRoll -4 叠加；修正≤-4 停止；6 环加成 hint。",
       "existing": false
     },
     {
@@ -1175,10 +1175,10 @@
       "source": "十字剪.md",
       "chapter": "第四世代",
       "id": "official.shi-zi-jian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2 次虫物理挥砍 40+5/环 adv 1；5 环按流血/信息素 critThreshold；2 环体质流血、3 环敏捷信息素；6 环暴击次数叠加劣势与 +3 层/次。",
       "existing": false
     },
     {
@@ -1197,10 +1197,10 @@
       "source": "十字毒刃.md",
       "chapter": "第四世代",
       "id": "official.shi-zi-du-ren",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2 次毒/酸物理挥砍（表 40/50/55/60/65）adv 1；4/6 环按中毒/腐蚀/溶解 critThreshold；体质失败按环位附加中毒/腐蚀/溶解。",
       "existing": false
     },
     {
@@ -1208,10 +1208,10 @@
       "source": "千变万花.md",
       "chapter": "第九世代",
       "id": "official.qian-bian-wan-hua",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "40→85 草物理穿刺 adv 2 + noFumble；「范围爆炸」「不立即爆炸」「隐匿放置」参数；自定义「千变万花·花束」状态 2 回合；其余规则 hint。",
       "existing": false
     },
     {
@@ -1219,10 +1219,10 @@
       "source": "千变万花：传奇动作.md",
       "chapter": "特殊招式",
       "id": "official.qian-bian-wan-hua-chuan-qi-dong-zuo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "50→105 草物理穿刺 adv 2 + noFumble + ignoreMissPenalty；「对抗成功」「对抗技能」「连续成功」参数计算修正与优势；感知失败 3/5 层恍惚或 6 环恐慌 1 回合；暴击加值 hint。",
       "existing": false
     },
     {
@@ -1230,10 +1230,10 @@
       "source": "千波激荡.md",
       "chapter": "第六世代",
       "id": "official.qian-bo-ji-dang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "锥形范围 6+3×额外细胞、修正 +0.5/群；敏捷失败伤害 + 自定义「千波激荡·滞缓」（movMdf -2）；2/4/6 环细胞标记 DC 与增伤、3/5 环束缚；6 环倒地自动失败。",
       "existing": false
     },
     {
@@ -1241,10 +1241,10 @@
       "source": "千箭齐发.md",
       "chapter": "第六世代",
       "id": "official.qian-jian-qi-fa",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "每群 3 发共用 rollAttackNatural、额外细胞加群；2 环体质失败施加自定义「细胞标记」；3 环高空飞行击落 fallDamage；5 环寻路 hint。",
       "existing": false
     },
     {
@@ -1285,10 +1285,10 @@
       "source": "双光束.md",
       "chapter": "第九世代",
       "id": "official.shuang-guang-shu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-21",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "2 次射线（「目标分配」「保持专注」参数）；2 环智力失败困惑层数（4/6 环同目标豁免劣势与层数）；3 环专注与 vars.双光束叠加 计算修正（6 环 +0.3 上限 +2）；onConcentrationEnd 清零。",
       "existing": false
     },
     {
