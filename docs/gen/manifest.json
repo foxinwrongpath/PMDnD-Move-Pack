@@ -6526,10 +6526,10 @@
       "source": "生蛋.md",
       "chapter": "第一世代",
       "id": "official.sheng-dan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环治疗表 heal power；3 环自身 +0.5；保存/反应/6 环冲撞提示。",
       "existing": false
     },
     {
@@ -6537,10 +6537,10 @@
       "source": "生长.md",
       "chapter": "第一世代",
       "id": "official.sheng-zhang",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "物攻/特攻 attrMod；强烈光照 ≥5 层判定；3 环可选次级复原/治疗参数；6 环额外叠加上限提示。",
       "existing": false
     },
     {
@@ -6570,10 +6570,10 @@
       "source": "电光一闪.md",
       "chapter": "第一世代",
       "id": "official.dian-guang-yi-shan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环威力表；4 环借机优势与 6 环无羁状态提示；aspect 钝击。",
       "existing": false
     },
     {
@@ -6691,10 +6691,10 @@
       "source": "电磁波.md",
       "chapter": "第一世代",
       "id": "official.dian-ci-bo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "体质豁免（4 环劣势）失败麻痹 5/8 层 + 自定义状态「电磁波」敏捷/体质豁免劣势 2 回合。",
       "existing": false
     },
     {
@@ -6823,10 +6823,10 @@
       "source": "白雾.md",
       "chapter": "第一世代",
       "id": "official.bai-wu",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "zone 白雾（固定坐标快照）+ 专注清理；区域规则用 hint。",
       "existing": false
     },
     {
@@ -6834,10 +6834,10 @@
       "source": "百万吨重拳.md",
       "chapter": "第一世代",
       "id": "official.bai-wan-dun-zhong-quan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "自带劣势、2 环束缚/失能免劣势、6 环受他方威胁参数；critRollBonus 3/4 环；5 环昏迷。",
       "existing": false
     },
     {
@@ -6845,10 +6845,10 @@
       "source": "百万吨重踢.md",
       "chapter": "第一世代",
       "id": "official.bai-wan-dun-zhong-ti",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "3–6 环；自带劣势；4 环力量豁免击退；6 环体质豁免昏迷；移动/借机提示。",
       "existing": false
     },
     {
@@ -6999,10 +6999,10 @@
       "source": "睡觉.md",
       "chapter": "第一世代",
       "id": "official.shui-jiao",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "heal power 立即+onTurnStart 周期治疗；主动睡眠状态 stack=回合；4 环半血 +0.5；5/6 环提示。",
       "existing": false
     },
     {
@@ -7010,10 +7010,10 @@
       "source": "瞪眼.md",
       "chapter": "第一世代",
       "id": "official.deng-yan",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "全环数；物防 -45；二/三环异常与四环异常参数选择；豁免全自动过程仅感知豁免。",
       "existing": false
     },
     {
@@ -7021,10 +7021,10 @@
       "source": "瞬间失忆.md",
       "chapter": "第一世代",
       "id": "official.shun-jian-shi-yi",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "清除心智异常列表 + endConcentrate + attrMod 特防；statusExpire 回滚；6 环提示；onAttacked 提示。",
       "existing": false
     },
     {
@@ -7032,10 +7032,10 @@
       "source": "瞬间移动.md",
       "chapter": "第一世代",
       "id": "official.shun-jian-yi-dong",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "专注传送：vars 计回合；onConcentrationEnd 按 ctx.reason 提示距离；多目标/敌人传送用 hint。",
       "existing": false
     },
     {
@@ -7043,10 +7043,10 @@
       "source": "破坏光线.md",
       "chapter": "第一世代",
       "id": "official.po-huai-guang-xian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "5/6 环；敏捷豁免；护盾/强化降低/障碍清除/失能 2 回合（已自动施加失能）。",
       "existing": false
     },
     {
@@ -7296,21 +7296,22 @@
       "source": "神鸟猛击.md",
       "chapter": "第一世代",
       "id": "official.shen-niao-meng-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
-      "existing": false
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "15 PP/环（costPPCustom）；专注蓄力+remind；强光与目盲用 hint。",
+      "existing": false,
+      "costPPCustom": true
     },
     {
       "name": "神鸟猛击：攻击",
       "source": "神鸟猛击：攻击.md",
       "chapter": "第一世代",
       "id": "official.shen-niao-meng-ji-gong-ji",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "5/6 环；敏捷豁免失败伤害+震慑 1；6 环目盲目标优势/劣势自动判定；aspect 钝击。",
       "existing": false
     },
     {
@@ -7494,10 +7495,10 @@
       "source": "粉末弥漫.md",
       "chapter": "第一世代",
       "id": "official.fen-mo-mi-man",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L3",
+      "status": "generated",
+      "notes": "索引入口：混合粉末/粉末瓶/涂层由 DM 处理，实际结算引导至三个子招式。",
       "existing": false
     },
     {
@@ -7505,10 +7506,10 @@
       "source": "粉末弥漫：毒粉.md",
       "chapter": "第一世代",
       "id": "official.fen-mo-mi-man-du-fen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "生成器：3/6m 锥形；体质豁免失败 5/8 层中毒；5 环劣势。",
       "existing": false
     },
     {
@@ -7516,10 +7517,10 @@
       "source": "粉末弥漫：睡眠粉.md",
       "chapter": "第一世代",
       "id": "official.fen-mo-mi-man-shui-mian-fen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "生成器：3/6m 锥形；感知豁免失败 5/8 层瞌睡；5 环劣势。",
       "existing": false
     },
     {
@@ -7527,10 +7528,10 @@
       "source": "粉末弥漫：麻痹粉.md",
       "chapter": "第一世代",
       "id": "official.fen-mo-mi-man-ma-bi-fen",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "生成器：3/6m 锥形；体质豁免失败 5/8 层麻痹；5 环劣势。",
       "existing": false
     },
     {
@@ -7626,10 +7627,10 @@
       "source": "精神强念.md",
       "chapter": "第一世代",
       "id": "official.jing-shen-qiang-nian",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L2",
+      "status": "generated",
+      "notes": "1–6 环；魅力豁免（6 环 DC 加成与自动失败）；特防 -20/困惑/禁反状态；6 环二次豁免。",
       "existing": false
     },
     {
@@ -7637,10 +7638,10 @@
       "source": "精神波.md",
       "chapter": "第一世代",
       "id": "official.jing-shen-bo",
-      "batch": null,
-      "tier": null,
-      "status": "pending",
-      "notes": "",
+      "batch": "batch-07",
+      "tier": "L1",
+      "status": "generated",
+      "notes": "手写：伤害 + 智力豁免失败 1 层破防。",
       "existing": false
     },
     {
