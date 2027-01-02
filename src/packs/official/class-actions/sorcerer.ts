@@ -682,7 +682,7 @@ if (target.code !== caster.code && zone.inZone(target, "造风术")) {
       {
         on: 'onConcentrationEnd',
         code: `
-zone.remove("造风术", { caster: caster.code })
+if (target.code === caster.code) zone.remove("造风术", { caster: caster.code })
 `
       }
     ]
@@ -721,7 +721,7 @@ if (target.code !== caster.code && zone.inZone(target, "雪雨暴")) {
       {
         on: 'onConcentrationEnd',
         code: `
-zone.remove("雪雨暴", { caster: caster.code })
+if (target.code === caster.code) zone.remove("雪雨暴", { caster: caster.code })
 `
       }
     ]

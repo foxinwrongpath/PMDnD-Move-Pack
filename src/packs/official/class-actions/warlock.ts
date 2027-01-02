@@ -941,7 +941,7 @@ if (target.code !== caster.code && zone.inZone(target, "死云术")) {
       {
         on: 'onConcentrationEnd',
         code: `
-zone.remove("死云术", { caster: caster.code })
+if (target.code === caster.code) zone.remove("死云术", { caster: caster.code })
 `
       }
     ]
@@ -1112,7 +1112,7 @@ if (target.code !== caster.code && zone.inZone(target, "疫病虫群")) {
       {
         on: 'onConcentrationEnd',
         code: `
-zone.remove("疫病虫群", { caster: caster.code })
+if (target.code === caster.code) zone.remove("疫病虫群", { caster: caster.code })
 `
       }
     ]
