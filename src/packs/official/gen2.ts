@@ -1089,6 +1089,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       {
         "on": "onStatusExpire",
         "code": "if (target.code === caster.code && statusName === \"镜面反射\") {\n  const total = Number(vars.镜面伤害) || 0\n  const r0 = Number(vars.镜面环位) || 3\n  const power = Math.floor(total * 400 / Math.max(1, target.maxHP))\n  if (target.hasStatus(\"失能\")) {\n    vars.镜面伤害 = 0\n    vars.镜面目标 = \"\"\n    vars.镜面被击 = false\n    hint(\"镜面反射因失能解除：不触发反击。\")\n  } else if (power > 0) {\n    const foe = getCreature(vars.镜面目标)\n    if (foe) {\n      const opts = { type: 反击属性, upcastBonus: false }\n      if (r0 >= 6 && vars.镜面被击) {\n        opts.modifier = 1\n        opts.ignoreMissPenalty = true\n      }\n      damage(foe, power, opts)\n      hint(\"镜面反射反击：对 \" + foe.name + \" 造成 \" + power + \" 威力\" + 反击属性 + \"特殊伤害（记录伤害 \" + total + \" ÷ 最大 HP \" + target.maxHP + \" × 400）；6 环若其期间攻击过你则修正 +1 且无视命中减值；请核对属性/性相选择与超能力 STAB。\")\n    } else {\n      hint(\"镜面反射反击：威力 \" + power + \"（记录伤害 \" + total + \"），请手动指定 12m 内目标结算。\")\n    }\n  }\n  vars.镜面伤害 = 0\n  vars.镜面目标 = \"\"\n  vars.镜面被击 = false\n}"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && !target.hasStatus(\"镜面反射\") && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：若为特殊伤害，如需消耗反应使用「镜面反射」（记录特殊伤害并在结束时反击），请主动施放。\")\n}"
       }
     ]
   },
@@ -2217,6 +2221,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       {
         "on": "onConcentrationEnd",
         "code": "if (target.code === caster.code) {\n  removeStatus(caster, \"挺住·-1\")\n  removeStatus(caster, \"挺住·-2\")\n}"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && !target.hasStatus(\"挺住·-1\") && !target.hasStatus(\"挺住·-2\") && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：如需消耗反应与 1 次/长休使用「挺住」，请主动施放（专注期间受击伤害修正 -1/-2，濒死伤害可过专注豁免锁 1 HP）。\")\n}"
       }
     ]
   },
@@ -2351,6 +2359,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       {
         "on": "onTurnStart",
         "code": "if (vars.纹理2原属性 !== \"\") {\n  const restore = 原属性 || vars.纹理2原属性\n  setType(caster, restore === \"无属性\" ? [] : restore.split(\"/\"))\n  vars.纹理2原属性 = \"\"\n  removeStatus(caster, \"纹理 2\")\n  hint(\"纹理 2 结束：属性已恢复为 \" + restore + \"。\")\n}"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && !target.hasStatus(\"纹理 2\") && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：如需消耗反应使用「纹理 2」（临时改为抵抗该属性的单属性），请主动施放。\")\n}"
       }
     ]
   },

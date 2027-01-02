@@ -3677,6 +3677,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       {
         "on": "onStatusExpire",
         "code": "if (target.code === caster.code && statusName === \"双倍奉还\") {\n  const total = vars.奉还伤害\n  if (total > 0) {\n    const bonus = Math.floor(total * 400 / Math.max(1, target.maxHP))\n    const foe = getCreature(vars.奉还对象)\n    if (foe && bonus > 0) {\n      damage(foe, bonus, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n      hint(\"双倍奉还反击：对 \" + foe.name + \" 追加 \" + bonus + \" 威力额外伤害（继承徒手/武器普通攻击掷骰，请核对普通攻击部分）。\")\n    } else if (bonus > 0) {\n      hint(\"双倍奉还反击：额外伤害威力 \" + bonus + \"，请手动对目标结算（未找到最后攻击者）。\")\n    }\n  }\n  setVar(caster, \"奉还伤害\", 0)\n  setVar(caster, \"奉还对象\", \"\")\n}"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && !target.hasStatus(\"双倍奉还\") && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：如需消耗反应使用「双倍奉还」（记录物理伤害并在结束时反击），请主动施放。\")\n}"
       }
     ]
   },

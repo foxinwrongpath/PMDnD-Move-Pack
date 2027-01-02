@@ -101,6 +101,14 @@ if (target.code === caster.code && ctx.damageDef === "物防" && caster.hasStatu
 `
       },
       {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code && !target.hasStatus("双倍奉还") && caster.currentReaction > 0) {
+  hint("即将受到攻击：若为物理伤害，如需消耗反应使用「元素凝身：双倍奉还」，请主动施放。")
+}
+`
+      },
+      {
         on: 'onTurnStart',
         code: `
 if (target.code === caster.code && caster.hasStatus("双倍奉还")) removeStatus(caster, "双倍奉还")

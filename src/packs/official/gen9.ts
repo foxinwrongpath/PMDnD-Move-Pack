@@ -1100,6 +1100,10 @@ export const GEN9_MOVES: MoveProgram[] = [
       {
         "on": "cast",
         "code": "const p = [0, 0, 0, 100, 115, 125, 130][ring] || 100\nconst stName = String(五环状态) === \"超会心\" ? \"超会心\" : \"震慑\"\nif (对抗成功) {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) continue\n    damage(t, p, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n    if (ring >= 6 && !尝试打断) continue\n    if (!save(t, \"感知\").ok) {\n      hint(t.name + \"：本次攻击被打断（不返还任何资源）。\" + (ring >= 5 ? \"另陷入「\" + stName + \"」1 回合。\" : \"\"))\n      if (ring >= 5) status(t, stName, 1)\n    }\n  }\n} else {\n  hint(\"快手还击：敏捷对抗检定失败 → 不造成伤害也无法打断。\")\n}\nhint(\"快手还击：每短休 1 次（4 环 2 次）；6 环：次数耗尽仍可使用但无法再尝试打断；仅当选择尝试并成功打断时才消耗次数。\")"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：若为触及内攻击，如需消耗反应使用「快手还击」（敏捷对抗并尝试打断），请主动施放。\")\n}"
       }
     ]
   },

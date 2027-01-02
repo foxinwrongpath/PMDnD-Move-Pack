@@ -483,6 +483,10 @@ export const GEN5_MOVES: MoveProgram[] = [
       {
         "on": "cast",
         "code": "resource(caster, \"reaction\", -1)\nhint(\"虫之抵抗：1 反应（在你受到一次来自敌方的攻击后），对 12m 内攻击者使用。\")\nfor (const t of targets) {\n  damage(t, 50, { type: \"虫\", upcastBonus: false })\n  if (!save(t, \"感知\").ok) levelMod(t, \"特攻\", -20)\n}\nif (ring > 1) hint(\"升环：本招式豁免 DC 每环 +1（当前 +\" + (ring - 1) + \"）。\")"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：受击后如需消耗反应使用「虫之抵抗」（反击 12m 内攻击者并降特攻），请主动施放。\")\n}"
       }
     ]
   },
@@ -1599,6 +1603,10 @@ export const GEN5_MOVES: MoveProgram[] = [
       {
         "on": "cast",
         "code": "const p = [0, 0, 70, 85, 95, 100, 110][ring] || 70\nconst bonus = ring >= 4 && 额外修正 ? 2 : 0\nconst mb = ring >= 5 && 位移 ? 1 : 0\nconst rng = ring >= 5 ? 12 : 6\nhint(\"快速防守：当目标即将受到攻击时以 1 个反应施放（6 环可用 1 个动作主动施放；范围为 \" + rng + \"m 内友方或自己）；在其受击前给予护盾。\")\nfor (const t of targets) {\n  shield(t, p + bonus + mb, true)\n  if (ring >= 3 && !(ring >= 4 && 额外修正)) status(t, \"快速防守·庇佑\", 1)\n}\nif (ring >= 5 && 位移) hint(\"5 环位移：若移动力足够且路径通畅，可消耗移动力位移至目标身旁（最多 \" + (ring >= 6 ? \"6m\" : \"3m\") + \"，不招致借机攻击）；成功位移则本招式伤害修正额外 +1（已计入护盾值）；对自身使用时无法触发。\")\nif (ring >= 6) hint(\"6 环：3 环的「所有豁免具有优势」效果持续至护盾被击破（不再限于目标下回合开始前）。\")"
+      },
+      {
+        "on": "onAttacked",
+        "code": "if (target.code === caster.code && caster.currentReaction > 0) {\n  hint(\"即将受到攻击：如需消耗反应使用「快速防守」（给予护盾），请主动施放。\")\n}"
       }
     ]
   },

@@ -364,6 +364,14 @@ if (target.code === caster.code && statusName === "护盾术") {
   vars.护盾术回避 = 0
 }
 `
+      },
+      {
+        on: 'onAttacked',
+        code: `
+if (target.code === caster.code && !target.hasStatus("护盾术") && caster.currentReaction > 0) {
+  hint("即将受到攻击：如需消耗反应使用「护盾术」（回避 +3，不受魔法飞弹影响），请主动施放。")
+}
+`
       }
     ]
   }),
