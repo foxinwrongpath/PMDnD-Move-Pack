@@ -616,6 +616,7 @@ if (target.code === caster.code) {
     elemType: '火',
     psType: '特殊',
     desc: '1 环（塑能·火属性，1 动作，自身 3m 锥状，V/S，立即）：锥形内生物敏捷豁免失败受 105 威力火特殊伤害，成功 -2；升环每环 +10。',
+    aim: { shape: 'cone', range: 3, angle: 90, side: 'enemy' },
     cast: `
 const p = 105 + upcast * 10
 hint("燃烧之手：自身前方 3m 锥状范围内所有生物（请选中）。可燃物会被点燃。")

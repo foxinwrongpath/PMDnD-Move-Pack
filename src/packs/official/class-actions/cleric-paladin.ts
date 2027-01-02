@@ -235,6 +235,7 @@ if (target.code === caster.code) {
       { key: '等级', label: '角色等级（70/100 提升威力）', type: 'number', default: 1 },
       { key: '模式', label: '群体护盾 / 圣疗护盾', type: 'string', default: '群体护盾' }
     ],
+    aim: { shape: 'circle', range: 6, side: 'ally', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 140 : lv >= 70 ? 110 : 80
@@ -359,6 +360,7 @@ hint("引导神力：毁灭狂怒：消耗 1 引导神力充能，使本次风�
       { key: '额外圣疗充能', label: '额外消耗的圣疗充能数（每点修正 +0.5）', type: 'number', default: 0 },
       { key: '模式', label: '初始治疗 / 额外治疗', type: 'string', default: '初始治疗' }
     ],
+    aim: { shape: 'circle', range: 3, side: 'ally', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 100 : lv >= 70 ? 85 : 70
@@ -404,6 +406,7 @@ hint("破胆斥喝状态持续 1 分钟；对宿敌的该豁免具有劣势（�
     elemType: '无属性',
     psType: '物理',
     params: [{ key: '等级', label: '角色等级（40/70/100 提升威力）', type: 'number', default: 1 }],
+    aim: { shape: 'circle', range: 6, side: 'ally', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 175 : lv >= 70 ? 150 : lv >= 40 ? 125 : 100
@@ -439,6 +442,7 @@ hint("附赠动作指令：①每魅惑期一次使植物生长给予果实；�
     desc: '古贤之誓动作（1 动作，1 引导神力充能，6m，1 分钟）：进入自然之怒状态；期间可 1 动作令 6m 内可见生物力量豁免（魅力 DC），失败陷入至多 10 回合束缚（每回合开始可再豁免）；70 级可束缚 1.5m 内所有敌人；100 级可用附赠动作束缚 1 个目标 1 回合。',
     ring: null,
     params: [{ key: '等级', label: '角色等级（70/100 解锁强化）', type: 'number', default: 1 }],
+    aim: { shape: 'circle', range: 1.5, side: 'enemy', centered: true },
     cast: `
 const lv = Number(等级) || 0
 if (targets.length === 0) hint("引导神力：自然之怒：进入 1 分钟状态；使用 1 动作时请选择 6m 内可见的 1 个生物（70 级起含其 1.5m 内敌人）。")
@@ -516,6 +520,7 @@ for (const t of targets) {
     elemType: '光耀',
     psType: '特殊',
     params: [{ key: '等级', label: '角色等级（40/70/100 提升威力）', type: 'number', default: 1 }],
+    aim: { shape: 'circle', range: 6, side: 'enemy', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 95 : lv >= 70 ? 80 : lv >= 40 ? 65 : 50

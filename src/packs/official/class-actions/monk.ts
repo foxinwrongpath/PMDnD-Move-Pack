@@ -128,6 +128,7 @@ hint("卓越战技：格挡：消耗 1 反应与 1 卓越骰，本次对你造�
     desc: '战斗大师动作（1 卓越骰）：进行近战徒手或近战武器普通攻击时，将攻击范围变为以你为中心、朝向你面前的 90° 扇形区域（触及范围为半径）。',
     ring: null,
     target: { mode: 'self' },
+    aim: { shape: 'cone', range: 6, angle: 90, side: 'enemy' },
     cast: `
 nextAttackMod(caster, { tags: ["横扫攻击"], uses: 1 })
 hint("卓越战技：横扫攻击：消耗 1 卓越骰，本次近战徒手/武器普通攻击改为以你为中心、面前 90° 扇形触及范围（请按扇形选择目标并分别结算）。")
@@ -408,6 +409,7 @@ hint("奥术射击：爆裂射击：2m 半径内目标受到 " + p + " 威力力
     ring: null,
     target: { mode: 'self' },
     params: [{ key: '等级', label: '角色等级（100 级 12m）', type: 'number', default: 1 }],
+    aim: { shape: 'rect', range: 6, width: 1, side: 'enemy' },
     cast: `
 const dist = (Number(等级) || 0) >= 100 ? 12 : 6
 hint("奥术射击：穿梭射击：本次远程武器攻击变为面前 1m 宽 " + dist + "m 远矩形区域，无害穿过物品、无视掩护、仅攻击生物（消耗 1 魔箭充能；请按矩形线选目标）。")

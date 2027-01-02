@@ -241,6 +241,7 @@ hint("技巧：星耀形态：消耗 1 附赠动作与 1 星耀充能，进入 1
       { key: '属性', label: '选择的伤害属性', type: 'string', default: '无属性' },
       { key: '等级', label: '角色等级（60/100 提升威力）', type: 'number', default: 1 }
     ],
+    aim: { shape: 'circle', range: 1.5, side: 'any', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 70 : lv >= 60 ? 55 : 40
@@ -1071,6 +1072,7 @@ if (mode === "察觉" || mode === "调查") {
     power: 50,
     target: { mode: 'manual' },
     params: [{ key: '等级', label: '角色等级（70 级 65 / 110 级 80）', type: 'number', default: 1 }],
+    aim: { shape: 'circle', range: 6, side: 'ally', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 110 ? 80 : lv >= 70 ? 65 : 50

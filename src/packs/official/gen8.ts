@@ -454,6 +454,12 @@ export const GEN8_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "ally",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -768,6 +774,12 @@ export const GEN8_MOVES: MoveProgram[] = [
     ],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 4,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -2336,6 +2348,12 @@ export const GEN8_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -3065,6 +3083,12 @@ export const GEN8_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "line",
+      "range": 6,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {

@@ -185,6 +185,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -577,6 +583,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -599,6 +611,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "self"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 30,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -905,6 +923,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -936,6 +960,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "cone",
+      "range": 3,
+      "angle": 90,
+      "side": "enemy"
     },
     "handlers": [
       {
@@ -1030,6 +1060,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "cone",
+      "range": 6,
+      "angle": 90,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -1098,6 +1134,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 2,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -1216,6 +1258,12 @@ export const GEN6_MOVES: MoveProgram[] = [
         "movMdf": -2
       }
     ],
+    "aim": {
+      "shape": "cone",
+      "range": 6,
+      "angle": 90,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -1933,6 +1981,12 @@ export const GEN6_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "cone",
+      "range": 6,
+      "angle": 90,
+      "side": "enemy"
     },
     "handlers": [
       {

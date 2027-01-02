@@ -225,6 +225,7 @@ hint("构颂史诗充能：每长休获得 " + cha + " 点（上限同 = 魅力�
         tags: ['负面']
       })
     ],
+    aim: { shape: 'circle', range: 3, side: 'enemy', centered: true },
     cast: `
 resource(caster, "bonusAction", -1)
 const lv = Number(等级) || 0

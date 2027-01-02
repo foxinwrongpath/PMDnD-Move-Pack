@@ -424,6 +424,7 @@ hint("元素凝身：百万吨重踢：攻击具有劣势；施法后不消耗�
     psType: '特殊',
     costPP: 150,
     params: [{ key: '能力', label: '魅力豁免失败时被降低的正向能力', type: 'string', default: '物攻' }],
+    aim: { shape: 'line', range: 20, width: 3, side: 'enemy' },
     cast: `
 hint("元素凝身：破坏光线：自身前方 3m 宽 20m 直线范围内所有目标（请选中目标）。")
 for (const t of targets) {
@@ -507,6 +508,7 @@ hint("元素凝身：雷鸣蹴击（" + elem + "属性）：本回合不会受�
     elemType: '格斗',
     psType: '物理',
     costPP: 30,
+    aim: { shape: 'cone', range: 2, angle: 90, side: 'enemy' },
     cast: `
 hint("元素凝身：音速拳：攻击自你面前 2m 锥状范围内所有生物（请选中目标）。")
 for (const t of targets) damage(t, 80, { type: "格斗", aspect: "钝击", upcastBonus: false })
@@ -761,6 +763,7 @@ for (const t of targets) {
     psType: '物理',
     target: { mode: 'manual' },
     statuses: [st('气共振', { lossOnTurn: 1, tags: ['负面'] })],
+    aim: { shape: 'circle', range: 2, side: 'enemy', centered: true },
     cast: `
 if (targets.length === 0) hint("气共振：爆破：请选择 12m 内拥有气共振的目标及其附近 2m 内敌对生物。")
 for (const t of targets) {
@@ -976,6 +979,7 @@ for (const t of targets) {
       { key: '等级', label: '角色等级（60 级起可分享）', type: 'number', default: 1 },
       { key: '分享', label: '分享给周围 6m 内指定单位', type: 'bool', default: false }
     ],
+    aim: { shape: 'circle', range: 6, side: 'enemy', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const site = String(场地 || "所选场地")
@@ -1004,6 +1008,7 @@ if (分享 && lv < 60) {
       { key: '等级', label: '角色等级（60 级起可分享）', type: 'number', default: 1 },
       { key: '分享', label: '分享给周围 6m 内指定单位', type: 'bool', default: false }
     ],
+    aim: { shape: 'circle', range: 6, side: 'enemy', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const weather = String(天气 || "所选天气")

@@ -365,6 +365,7 @@ if (target.code === caster.code) {
     elemType: '火',
     psType: '特殊',
     desc: '4 环（塑能·火属性，1 动作，12m 受威胁，专注至多 1 分钟，V/S）：直线（12m×4m）或环形（直径 4m）火墙；出现时敏捷豁免失败受 145 威力火特殊（升环每环两段各 +10），成功 -2；伤害侧 1.8m 内/穿墙/回合开始受 110 威力火特殊。',
+    aim: { shape: 'line', range: 12, width: 1, side: 'enemy' },
     cast: `
 const p = 145 + upcast * 10
 const p2 = 110 + upcast * 10

@@ -95,6 +95,7 @@ hint("剑歌：进入 10 回合剑歌状态：回避与专注豁免 +" + bonus +
       { key: '群体治疗', label: '治疗自身周围 3m 内所有友方', type: 'bool', default: false },
       { key: '额外层数', label: '额外消耗的沉郁或间奏层数', type: 'number', default: 0 }
     ],
+    aim: { shape: 'circle', range: 3, side: 'enemy', centered: true },
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 90 ? 120 : lv >= 50 ? 95 : 70

@@ -28,6 +28,7 @@ export interface ExtraSpec {
   costPP?: number
   metaExtra?: Partial<MoveMeta>
   target?: TargetSpec
+  aim?: MoveProgram['aim']
   params?: ParamDef[]
   vars?: VarDef[]
   statuses?: StatusDef[]
@@ -61,6 +62,7 @@ export function extra(p: ExtraSpec): MoveProgram {
     target: p.target ?? { mode: 'manual' },
     handlers
   }
+  if (p.aim) out.aim = p.aim
   if (p.statuses && p.statuses.length) out.statuses = p.statuses
   if (p.functions && p.functions.length) out.functions = p.functions
   return out

@@ -454,6 +454,7 @@ if (t) {
     desc: '狂野魔法浪涌：距离你 6m 内所有生物受到 10 威力黯蚀特殊状态伤害；你恢复等于伤害总和的 HP。',
     ring: null,
     target: { mode: 'self' },
+    aim: { shape: 'circle', range: 6, side: 'any', centered: true },
     cast: `
 let total = 0
 for (const t of allCreatures()) {

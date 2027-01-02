@@ -102,6 +102,7 @@ hint("光耀之魂：若本次攻击为光耀或火属性招式/法术，可将�
     ring: null,
     params: [{ key: '模式', label: '创造 / 销毁', type: 'string', default: '创造' }],
     statuses: [st('幻影护符', { lossOnTurn: 0, tags: ['状态'] })],
+    aim: { shape: 'circle', range: 3, side: 'ally', centered: true },
     cast: `
 if (String(模式) === "销毁") {
   removeStatus(caster, "幻影护符")

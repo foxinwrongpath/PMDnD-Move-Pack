@@ -281,6 +281,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "any",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -332,6 +338,12 @@ export const GEN3_MOVES: MoveProgram[] = [
         "cannotMove": true
       }
     ],
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -488,6 +500,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -580,6 +598,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     ],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -761,6 +785,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 5,
+      "side": "any",
+      "centered": true
     },
     "handlers": [
       {
@@ -1159,6 +1189,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -1188,6 +1224,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -1367,6 +1409,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     ],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 6,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {
@@ -2902,6 +2950,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "any",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -2931,6 +2985,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "any",
+      "centered": true
     },
     "handlers": [
       {
@@ -3154,6 +3214,12 @@ export const GEN3_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "circle",
+      "range": 12,
+      "side": "enemy",
+      "centered": true
     },
     "handlers": [
       {

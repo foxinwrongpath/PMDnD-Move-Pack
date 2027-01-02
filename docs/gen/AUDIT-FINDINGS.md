@@ -12,7 +12,7 @@
 | P0 · 声明了 power > 0 但无伤害/治疗/护盾调用 | 43 |
 | P1 · 升环双倍风险（含 ring/upcast 数值逻辑但未设 upcastBonus: false） | 0 |
 | P1 · 参数似乎仅用于 hint/remind（需人工核实是否该影响数值/资源） | 299 |
-| P1 · 描述含范围/冲刺词但缺少 aim 地图瞄准预览 | 119 |
+| P1 · 描述含范围/冲刺词但缺少 aim 地图瞄准预览 | 0 |
 | P1 · 直接使用 targets[0] 且未见明显判空 | 3 |
 | P1 · 区域/延迟效果缺少清理钩子或提醒 | 0 |
 | P2 · 占位/调试标记 | 0 |
@@ -168,89 +168,9 @@ _无命中_
 - 千波激荡 (`official.qian-bo-ji-dang`) — 参数 `细胞标记`（2 环：目标身上的细胞标记层数（消耗全部，每层豁免 DC +2））似乎仅用于 hint/remind
 - ……（其余 219 条已省略，按需调高脚本内 limit 查看）
 
-## P1 · 描述含范围/冲刺词但缺少 aim 地图瞄准预览（119）
+## P1 · 描述含范围/冲刺词但缺少 aim 地图瞄准预览（0）
 
-- 唱歌 (`official.chang-ge`) — target.mode=`manual`，描述含「6m 内所有」
-- 大蛇瞪眼 (`official.da-she-deng-yan`) — target.mode=`manual`，描述含「锥形」
-- 地球上投：飞空坠地 (`official.di-qiu-shang-tou-fei-kong-zhui-di`) — target.mode=`manual`，描述含「圆形」
-- 电光一闪 (`official.dian-guang-yi-shan`) — target.mode=`manual`，描述含「直线」
-- 吼叫 (`official.hou-jiao`) — target.mode=`manual`，描述含「锥形」
-- 尖刺加农炮 (`official.jian-ci-jia-nong-pao`) — target.mode=`manual`，描述含「锥形」
-- 居合劈：圆斩 (`official.ju-he-pi-yuan-zhan`) — target.mode=`manual`，描述含「3m 内所有」
-- 奇异之光 (`official.qi-yi-zhi-guang`) — target.mode=`manual`，描述含「2m 内所有」
-- 神鸟猛击：攻击 (`official.shen-niao-meng-ji-gong-ji`) — target.mode=`manual`，描述含「直线」
-- 摇尾巴 (`official.yao-wei-ba`) — target.mode=`manual`，描述含「12m 内所有」
-- 啄钻 (`official.zhuo-zuan`) — target.mode=`manual`，描述含「直线」
-- 光愈 (`official.guang-yu`) — target.mode=`manual`，描述含「3m 内所有」
-- 火焰轮 (`official.huo-yan-lun`) — target.mode=`manual`，描述含「直线」
-- 棉孢子 (`official.mian-bao-zi`) — target.mode=`manual`，描述含「锥形」
-- 十字劈 (`official.shi-zi-pi`) — target.mode=`manual`，描述含「锥形」
-- 甜甜香气 (`official.tian-tian-xiang-qi`) — target.mode=`manual`，描述含「自身周围 6m（升环每环 +1m）内所有敌方感知豁免失败」
-- 音速拳 (`official.yin-su-quan`) — target.mode=`manual`，描述含「直线」
-- 终焉之歌 (`official.zhong-yan-zhi-ge`) — target.mode=`self`，描述含「自身周围 6m 内所有单位（含自己与队友）造成 80 威力黯蚀特殊伤害（不耗 PP）」
-- 草笛 (`official.cao-di`) — target.mode=`manual`，描述含「自身周围 3m（3 环 4m、5 环 6m）能听见的目标感知豁免（优势）失败睡眠 1 分钟（4 环 1 小时、6 环至下次长休）」
-- 吵闹 (`official.chao-nao`) — target.mode=`manual`，描述含「自身周围 3m）：感知豁免失败受伤、成功修正 -2」
-- 弹跳：冲坠攻击 (`official.tan-tiao-chong-zhui-gong-ji`) — target.mode=`manual`，描述含「圆形」
-- 电击波 (`official.dian-ji-bo`) — target.mode=`manual`，描述含「自身周围 3m」
-- 过热 (`official.guo-re`) — target.mode=`manual`，描述含「自身周围 5m 所有其他目标」
-- 洁净光芒 (`official.jie-jing-guang-mang`) — target.mode=`manual`，描述含「自身周围 3m」
-- 金属音 (`official.jin-shu-yin`) — target.mode=`manual`，描述含「自身周围 3m（3 环 6m 且不伤友方）内能听见声音的目标感知豁免（劣势）失败特防 -35（3 环 -45、5 环 -55）」
-- 看我嘛 (`official.kan-wo-ma`) — target.mode=`manual`，描述含「6m 内所有」
-- 玩泥巴 (`official.wan-ni-ba`) — target.mode=`manual`，描述含「自身周围 3m（失败 5 层」
-- 玩水 (`official.wan-shui`) — target.mode=`manual`，描述含「自身周围 3m（失败 5 层」
-- 摇晃舞 (`official.yao-huang-wu`) — target.mode=`manual`，描述含「12m 内所有」
-- 虫啸 (`official.chong-xiao`) — target.mode=`manual`，描述含「自身周围 3m」
-- 电磁悬浮 (`official.dian-ci-xuan-fu`) — target.mode=`manual`，描述含「5m 内所有」
-- 喋喋不休 (`official.die-die-bu-xiu`) — target.mode=`manual`，描述含「自身周围 5m」
-- 放电 (`official.fang-dian`) — target.mode=`manual`，描述含「自身周围 3m」
-- 飞叶风暴 (`official.fei-ye-feng-bao`) — target.mode=`manual`，描述含「锥形」
-- 喷烟 (`official.pen-yan`) — target.mode=`manual`，描述含「自身周围 3m」
-- 清除浓雾 (`official.qing-chu-nong-wu`) — target.mode=`self`，描述含「自身周围 30m」
-- 新月舞 (`official.xin-yue-wu`) — target.mode=`manual`，描述含「3m 内所有」
-- 勇鸟猛攻 (`official.yong-niao-meng-gong`) — target.mode=`manual`，描述含「直线」
-- 种子闪光 (`official.zhong-zi-shan-guang`) — target.mode=`manual`，描述含「自身周围 3m）：敏捷豁免失败受伤并特防 -20」
-- 子弹拳 (`official.zi-dan-quan`) — target.mode=`manual`，描述含「直线」
-- 暗黑爆破 (`official.an-hei-bao-po`) — target.mode=`manual`，描述含「自身周围 2m」
-- 冰封世界 (`official.bing-feng-shi-jie`) — target.mode=`manual`，描述含「自身周围 3m」
-- 大声咆哮 (`official.da-sheng-pao-xiao`) — target.mode=`manual`，描述含「自身周围 3m」
-- 古老之歌 (`official.gu-lao-zhi-ge`) — target.mode=`manual`，描述含「自身周围 3m 所有敌方）：感知豁免失败受伤并 +3 层瞌睡」
-- 广域防守 (`official.guang-yu-fang-shou`) — target.mode=`manual`，描述含「3m 内所有」
-- 雷击 (`official.lei-ji`) — target.mode=`manual`，描述含「直线」
-- 奇妙空间 (`official.qi-miao-kong-jian`) — target.mode=`manual`，描述含「30m 内所有」
-- 清除之烟 (`official.qing-chu-zhi-yan`) — target.mode=`manual`，描述含「自身周围 3m」
-- 同步干扰 (`official.tong-bu-gan-rao`) — target.mode=`manual`，描述含「自身周围 12m 内与你至少共享一个属性的敌方目标造成伤害」
-- 污泥波 (`official.wu-ni-bo`) — target.mode=`manual`，描述含「自身周围 3m）：敏捷豁免失败受伤并 +3 层中毒」
-- 直冲钻 (`official.zhi-chong-zuan`) — target.mode=`manual`，描述含「直线」
-- 重踏 (`official.zhong-ta`) — target.mode=`manual`，描述含「自身周围 3m 站在地面上的目标」
-- 大地神力 (`official.da-di-shen-li`) — target.mode=`manual`，描述含「自身周围 3m」
-- 根源波动 (`official.gen-yuan-bo-dong`) — target.mode=`manual`，描述含「直线」
-- 耕地 (`official.geng-di`) — target.mode=`self`，描述含「自身周围 30m（迷宫房间整间）内所有背景/普通场地状态与屏障分别进行施法属性对抗（无施术者 DC 10）」
-- 落英缤纷 (`official.luo-ying-bin-fen`) — target.mode=`manual`，描述含「自身周围 3m」
-- 魅惑之声 (`official.mei-huo-zhi-sheng`) — target.mode=`manual`，描述含「锥形」
-- 魔法闪耀 (`official.mo-fa-shan-yao`) — target.mode=`manual`，描述含「锥形」
-- 抛物面充电 (`official.pao-wu-mian-chong-dian`) — target.mode=`manual`，描述含「自身周围 2m」
-- 千波激荡 (`official.qian-bo-ji-dang`) — target.mode=`manual`，描述含「锥形」
-- 钻石风暴 (`official.zuan-shi-feng-bao`) — target.mode=`manual`，描述含「锥形」
-- 冲岩 (`official.chong-yan`) — target.mode=`manual`，描述含「直线」
-- 电气场地 (`official.electric-terrain`) — target.mode=`self`，描述含「自身周围 30m 展开 5 层「电气场地」（5 环 10 层）」
-- 多属性攻击 (`official.duo-shu-xing-gong-ji`) — target.mode=`manual`，描述含「5m 内所有」
-- 跺脚 (`official.duo-jiao`) — target.mode=`manual`，描述含「自身周围 3m」
-- 极光幕 (`official.ji-guang-mu`) — target.mode=`manual`，描述含「自身周围 3m（5 环 6m）友方 170→215 威力护盾 10 回合」
-- 流星闪冲 (`official.liu-xing-shan-chong`) — target.mode=`manual`，描述含「直线」
-- 十万马力 (`official.shi-wan-ma-li`) — target.mode=`manual`，描述含「直线」
-- 水流裂破 (`official.shui-liu-lie-po`) — target.mode=`manual`，描述含「直线」
-- 自然之怒 (`official.zi-ran-zhi-nu`) — target.mode=`manual`，描述含「自身周围 6m 所有敌方）：魅力豁免失败受 80 威力妖精特殊伤害、成功修正 -2」
-- DD 金勾臂（DD金勾臂） (`official.d-d-jin-gou-bi`) — target.mode=`manual`，描述含「直线」
-- 丛林治疗 (`official.cong-lin-zhi-liao`) — target.mode=`manual`，描述含「自身周围 3m 所有友方含自己）：可选驱散一种常见负面累积状态 3 层（每升一环 +1 层）」
-- 腐蚀气体 (`official.fu-shi-qi-ti`) — target.mode=`manual`，描述含「自身周围 4m（每升 1 环 +0.5m）内除你之外所有敌方体质豁免失败获得 5 层腐蚀」
-- 破音 (`official.po-yin`) — target.mode=`manual`，描述含「自身周围 3m（5 环每专注回合 +1m 至多 6m）所有目标感知豁免（耳聋自动成功）失败受伤并 3 层共振（力场）/3 层麻痹（电）」
-- 铁滚轮 (`official.tie-gun-lun`) — target.mode=`manual`，描述含「直线」
-- 虫扑 (`official.chong-pu`) — target.mode=`manual`，描述含「直线」
-- 豁出去 (`official.huo-chu-qu`) — target.mode=`manual`，描述含「直线」
-- 铠农炮 (`official.kai-nong-pao`) — target.mode=`manual`，描述含「3m 内所有」
-- 魅诱之声 (`official.mei-you-zhi-sheng`) — target.mode=`manual`，描述含「3m 内所有」
-- 喷射拳 (`official.pen-she-quan`) — target.mode=`manual`，描述含「直线」
-- ……（其余 39 条已省略，按需调高脚本内 limit 查看）
+_无命中_
 
 ## P1 · 直接使用 targets[0] 且未见明显判空（3）
 

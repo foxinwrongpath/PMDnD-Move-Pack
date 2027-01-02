@@ -312,6 +312,7 @@ for (const t of targets) {
     ring: null,
     metaExtra: { cooldown: 1 },
     target: { mode: 'self' },
+    aim: { shape: 'line', range: 6, width: 1, side: 'enemy' },
     cast: `
 resource(caster, "mov", -3)
 hint("传送门跃：已消耗 3m 移动力；可传送至你或 6m 内持有你冒险者地图匣地图的生物 2m 内可见且未被占据的空间，最终传送直线距离 ≤6m（请手动移动棋子；每回合一次，冷却 1 回合）。")

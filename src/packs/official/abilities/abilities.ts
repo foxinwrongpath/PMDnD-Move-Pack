@@ -230,6 +230,7 @@ if (amt > 0) {
     ring: null,
     params: [{ key: '形态', label: '进入 / 退出', type: 'string', default: '进入' }],
     statuses: [st('全能形态', { lossOnTurn: 0, tags: ['增益'] })],
+    aim: { shape: 'circle', range: 12, side: 'ally', centered: true },
     cast: `
 if (String(形态) === "退出") {
   removeStatus(caster, "全能形态")
@@ -1984,6 +1985,7 @@ if (target.code === caster.code && ctx.damageDef === "物防" && Number(amount) 
       { key: '属性', label: '自选对抗属性', type: 'string', default: '智力' },
       { key: '对手结果', label: '场地创造者对抗结果（无则 10）', type: 'number', default: 10 }
     ],
+    aim: { shape: 'circle', range: 6, side: 'enemy', centered: true },
     cast: `
 const ck = check(caster, 属性)
 const theirs = Math.max(0, Number(对手结果) || 10)
@@ -2237,6 +2239,7 @@ if (attacker && attacker.code && distance(caster, attacker) <= 1.5) {
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     statuses: [st('终焉之歌', { lossOnTurn: 1, tags: ['状态'] })],
+    aim: { shape: 'circle', range: 6, side: 'any', centered: true },
     cast: `
 status(caster, "终焉之歌", 4)
 hint("灭亡之躯：获得 4 回合「终焉之歌」（可在自己回合不消耗资源停止并立即移除）。期间你需持续咏唱（视为一直有 V 成分），无法使用其他含 V 成分法术或嘴部攻击；每回合开始对自身 6m 内所有单位（含自己与队友）结算 80 威力黯蚀特殊状态伤害。")
@@ -3157,6 +3160,7 @@ if (String(舞) === "龙之舞") {
     ring: null,
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
+    aim: { shape: 'circle', range: 6, side: 'ally', centered: true },
     cast: `
 if ((Number(env.get("强烈光照")) || 0) < 5) {
   hint("花之礼：当前强烈光照不足 5 层，无法使用。")
@@ -3347,6 +3351,7 @@ hint("蜕皮：已对自己施放 2 环次级复原术（移除 " + n + " 项；
     metaExtra: { maxCharge: 1, chargeAt: '每短休' },
     target: { mode: 'self' },
     statuses: [st('螺旋尾鳍·冲刺', { lossOnTurn: 1, noOpportunity: true, tags: ['增益'] })],
+    aim: { shape: 'line', range: 6, width: 1, side: 'enemy' },
     cast: `
 status(caster, "螺旋尾鳍·冲刺", 1)
 hint("螺旋尾鳍：消耗 1 附赠动作并消耗等量移动力，沿一个自选方向直线移动至多 " + caster.maxMov() + "m，期间不招致借机攻击（已附加 noOpportunity 状态；请手动移动棋子并扣除等量移动力）。")

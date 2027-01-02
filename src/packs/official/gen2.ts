@@ -756,6 +756,12 @@ export const GEN2_MOVES: MoveProgram[] = [
         "underAttackMdf": 0
       }
     ],
+    "aim": {
+      "shape": "circle",
+      "range": 3,
+      "side": "ally",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -898,6 +904,12 @@ export const GEN2_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "dash",
+      "range": 3,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {
@@ -1467,6 +1479,12 @@ export const GEN2_MOVES: MoveProgram[] = [
         "movMdf": -7
       }
     ],
+    "aim": {
+      "shape": "cone",
+      "range": 6,
+      "angle": 90,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -1957,6 +1975,12 @@ export const GEN2_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "cone",
+      "range": 2,
+      "angle": 90,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -2114,6 +2138,12 @@ export const GEN2_MOVES: MoveProgram[] = [
         }
       }
     ],
+    "aim": {
+      "shape": "circle",
+      "range": 6,
+      "side": "enemy",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",
@@ -2544,6 +2574,12 @@ export const GEN2_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "cone",
+      "range": 2,
+      "angle": 90,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -2858,6 +2894,12 @@ export const GEN2_MOVES: MoveProgram[] = [
         "underAttackMdf": 0
       }
     ],
+    "aim": {
+      "shape": "circle",
+      "range": 6,
+      "side": "any",
+      "centered": true
+    },
     "handlers": [
       {
         "on": "cast",

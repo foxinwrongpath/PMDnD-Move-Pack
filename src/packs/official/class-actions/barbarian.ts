@@ -563,6 +563,7 @@ for (const t of targets) {
     elemType: '黯蚀',
     psType: '物理',
     target: { mode: 'self' },
+    aim: { shape: 'circle', range: 6, side: 'any', centered: true },
     cast: `
 shield(caster, 120, { power: true, type: "黯蚀", mod: "体质" })
 for (const t of allCreatures()) {
