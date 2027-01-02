@@ -1805,11 +1805,18 @@ export const GEN1_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 65, 75, 80, 85][ring] || 65\nfor (let i = 0; i < targets.length; i++) {\n  if (i > 0) {\n    hint(\"骨头回力镖：后续目标按修正 \" + (ring >= 6 ? \"-2\" : \"-4\") + \" 结算（其敏捷检定成功可接住骨棒），请手动核对。\")\n    damage(targets[i], p, { type: \"地面\", aspect: \"钝击\", modifier: ring >= 6 ? -2 : -4, upcastBonus: false })\n  } else {\n    const r = damage(targets[i], p, { type: \"地面\", aspect: \"钝击\", upcastBonus: false })\n    if (ring >= 5 && r.hit && !save(targets[i], \"敏捷\").ok) status(targets[i], \"骨头回力镖·减速\", 10)\n  }\n}\nhint(\"骨头回力镖：下一回合开始时骨棒将沿返回路径再次结算一次（对返回路径首个目标同伤害，5 环起同样判定减速）；4 环起可指定回程落点；接住后可作为武器或收起（不耗动作）；6 环每次成功接住使本招式后续伤害 +1（可叠加，未接住清空，先攻检定后清空）。\")\nremind(\"骨头回力镖：回程\", \"下一回合开始时沿返回路径再次结算一次（首个目标 \" + p + \" 威力地面物理钝击；5 环起失败移动力 -2m 10 回合；若命中同一目标记得合并减速）。\", { turns: 1, unit: \"round\" })"
+        "code": "const p = [0, 0, 0, 65, 75, 80, 85][ring] || 65\nfor (let i = 0; i < targets.length; i++) {\n  if (i > 0) {\n    hint(\"骨头回力镖：后续目标按修正 \" + (ring >= 6 ? \"-2\" : \"-4\") + \" 结算（其敏捷检定成功可接住骨棒），请手动核对。\")\n    damage(targets[i], p, { type: \"地面\", aspect: \"钝击\", modifier: ring >= 6 ? -2 : -4, upcastBonus: false })\n  } else {\n    const r = damage(targets[i], p, { type: \"地面\", aspect: \"钝击\", upcastBonus: false })\n    if (ring >= 5 && r.hit && !save(targets[i], \"敏捷\").ok) status(targets[i], \"骨头回力镖·减速\", 10)\n  }\n}\nhint(\"骨头回力镖：下一回合开始时骨棒将沿返回路径再次结算一次（对返回路径首个目标同伤害，5 环起同样判定减速）；4 环起可指定回程落点；接住后可作为武器或收起（不耗动作）；6 环每次成功接住使本招式后续伤害 +1（可叠加，未接住清空，先攻检定后清空）。\")\nif (targets[0]) {\n  delay(1, \"回程打击\", { unit: \"round\", args: [targets[0], p, ring], confirm: true, label: \"骨头回力镖：回程\", description: \"沿返回路径再次结算首个目标（\" + p + \" 威力地面物理钝击；5 环起失败移动力 -2m 10 回合）。\" })\n}"
       },
       {
         "on": "onTurnStart",
         "code": "hint(\"骨头回力镖：若骨棒上回合未被接住/已到回程时机，请在下一回合开始时结算返回路径上的攻击。\")"
+      }
+    ],
+    "functions": [
+      {
+        "name": "回程打击",
+        "params": ["t", "p", "r0"],
+        "code": "if (!t) return\nconst r = damage(t, p, { type: \"地面\", aspect: \"钝击\", upcastBonus: false })\nif (r0 >= 5 && r.hit && !save(t, \"敏捷\").ok) status(t, \"骨头回力镖·减速\", 10)"
       }
     ]
   },

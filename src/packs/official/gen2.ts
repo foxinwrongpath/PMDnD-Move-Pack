@@ -2601,7 +2601,14 @@ export const GEN2_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 135, 135, 190, 190, 215][ring] || 135\nif (!引爆) {\n  concentrate(caster)\n  vars.预知环位 = ring\n  hint(\"预知未来：施法距离 6m（6 环 12m）；消耗 1 动作与每环位 15 PP，对 6m 内指定点保持专注至多 5 回合；至少保持 1 回合（到自身下回合开始）后，可用 1 动作与每环位 15 PP 主动结束专注，使该点周围 2m 所有目标受到 \" + p + \" 威力超能力特殊伤害（请勾选「引爆」再次施放结算）。未引爆时被中断或超时则无效果。\")\n  remind(\"预知未来（专注至多 5 回合）\", \"至少保持 1 回合后可用 1 动作引爆指定点周围 2m（\" + p + \" 威力超能力特殊）；每多保持 1 回合伤害修正 +1（最多 +3）。\", { turns: 5, unit: \"round\" })\n} else {\n  const held = Math.max(1, Math.min(5, Number(已专注回合) || 1))\n  const mod = Math.min(3, Math.max(0, held - 1))\n  endConcentrate(caster)\n  for (const t of targets) {\n    if (ring >= 4 && (t.code === caster.code || isAlly(caster, t))) continue\n    const opts = { type: \"超能力\", upcastBonus: false, modifier: mod }\n    if (未被发现) {\n      opts.adv = 1\n      opts.noFumble = true\n    }\n    damage(t, p, opts)\n  }\n  hint(\"预知未来爆炸：指定点周围 2m，已专注 \" + held + \" 回合（伤害修正 +\" + mod + \"）；\" + (未被发现 ? \"未被敌人发现，视为隐形攻击（优势且大失败也命中）。\" : \"若未被敌人发现，请勾选「未被发现」以获得隐形攻击优势与大失败仍命中。\") + \" 3m 内敌方与你进行智力/感知/魅力对抗检定，失败则无法发现爆炸点（6 环你在该对抗中获得优势）；6 环可用附赠动作更改爆炸点（当回合不能用动作引爆）。\")\n}"
+        "code": "const p = [0, 0, 135, 135, 190, 190, 215][ring] || 135\nif (!引爆) {\n  concentrate(caster)\n  vars.预知环位 = ring\n  hint(\"预知未来：施法距离 6m（6 环 12m）；消耗 1 动作与每环位 15 PP，对 6m 内指定点保持专注至多 5 回合；至少保持 1 回合（到自身下回合开始）后，可用 1 动作与每环位 15 PP 主动结束专注，使该点周围 2m 所有目标受到 \" + p + \" 威力超能力特殊伤害（请勾选「引爆」再次施放结算，或待到期后在「后续效果」面板直接点击应用）。未引爆时被中断或超时则无效果。\")\n  if (targets[0]) {\n    delay(1, \"预知未来引爆\", { unit: \"round\", args: [targets[0], p, ring], confirm: true, label: \"预知未来：引爆\", description: \"至少保持 1 回合后可点击「应用」引爆（\" + p + \" 威力超能力特殊）；若需多回合增伤/隐形攻击/AoE 多目标请勾选「引爆」重新施放。\" })\n  } else {\n    remind(\"预知未来（专注至多 5 回合）\", \"至少保持 1 回合后可用 1 动作引爆指定点周围 2m（\" + p + \" 威力超能力特殊）；每多保持 1 回合伤害修正 +1（最多 +3）。\", { turns: 5, unit: \"round\" })\n  }\n} else {\n  const held = Math.max(1, Math.min(5, Number(已专注回合) || 1))\n  const mod = Math.min(3, Math.max(0, held - 1))\n  endConcentrate(caster)\n  for (const t of targets) {\n    if (ring >= 4 && (t.code === caster.code || isAlly(caster, t))) continue\n    const opts = { type: \"超能力\", upcastBonus: false, modifier: mod }\n    if (未被发现) {\n      opts.adv = 1\n      opts.noFumble = true\n    }\n    damage(t, p, opts)\n  }\n  hint(\"预知未来爆炸：指定点周围 2m，已专注 \" + held + \" 回合（伤害修正 +\" + mod + \"）；\" + (未被发现 ? \"未被敌人发现，视为隐形攻击（优势且大失败也命中）。\" : \"若未被敌人发现，请勾选「未被发现」以获得隐形攻击优势与大失败仍命中。\") + \" 3m 内敌方与你进行智力/感知/魅力对抗检定，失败则无法发现爆炸点（6 环你在该对抗中获得优势）；6 环可用附赠动作更改爆炸点（当回合不能用动作引爆）。\")\n}"
+      }
+    ],
+    "functions": [
+      {
+        "name": "预知未来引爆",
+        "params": ["t", "p", "r0"],
+        "code": "if (!t) return\nif (r0 >= 4 && (t.code === caster.code || isAlly(caster, t))) return\nendConcentrate(caster)\ndamage(t, p, { type: \"超能力\", upcastBonus: false })"
       }
     ]
   },
