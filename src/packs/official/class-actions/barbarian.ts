@@ -666,17 +666,17 @@ if (!释放) {
     target: { mode: 'manual' },
     params: [
       { key: '等级', label: '角色等级（60 级 55 / 100 级 70）', type: 'number', default: 1 },
-      { key: '模式', label: '附赠动作 / 反应', type: 'string', default: '附赠动作' }
+      { key: '使用反应', label: '使用 1 反应（不勾=1 附赠动作）', type: 'bool', default: false }
     ],
     cast: `
 const lv = Number(等级) || 0
 const p = lv >= 100 ? 70 : lv >= 60 ? 55 : 40
-if (String(模式) === "反应") resource(caster, "reaction", -1)
+if (使用反应) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("赐命之源：请选择 6m 内一名友方目标（不含自己）。")
 for (const t of targets) {
   heal(t, p, { power: true, attack: "感知" })
-  hint("赐命之源（" + String(模式) + "）：狂暴激活期间每回合一次，对 " + t.name + " 进行一次 " + p + " 威力治疗（任意属性，感知）；冷却 1 回合。")
+  hint("赐命之源（" + (使用反应 ? "反应" : "附赠动作") + "）：狂暴激活期间每回合一次，对 " + t.name + " 进行一次 " + p + " 威力治疗（任意属性，感知）；冷却 1 回合。")
 }
 `
   }),

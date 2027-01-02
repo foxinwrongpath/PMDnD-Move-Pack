@@ -321,8 +321,8 @@ for (const t of targets) {
     ring: null,
     target: { mode: 'manual' },
     params: [
-      { key: '动作类型', label: '反应 / 附赠动作', type: 'string', default: '反应' },
-      { key: '掷骰类型', label: '攻击 / 检定或豁免', type: 'string', default: '攻击' },
+      { key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false },
+      { key: '检定或豁免', label: '作用于检定或豁免（不勾=攻击掷骰）', type: 'bool', default: false },
       { key: '等级', label: '角色等级（50/100 级强度阶梯）', type: 'number', default: 1 }
     ],
     statuses: [
@@ -333,17 +333,18 @@ const lv = Number(等级) || 0
 const str = lv >= 100 ? 3 : lv >= 50 ? 2 : 1
 const atkDie = str === 3 ? 8 : str === 2 ? 6 : 4
 const chkDie = str === 3 ? 10 : str === 2 ? 8 : 6
-if (String(动作类型) === "附赠动作") resource(caster, "bonusAction", -1)
+const actLabel = 使用附赠动作 ? "附赠动作" : "反应"
+if (使用附赠动作) resource(caster, "bonusAction", -1)
 else resource(caster, "reaction", -1)
 if (targets.length === 0) hint("语出惊人：请选择 12m 内一个能听见你的生物。")
 for (const t of targets) {
-  if (String(掷骰类型) === "攻击") {
+  if (!检定或豁免) {
     const v = randInt(1, atkDie)
     nextAttackMod(t, { naturalBonus: -v, uses: 1, tags: ["语出惊人"] })
-    hint("语出惊人：消耗 1 " + String(动作类型) + "与 1 诗人激励充能，" + t.name + " 本次/下一次攻击掷骰获得反向激励 -1d" + atkDie + "（本次掷出 -" + v + "，已注入）；目标最多持有一个反向激励；无法听见你时无效。")
+    hint("语出惊人：消耗 1 " + actLabel + "与 1 诗人激励充能，" + t.name + " 本次/下一次攻击掷骰获得反向激励 -1d" + atkDie + "（本次掷出 -" + v + "，已注入）；目标最多持有一个反向激励；无法听见你时无效。")
   } else {
     status(t, "语出惊人·检定", 1)
-    hint("语出惊人：消耗 1 " + String(动作类型) + "与 1 诗人激励充能，" + t.name + " 本次/下一次技术检定或豁免检定获得反向激励 -1d" + chkDie + "（已附加状态近似所有检定/豁免 -1 层劣势，请手动应用骰值）。")
+    hint("语出惊人：消耗 1 " + actLabel + "与 1 诗人激励充能，" + t.name + " 本次/下一次技术检定或豁免检定获得反向激励 -1d" + chkDie + "（已附加状态近似所有检定/豁免 -1 层劣势，请手动应用骰值）。")
   }
 }
 `

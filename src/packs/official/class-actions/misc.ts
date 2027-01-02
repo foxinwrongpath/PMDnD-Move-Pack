@@ -1118,11 +1118,11 @@ hint("锋锐剑影：消耗 1 附赠动作与 " + useGas + " 点气（至多 flo
     ring: null,
     target: { mode: 'manual' },
     params: [
-      { key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' },
+      { key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false },
       { key: '强化迅捷', label: '已选择强化迅捷（劣势改为 -1）', type: 'bool', default: false }
     ],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 const dis = 强化迅捷 ? 1 : 2
@@ -1139,9 +1139,9 @@ for (const t of targets) {
     desc: '教练动作（1 反应或 1 附赠动作 + 4 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得真·刚猛：-1 劣势与伤害修正 +1.5。',
     ring: null,
     target: { mode: 'manual' },
-    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    params: [{ key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false }],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("随战指导：真·刚猛：请选择 3m 内一名友方生物（可为自己）。")
@@ -1157,9 +1157,9 @@ for (const t of targets) {
     desc: '教练动作（1 反应或 1 附赠动作 + 4 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得真·迅捷：+3 优势与伤害修正 -0.5。',
     ring: null,
     target: { mode: 'manual' },
-    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    params: [{ key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false }],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("随战指导：真·迅捷：请选择 3m 内一名友方生物（可为自己）。")
@@ -1175,9 +1175,9 @@ for (const t of targets) {
     desc: '教练动作（1 反应或 1 附赠动作 + 2 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得超·刚猛：-1 劣势与伤害修正 +1。',
     ring: null,
     target: { mode: 'manual' },
-    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    params: [{ key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false }],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("随战指导：超·刚猛：请选择 3m 内一名友方生物（可为自己）。")
@@ -1193,9 +1193,9 @@ for (const t of targets) {
     desc: '教练动作（1 反应或 1 附赠动作 + 2 指导充能，3m）：使 3m 内一名友方（含自己）的本次/下次攻击获得超·迅捷：+2 优势与伤害修正 -0.5。',
     ring: null,
     target: { mode: 'manual' },
-    params: [{ key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' }],
+    params: [{ key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false }],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("随战指导：超·迅捷：请选择 3m 内一名友方生物（可为自己）。")
@@ -1212,11 +1212,11 @@ for (const t of targets) {
     ring: null,
     target: { mode: 'manual' },
     params: [
-      { key: '方式', label: '反应 / 附赠动作', type: 'string', default: '反应' },
+      { key: '使用附赠动作', label: '使用 1 附赠动作（不勾=1 反应）', type: 'bool', default: false },
       { key: '强化迅捷', label: '已选择强化迅捷（伤害修正改为 -0.5）', type: 'bool', default: false }
     ],
     cast: `
-const reaction = String(方式) !== "附赠动作"
+const reaction = !使用附赠动作
 if (reaction) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 const mod = 强化迅捷 ? -0.5 : -1

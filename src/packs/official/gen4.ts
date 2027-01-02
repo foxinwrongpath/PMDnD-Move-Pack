@@ -94,7 +94,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] ?? 110\nfor (const t of targets) damage(t, p, { type: \"恶\", aspect: \"挥砍\", upcastBonus: false })\nhint(\"暗袭要害：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
+        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] || 110\nfor (const t of targets) damage(t, p, { type: \"恶\", aspect: \"挥砍\", upcastBonus: false })\nhint(\"暗袭要害：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
       }
     ]
   },
@@ -137,7 +137,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "status(caster, \"暗影潜袭·反转\", 10)\nconcentrate(caster)\nremind(\"暗影潜袭·反转世界\", \"处于反转世界至多 10 回合：特殊隐形，无法影响原世界，自动获得同环位「暗影潜袭：暗影突袭」；可无消耗返回原世界。\", { turns: 10, unit: \"round\" })\nhint(\"暗影潜袭：进入反转世界（每环 15 PP；3 环 45 PP）；经过生物 1.5m 内其感知对抗你的敏捷（DM 暗骰），成功则被发现至你下回合或离开 1.5m。\" + (ring >= 4 ? \"4 环：移动力消耗 0.5 倍。\" : \"\") + (ring >= 5 ? \"5 环：对方察觉对抗劣势。\" : \"\") + (ring >= 6 ? \"6 环：可反应对离开触及范围的敌人发动暗影突袭（修正 -1，视为借机）；每长休 1 次可反应规避即将到来的攻击。\" : \"\") + \"仪式可带领队伍进入反转世界（无 10 回合限制）。\")\nif (反应施放) hint(\"暗影潜袭（6 环反应）：已按 1 个反应进入反转世界规避本次攻击。\")"
+        "code": "status(caster, \"暗影潜袭·反转\", 10)\nconcentrate(caster)\nremind(\"暗影潜袭·反转世界\", \"处于反转世界至多 10 回合：特殊隐形，无法影响原世界，自动获得同环位「暗影潜袭：暗影突袭」；可无消耗返回原世界。\", { turns: 10, unit: \"round\" })\nhint(\"暗影潜袭：进入反转世界（每环 15 PP；3 环 45 PP）；经过生物 1.5m 内其感知对抗你的敏捷（DM 暗骰），成功则被发现至你下回合或离开 1.5m。\" + (ring >= 4 ? \"4 环：移动力消耗 0.5 倍。\" : \"\") + (ring >= 5 ? \"5 环：对方察觉对抗劣势。\" : \"\") + (ring >= 6 ? \"6 环：可反应对离开触及范围的敌人发动暗影突袭（修正 -1，视为借机）；每长休 1 次可反应规避即将到来的攻击。\" : \"\") + \"仪式可带领队伍进入反转世界（无 10 回合限制）。\")\nif (反应施放) {\n  if (ring >= 6) resource(caster, \"reaction\", -1)\n  hint(\"暗影潜袭（6 环反应）：已按 1 个反应进入反转世界规避本次攻击。\")\n}"
       },
       {
         "on": "onConcentrationEnd",
@@ -172,7 +172,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 155, 175, 190, 200][ring] ?? 155\nfor (const t of targets) {\n  const opts = { type: \"幽灵\", aspect: \"钝击\", ignoreMissPenalty: true, upcastBonus: false }\n  if (未被发现) opts.adv = 1\n  damage(t, p, opts)\n}\nhint(\"暗影潜袭：暗影突袭：消耗每环 15 PP 回到原世界并突袭（命中减值无效）；若原世界位置被占据则移至最近未占据空间；攻击后离开反转世界（请手动移除反转状态）。\")"
+        "code": "const p = [0, 0, 0, 155, 175, 190, 200][ring] || 155\nfor (const t of targets) {\n  const opts = { type: \"幽灵\", aspect: \"钝击\", ignoreMissPenalty: true, upcastBonus: false }\n  if (未被发现) opts.adv = 1\n  damage(t, p, opts)\n}\nhint(\"暗影潜袭：暗影突袭：消耗每环 15 PP 回到原世界并突袭（命中减值无效）；若原世界位置被占据则移至最近未占据空间；攻击后离开反转世界（请手动移除反转状态）。\")"
       }
     ]
   },
@@ -244,7 +244,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] ?? 110\nfor (const t of targets) damage(t, p, { type: \"幽灵\", aspect: \"挥砍\", upcastBonus: false })\nhint(\"暗影爪：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
+        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] || 110\nfor (const t of targets) damage(t, p, { type: \"幽灵\", aspect: \"挥砍\", upcastBonus: false })\nhint(\"暗影爪：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
       }
     ]
   },
@@ -301,7 +301,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 180, 200, 220, 230][ring] ?? 180\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n  if (r.hit && ring >= 5) {\n    if (!save(t, \"敏捷\").ok) {\n      const eff = String(五环效果 || \"击退\")\n      if (eff === \"倒地\") status(t, \"倒地\", 1)\n      else if (eff === \"昏迷\") { if (!t.hasStatus(\"昏迷\") && !save(t, \"体质\").ok) status(t, \"昏迷\", 1) }\n      else push(t, 6)\n    }\n  }\n}\nconst stName = ring >= 6 ? \"臂锤·沉重1\" : \"臂锤·沉重2\"\nstatus(caster, stName, ring >= 6 ? 3 : ring >= 4 ? 3 : 5)\nhint(\"臂锤：自身移动力下降（\" + stName + \"，可叠加并刷新持续时间）。\")"
+        "code": "const p = [0, 0, 0, 180, 200, 220, 230][ring] || 180\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"格斗\", aspect: \"钝击\", upcastBonus: false })\n  if (r.hit && ring >= 5) {\n    if (!save(t, \"敏捷\").ok) {\n      const eff = String(五环效果 || \"击退\")\n      if (eff === \"倒地\") status(t, \"倒地\", 1)\n      else if (eff === \"昏迷\") { if (!t.hasStatus(\"昏迷\") && !save(t, \"体质\").ok) status(t, \"昏迷\", 1) }\n      else push(t, 6)\n    }\n  }\n}\nconst stName = ring >= 6 ? \"臂锤·沉重1\" : \"臂锤·沉重2\"\nstatus(caster, stName, ring >= 6 ? 3 : ring >= 4 ? 3 : 5)\nhint(\"臂锤：自身移动力下降（\" + stName + \"，可叠加并刷新持续时间）。\")"
       }
     ]
   },
@@ -550,7 +550,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nconst useBug = ring >= 4 && 虫属性\nconst dmgType = useBug ? \"虫\" : \"力场\"\nconst layers = ring >= 4 ? 3 : 2\nhint(\"虫啸：自身周围 \" + (ring >= 5 ? \"5\" : \"3\") + \"m 所有听得见你声音的目标（不分敌我）；听不见的目标自动通过感知豁免（仍会受到伤害）。\")\nfor (const t of targets) {\n  let ok = save(t, \"感知\").ok\n  if (ring >= 5 && 友方自动成功 && (t.code === caster.code || isAlly(caster, t))) ok = true\n  const opts = { type: dmgType, modifier: ok ? -2 : 0, upcastBonus: false }\n  if (ring >= 6) opts.ignoreMissPenalty = true\n  damage(t, p, opts)\n  if (!ok) {\n    if (useBug) status(t, \"信息素\", layers)\n    else status(t, \"共振\", layers)\n    if (ring >= 6) status(t, \"虫啸·禁反\", 1)\n  }\n}\nif (ring >= 6) hint(\"6 环：本招式无视掩护，未通过感知豁免的目标 1 回合内无法使用反应。\")"
+        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] || 115\nconst useBug = ring >= 4 && 虫属性\nconst dmgType = useBug ? \"虫\" : \"力场\"\nconst layers = ring >= 4 ? 3 : 2\nhint(\"虫啸：自身周围 \" + (ring >= 5 ? \"5\" : \"3\") + \"m 所有听得见你声音的目标（不分敌我）；听不见的目标自动通过感知豁免（仍会受到伤害）。\")\nfor (const t of targets) {\n  let ok = save(t, \"感知\").ok\n  if (ring >= 5 && 友方自动成功 && (t.code === caster.code || isAlly(caster, t))) ok = true\n  const opts = { type: dmgType, modifier: ok ? -2 : 0, upcastBonus: false }\n  if (ring >= 6) opts.ignoreMissPenalty = true\n  damage(t, p, opts)\n  if (!ok) {\n    if (useBug) status(t, \"信息素\", layers)\n    else status(t, \"共振\", layers)\n    if (ring >= 6) status(t, \"虫啸·禁反\", 1)\n  }\n}\nif (ring >= 6) hint(\"6 环：本招式无视掩护，未通过感知豁免的目标 1 回合内无法使用反应。\")"
       }
     ]
   },
@@ -723,7 +723,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nconst dry = ring >= 5 ? 5 : ring >= 3 ? 3 : 2\nhint(\"大地之力：12m 内地面指定点源 \" + (ring >= 6 ? \"4m 半径 12m 高\" : \"3m 半径 3m 高\") + \" 柱状范围内目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 6 && isAlly(caster, t)) {\n    shield(t, p, { power: true, type: \"地面\", mod: \"魅力\", modifier: -2 })\n    continue\n  }\n  const sv = save(t, \"敏捷\")\n  let mod = sv.ok ? -2 : 0\n  if (ring >= 4 && (t.types || []).indexOf(\"飞行\") >= 0) mod += 2\n  damage(t, p, { type: \"地面\", noAttackRoll: true, modifier: mod, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"干燥\", dry)\n    if (ring >= 4 && !save(t, \"魅力\").ok) levelMod(t, \"特防\", -20)\n  }\n}\nif (ring >= 6) hint(\"6 环：本招式不会对友方造成伤害或负面效果，友方（选入列表）改为获得 \" + p + \" 威力护盾（地面，魅力，修正 -2）。\")"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] || 90\nconst dry = ring >= 5 ? 5 : ring >= 3 ? 3 : 2\nhint(\"大地之力：12m 内地面指定点源 \" + (ring >= 6 ? \"4m 半径 12m 高\" : \"3m 半径 3m 高\") + \" 柱状范围内目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 6 && isAlly(caster, t)) {\n    shield(t, p, { power: true, type: \"地面\", mod: \"魅力\", modifier: -2 })\n    continue\n  }\n  const sv = save(t, \"敏捷\")\n  let mod = sv.ok ? -2 : 0\n  if (ring >= 4 && (t.types || []).indexOf(\"飞行\") >= 0) mod += 2\n  damage(t, p, { type: \"地面\", noAttackRoll: true, modifier: mod, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"干燥\", dry)\n    if (ring >= 4 && !save(t, \"魅力\").ok) levelMod(t, \"特防\", -20)\n  }\n}\nif (ring >= 6) hint(\"6 环：本招式不会对友方造成伤害或负面效果，友方（选入列表）改为获得 \" + p + \" 威力护盾（地面，魅力，修正 -2）。\")"
       }
     ]
   },
@@ -1044,7 +1044,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nfor (const t of targets) {\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"恶\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    const lay = ring >= 6 ? 5 : ring >= 4 ? 3 : 2\n    status(t, \"恍惚\", lay)\n    if (ring >= 3) status(t, \"破防\", 3)\n    if (ring >= 6) {\n      if (!save(t, \"感知\", { dc: lay + 15 }).ok) {\n        removeStatus(t, \"恍惚\", lay)\n        status(t, \"恐慌\", 1)\n        hint(t.name + \"：恍惚转化恐慌失败 → 失去本次全部 \" + lay + \" 层恍惚，改为恐慌 1 回合。\")\n      }\n    }\n  }\n  if (ring >= 5 && t.hasStatus(\"恐慌\")) {\n    if (!save(t, \"感知\").ok) {\n      for (const o of targets) {\n        if (o.code !== t.code && o.code !== caster.code) status(o, \"恐慌\", 1)\n      }\n      hint(\"恶之波动：命中恐慌目标并使其额外感知豁免失败 → 周围 1.5m 内其他目标恐慌 1 回合（恐慌对象为 \" + t.name + \"）。\")\n    }\n  }\n}"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] || 90\nfor (const t of targets) {\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"恶\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    const lay = ring >= 6 ? 5 : ring >= 4 ? 3 : 2\n    status(t, \"恍惚\", lay)\n    if (ring >= 3) status(t, \"破防\", 3)\n    if (ring >= 6) {\n      if (!save(t, \"感知\", { dc: lay + 15 }).ok) {\n        removeStatus(t, \"恍惚\", lay)\n        status(t, \"恐慌\", 1)\n        hint(t.name + \"：恍惚转化恐慌失败 → 失去本次全部 \" + lay + \" 层恍惚，改为恐慌 1 回合。\")\n      }\n    }\n  }\n  if (ring >= 5 && t.hasStatus(\"恐慌\")) {\n    if (!save(t, \"感知\").ok) {\n      for (const o of targets) {\n        if (o.code !== t.code && o.code !== caster.code) status(o, \"恐慌\", 1)\n      }\n      hint(\"恶之波动：命中恐慌目标并使其额外感知豁免失败 → 周围 1.5m 内其他目标恐慌 1 回合（恐慌对象为 \" + t.name + \"）。\")\n    }\n  }\n}"
       }
     ]
   },
@@ -1226,7 +1226,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nconst fierce = ring >= 3 && 猛烈放电\nconst field = Number(env.get(\"电气场地\")) || 0\nconst consumed = ring >= 6 && 消耗电气场地 && field >= 5\nfor (const t of targets) {\n  if (ring >= 4 && 不伤友方 && (t.code === caster.code || isAlly(caster, t))) continue\n  const sv = save(t, \"敏捷\", { dis: fierce ? 1 : 0 })\n  damage(t, p, { type: \"电\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    const base = ring >= 5 ? 5 : 3\n    status(t, \"麻痹\", fierce ? base * 2 : base)\n  }\n}\nif (ring >= 6 && 生成电气场地 && field < 5) {\n  env.set(\"电气场地\", 5)\n  remind(\"电气场地（5 层）\", \"由放电生成，持续 2 回合。\", { turns: 2, unit: \"round\" })\n}\nif (fierce) {\n  if (consumed) {\n    env.add(\"电气场地\", -5)\n    hint(\"放电（猛烈）：已消耗脚下 5 层电气场地，本次不失去电属性一致加成（若场地非你所创，需先通过覆盖对抗检定，请手动确认）。\")\n  } else {\n    stabMod(caster, \"电\", -30)\n    remind(\"放电·电 STAB 恢复\", \"失去的电属性一致加成（按 -30 计，若实际更高请手动调整）持续 \" + (ring >= 4 ? \"3 回合\" : \"1 分钟\") + \"；使用升至本招式环位的充电可提前恢复。\", { turns: ring >= 4 ? 3 : 10, unit: \"round\" })\n    hint(\"放电（猛烈）：失去全部电属性一致加成（已扣 -30，可按实际值调整）；攻击优势与命中减值无效近似为自动命中/无减值，目标豁免已按劣势处理。\")\n  }\n  hint(\"放电（猛烈）：需电属性一致加成 ≥30；攻击获得优势且命中减值无效，基础麻痹层数翻倍。\")\n}\nhint(\"放电：自身周围 \" + (ring >= 6 ? 6 : 3) + \"m 内所有目标（请选中，4 环起可排除友方）。\")"
+        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] || 115\nconst fierce = ring >= 3 && 猛烈放电\nconst field = Number(env.get(\"电气场地\")) || 0\nconst consumed = ring >= 6 && 消耗电气场地 && field >= 5\nfor (const t of targets) {\n  if (ring >= 4 && 不伤友方 && (t.code === caster.code || isAlly(caster, t))) continue\n  const sv = save(t, \"敏捷\", { dis: fierce ? 1 : 0 })\n  damage(t, p, { type: \"电\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    const base = ring >= 5 ? 5 : 3\n    status(t, \"麻痹\", fierce ? base * 2 : base)\n  }\n}\nif (ring >= 6 && 生成电气场地 && field < 5) {\n  env.set(\"电气场地\", 5)\n  remind(\"电气场地（5 层）\", \"由放电生成，持续 2 回合。\", { turns: 2, unit: \"round\" })\n}\nif (fierce) {\n  if (consumed) {\n    env.add(\"电气场地\", -5)\n    hint(\"放电（猛烈）：已消耗脚下 5 层电气场地，本次不失去电属性一致加成（若场地非你所创，需先通过覆盖对抗检定，请手动确认）。\")\n  } else {\n    stabMod(caster, \"电\", -30)\n    remind(\"放电·电 STAB 恢复\", \"失去的电属性一致加成（按 -30 计，若实际更高请手动调整）持续 \" + (ring >= 4 ? \"3 回合\" : \"1 分钟\") + \"；使用升至本招式环位的充电可提前恢复。\", { turns: ring >= 4 ? 3 : 10, unit: \"round\" })\n    hint(\"放电（猛烈）：失去全部电属性一致加成（已扣 -30，可按实际值调整）；攻击优势与命中减值无效近似为自动命中/无减值，目标豁免已按劣势处理。\")\n  }\n  hint(\"放电（猛烈）：需电属性一致加成 ≥30；攻击获得优势且命中减值无效，基础麻痹层数翻倍。\")\n}\nhint(\"放电：自身周围 \" + (ring >= 6 ? 6 : 3) + \"m 内所有目标（请选中，4 环起可排除友方）。\")"
       }
     ]
   },
@@ -1412,7 +1412,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] ?? 110\nconst reactionCast = ring >= 6 && 反应施放\nconst mod = reactionCast ? -4 : 0\nfor (const t of targets) {\n  damage(t, p, { type: \"虫\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (ring >= 4 && !reactionCast && !save(t, \"敏捷\").ok) status(t, \"信息素\", 3)\n}\nif (reactionCast) {\n  setCooldown(caster, moveName, 2)\n  hint(\"急速折返（反应）：消耗 1 反应与 3m 移动力，对触及内即将攻击你的目标反打（伤害修正 -4）；随后只能朝攻击方向的反方向移动最多 3m（消耗等量下回合移动力），若移出目标攻击范围则其攻击可能打空；冷却 2 回合。\")\n} else {\n  if (ring >= 5) status(caster, \"急速折返·撤离\", 2)\n  if (ring >= 3 && 跳跃离场) hint(\"急速折返：使用后立即以附赠动作跳跃离场（最大距离与高度 +3m，移动力消耗 -3m，不招致借机攻击）。\")\n  else hint(\"急速折返：使用后可不招致借机攻击地最多移动 3m，期间不额外消耗移动力（3 环起可改为附赠动作跳跃离场）。\")\n}"
+        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] || 110\nconst reactionCast = ring >= 6 && 反应施放\nconst mod = reactionCast ? -4 : 0\nfor (const t of targets) {\n  damage(t, p, { type: \"虫\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (ring >= 4 && !reactionCast && !save(t, \"敏捷\").ok) status(t, \"信息素\", 3)\n}\nif (reactionCast) {\n  resource(caster, \"reaction\", -1)\n  resource(caster, \"mov\", -3)\n  setCooldown(caster, moveName, 2)\n  hint(\"急速折返（反应）：消耗 1 反应与 3m 移动力，对触及内即将攻击你的目标反打（伤害修正 -4）；随后只能朝攻击方向的反方向移动最多 3m（消耗等量下回合移动力），若移出目标攻击范围则其攻击可能打空；冷却 2 回合。\")\n} else {\n  if (ring >= 5) status(caster, \"急速折返·撤离\", 2)\n  if (ring >= 3 && 跳跃离场) hint(\"急速折返：使用后立即以附赠动作跳跃离场（最大距离与高度 +3m，移动力消耗 -3m，不招致借机攻击）。\")\n  else hint(\"急速折返：使用后可不招致借机攻击地最多移动 3m，期间不额外消耗移动力（3 环起可改为附赠动作跳跃离场）。\")\n}"
       }
     ]
   },
@@ -1504,7 +1504,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] ?? 110\nfor (const t of targets) {\n  damage(t, p, { type: \"岩石\", aspect: \"穿刺\", upcastBonus: false })\n}\nhint(\"尖石攻击：普通攻击：视为一次近战徒手或近战武器普通攻击。\")"
+        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] || 110\nfor (const t of targets) {\n  damage(t, p, { type: \"岩石\", aspect: \"穿刺\", upcastBonus: false })\n}\nhint(\"尖石攻击：普通攻击：视为一次近战徒手或近战武器普通攻击。\")"
       }
     ]
   },
@@ -1565,7 +1565,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 0, 200, 220, 230][ring] ?? 200\nconst hits = ring >= 5 && 整轮攻击 ? Math.max(1, Math.floor(Number(攻击次数) || 1)) : 1\nlet landed = 0\nfor (const t of targets) {\n  for (let i = 0; i < hits; i++) {\n    const opts = { type: \"格斗\", aspect: \"钝击\", upcastBonus: false }\n    if (hits > 1) opts.modifier = -1 - 5 * i\n    const r = damage(t, p, opts)\n    if (r.hit || r.damage > 0) landed += 1\n    else if (hits > 1) break\n  }\n}\nlevelMod(caster, \"物防\", -45)\nlevelMod(caster, \"特防\", -45)\nhint(\"近身战：自身物防、特防 -45（可叠加）。\")\nif (landed > 0) {\n  for (const t of targets) {\n    const seen = hits > 1 && ring >= 5 ? landed * 2 : 5\n    if (!save(t, \"智力\").ok) status(t, \"看破\", seen)\n    if (ring >= 6 && !t.hasStatus(\"昏迷\")) {\n      const dc = moveDC() + 2 * Math.max(0, landed - 1)\n      if (!save(t, \"体质\", { dc: dc }).ok) status(t, \"昏迷\", 1)\n    }\n  }\n}\nif (hits > 1) hint(\"整轮攻击：\" + hits + \" 次攻击，伤害修正自 -1 起每次追加 -5，命中 \" + landed + \" 次。\")"
+        "code": "const p = [0, 0, 0, 0, 200, 220, 230][ring] || 200\nconst hits = ring >= 5 && 整轮攻击 ? Math.max(1, Math.floor(Number(攻击次数) || 1)) : 1\nlet landed = 0\nfor (const t of targets) {\n  for (let i = 0; i < hits; i++) {\n    const opts = { type: \"格斗\", aspect: \"钝击\", upcastBonus: false }\n    if (hits > 1) opts.modifier = -1 - 5 * i\n    const r = damage(t, p, opts)\n    if (r.hit || r.damage > 0) landed += 1\n    else if (hits > 1) break\n  }\n}\nlevelMod(caster, \"物防\", -45)\nlevelMod(caster, \"特防\", -45)\nhint(\"近身战：自身物防、特防 -45（可叠加）。\")\nif (landed > 0) {\n  for (const t of targets) {\n    const seen = hits > 1 && ring >= 5 ? landed * 2 : 5\n    if (!save(t, \"智力\").ok) status(t, \"看破\", seen)\n    if (ring >= 6 && !t.hasStatus(\"昏迷\")) {\n      const dc = moveDC() + 2 * Math.max(0, landed - 1)\n      if (!save(t, \"体质\", { dc: dc }).ok) status(t, \"昏迷\", 1)\n    }\n  }\n}\nif (hits > 1) hint(\"整轮攻击：\" + hits + \" 次攻击，伤害修正自 -1 起每次追加 -5，命中 \" + landed + \" 次。\")"
       }
     ]
   },
@@ -1633,7 +1633,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] ?? 110\nfor (const t of targets) {\n  const opts = { type: \"超能力\", aspect: \"挥砍\", upcastBonus: false }\n  if (ring >= 5 && t.hasStatus(\"精神撕裂\")) opts.adv = 1\n  damage(t, p, opts)\n}\nhint(\"精神利刃：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
+        "code": "const p = [0, 0, 110, 135, 150, 165, 175][ring] || 110\nfor (const t of targets) {\n  const opts = { type: \"超能力\", aspect: \"挥砍\", upcastBonus: false }\n  if (ring >= 5 && t.hasStatus(\"精神撕裂\")) opts.adv = 1\n  damage(t, p, opts)\n}\nhint(\"精神利刃：普通攻击：1 攻击动作，视为近战徒手/武器普通攻击。\")"
       }
     ]
   },
@@ -1670,7 +1670,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const attr = String(施法属性 || \"力量\")\nconst melee = attr === \"力量\" || (ring >= 3 && attr === \"敏捷\")\nconst p = melee ? ([0, 0, 110, 135, 150, 165, 175][ring] ?? 110) : ([0, 0, 90, 110, 120, 130, 140][ring] ?? 90)\nfor (const t of targets) {\n  const opts = { type: \"飞行\", aspect: \"挥砍\", upcastBonus: false }\n  if (!melee) opts.attack = \"特攻\"\n  else opts.attack = \"物攻\"\n  if (t.hasStatus(\"畏缩\")) opts.modifier = 0.5\n  const fearLay = t.status(\"畏缩\") + (t.hasStatus(\"震慑\") ? 20 : 0)\n  if (ring >= 4 && fearLay >= 5) opts.adv = 1\n  if (ring >= 6 && 交叉强化) opts.adv = (opts.adv || 0) + 1\n  const r = damage(t, p, opts)\n  if (r.hit && !save(t, \"感知\", { dis: ring >= 6 && 交叉强化 ? 1 : 0 }).ok) status(t, \"畏缩\", 2)\n  if (ring >= 5 && !save(t, \"体质\", { dis: ring >= 6 && 交叉强化 ? 1 : 0 }).ok) {\n    const cur = t.status(\"流血\")\n    const add = cur >= 5 ? 0 : Math.min(5 - cur, 3)\n    if (add > 0) status(t, \"流血\", add)\n  }\n}\nif (ring >= 6) hint(\"空气之刃：6 环起可使用 1 个攻击动作；物攻/特攻形态交替使用可获交叉强化（用参数声明）。\")"
+        "code": "const attr = String(施法属性 || \"力量\")\nconst melee = attr === \"力量\" || (ring >= 3 && attr === \"敏捷\")\nconst p = melee ? ([0, 0, 110, 135, 150, 165, 175][ring] || 110) : ([0, 0, 90, 110, 120, 130, 140][ring] || 90)\nfor (const t of targets) {\n  const opts = { type: \"飞行\", aspect: \"挥砍\", upcastBonus: false }\n  if (!melee) opts.attack = \"特攻\"\n  else opts.attack = \"物攻\"\n  if (t.hasStatus(\"畏缩\")) opts.modifier = 0.5\n  const fearLay = t.status(\"畏缩\") + (t.hasStatus(\"震慑\") ? 20 : 0)\n  if (ring >= 4 && fearLay >= 5) opts.adv = 1\n  if (ring >= 6 && 交叉强化) opts.adv = (opts.adv || 0) + 1\n  const r = damage(t, p, opts)\n  if (r.hit && !save(t, \"感知\", { dis: ring >= 6 && 交叉强化 ? 1 : 0 }).ok) status(t, \"畏缩\", 2)\n  if (ring >= 5 && !save(t, \"体质\", { dis: ring >= 6 && 交叉强化 ? 1 : 0 }).ok) {\n    const cur = t.status(\"流血\")\n    const add = cur >= 5 ? 0 : Math.min(5 - cur, 3)\n    if (add > 0) status(t, \"流血\", add)\n  }\n}\nif (ring >= 6) hint(\"空气之刃：6 环起可使用 1 个攻击动作；物攻/特攻形态交替使用可获交叉强化（用参数声明）。\")"
       }
     ]
   },
@@ -1696,7 +1696,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 150, 165, 180, 190][ring] ?? 150\nconst rad = ring >= 5 ? 4 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nhint(\"垃圾射击：12m 内指定点周围 \" + rad + \"m 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"毒\", aspect: \"钝击\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 5) }\n}\nif (ring >= 4) {\n  const rounds = ring >= 6 ? 5 : 2\n  zone.create({ name: \"垃圾场\", radius: rad, center: centerPt, rounds: rounds, maxPerOwner: 1 })\n  hint(\"垃圾场：已生成半径 \" + rad + \"m 的垃圾场（普通场地状态，持续 \" + rounds + \" 回合，困难地形，对近地飞行目标也生效）。每回合首次进入或在内开始回合的目标体质豁免失败则 +3 层中毒与 +3 层腐蚀；多个区域不叠加。\" + (ring >= 5 ? \"5 环：区域内目标对中毒/剧毒、腐蚀/腐化状态获得 +1 易伤。\" : \"\") + (ring >= 6 ? \"6 环：区域内目标每主动移动 1m，其中毒/剧毒/腐化状态立即产生一次伤害（不消耗层数）。\" : \"\"))\n}\nif (ring >= 6) {\n  setCooldown(caster, moveName, 5)\n  hint(\"6 环：本招式不受每短休一次限制，改为 5 回合冷却（已设置冷却 5 回合）。\")\n}"
+        "code": "const p = [0, 0, 0, 150, 165, 180, 190][ring] || 150\nconst rad = ring >= 5 ? 4 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nhint(\"垃圾射击：12m 内指定点周围 \" + rad + \"m 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"毒\", aspect: \"钝击\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 5) }\n}\nif (ring >= 4) {\n  const rounds = ring >= 6 ? 5 : 2\n  zone.create({ name: \"垃圾场\", radius: rad, center: centerPt, rounds: rounds, maxPerOwner: 1 })\n  hint(\"垃圾场：已生成半径 \" + rad + \"m 的垃圾场（普通场地状态，持续 \" + rounds + \" 回合，困难地形，对近地飞行目标也生效）。每回合首次进入或在内开始回合的目标体质豁免失败则 +3 层中毒与 +3 层腐蚀；多个区域不叠加。\" + (ring >= 5 ? \"5 环：区域内目标对中毒/剧毒、腐蚀/腐化状态获得 +1 易伤。\" : \"\") + (ring >= 6 ? \"6 环：区域内目标每主动移动 1m，其中毒/剧毒/腐化状态立即产生一次伤害（不消耗层数）。\" : \"\"))\n}\nif (ring >= 6) {\n  setCooldown(caster, moveName, 5)\n  hint(\"6 环：本招式不受每短休一次限制，改为 5 回合冷却（已设置冷却 5 回合）。\")\n}"
       },
       {
         "on": "onAnyTurnStart",
@@ -1906,7 +1906,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] ?? 90\nlet mod = 0\nif (ring >= 4 && 落点其他目标) mod -= 2\nfor (let i = 0; i < targets.length; i++) {\n  const t = targets[i]\n  const main = i === 0\n  if (!main && !(ring >= 4 && 落点其他目标)) continue\n  if (!main && ring >= 5 && isAlly(caster, t)) continue\n  const r = damage(t, p, { type: \"龙\", aspect: \"钝击\", modifier: main ? 0 : mod, ignoreMissPenalty: true, upcastBonus: false })\n  if (!r.hit) continue\n  const wis = save(t, \"感知\")\n  if (main || ring >= 6) {\n    if (!wis.ok) status(t, \"畏缩\", ring >= 6 ? 5 : ring >= 3 ? 3 : 2)\n  }\n  if (main && ring >= 3 && !wis.ok) hint(\"龙之俯冲 3 环：可击退 \" + t.name + \" 至多 3m（请手动执行）。\")\n  if (ring >= 6 && !save(t, \"敏捷\").ok) status(t, \"倒地\", 1)\n}\nhint(\"龙之俯冲：不招致借机、不受受威胁影响，享受至少 3m 高地加值；5 环起按实际距离消耗移动力。\" + (ring >= 4 ? \" 4 环起可在钝击/挥砍/穿刺中任选性相（默认钝击）。\" : \"\"))"
+        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] || 90\nlet mod = 0\nif (ring >= 4 && 落点其他目标) mod -= 2\nfor (let i = 0; i < targets.length; i++) {\n  const t = targets[i]\n  const main = i === 0\n  if (!main && !(ring >= 4 && 落点其他目标)) continue\n  if (!main && ring >= 5 && isAlly(caster, t)) continue\n  const r = damage(t, p, { type: \"龙\", aspect: \"钝击\", modifier: main ? 0 : mod, ignoreMissPenalty: true, upcastBonus: false })\n  if (!r.hit) continue\n  const wis = save(t, \"感知\")\n  if (main || ring >= 6) {\n    if (!wis.ok) status(t, \"畏缩\", ring >= 6 ? 5 : ring >= 3 ? 3 : 2)\n  }\n  if (main && ring >= 3 && !wis.ok) hint(\"龙之俯冲 3 环：可击退 \" + t.name + \" 至多 3m（请手动执行）。\")\n  if (ring >= 6 && !save(t, \"敏捷\").ok) status(t, \"倒地\", 1)\n}\nhint(\"龙之俯冲：不招致借机、不受受威胁影响，享受至少 3m 高地加值；5 环起按实际距离消耗移动力。\" + (ring >= 4 ? \" 4 环起可在钝击/挥砍/穿刺中任选性相（默认钝击）。\" : \"\"))"
       }
     ]
   },
@@ -1937,7 +1937,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 0, 200, 220, 230][ring] ?? 200\nconst sweep = ring >= 6 && 六环横扫\nconst mod = sweep ? -2 : 0\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"无属性\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (r.hit && ring >= 5) {\n    if (!save(t, \"力量\", { adv: sweep ? 1 : 0 }).ok) status(t, \"倒地\", 1)\n  }\n}\ndamage(caster, p, { type: \"无属性\", aspect: \"钝击\", noAttackRoll: true, modifier: -4, upcastBonus: false })\nhint(\"木槌：命中目标后自身也受到同威力无属性物理钝击（修正 -4）。\" + (sweep ? \"6 环横扫：目标力量豁免具有优势，范围 3m 宽 3m 远（请选中范围内目标）。\" : \"\"))"
+        "code": "const p = [0, 0, 0, 0, 200, 220, 230][ring] || 200\nconst sweep = ring >= 6 && 六环横扫\nconst mod = sweep ? -2 : 0\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"无属性\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  if (r.hit && ring >= 5) {\n    if (!save(t, \"力量\", { adv: sweep ? 1 : 0 }).ok) status(t, \"倒地\", 1)\n  }\n}\ndamage(caster, p, { type: \"无属性\", aspect: \"钝击\", noAttackRoll: true, modifier: -4, upcastBonus: false })\nhint(\"木槌：命中目标后自身也受到同威力无属性物理钝击（修正 -4）。\" + (sweep ? \"6 环横扫：目标力量豁免具有优势，范围 3m 宽 3m 远（请选中范围内目标）。\" : \"\"))"
       }
     ]
   },
@@ -1992,7 +1992,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 150, 160, 175, 190, 200][ring] ?? 150\nfor (const t of targets) {\n  const ratio = t.hp / Math.max(1, t.maxHP)\n  const steps = Math.max(0, Math.floor((1 - ratio) * 20))\n  const mod = -Math.round(steps * 0.1 * 10) / 10\n  const opts = { type: \"一般\", aspect: \"钝击\", modifier: mod, upcastBonus: false }\n  if (ring >= 4 && 体型更大) opts.adv = 1\n  const r = damage(t, p, opts)\n  if (ring >= 3 && r.damage > 0) {\n    if (!save(t, \"力量\", { dis: ring >= 5 && 体型更大 ? 1 : 0 }).ok) {\n      grapple(t, caster)\n    }\n  }\n  if (ring >= 6 && t.hasStatus(\"擒抱\") && !t.hasStatus(\"失能\")) {\n    if (!save(t, \"体质\").ok) status(t, \"失能\", 1)\n  }\n}\nif (ring >= 6) hint(\"捏碎：6 环起可使用 1 个攻击动作施放。\")"
+        "code": "const p = [0, 0, 150, 160, 175, 190, 200][ring] || 150\nfor (const t of targets) {\n  const ratio = t.hp / Math.max(1, t.maxHP)\n  const steps = Math.max(0, Math.floor((1 - ratio) * 20))\n  const mod = -Math.round(steps * 0.1 * 10) / 10\n  const opts = { type: \"一般\", aspect: \"钝击\", modifier: mod, upcastBonus: false }\n  if (ring >= 4 && 体型更大) opts.adv = 1\n  const r = damage(t, p, opts)\n  if (ring >= 3 && r.damage > 0) {\n    if (!save(t, \"力量\", { dis: ring >= 5 && 体型更大 ? 1 : 0 }).ok) {\n      grapple(t, caster)\n    }\n  }\n  if (ring >= 6 && t.hasStatus(\"擒抱\") && !t.hasStatus(\"失能\")) {\n    if (!save(t, \"体质\").ok) status(t, \"失能\", 1)\n  }\n}\nif (ring >= 6) hint(\"捏碎：6 环起可使用 1 个攻击动作施放。\")"
       }
     ]
   },
@@ -2035,7 +2035,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nconst rad = ring >= 5 ? 5 : 3\nconst burn = ring >= 6 ? 4 : 2\nhint(\"喷烟：自身周围 \" + rad + \"m 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 6 && 不影响队友 && isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) status(t, \"灼伤\", burn)\n}\nif (ring >= 3 && 留下烟雾) {\n  const rounds = ring >= 6 ? 5 : 3\n  const centerPt = { x: Number(caster.x) || 0, y: Number(caster.y) || 0 }\n  zone.create({ name: \"火烟雾\", radius: rad, center: centerPt, rounds: rounds, maxPerOwner: 1 })\n  hint(\"火烟雾：已生成半径 \" + rad + \"m 的灼热火烟雾（普通场地状态，持续 \" + rounds + \" 回合，内部重度遮蔽；可被至少 4 级风力吹散）。在烟雾内开始回合或每回合首次进入的目标（含你自己）体质豁免失败则获得 \" + burn + \" 层灼伤。\")\n}"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] || 90\nconst rad = ring >= 5 ? 5 : 3\nconst burn = ring >= 6 ? 4 : 2\nhint(\"喷烟：自身周围 \" + rad + \"m 范围内所有目标（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 6 && 不影响队友 && isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) status(t, \"灼伤\", burn)\n}\nif (ring >= 3 && 留下烟雾) {\n  const rounds = ring >= 6 ? 5 : 3\n  const centerPt = { x: Number(caster.x) || 0, y: Number(caster.y) || 0 }\n  zone.create({ name: \"火烟雾\", radius: rad, center: centerPt, rounds: rounds, maxPerOwner: 1 })\n  hint(\"火烟雾：已生成半径 \" + rad + \"m 的灼热火烟雾（普通场地状态，持续 \" + rounds + \" 回合，内部重度遮蔽；可被至少 4 级风力吹散）。在烟雾内开始回合或每回合首次进入的目标（含你自己）体质豁免失败则获得 \" + burn + \" 层灼伤。\")\n}"
       },
       {
         "on": "onAnyTurnStart",
@@ -2127,7 +2127,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 0, 120, 130, 140][ring] ?? 120\nconst mode = String(模式)\nif (mode === \"缠绕\") {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) continue\n    if (!check(t, \"力量\").ok) {\n      grapple(t, caster)\n      hint(t.name + \"：力量对抗失败 → 视为被你远程擒抱（你可在自己回合随时无消耗终止）；可用附赠动作将其相对你移动最多 6m（不超出招式范围，\" + (ring >= 5 ? \"2\" : \"1\") + \" 倍距离；5 环射程 12m）或作为临时武器攻击。\")\n    }\n  }\n  if (ring >= 6) hint(\"6 环：远程擒抱的力量对抗具有优势，目标后续摆脱该擒抱的相关豁免与检定具有劣势。\")\n} else if (mode === \"交互\") {\n  hint(\"强力鞭打（交互）：尝试与目标互动（如拿取物品等），按情况可能需要不同检定，部分检定可能具有优势（由 DM 裁定）。\")\n} else {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) continue\n    const mod = ring >= 6 && distance(caster, t) <= 1.5 ? 1 : 0\n    damage(t, p, { type: \"草\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  }\n  hint(\"强力鞭打（抽打）：\" + (ring >= 5 ? \"12m\" : \"6m\") + \" 内目标，造成 \" + p + \" 威力草物理钝击。\")\n}"
+        "code": "const p = [0, 0, 0, 0, 120, 130, 140][ring] || 120\nconst mode = String(模式)\nif (mode === \"缠绕\") {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) continue\n    if (!check(t, \"力量\").ok) {\n      grapple(t, caster)\n      hint(t.name + \"：力量对抗失败 → 视为被你远程擒抱（你可在自己回合随时无消耗终止）；可用附赠动作将其相对你移动最多 6m（不超出招式范围，\" + (ring >= 5 ? \"2\" : \"1\") + \" 倍距离；5 环射程 12m）或作为临时武器攻击。\")\n    }\n  }\n  if (ring >= 6) hint(\"6 环：远程擒抱的力量对抗具有优势，目标后续摆脱该擒抱的相关豁免与检定具有劣势。\")\n} else if (mode === \"交互\") {\n  hint(\"强力鞭打（交互）：尝试与目标互动（如拿取物品等），按情况可能需要不同检定，部分检定可能具有优势（由 DM 裁定）。\")\n} else {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) continue\n    const mod = ring >= 6 && distance(caster, t) <= 1.5 ? 1 : 0\n    damage(t, p, { type: \"草\", aspect: \"钝击\", modifier: mod, upcastBonus: false })\n  }\n  hint(\"强力鞭打（抽打）：\" + (ring >= 5 ? \"12m\" : \"6m\") + \" 内目标，造成 \" + p + \" 威力草物理钝击。\")\n}"
       }
     ]
   },
@@ -2174,11 +2174,11 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 50, 65, 70, 75, 85][ring] ?? 50\nconst rad = ring >= 6 ? 5 : ring >= 4 ? 4 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nconcentrate(caster)\nzone.create({ name: \"熔岩风暴\", radius: rad, center: centerPt, rounds: 10, maxPerOwner: 1 })\nconst lay = ring >= 6 ? 4 : 2\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 4 && isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  const r = damage(t, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (r.damage > 0) {\n    if (!sv.ok) status(t, \"束缚\", 1)\n    if (ring >= 3) status(t, \"炎热\", lay)\n    if (ring >= 5) status(t, \"灼伤\", lay)\n  }\n}\nhint(\"熔岩风暴：半径 \" + rad + \"m 专注至多 1 分钟；每回合可 1 动作移动 3m（6 环 6m）或 1 附赠动作移动 1.5m（6 环 3m）；回合开始/首次进入受相同效应（已挂载回合开始结算）；束缚离开范围即解除。\")"
+        "code": "const p = [0, 0, 50, 65, 70, 75, 85][ring] || 50\nconst rad = ring >= 6 ? 5 : ring >= 4 ? 4 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nconcentrate(caster)\nzone.create({ name: \"熔岩风暴\", radius: rad, center: centerPt, rounds: 10, maxPerOwner: 1 })\nconst lay = ring >= 6 ? 4 : 2\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  if (ring >= 4 && isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  const r = damage(t, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (r.damage > 0) {\n    if (!sv.ok) status(t, \"束缚\", 1)\n    if (ring >= 3) status(t, \"炎热\", lay)\n    if (ring >= 5) status(t, \"灼伤\", lay)\n  }\n}\nhint(\"熔岩风暴：半径 \" + rad + \"m 专注至多 1 分钟；每回合可 1 动作移动 3m（6 环 6m）或 1 附赠动作移动 1.5m（6 环 3m）；回合开始/首次进入受相同效应（已挂载回合开始结算）；束缚离开范围即解除。\")"
       },
       {
         "on": "onAnyTurnStart",
-        "code": "if (target.code !== caster.code && zone.inZone(target, \"熔岩风暴\")) {\n  if (ring >= 4 && isAlly(caster, target)) {\n  } else {\n    const p = [0, 0, 50, 65, 70, 75, 85][ring] ?? 50\n    const sv = save(target, \"敏捷\")\n    const r = damage(target, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (r.damage > 0) {\n      if (!sv.ok) status(target, \"束缚\", 1)\n      if (ring >= 3) status(target, \"炎热\", ring >= 6 ? 4 : 2)\n      if (ring >= 5) status(target, \"灼伤\", ring >= 6 ? 4 : 2)\n    }\n  }\n}"
+        "code": "if (target.code !== caster.code && zone.inZone(target, \"熔岩风暴\")) {\n  if (ring >= 4 && isAlly(caster, target)) {\n  } else {\n    const p = [0, 0, 50, 65, 70, 75, 85][ring] || 50\n    const sv = save(target, \"敏捷\")\n    const r = damage(target, p, { type: \"火\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (r.damage > 0) {\n      if (!sv.ok) status(target, \"束缚\", 1)\n      if (ring >= 3) status(target, \"炎热\", ring >= 6 ? 4 : 2)\n      if (ring >= 5) status(target, \"灼伤\", ring >= 6 ? 4 : 2)\n    }\n  }\n}"
       },
       {
         "on": "onConcentrationEnd",
@@ -2237,7 +2237,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 40, 50, 55, 60, 65][ring] ?? 40\nconst elem = String(属性) === \"酸\" ? \"酸\" : \"毒\"\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: elem, aspect: \"挥砍\", adv: 1, upcastBonus: false }\n  if (ring >= 4) {\n    let cnt = 0\n    for (const s of [\"中毒\", \"腐蚀\", \"溶解\"]) { if (t.hasStatus(s)) cnt++ }\n    if (cnt > 0) opts.critThreshold = ring >= 6 ? 20 - Math.min(3, cnt) : 19\n  }\n  const r1 = damage(t, p, opts)\n  const r2 = damage(t, p, opts)\n  const hurt = (r1.damage > 0 ? 1 : 0) + (r2.damage > 0 ? 1 : 0)\n  if (hurt > 0 && !save(t, \"体质\").ok) {\n    if (ring >= 6) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 3); status(t, \"溶解\", 3) }\n    else if (ring >= 5) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 3) }\n    else if (ring >= 3) { status(t, \"中毒\", 2); status(t, \"腐蚀\", 2) }\n    else status(t, \"中毒\", 2)\n  }\n}"
+        "code": "const p = [0, 0, 40, 50, 55, 60, 65][ring] || 40\nconst elem = String(属性) === \"酸\" ? \"酸\" : \"毒\"\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: elem, aspect: \"挥砍\", adv: 1, upcastBonus: false }\n  if (ring >= 4) {\n    let cnt = 0\n    for (const s of [\"中毒\", \"腐蚀\", \"溶解\"]) { if (t.hasStatus(s)) cnt++ }\n    if (cnt > 0) opts.critThreshold = ring >= 6 ? 20 - Math.min(3, cnt) : 19\n  }\n  const r1 = damage(t, p, opts)\n  const r2 = damage(t, p, opts)\n  const hurt = (r1.damage > 0 ? 1 : 0) + (r2.damage > 0 ? 1 : 0)\n  if (hurt > 0 && !save(t, \"体质\").ok) {\n    if (ring >= 6) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 3); status(t, \"溶解\", 3) }\n    else if (ring >= 5) { status(t, \"中毒\", 3); status(t, \"腐蚀\", 3) }\n    else if (ring >= 3) { status(t, \"中毒\", 2); status(t, \"腐蚀\", 2) }\n    else status(t, \"中毒\", 2)\n  }\n}"
       }
     ]
   },
@@ -2341,7 +2341,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nfor (const t of targets) {\n  const friendly = t.code === caster.code || isAlly(caster, t)\n  if (friendly) {\n    if (ring >= 5) {\n      status(t, \"时光咆哮·加速\", 2)\n      hint(t.name + \"：5 环友方增益——移动力消耗 0.5 倍，回避 +3（近似受击修正 -3）、敏捷豁免 +3，持续 2 回合。\")\n    }\n    continue\n  }\n  if (ring >= 4) hint(t.name + \"：4 环起本招式不再对友方造成伤害与负面效果（已跳过）。\")\n  const had = t.hasStatus(\"时光咆哮·迟滞\") || t.hasStatus(\"时光咆哮·衰弱\") || t.hasStatus(\"时间静止\")\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"龙\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"时光咆哮·迟滞\", 2)\n    if (ring >= 4 && ring < 6) {\n      if (!save(t, \"魅力\").ok) hint(t.name + \"：额外魅力豁免失败，其接下来一回合失去 1 个动作和 1 个附赠动作。\")\n    }\n    if (ring >= 6) {\n      if (!save(t, \"魅力\").ok) {\n        if (had) {\n          status(t, \"时间静止\", 1)\n          hint(t.name + \"：再次受击且魅力豁免失败 → 获得「时间静止」1 回合（视同昏迷：不放下手持物、不倒地；所有检定与豁免自动失败，受到所有攻击自动暴击）。\")\n        }\n      }\n    }\n  } else if (ring >= 6) {\n    status(t, \"时光咆哮·衰弱\", 2)\n    if (!save(t, \"魅力\").ok) {\n      if (!save(t, \"魅力\").ok && had) {\n        status(t, \"时间静止\", 1)\n        hint(t.name + \"：已有本招式负面效果，额外魅力豁免失败 → 获得「时间静止」1 回合。\")\n      }\n    }\n  }\n}\nstatus(caster, \"失能\", 2)\nhint(\"时光咆哮：作用范围前方 3m 宽 12m 远（请选中范围内目标）；使用后自身陷入 2 回合无法被驱散的失能。\")"
+        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] || 115\nfor (const t of targets) {\n  const friendly = t.code === caster.code || isAlly(caster, t)\n  if (friendly) {\n    if (ring >= 5) {\n      status(t, \"时光咆哮·加速\", 2)\n      hint(t.name + \"：5 环友方增益——移动力消耗 0.5 倍，回避 +3（近似受击修正 -3）、敏捷豁免 +3，持续 2 回合。\")\n    }\n    continue\n  }\n  if (ring >= 4) hint(t.name + \"：4 环起本招式不再对友方造成伤害与负面效果（已跳过）。\")\n  const had = t.hasStatus(\"时光咆哮·迟滞\") || t.hasStatus(\"时光咆哮·衰弱\") || t.hasStatus(\"时间静止\")\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"龙\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok) {\n    status(t, \"时光咆哮·迟滞\", 2)\n    if (ring >= 4 && ring < 6) {\n      if (!save(t, \"魅力\").ok) hint(t.name + \"：额外魅力豁免失败，其接下来一回合失去 1 个动作和 1 个附赠动作。\")\n    }\n    if (ring >= 6) {\n      if (!save(t, \"魅力\").ok) {\n        if (had) {\n          status(t, \"时间静止\", 1)\n          hint(t.name + \"：再次受击且魅力豁免失败 → 获得「时间静止」1 回合（视同昏迷：不放下手持物、不倒地；所有检定与豁免自动失败，受到所有攻击自动暴击）。\")\n        }\n      }\n    }\n  } else if (ring >= 6) {\n    status(t, \"时光咆哮·衰弱\", 2)\n    if (!save(t, \"魅力\").ok) {\n      if (!save(t, \"魅力\").ok && had) {\n        status(t, \"时间静止\", 1)\n        hint(t.name + \"：已有本招式负面效果，额外魅力豁免失败 → 获得「时间静止」1 回合。\")\n      }\n    }\n  }\n}\nstatus(caster, \"失能\", 2)\nhint(\"时光咆哮：作用范围前方 3m 宽 12m 远（请选中范围内目标）；使用后自身陷入 2 回合无法被驱散的失能。\")"
       }
     ]
   },
@@ -2422,11 +2422,11 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] ?? 85\nconst dest = targets.length > 0 ? targets[0] : caster\nvars.水流环目标 = dest.code\nconcentrate(caster)\nconst severe = dest.status(\"严重灼伤\")\nif (severe > 0) { removeStatus(dest, \"严重灼伤\", severe); status(dest, \"灼伤\", 15) }\nelse removeStatus(dest, \"灼伤\", 5)\nconst mod = ring >= 5 && dest.hp / Math.max(1, dest.maxHP) <= 0.5 ? 1 : 0\nif (ring >= 6 && String(六环模式 || \"自动\") === \"护盾\") shield(dest, p, { power: true, type: \"水\", modifier: mod })\nelse heal(dest, p, { modifier: mod })\nif (ring >= 4 && 给潮湿) status(dest, \"潮湿\", 2)\nhint(\"水流环：目标 \" + dest.name + \" 被水幕包裹，专注至多 1 分钟；每回合开始重复净化灼伤与治疗/护盾。\" + (ring >= 3 ? \"3 环护盾存在时目标体质豁免优势。\" : \"\") + (ring >= 4 ? \"4 环可每次给予 2 层潮湿。\" : \"\") + (ring >= 6 ? \"6 环可自由选择治疗或护盾；目标濒死时可结束专注使其保留 1 HP。\" : \"\") + \" 水幕提供灼伤/干燥抗性（请手动应用）。\")"
+        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\nconst dest = targets.length > 0 ? targets[0] : caster\nvars.水流环目标 = dest.code\nconcentrate(caster)\nconst severe = dest.status(\"严重灼伤\")\nif (severe > 0) { removeStatus(dest, \"严重灼伤\", severe); status(dest, \"灼伤\", 15) }\nelse removeStatus(dest, \"灼伤\", 5)\nconst mod = ring >= 5 && dest.hp / Math.max(1, dest.maxHP) <= 0.5 ? 1 : 0\nif (ring >= 6 && String(六环模式 || \"自动\") === \"护盾\") shield(dest, p, { power: true, type: \"水\", modifier: mod })\nelse heal(dest, p, { modifier: mod })\nif (ring >= 4 && 给潮湿) status(dest, \"潮湿\", 2)\nhint(\"水流环：目标 \" + dest.name + \" 被水幕包裹，专注至多 1 分钟；每回合开始重复净化灼伤与治疗/护盾。\" + (ring >= 3 ? \"3 环护盾存在时目标体质豁免优势。\" : \"\") + (ring >= 4 ? \"4 环可每次给予 2 层潮湿。\" : \"\") + (ring >= 6 ? \"6 环可自由选择治疗或护盾；目标濒死时可结束专注使其保留 1 HP。\" : \"\") + \" 水幕提供灼伤/干燥抗性（请手动应用）。\")"
       },
       {
         "on": "onAnyTurnStart",
-        "code": "if (vars.水流环目标 !== \"\" && target.code === String(vars.水流环目标)) {\n  const p = [0, 0, 85, 100, 115, 125, 130][ring] ?? 85\n  const severe = target.status(\"严重灼伤\")\n  if (severe > 0) { removeStatus(target, \"严重灼伤\", severe); status(target, \"灼伤\", 15) }\n  else removeStatus(target, \"灼伤\", 5)\n  const mod = ring >= 5 && target.hp / Math.max(1, target.maxHP) <= 0.5 ? 1 : 0\n  heal(target, p, { modifier: mod })\n  if (ring >= 4 && 给潮湿) status(target, \"潮湿\", 2)\n}"
+        "code": "if (vars.水流环目标 !== \"\" && target.code === String(vars.水流环目标)) {\n  const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\n  const severe = target.status(\"严重灼伤\")\n  if (severe > 0) { removeStatus(target, \"严重灼伤\", severe); status(target, \"灼伤\", 15) }\n  else removeStatus(target, \"灼伤\", 5)\n  const mod = ring >= 5 && target.hp / Math.max(1, target.maxHP) <= 0.5 ? 1 : 0\n  heal(target, p, { modifier: mod })\n  if (ring >= 4 && 给潮湿) status(target, \"潮湿\", 2)\n}"
       },
       {
         "on": "onConcentrationEnd",
@@ -2478,7 +2478,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] ?? 90\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"水\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 3) {\n    if (!save(t, \"体质\").ok) status(t, \"潮湿\", 3)\n  }\n  if (ring >= 5) {\n    if (!save(t, \"力量\", { dis: ring >= 6 ? 1 : 0 }).ok) push(t, 3)\n  }\n}\nhint(\"水流尾：前方 \" + (ring >= 6 ? \"5m 宽 2m 远\" : \"3m 宽 1m 远\") + \"范围内所有目标（请选中）。\")\nif (ring >= 4) hint(\"水流尾：4 环起可使用 1 个攻击动作施放。\")"
+        "code": "const p = [0, 0, 90, 110, 120, 130, 140][ring] || 90\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"水\", aspect: \"钝击\", upcastBonus: false })\n  if (!r.hit) continue\n  if (ring >= 3) {\n    if (!save(t, \"体质\").ok) status(t, \"潮湿\", 3)\n  }\n  if (ring >= 5) {\n    if (!save(t, \"力量\", { dis: ring >= 6 ? 1 : 0 }).ok) push(t, 3)\n  }\n}\nhint(\"水流尾：前方 \" + (ring >= 6 ? \"5m 宽 2m 远\" : \"3m 宽 1m 远\") + \"范围内所有目标（请选中）。\")\nif (ring >= 4) hint(\"水流尾：4 环起可使用 1 个攻击动作施放。\")"
       }
     ]
   },
@@ -2570,7 +2570,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 70, 80, 90, 100, 110][ring] ?? 70\nfor (const t of targets) {\n  const opts = { type: \"恶\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 5) opts.ignoreMissPenalty = true\n  const r = damage(t, p, opts)\n  if (r.hit && ring >= 3) {\n    if (!save(t, \"感知\").ok) {\n      status(t, \"恍惚\", 2)\n      if (ring >= 6) status(t, \"失能\", 1)\n    }\n  }\n}\nhint(\"突袭：1 反应 + 3m 移动力（5 环 4m），在目标攻击/施负面效果/（4 环）治疗增益前突进至触及内，不招致借机；可能使目标受威胁或拦截攻击。\")"
+        "code": "const p = [0, 0, 70, 80, 90, 100, 110][ring] || 70\nfor (const t of targets) {\n  const opts = { type: \"恶\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 5) opts.ignoreMissPenalty = true\n  const r = damage(t, p, opts)\n  if (r.hit && ring >= 3) {\n    if (!save(t, \"感知\").ok) {\n      status(t, \"恍惚\", 2)\n      if (ring >= 6) status(t, \"失能\", 1)\n    }\n  }\n}\nhint(\"突袭：1 反应 + 3m 移动力（5 环 4m），在目标攻击/施负面效果/（4 环）治疗增益前突进至触及内，不招致借机；可能使目标受威胁或拦截攻击。\")"
       }
     ]
   },
@@ -2681,7 +2681,7 @@ export const GEN4_MOVES: MoveProgram[] = [
       },
       {
         "on": "onAnyTurnStart",
-        "code": "if (target.hasStatus(\"胃液\")) {\n  const p = [0, 0, 0, 0, 70, 80, 85][ring] ?? 70\n  damage(target, p, { type: \"酸\", aspect: \"穿刺\", attack: \"特攻\", noAttackRoll: true, upcastBonus: false })\n  status(target, \"腐蚀\", ring >= 6 ? 8 : 6)\n  if (ring >= 6) status(target, \"溶解\", 8)\n  if (save(target, \"敏捷\", { dis: ring >= 6 ? 1 : 0 }).ok) removeStatus(target, \"胃液\")\n}"
+        "code": "if (target.hasStatus(\"胃液\")) {\n  const p = [0, 0, 0, 0, 70, 80, 85][ring] || 70\n  damage(target, p, { type: \"酸\", aspect: \"穿刺\", attack: \"特攻\", noAttackRoll: true, upcastBonus: false })\n  status(target, \"腐蚀\", ring >= 6 ? 8 : 6)\n  if (ring >= 6) status(target, \"溶解\", 8)\n  if (save(target, \"敏捷\", { dis: ring >= 6 ? 1 : 0 }).ok) removeStatus(target, \"胃液\")\n}"
       }
     ]
   },
@@ -2724,7 +2724,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] ?? 85\nconst useSelf = ring >= 3 && 扣除自HP\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: \"格斗\", aspect: \"钝击\", upcastBonus: false }\n  if (useSelf) opts.modifier = 1\n  let advN = 0\n  if (ring >= 5 && caster.hpRatio <= 0.25) advN += 1\n  if (ring >= 6 && 上次选择不同) { advN += 1; opts.critThreshold = 19 }\n  if (advN > 0) opts.adv = advN\n  const r = damage(t, p, opts)\n  if (r.damage <= 0) continue\n  if (useSelf) {\n    damage(caster, p, { type: \"无属性\", attack: \"物攻\", def: \"特防\", noAttackRoll: true, modifier: -2, upcastBonus: false })\n    hint(\"吸取拳：改为对自身造成 \" + p + \" 威力无属性特殊伤害（物攻，修正 -2；不触发专注豁免、无视护盾），本招式伤害修正 +1。\")\n    if (ring >= 4 && !save(t, \"体质\", { dis: 1 }).ok) status(t, \"看破\", 3)\n  } else {\n    let ratio = 0.5\n    if (ring >= 4) {\n      if (!save(t, \"体质\").ok) { ratio = 0.75; status(t, \"看破\", 3) }\n    }\n    const amt = Math.floor(r.damage * ratio)\n    if (amt > 0) {\n      if (ring >= 6 && 转为护盾) { shield(caster, amt, true); hint(\"吸取拳：回复量 \" + amt + \" 转为等量护盾。\") }\n      else { heal(caster, amt); hint(\"吸取拳：有效伤害 \" + r.damage + \" → 回复 HP \" + amt + \"。\") }\n    }\n  }\n}\nif (ring >= 5) hint(\"5 环起：可用 1 个攻击动作施放本招式；HP 不多于 25% 时本招式 +1 优势。\")"
+        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\nconst useSelf = ring >= 3 && 扣除自HP\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const opts = { type: \"格斗\", aspect: \"钝击\", upcastBonus: false }\n  if (useSelf) opts.modifier = 1\n  let advN = 0\n  if (ring >= 5 && caster.hpRatio <= 0.25) advN += 1\n  if (ring >= 6 && 上次选择不同) { advN += 1; opts.critThreshold = 19 }\n  if (advN > 0) opts.adv = advN\n  const r = damage(t, p, opts)\n  if (r.damage <= 0) continue\n  if (useSelf) {\n    damage(caster, p, { type: \"无属性\", attack: \"物攻\", def: \"特防\", noAttackRoll: true, modifier: -2, upcastBonus: false })\n    hint(\"吸取拳：改为对自身造成 \" + p + \" 威力无属性特殊伤害（物攻，修正 -2；不触发专注豁免、无视护盾），本招式伤害修正 +1。\")\n    if (ring >= 4 && !save(t, \"体质\", { dis: 1 }).ok) status(t, \"看破\", 3)\n  } else {\n    let ratio = 0.5\n    if (ring >= 4) {\n      if (!save(t, \"体质\").ok) { ratio = 0.75; status(t, \"看破\", 3) }\n    }\n    const amt = Math.floor(r.damage * ratio)\n    if (amt > 0) {\n      if (ring >= 6 && 转为护盾) { shield(caster, amt, true); hint(\"吸取拳：回复量 \" + amt + \" 转为等量护盾。\") }\n      else { heal(caster, amt); hint(\"吸取拳：有效伤害 \" + r.damage + \" → 回复 HP \" + amt + \"。\") }\n    }\n  }\n}\nif (ring >= 5) hint(\"5 环起：可用 1 个攻击动作施放本招式；HP 不多于 25% 时本招式 +1 优势。\")"
       }
     ]
   },
@@ -2798,7 +2798,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nresource(caster, \"mov\", -3)\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  heal(t, p, {})\n  if (ring >= 3) status(t, \"祝福\", 5)\n  if (ring >= 4 && 隐形选择) {\n    status(t, \"隐形\", 10)\n    hint(t.name + \"：获得\" + (ring >= 6 ? \"高等隐形术\" : \"隐形术\") + \"效果（无需专注，持续至多 10 回合）。\")\n  }\n  if (ring >= 6) {\n    const st = String(恢复能力 || \"物攻\")\n    const cur = levelOf(t, st)\n    const base = levelBaseOf(t, st)\n    if (cur < base) levelMod(t, st, Math.min(30, base - cur))\n  }\n}\nstatus(caster, \"昏迷\", 2)\nhint(\"新月舞：消耗 1 动作 + 3m 移动力；3m 内所有友方（不含自己）治疗 \" + p + \" 威力（溢出转为护盾，请手动结算）；\" + (ring >= 5 ? \"高等复原术\" : \"次级复原术\") + \"范围内持续状态先转为对应 15 层累积状态、再各驱散 5 层（请手动处理）。你陷入无法被驱散的 2 回合昏迷。\")"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] || 90\nresource(caster, \"mov\", -3)\nfor (const t of targets) {\n  if (t.code === caster.code) continue\n  heal(t, p, {})\n  if (ring >= 3) status(t, \"祝福\", 5)\n  if (ring >= 4 && 隐形选择) {\n    status(t, \"隐形\", 10)\n    hint(t.name + \"：获得\" + (ring >= 6 ? \"高等隐形术\" : \"隐形术\") + \"效果（无需专注，持续至多 10 回合）。\")\n  }\n  if (ring >= 6) {\n    const st = String(恢复能力 || \"物攻\")\n    const cur = levelOf(t, st)\n    const base = levelBaseOf(t, st)\n    if (cur < base) levelMod(t, st, Math.min(30, base - cur))\n  }\n}\nstatus(caster, \"昏迷\", 2)\nhint(\"新月舞：消耗 1 动作 + 3m 移动力；3m 内所有友方（不含自己）治疗 \" + p + \" 威力（溢出转为护盾，请手动结算）；\" + (ring >= 5 ? \"高等复原术\" : \"次级复原术\") + \"范围内持续状态先转为对应 15 层累积状态、再各驱散 5 层（请手动处理）。你陷入无法被驱散的 2 回合昏迷。\")"
       }
     ]
   },
@@ -2876,7 +2876,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] ?? 90\nconst rad = ring >= 5 ? 5 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : { x: caster.x, y: caster.y }\nzone.create({ name: \"雪崩袭击区\", radius: rad, center: centerPt, rounds: 10, maxPerOwner: 1 })\nhint(\"雪崩：布置「雪崩预警区」与「雪崩袭击区」（半径 \" + rad + \"m，敌方不可见，最多 1 分钟且生效一次后消失）；预警区内任意目标受到攻击时触发袭击区雪崩。\")\nif (触发雪崩) {\n  for (const t of targets) {\n    const sv = save(t, \"敏捷\")\n    const r = damage(t, p, { type: \"冰\", aspect: \"钝击\", modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (ring >= 4 && !sv.ok) status(t, \"倒地\", 1)\n    if (ring >= 6) status(t, \"寒冷\", 2)\n  }\n}\nif (ring >= 3) {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) shield(t, p, { power: true, type: \"冰\", mod: \"魅力\", modifier: ring >= 6 ? -2 : -4 })\n  }\n  hint(\"3 环：给予预警区内友方 \" + p + \" 威力护盾（冰，魅力，修正 \" + (ring >= 6 ? \"-2\" : \"-4\") + \"）。\")\n}\nif (ring >= 6) hint(\"6 环：受雪崩伤害的目标获得 2 层寒冷；袭击区被积雪掩埋视为困难地形（至手动解除或重设）。\")"
+        "code": "const p = [0, 0, 90, 115, 125, 140, 150][ring] || 90\nconst rad = ring >= 5 ? 5 : 3\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : { x: caster.x, y: caster.y }\nzone.create({ name: \"雪崩袭击区\", radius: rad, center: centerPt, rounds: 10, maxPerOwner: 1 })\nhint(\"雪崩：布置「雪崩预警区」与「雪崩袭击区」（半径 \" + rad + \"m，敌方不可见，最多 1 分钟且生效一次后消失）；预警区内任意目标受到攻击时触发袭击区雪崩。\")\nif (触发雪崩) {\n  for (const t of targets) {\n    const sv = save(t, \"敏捷\")\n    const r = damage(t, p, { type: \"冰\", aspect: \"钝击\", modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (ring >= 4 && !sv.ok) status(t, \"倒地\", 1)\n    if (ring >= 6) status(t, \"寒冷\", 2)\n  }\n}\nif (ring >= 3) {\n  for (const t of targets) {\n    if (t.code === caster.code || isAlly(caster, t)) shield(t, p, { power: true, type: \"冰\", mod: \"魅力\", modifier: ring >= 6 ? -2 : -4 })\n  }\n  hint(\"3 环：给予预警区内友方 \" + p + \" 威力护盾（冰，魅力，修正 \" + (ring >= 6 ? \"-2\" : \"-4\") + \"）。\")\n}\nif (ring >= 6) hint(\"6 环：受雪崩伤害的目标获得 2 层寒冷；袭击区被积雪掩埋视为困难地形（至手动解除或重设）。\")"
       }
     ]
   },
@@ -2907,7 +2907,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 100, 110, 120, 130][ring] ?? 100\nconst w = Math.max(1, Math.min(3, Number(宽度) || 1))\nhint(\"亚空裂斩：前方 \" + (ring >= 6 ? \"1–3m（当前 \" + w + \"m）\" : \"1m\") + \" 宽 12m 远直线范围内所有敌人（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"龙\", aspect: \"挥砍\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok && ring >= 4 && !save(t, \"魅力\").ok) {\n    status(t, \"束缚\", 1)\n    hint(t.name + \"：被空间束缚 1 回合（无法通过常规手段解除，如力量豁免或队友协助）。\")\n  }\n}\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nzone.create({ name: \"空间裂缝\", radius: Math.max(0.5, w / 2), center: centerPt, rounds: 5, maxPerOwner: ring >= 6 ? 3 : 1 })\nhint(\"亚空裂斩：已生成「空间裂缝」（持续 5 回合，普通场地状态，最多 \" + (ring >= 6 ? \"3\" : \"1\") + \" 处）。裂缝内为独立空间：可自由进出移动并无视外部非生物障碍；效应点位于裂缝内无法影响裂缝外目标，反之亦然；施法者与目标分处内外时双方所有伤害/治疗/护盾修正 -2 且目标检定豁免优势。裂缝消失时内部目标回到对应位置（被占则移至最近空位），在裂缝内使用本招式不会产生新裂缝。\" + (ring >= 5 ? \"5 环：对处于裂缝内的目标本招式额外 +1 优势且暴击掷骰 +5。\" : \"\") + (ring >= 6 ? \"6 环：友方在裂缝内可消耗等于两点直线距离的移动力传送至另一片裂缝（不触发借机攻击）。\" : \"\"))"
+        "code": "const p = [0, 0, 0, 100, 110, 120, 130][ring] || 100\nconst w = Math.max(1, Math.min(3, Number(宽度) || 1))\nhint(\"亚空裂斩：前方 \" + (ring >= 6 ? \"1–3m（当前 \" + w + \"m）\" : \"1m\") + \" 宽 12m 远直线范围内所有敌人（请选中范围内目标）。\")\nfor (const t of targets) {\n  if (t.code === caster.code || isAlly(caster, t)) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"龙\", aspect: \"挥砍\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n  if (!sv.ok && ring >= 4 && !save(t, \"魅力\").ok) {\n    status(t, \"束缚\", 1)\n    hint(t.name + \"：被空间束缚 1 回合（无法通过常规手段解除，如力量豁免或队友协助）。\")\n  }\n}\nconst centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? targets[0] : caster\nzone.create({ name: \"空间裂缝\", radius: Math.max(0.5, w / 2), center: centerPt, rounds: 5, maxPerOwner: ring >= 6 ? 3 : 1 })\nhint(\"亚空裂斩：已生成「空间裂缝」（持续 5 回合，普通场地状态，最多 \" + (ring >= 6 ? \"3\" : \"1\") + \" 处）。裂缝内为独立空间：可自由进出移动并无视外部非生物障碍；效应点位于裂缝内无法影响裂缝外目标，反之亦然；施法者与目标分处内外时双方所有伤害/治疗/护盾修正 -2 且目标检定豁免优势。裂缝消失时内部目标回到对应位置（被占则移至最近空位），在裂缝内使用本招式不会产生新裂缝。\" + (ring >= 5 ? \"5 环：对处于裂缝内的目标本招式额外 +1 优势且暴击掷骰 +5。\" : \"\") + (ring >= 6 ? \"6 环：友方在裂缝内可消耗等于两点直线距离的移动力传送至另一片裂缝（不触发借机攻击）。\" : \"\"))"
       }
     ]
   },
@@ -3373,7 +3373,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 180, 200, 220, 230][ring] ?? 180\nif (ring >= 4 && 蓄力 && !蓄力释放) {\n  concentrate(caster)\n  hint(\"真气弹：专注蓄力至多 2 回合；下回合可用 1 附赠动作（不耗 PP）投掷：范围 5m、原始掷骰至少 10、目标敏捷豁免劣势；专注超时或被打断则随机方向 1d12m 发射并获得强化效果。\")\n} else {\n  const charged = ring >= 4 && 蓄力释放\n  const units = ring >= 6 ? Math.max(0, Math.floor(Number(传递真气) || 0)) : 0\n  const bonus = Math.min(2.4, units * 0.4)\n  const mod = Math.round(bonus * 10) / 10\n  for (const t of targets) {\n    if (ring >= 6 && (t.code === caster.code || isAlly(caster, t))) continue\n    const sv = charged ? save(t, \"敏捷\", { dis: 1 }) : save(t, \"敏捷\")\n    damage(t, p, { type: \"格斗\", noAttackRoll: true, modifier: mod + (sv.ok ? -2 : 0), upcastBonus: false })\n    if (!sv.ok) {\n      levelMod(t, \"特防\", ring >= 5 ? (charged ? -70 : -55) : -35)\n    } else if (ring >= 5) {\n      levelMod(t, \"特防\", charged ? -40 : -25)\n    }\n  }\n  if (charged) hint(\"真气弹（蓄力释放）：范围 5m，目标敏捷豁免劣势，伤害修正 +\" + mod + \"。\")\n  if (ring >= 6 && units > 0) hint(\"真气弹（6 环）：传递真气 \" + units + \" 份 → 伤害修正 +\" + mod + \"（达到 +2 时原始掷骰至少 15）。\")\n  if (ring >= 6) { setCooldown(caster, moveName, 5); hint(\"真气弹（6 环）：改为 5 回合冷却。\") }\n}"
+        "code": "const p = [0, 0, 0, 180, 200, 220, 230][ring] || 180\nif (ring >= 4 && 蓄力 && !蓄力释放) {\n  concentrate(caster)\n  hint(\"真气弹：专注蓄力至多 2 回合；下回合可用 1 附赠动作（不耗 PP）投掷：范围 5m、原始掷骰至少 10、目标敏捷豁免劣势；专注超时或被打断则随机方向 1d12m 发射并获得强化效果。\")\n} else {\n  const charged = ring >= 4 && 蓄力释放\n  const units = ring >= 6 ? Math.max(0, Math.floor(Number(传递真气) || 0)) : 0\n  const bonus = Math.min(2.4, units * 0.4)\n  const mod = Math.round(bonus * 10) / 10\n  for (const t of targets) {\n    if (ring >= 6 && (t.code === caster.code || isAlly(caster, t))) continue\n    const sv = charged ? save(t, \"敏捷\", { dis: 1 }) : save(t, \"敏捷\")\n    damage(t, p, { type: \"格斗\", noAttackRoll: true, modifier: mod + (sv.ok ? -2 : 0), upcastBonus: false })\n    if (!sv.ok) {\n      levelMod(t, \"特防\", ring >= 5 ? (charged ? -70 : -55) : -35)\n    } else if (ring >= 5) {\n      levelMod(t, \"特防\", charged ? -40 : -25)\n    }\n  }\n  if (charged) hint(\"真气弹（蓄力释放）：范围 5m，目标敏捷豁免劣势，伤害修正 +\" + mod + \"。\")\n  if (ring >= 6 && units > 0) hint(\"真气弹（6 环）：传递真气 \" + units + \" 份 → 伤害修正 +\" + mod + \"（达到 +2 时原始掷骰至少 15）。\")\n  if (ring >= 6) { setCooldown(caster, moveName, 5); hint(\"真气弹（6 环）：改为 5 回合冷却。\") }\n}"
       }
     ]
   },
@@ -3446,7 +3446,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 35, 40, 45, 50, 55][ring] ?? 35\nconst extra = Math.max(0, Math.floor(Number(额外虫群) || 0))\nconst hits = 1 + extra\nfor (const t of targets) {\n  for (let i = 0; i < hits; i++) {\n    damage(t, p, { type: \"虫\", aspect: \"穿刺\", adv: 1, upcastBonus: false })\n  }\n}\nhint(\"指令：攻击：消耗 1 层「虫群」\" + (extra > 0 ? \" + 额外 \" + extra + \" 层\" : \"\") + \"，共进行 \" + hits + \" 次攻击（每次均具优势）；范围 \" + (ring >= 4 ? 12 : 6) + \"m。\")"
+        "code": "const p = [0, 0, 35, 40, 45, 50, 55][ring] || 35\nconst extra = Math.max(0, Math.floor(Number(额外虫群) || 0))\nconst hits = 1 + extra\nfor (const t of targets) {\n  for (let i = 0; i < hits; i++) {\n    damage(t, p, { type: \"虫\", aspect: \"穿刺\", adv: 1, upcastBonus: false })\n  }\n}\nhint(\"指令：攻击：消耗 1 层「虫群」\" + (extra > 0 ? \" + 额外 \" + extra + \" 层\" : \"\") + \"，共进行 \" + hits + \" 次攻击（每次均具优势）；范围 \" + (ring >= 4 ? 12 : 6) + \"m。\")"
       }
     ]
   },
@@ -3482,7 +3482,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] ?? 85\nconst extra = Math.max(0, Math.floor(Number(额外虫群) || 0))\nconst allyUse = ring >= 4 && 对友方\nlet mod = extra\nif (allyUse && ring < 6) mod -= 1\nconst dest = allyUse && targets.length > 0 ? targets[0] : caster\nif (allyUse && dest.code === caster.code) hint(\"指令：回复：对友方使用时请选择除你之外的友方目标。\")\nheal(dest, p, { modifier: mod })\nhint(\"指令：回复：消耗 1 层「虫群」\" + (extra > 0 ? \" + 额外 \" + extra + \" 层\" : \"\") + \"，治疗 \" + p + \" 威力（修正 \" + (mod >= 0 ? \"+\" : \"\") + mod + \"）→ \" + dest.name + \"。\")"
+        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\nconst extra = Math.max(0, Math.floor(Number(额外虫群) || 0))\nconst allyUse = ring >= 4 && 对友方\nlet mod = extra\nif (allyUse && ring < 6) mod -= 1\nconst dest = allyUse && targets.length > 0 ? targets[0] : caster\nif (allyUse && dest.code === caster.code) hint(\"指令：回复：对友方使用时请选择除你之外的友方目标。\")\nheal(dest, p, { modifier: mod })\nhint(\"指令：回复：消耗 1 层「虫群」\" + (extra > 0 ? \" + 额外 \" + extra + \" 层\" : \"\") + \"，治疗 \" + p + \" 威力（修正 \" + (mod >= 0 ? \"+\" : \"\") + mod + \"）→ \" + dest.name + \"。\")"
       }
     ]
   },
@@ -3561,7 +3561,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 0, 160, 175, 185][ring] ?? 160\nconst stats = [\"物攻\", \"物防\", \"特攻\", \"特防\"]\nconst affected = [caster]\nfor (const t of targets) {\n  if (t.code !== caster.code && isAlly(caster, t)) affected.push(t)\n}\nfor (const t of affected) {\n  for (const st of stats) {\n    const cur = levelOf(t, st)\n    const base = levelBaseOf(t, st)\n    if (cur < base) levelMod(t, st, Math.min(40, base - cur))\n  }\n  heal(t, p, {})\n}\nstatus(caster, \"昏迷\", ring >= 6 && 反应施放 ? 1 : 2)\nhint(\"治愈之愿：12m 内一点周围 4m 所有友方（含你）受\" + (ring >= 5 ? \"高等复原术\" : \"次级复原术\") + \"影响、弱化能力向基准恢复 40、治疗 \" + p + \" 威力；你陷入无法被驱散的昏迷 \" + (ring >= 6 && 反应施放 ? 1 : 2) + \" 回合。\")"
+        "code": "const p = [0, 0, 0, 0, 160, 175, 185][ring] || 160\nconst stats = [\"物攻\", \"物防\", \"特攻\", \"特防\"]\nconst affected = [caster]\nfor (const t of targets) {\n  if (t.code !== caster.code && isAlly(caster, t)) affected.push(t)\n}\nfor (const t of affected) {\n  for (const st of stats) {\n    const cur = levelOf(t, st)\n    const base = levelBaseOf(t, st)\n    if (cur < base) levelMod(t, st, Math.min(40, base - cur))\n  }\n  heal(t, p, {})\n}\nstatus(caster, \"昏迷\", ring >= 6 && 反应施放 ? 1 : 2)\nhint(\"治愈之愿：12m 内一点周围 4m 所有友方（含你）受\" + (ring >= 5 ? \"高等复原术\" : \"次级复原术\") + \"影响、弱化能力向基准恢复 40、治疗 \" + p + \" 威力；你陷入无法被驱散的昏迷 \" + (ring >= 6 && 反应施放 ? 1 : 2) + \" 回合。\")"
       }
     ]
   },
@@ -3629,7 +3629,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] ?? 115\nconst disp = Math.min(ring >= 6 ? 10 : 5, Math.max(0, Math.floor(Number(驱散层数) || 0)))\nconst mod = ring >= 4 ? Math.round(disp * 0.2 * 10) / 10 : 0\nfor (const t of targets) {\n  if (ring >= 5 && 不伤友方 && (t.code === caster.code || isAlly(caster, t))) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"草\", noAttackRoll: true, modifier: mod + (sv.ok ? -2 : 0), upcastBonus: false })\n  if (!sv.ok) levelMod(t, \"特防\", -20)\n}\nhint(\"种子闪光：自身周围 3m 所有目标（请选中）；4 环起按驱散 \" + disp + \" 层获得伤害修正 +\" + mod + \"（请手动移除自身/友方对应状态）。\")"
+        "code": "const p = [0, 0, 0, 115, 125, 140, 150][ring] || 115\nconst disp = Math.min(ring >= 6 ? 10 : 5, Math.max(0, Math.floor(Number(驱散层数) || 0)))\nconst mod = ring >= 4 ? Math.round(disp * 0.2 * 10) / 10 : 0\nfor (const t of targets) {\n  if (ring >= 5 && 不伤友方 && (t.code === caster.code || isAlly(caster, t))) continue\n  const sv = save(t, \"敏捷\")\n  damage(t, p, { type: \"草\", noAttackRoll: true, modifier: mod + (sv.ok ? -2 : 0), upcastBonus: false })\n  if (!sv.ok) levelMod(t, \"特防\", -20)\n}\nhint(\"种子闪光：自身周围 3m 所有目标（请选中）；4 环起按驱散 \" + disp + \" 层获得伤害修正 +\" + mod + \"（请手动移除自身/友方对应状态）。\")"
       }
     ]
   },
@@ -3660,7 +3660,7 @@ export const GEN4_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p1 = [0, 0, 60, 70, 80, 90, 100][ring] ?? 60\nconst p2 = [0, 0, 45, 55, 60, 65, 70][ring] ?? 45\nconst main = targets.length > 0 ? targets[0] : null\nlet mainHit = false\nif (main) {\n  const opts = { type: \"草\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && (main.hasStatus(\"共振\") || main.hasStatus(\"震荡\"))) opts.modifier = 1\n  const r = damage(main, p1, opts)\n  mainHit = r.hit\n}\nif (ring >= 6 && 延迟爆破) {\n  hint(\"种子炸弹（6 环）：首次命中后未引爆，种子停留在目标空间至多 10 回合（最多 3 颗）；下回合起可用 1 附赠动作或反应引爆（修正 +2、目标所有豁免劣势 +1）。\")\n} else {\n  for (let i = 0; i < targets.length; i++) {\n    const t = targets[i]\n    const dis = i === 0 && ring >= 4 && mainHit ? 1 : 0\n    const sv = save(t, \"敏捷\", { dis: dis })\n    damage(t, p2, { type: \"力场\", aspect: \"钝击\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (!sv.ok && ring >= 3) status(t, \"共振\", ring >= 5 ? 3 : 2)\n  }\n}\nhint(\"种子炸弹：爆炸范围 \" + (ring >= 4 ? 3 : 2) + \"m（请选中范围内所有目标，第一位为首次攻击目标）。\")"
+        "code": "const p1 = [0, 0, 60, 70, 80, 90, 100][ring] || 60\nconst p2 = [0, 0, 45, 55, 60, 65, 70][ring] || 45\nconst main = targets.length > 0 ? targets[0] : null\nlet mainHit = false\nif (main) {\n  const opts = { type: \"草\", aspect: \"钝击\", upcastBonus: false }\n  if (ring >= 6 && (main.hasStatus(\"共振\") || main.hasStatus(\"震荡\"))) opts.modifier = 1\n  const r = damage(main, p1, opts)\n  mainHit = r.hit\n}\nif (ring >= 6 && 延迟爆破) {\n  hint(\"种子炸弹（6 环）：首次命中后未引爆，种子停留在目标空间至多 10 回合（最多 3 颗）；下回合起可用 1 附赠动作或反应引爆（修正 +2、目标所有豁免劣势 +1）。\")\n} else {\n  for (let i = 0; i < targets.length; i++) {\n    const t = targets[i]\n    const dis = i === 0 && ring >= 4 && mainHit ? 1 : 0\n    const sv = save(t, \"敏捷\", { dis: dis })\n    damage(t, p2, { type: \"力场\", aspect: \"钝击\", noAttackRoll: true, modifier: sv.ok ? -2 : 0, upcastBonus: false })\n    if (!sv.ok && ring >= 3) status(t, \"共振\", ring >= 5 ? 3 : 2)\n  }\n}\nhint(\"种子炸弹：爆炸范围 \" + (ring >= 4 ? 3 : 2) + \"m（请选中范围内所有目标，第一位为首次攻击目标）。\")"
       }
     ]
   },

@@ -332,6 +332,7 @@ hint("幻影迷踪：识破隐形：1 小时内能看见隐形生物与物件（
     psType: '特殊',
     params: [{ key: '反应自爆', label: '仆从被击倒时以反应自爆（范围 1.5m、额外 -2、无附加）', type: 'bool', default: false }],
     cast: `
+resource(caster, 反应自爆 ? "reaction" : "bonusAction", -1)
 for (const t of targets) {
   const sv = save(t, "敏捷")
   const mod = (sv.ok ? -2 : 0) - (反应自爆 ? 2 : 0)
