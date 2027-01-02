@@ -301,6 +301,7 @@ if (target.code === caster.code) {
     ring: 3,
     elemType: '恶',
     desc: '3 环（幻术·恶属性，1 动作，自身 6m 锥状，专注至多 1 分钟，V/S）：感知豁免失败者丢下持握物并恐慌，其回合须疾走远离你；在视线外或距你 >12m 开始回合可再豁免（成功转为 15 层恍惚）。',
+    aim: { shape: 'cone', range: 6, angle: 90, side: 'any' },
     cast: `
 concentrate(caster)
 hint("恐惧术：自身前方 6m 锥状范围内所有生物（请选中）感知豁免。")
