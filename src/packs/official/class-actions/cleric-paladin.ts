@@ -458,7 +458,9 @@ for (const t of targets) {
     params: [{ key: '等级', label: '角色等级（60 级强化）', type: 'number', default: 1 }],
     statuses: [st('读心', { lossOnTurn: 1, onAttackMdf: -2, tags: ['负面'] })],
     cast: `
-hint("引导神力：读心：获得通晓语言与动物交谈效果、专注豁免优势，直到下一次长休结束；最多同时阅读智力调整值（至少 1）个生物的表层思想（每回合可用 1 动作再读一个）。")
+const lv = Number(等级) || 0
+const lvNote = lv >= 60 ? "（60 级强化已生效，请按职业特性追加效果）" : ""
+hint("引导神力：读心" + lvNote + "：获得通晓语言与动物交谈效果、专注豁免优势，直到下一次长休结束；最多同时阅读智力调整值（至少 1）个生物的表层思想（每回合可用 1 动作再读一个）。")
 if (targets.length === 0) hint("引导神力：读心：可选择一个 12m 内可见生物作为首个读心目标。")
 for (const t of targets) {
   if (!save(t, "感知").ok) {

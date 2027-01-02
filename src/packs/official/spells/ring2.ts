@@ -280,11 +280,13 @@ if (target.code === caster.code) {
     ],
     cast: `
 const p = 40 + upcast * 5
+const cap = Math.max(0, Number(上限) || 0)
+const capNote = cap > 0 ? "（护盾上限记录：" + cap + "）" : ""
 for (const t of targets) {
   const atkStat = 视作护盾法术 ? "物防" : "特防"
   heal(t, p, { power: true, attack: atkStat })
   shield(t, p, { power: true, attack: atkStat })
-  hint(t.name + "：治疗与护盾各 " + p + " 威力（8 小时），本招式视作" + (视作护盾法术 ? "护盾法术（用物防结算）" : "治疗法术（用特防结算）") + "；护盾上限提升需 DM 处理。")
+  hint(t.name + "：治疗与护盾各 " + p + " 威力（8 小时），本招式视作" + (视作护盾法术 ? "护盾法术（用物防结算）" : "治疗法术（用特防结算）") + "；护盾上限提升需 DM 处理" + capNote + "。")
 }
 `
   }),

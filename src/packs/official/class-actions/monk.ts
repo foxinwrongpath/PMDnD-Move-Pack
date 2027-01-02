@@ -128,7 +128,6 @@ hint("卓越战技：格挡：消耗 1 反应与 1 卓越骰，本次对你造�
     desc: '战斗大师动作（1 卓越骰）：进行近战徒手或近战武器普通攻击时，将攻击范围变为以你为中心、朝向你面前的 90° 扇形区域（触及范围为半径）。',
     ring: null,
     target: { mode: 'self' },
-    params: [{ key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 }],
     cast: `
 nextAttackMod(caster, { tags: ["横扫攻击"], uses: 1 })
 hint("卓越战技：横扫攻击：消耗 1 卓越骰，本次近战徒手/武器普通攻击改为以你为中心、面前 90° 扇形触及范围（请按扇形选择目标并分别结算）。")
@@ -166,7 +165,6 @@ if (String(模式) === "队友") {
     desc: '战斗大师动作（1 卓越骰）：立即同时获得一次撤离与疾走的效果。',
     ring: null,
     target: { mode: 'self' },
-    params: [{ key: '卓越骰', label: '卓越骰结果', type: 'number', default: 4 }],
     cast: `
 setNoOpportunity(caster, true)
 const extraMov = Math.floor(Number(caster.maxMov()) || 0)

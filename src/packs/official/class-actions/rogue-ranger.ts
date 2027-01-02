@@ -273,13 +273,14 @@ hint("技巧：棘雹簇生：消耗 1 附赠动作；下一次远程攻击命�
     ],
     cast: `
 const lv = Number(等级) || 0
+const elem = String(属性 || "无属性")
 const layers = lv >= 110 ? 4 : lv >= 70 ? 3 : 2
 for (const t of targets) {
   const cur = Number(t.status("气息")) || 0
   const add = Math.max(0, Math.min(10 - cur, layers))
   if (add > 0) status(t, "气息", add)
   const mod = Math.min(1, cur * 0.1)
-  hint("技巧：气息之刃：" + t.name + " 获得 " + add + " 层「气息」（当前 " + (cur + add) + "/10）；攻击其每层伤害修正 +0.1 至多 +1（本次约 +" + mod.toFixed(1) + "）；每回合开始受 " + (lv >= 110 ? 75 : lv >= 70 ? 50 : 25) + " 威力气息属性特殊伤害（原始掷骰 10）；可消耗气息获优势/命中无效/暴击阈值 -1。")
+  hint("技巧：气息之刃：" + t.name + " 获得 " + add + " 层「气息」（当前 " + (cur + add) + "/10）；攻击其每层伤害修正 +0.1 至多 +1（本次约 +" + mod.toFixed(1) + "）；每回合开始受 " + (lv >= 110 ? 75 : lv >= 70 ? 50 : 25) + " 威力「" + elem + "」属性特殊伤害（原始掷骰 10）；可消耗气息获优势/命中无效/暴击阈值 -1。")
 }
 `
   }),

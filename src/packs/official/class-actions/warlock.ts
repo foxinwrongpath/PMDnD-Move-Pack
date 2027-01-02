@@ -492,6 +492,8 @@ if (target.code === caster.code) removeStatus(caster, "符之契约·专注")
     cast: `
 const lv = Number(等级) || 0
 const mode = String(模式)
+const cell = Math.max(0, Math.floor(Number(细胞代替) || 0))
+const cellNote = cell > 0 ? "（已用 " + cell + " 群基格尔德细胞代替充能/反应）" : ""
 if (mode === "复原") {
   if (lv < 60) hint("自然守护：60 级起可使用复原模式。")
   else {
@@ -499,7 +501,7 @@ if (mode === "复原") {
     if (targets.length === 0) hint("自然守护（复原）：请选择周围 1.5m 内目标（含自己）。")
     for (const t of targets) {
       restore(t, lv >= 100 ? "高等" : "次级")
-      hint("自然守护（复原）：消耗 1 动作，使 " + t.name + " 获得" + (lv >= 100 ? "高等复原术" : "次级复原术") + "效果；每目标需消耗 3 个自然守护充能（可用基格尔德细胞代替）。")
+      hint("自然守护（复原）：消耗 1 动作，使 " + t.name + " 获得" + (lv >= 100 ? "高等复原术" : "次级复原术") + "效果；每目标需消耗 3 个自然守护充能（可用基格尔德细胞代替）" + cellNote + "。")
     }
   }
 } else {
@@ -507,7 +509,7 @@ if (mode === "复原") {
   resource(caster, "reaction", -1)
   const n = Math.max(1, Math.floor(Number(充能数) || 1))
   const per = lv >= 100 ? 4 : lv >= 60 ? 3 : 2
-  hint("自然守护（减攻）：消耗 1 反应与 " + n + " 个自然守护充能 → 使该次对 3m 内队友的攻击掷骰获得 -" + (per * n) + "（每充能 -" + per + "；每 1 群基格尔德细胞可代替 1 反应或 1 充能；每长休充能 = 契术师等级÷10）。")
+  hint("自然守护（减攻）：消耗 1 反应与 " + n + " 个自然守护充能 → 使该次对 3m 内队友的攻击掷骰获得 -" + (per * n) + "（每充能 -" + per + "；每 1 群基格尔德细胞可代替 1 反应或 1 充能；每长休充能 = 契术师等级÷10）" + cellNote + "。")
 }
 `
   }),
@@ -1089,9 +1091,10 @@ for (const t of targets) {
     cast: `
 resource(caster, "action", -1)
 concentrate(caster)
+const castRing = Math.max(5, Number(环位) || ring || 5)
 const centerPt = ctx.aimPoint ? { x: ctx.aimPoint.x, y: ctx.aimPoint.y } : targets.length > 0 ? { x: targets[0].x, y: targets[0].y } : { x: caster.x, y: caster.y }
 zone.create({ name: "疫病虫群", radius: 4, center: centerPt, rounds: 100, maxPerOwner: 1 })
-hint("魔能祈唤：疫病虫群：12m 内指定点半径 4m 球状虫群（困难地形、轻度遮蔽、绕角扩散、专注 10 分钟）；回合内首次进入或区域内开始回合的生物体质豁免：失败受 120 威力虫物理穿刺（特攻）并获 5 层信息素；成功伤害修正 -2。")
+hint("魔能祈唤：疫病虫群（" + castRing + " 环）：12m 内指定点半径 4m 球状虫群（困难地形、轻度遮蔽、绕角扩散、专注 10 分钟）；回合内首次进入或区域内开始回合的生物体质豁免：失败受 120 威力虫物理穿刺（特攻）并获 5 层信息素；成功伤害修正 -2。")
 `,
     handlers: [
       {
@@ -1359,7 +1362,7 @@ if (r < 5) concentrate(caster)
 if (targets.length === 0) hint("魔能祈唤：降咒术：请选择触及范围内一个生物。")
 for (const t of targets) {
   if (!save(t, "魅力").ok) {
-    status(t, "降咒术·诅咒", 10)
+    status(t, "降咒术·诅咒", r >= 5 ? 4800 : r >= 4 ? 100 : 10, { source: caster.code })
     const kind = String(诅咒类型)
     if (kind === "能力-30") attrMod(t, String(属性), -30)
     if (kind === "攻击劣势") nextAttackMod(t, { dis: 1, uses: 99, tags: ["降咒术"] })
@@ -1369,7 +1372,17 @@ for (const t of targets) {
     hint("魔能祈唤：降咒术：" + t.name + " 魅力豁免成功，不受影响。")
   }
 }
+`,
+    handlers: [
+      {
+        on: 'onConcentrationEnd',
+        code: `
+if (target.code === caster.code) {
+  for (const c of allCreatures()) removeStatusBySource(c, { caster: caster.code, move: "魔能祈唤：降咒术" })
+}
 `
+      }
+    ]
   }),
   extra({
     id: 'official.class.mo-neng-qi-huan-gao-deng-fu-yuan-shu',

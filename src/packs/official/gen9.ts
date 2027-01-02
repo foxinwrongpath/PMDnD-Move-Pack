@@ -647,7 +647,7 @@ export const GEN9_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\nconst spent = Math.max(1, Number(消耗移动力) || 1)\nconst extra = ring >= 6 ? spent - 1 : spent - 1\nconst mod = Math.min(2, Math.round(Math.max(0, extra) * 0.1 * 10) / 10)\nif (ring >= 6 && 六环附赠移动) { resource(caster, \"bonusAction\", -1); resource(caster, \"mov\", 3) }\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"钝击\", modifier: mod, upcastBonus: false }\n  if (ring >= 5 && spent >= 10) opts.adv = 1\n  damage(t, p, opts)\n}\nhint(\"疾速转轮：消耗 \" + spent + \"m 移动力 → 伤害修正 +\" + mod + (ring >= 5 && spent >= 10 ? \"，攻击优势\" : \"\") + \"；受变圆加成；4 环起可先冲刺至多 6m 无借机；3 环可透支下回合移动力（请手动扣减）。\")"
+        "code": "const p = [0, 0, 85, 100, 115, 125, 130][ring] || 85\nconst spent = Math.max(1, Number(消耗移动力) || 1)\nconst extra = ring >= 6 ? spent - 1 : spent - 1\nconst mod = Math.min(2, Math.round(Math.max(0, extra) * 0.1 * 10) / 10)\nif (ring >= 6 && 六环附赠移动) { resource(caster, \"bonusAction\", -1); resource(caster, \"mov\", 3) }\nfor (const t of targets) {\n  const opts = { type: \"钢\", aspect: \"钝击\", modifier: mod, upcastBonus: false }\n  if (ring >= 5 && spent >= 10) opts.adv = 1\n  damage(t, p, opts)\n}\nconst dashNote = ring >= 4 && 冲刺 ? \"已启用冲刺：先消耗移动力直线冲刺至多 6m 无借机撞击首个目标；\" : \"\"\nhint(\"疾速转轮：消耗 \" + spent + \"m 移动力 → 伤害修正 +\" + mod + (ring >= 5 && spent >= 10 ? \"，攻击优势\" : \"\") + \"；\" + dashNote + \"受变圆加成；3 环可透支下回合移动力（请手动扣减）。\")"
       }
     ]
   },

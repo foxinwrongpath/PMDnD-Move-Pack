@@ -819,7 +819,7 @@ export const GEN1_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = (ring >= 6 ? 145 : ring >= 5 ? 130 : ring >= 4 ? 115 : 115)\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"一般\", aspect: \"钝击\" })\n}"
+        "code": "const p = (ring >= 6 ? 145 : ring >= 5 ? 130 : ring >= 4 ? 115 : 115)\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"一般\", aspect: \"钝击\", upcastBonus: false })\n}"
       }
     ]
   },
@@ -3034,7 +3034,7 @@ export const GEN1_MOVES: MoveProgram[] = [
     "handlers": [
       {
         "on": "cast",
-        "code": "const p = (ring >= 6 ? 175 : ring >= 5 ? 165 : ring >= 4 ? 150 : ring >= 3 ? 135 : ring >= 2 ? 110 : 110)\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"一般\", aspect: \"挥砍\" })\n}"
+        "code": "const p = (ring >= 6 ? 175 : ring >= 5 ? 165 : ring >= 4 ? 150 : ring >= 3 ? 135 : ring >= 2 ? 110 : 110)\nfor (const t of targets) {\n  const r = damage(t, p, { type: \"一般\", aspect: \"挥砍\", upcastBonus: false })\n}"
       }
     ]
   },
