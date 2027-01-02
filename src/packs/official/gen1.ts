@@ -98,7 +98,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 65,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [
@@ -525,7 +528,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "飞行",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -601,7 +607,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 0,
       "elemType": "飞行",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -683,7 +692,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 0,
       "elemType": "超能力",
       "psType": "特殊",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "5": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -821,7 +833,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 0,
       "elemType": "一般",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "reaction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -2085,7 +2100,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 120,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2344,7 +2362,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 25,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "2": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2435,7 +2456,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -3572,7 +3596,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 170,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "5": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -3782,7 +3809,10 @@ export const GEN1_MOVES: MoveProgram[] = [
         "2": 2,
         "4": 3
       },
-      "chargeAt": "每短休"
+      "chargeAt": "每短休",
+      "actionCostByRing": {
+        "4": ["action", "reaction"]
+      }
     },
     "params": [],
     "vars": [
@@ -3880,7 +3910,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "maxChargeByRing": {
         "4": 2
       },
-      "chargeAt": "每短休"
+      "chargeAt": "每短休",
+      "actionCostByRing": {
+        "4": ["action", "reaction"]
+      }
     },
     "params": [],
     "vars": [
@@ -3995,7 +4028,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 65,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -4100,7 +4136,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 110,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -4428,7 +4467,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 115,
       "elemType": "水",
       "psType": "物理",
-      "costPP": 90
+      "costPP": 90,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -4584,7 +4626,10 @@ export const GEN1_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],

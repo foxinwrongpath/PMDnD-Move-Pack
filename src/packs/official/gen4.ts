@@ -107,7 +107,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "ring": 3,
       "power": 0,
       "elemType": "幽灵",
-      "costPP": 45
+      "costPP": 45,
+      "actionCostByRing": {
+        "6": ["action", "reaction"]
+      }
     },
     "params": [
       {
@@ -186,7 +189,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 75,
       "elemType": "幽灵",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -315,7 +321,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "冰",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -470,7 +479,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 0,
       "elemType": "虫",
       "psType": "特殊",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "4": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -595,7 +607,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "钢",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -656,7 +671,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 50,
       "elemType": "草",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "5": ["action", "reaction"]
+      }
     },
     "params": [
       {
@@ -1375,7 +1393,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 110,
       "elemType": "虫",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "3": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -1426,7 +1447,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "钢",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1647,7 +1671,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 110,
       "elemType": "飞行",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1714,7 +1741,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "电",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -1738,7 +1768,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "岩石",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "2": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -1858,7 +1891,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "龙",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1951,7 +1987,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "草",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -1975,7 +2014,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 150,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2468,7 +2510,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "水",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -3544,7 +3589,10 @@ export const GEN4_MOVES: MoveProgram[] = [
       "ring": 4,
       "power": 160,
       "elemType": "超能力",
-      "costPP": 120
+      "costPP": 120,
+      "actionCostByRing": {
+        "6": ["action", "reaction"]
+      }
     },
     "params": [
       {

@@ -388,7 +388,10 @@ export const GEN6_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "地面",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1285,7 +1288,10 @@ export const GEN6_MOVES: MoveProgram[] = [
       "ring": 3,
       "power": 0,
       "elemType": "幽灵",
-      "costPP": 45
+      "costPP": 45,
+      "actionCostByRing": {
+        "6": ["action", "reaction"]
+      }
     },
     "params": [
       {

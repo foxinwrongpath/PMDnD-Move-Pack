@@ -15,7 +15,10 @@ export const GEN3_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "幽灵",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -933,7 +936,10 @@ export const GEN3_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "火",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -1060,7 +1066,11 @@ export const GEN3_MOVES: MoveProgram[] = [
       "power": 115,
       "elemType": "草",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"],
+        "6": ["action", "attackAction", "reaction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -1322,7 +1332,10 @@ export const GEN3_MOVES: MoveProgram[] = [
       "ring": 1,
       "power": 0,
       "elemType": "妖精",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -1585,7 +1598,10 @@ export const GEN3_MOVES: MoveProgram[] = [
         "2": 2,
         "5": 3
       },
-      "chargeAt": "每短休"
+      "chargeAt": "每短休",
+      "actionCostByRing": {
+        "6": ["action", "bonusAction"]
+      }
     },
     "params": [],
     "vars": [
@@ -1970,7 +1986,10 @@ export const GEN3_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "地面",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2051,7 +2070,10 @@ export const GEN3_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {

@@ -184,7 +184,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "毒",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -428,7 +431,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "ring": 3,
       "power": 80,
       "elemType": "草",
-      "costPP": 90
+      "costPP": 90,
+      "actionCostByRing": {
+        "4": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -811,7 +817,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "龙",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -1393,7 +1402,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "毒",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1474,7 +1486,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 110,
       "elemType": "水",
       "psType": "物理",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "3": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -1606,7 +1621,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "5": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1995,7 +2013,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2212,7 +2233,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "酸",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2495,7 +2519,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "草",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "5": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2563,7 +2590,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "地面",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2948,7 +2978,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 50,
       "elemType": "飞行",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -3016,7 +3049,10 @@ export const GEN8_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "钢",
       "psType": "物理",
-      "costPP": 90
+      "costPP": 90,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {

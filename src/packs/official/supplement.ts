@@ -15,7 +15,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "妖精",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -414,7 +417,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "光耀",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -613,7 +619,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "ring": 3,
       "power": 100,
       "elemType": "电",
-      "costPP": 90
+      "costPP": 90,
+      "actionCostByRing": {
+        "5": ["action", "reaction"]
+      }
     },
     "params": [
       {
@@ -650,7 +659,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "虫",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -746,7 +758,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 75,
       "elemType": "毒",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1160,7 +1175,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "ring": 1,
       "power": 80,
       "elemType": "冰",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "reaction"]
+      }
     },
     "params": [
       {
@@ -1459,7 +1477,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "火",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -1514,7 +1536,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1649,7 +1674,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "超能力",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1704,7 +1732,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "火",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1935,7 +1966,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "电",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -2007,7 +2041,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "电",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -2260,7 +2297,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "龙",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2291,7 +2331,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "飞行",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "bonusAction"],
+        "4": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2438,7 +2482,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "飞行",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2493,7 +2541,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2656,7 +2708,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "光耀",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2889,7 +2945,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "水",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2920,7 +2979,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "酸",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -3029,7 +3091,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "酸",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -3287,7 +3352,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "地面",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -3318,7 +3386,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -3342,7 +3413,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "虫",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -3414,7 +3488,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "黯蚀",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -3773,7 +3851,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "力场",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -3833,7 +3914,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "水",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -3864,7 +3948,11 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 90,
       "elemType": "幽灵",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"],
+        "6": ["action", "attackAction", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -3992,7 +4080,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "ring": 1,
       "power": 80,
       "elemType": "幽灵",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -4176,7 +4267,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -4279,7 +4373,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -4390,7 +4487,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "力场",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -4450,7 +4550,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "一般",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "4": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -4505,7 +4608,10 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "黯蚀",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [],
     "vars": [],

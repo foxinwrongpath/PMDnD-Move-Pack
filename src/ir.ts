@@ -252,6 +252,8 @@ export interface MoveMeta {
   maxCharge?: number
   /** 按环位缩放的最大使用次数（键为环位字符串 "0"–"12"，缺省回退至不大于当前环位的最高已定义环位或 maxCharge） */
   maxChargeByRing?: Record<string, number>
+  /** 按环位解锁的可选动作资源（键为环位字符串 "0"–"12"，缺省回退至不大于当前环位的最高已定义环位；可选：action / attackAction / bonusAction / reaction） */
+  actionCostByRing?: Record<string, Array<'action' | 'attackAction' | 'bonusAction' | 'reaction'>>
   /** 共享次数池名称：同池招式在施放时共同检查并扣减剩余次数 */
   chargeGroup?: string
   /** 次数恢复时机（'' | '每短休' | '每长休'；挂载到角色时写入 Move.chargeAt） */

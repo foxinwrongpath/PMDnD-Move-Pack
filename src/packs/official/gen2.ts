@@ -15,7 +15,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 80,
       "elemType": "幽灵",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "5": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -671,7 +674,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 85,
       "elemType": "草",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "2": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -708,7 +714,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 70,
       "elemType": "妖精",
       "psType": "特殊",
-      "costPP": 60
+      "costPP": 60,
+      "actionCostByRing": {
+        "6": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -972,7 +981,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "钢",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "3": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -1685,7 +1697,10 @@ export const GEN2_MOVES: MoveProgram[] = [
         "2": 2,
         "5": 3
       },
-      "chargeAt": "每短休"
+      "chargeAt": "每短休",
+      "actionCostByRing": {
+        "4": ["action", "reaction"]
+      }
     },
     "params": [],
     "vars": [],
@@ -2000,7 +2015,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 100,
       "elemType": "格斗",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "5": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
@@ -2370,7 +2388,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 65,
       "elemType": "恶",
       "psType": "物理",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "2": ["action", "attackAction"]
+      }
     },
     "params": [
       {
@@ -2528,7 +2549,10 @@ export const GEN2_MOVES: MoveProgram[] = [
       "power": 135,
       "elemType": "超能力",
       "psType": "特殊",
-      "costPP": 30
+      "costPP": 30,
+      "actionCostByRing": {
+        "6": ["action", "bonusAction"]
+      }
     },
     "params": [
       {
