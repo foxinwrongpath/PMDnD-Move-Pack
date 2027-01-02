@@ -49,6 +49,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -279,6 +285,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {
@@ -1312,6 +1324,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -2194,6 +2212,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {
@@ -4044,6 +4068,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -4415,6 +4445,12 @@ export const SUPPLEMENT_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {

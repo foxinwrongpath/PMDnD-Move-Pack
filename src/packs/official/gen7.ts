@@ -749,6 +749,12 @@ export const GEN7_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 3,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",

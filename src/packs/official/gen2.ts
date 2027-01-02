@@ -410,6 +410,12 @@ export const GEN2_MOVES: MoveProgram[] = [
     "target": {
       "mode": "manual"
     },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 3,
+      "side": "enemy"
+    },
     "handlers": [
       {
         "on": "cast",
@@ -1620,6 +1626,12 @@ export const GEN2_MOVES: MoveProgram[] = [
     "vars": [],
     "target": {
       "mode": "manual"
+    },
+    "aim": {
+      "shape": "line",
+      "range": 12,
+      "width": 1,
+      "side": "enemy"
     },
     "handlers": [
       {
