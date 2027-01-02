@@ -607,7 +607,7 @@ hint("精通次级幻影：每短休 2 次；幻术系法术射程增加 50% 且
     power: 130,
     target: { mode: 'self' },
     cast: `
-shield(caster, 130, { power: true, attack: "智力" })
+shield(caster, 130, { power: true, mod: "智力" })
 hint("精通防护：短休或长休恢复 HP/PP 时，给予自身一个 130 威力护盾（任意属性，智力）；战斗开始时若身上没有护盾，可不消耗资源获得相同护盾（已结算护盾）。")
 `
   }),

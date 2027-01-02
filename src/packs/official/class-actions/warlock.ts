@@ -47,7 +47,7 @@ if (Number(vars.不死图腾就绪) === 1 && (target.code === caster.code || isA
 const lv = Number(等级) || 0
 const p = 20 + (lv >= 100 ? 20 : lv >= 60 ? 10 : 0)
 for (const t of targets) {
-  damage(t, p, { type: 属性, attack: "魅力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: 属性, attack: "特攻", mod: "魅力", def: "特防", noAttackRoll: true, upcastBonus: false })
   hint("元素之怒：对 " + t.name + " 追加 " + p + " 威力" + 属性 + "属性特殊伤害（魅力；应继承本次攻击掷骰最终值，请 DM 按该攻击骰结果手动核对；每回合一次）。")
 }
 `
@@ -249,8 +249,8 @@ const p = lv >= 100 ? 35 : lv >= 60 ? 30 : 20
 const n = Math.max(1, Math.min(5, Math.floor(Number(消耗幻影骰) || 1)))
 if (targets.length === 0) hint("幻影狂袭：请选择位移后触及范围内的 1 名敌人（若移动后无可攻击目标则不能移动）。")
 for (const t of targets) {
-  if (物理) damage(t, p, { type: 属性, aspect: "穿刺", attack: "魅力", def: "物防", noAttackRoll: true, upcastBonus: false })
-  else damage(t, p, { type: 属性, attack: "魅力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (物理) damage(t, p, { type: 属性, aspect: "穿刺", attack: "物攻", mod: "魅力", def: "物防", noAttackRoll: true, upcastBonus: false })
+  else damage(t, p, { type: 属性, attack: "特攻", mod: "魅力", def: "特防", noAttackRoll: true, upcastBonus: false })
   hint("幻影狂袭：" + t.name + " 受到 " + p + " 威力" + 属性 + "属性" + (物理 ? "物理穿刺" : "特殊") + "伤害（魅力；消耗 " + n + " 颗幻影骰，位移至多 " + n * 3 + "m 不招致借机；请手动移动；若消耗 5 颗则最后移动无限制并攻击周围 3m 所有敌人）。")
 }
 `
@@ -524,13 +524,13 @@ if (String(模式) === "消耗充能") {
   resource(caster, "action", -1)
   hint("至高韧性：消耗 1 动作与 6 个治愈之光充能再次触发：给予自身 200 威力护盾，并可给予 6m 内最多 5 个可见生物各 130 威力护盾（光耀，魅力，物防或特防自选；请手动处理队友护盾与充能）。")
 }
-shield(caster, 200, { power: true, type: "光耀", attack: "魅力" })
+shield(caster, 200, { power: true, type: "光耀", mod: "魅力" })
 if (targets.length > 0) {
   let count = 0
   for (const t of targets) {
     if (count < 5) {
       count = count + 1
-      shield(t, 130, { power: true, type: "光耀", attack: "魅力" })
+      shield(t, 130, { power: true, type: "光耀", mod: "魅力" })
     }
   }
 }
@@ -561,7 +561,7 @@ hint("融身入影：当你处于轻度或重度遮蔽时，消耗 1 动作进�
     cast: `
 if (targets.length === 0) hint("饮命者：请选择被契约武器攻击命中的生物。")
 for (const t of targets) {
-  damage(t, 30, { type: "黯蚀", def: "特防", attack: "魅力", upcastBonus: false })
+  damage(t, 30, { type: "黯蚀", def: "特防", attack: "特攻", mod: "魅力", upcastBonus: false })
   hint("饮命者：契约武器攻击 " + t.name + " 时额外造成 30 威力黯蚀特殊伤害（黯蚀，魅力；与契约武器攻击共用攻击掷骰）。")
 }
 `
@@ -727,7 +727,7 @@ const p = 165 + (r - 6) * 10
 resource(caster, "action", -1)
 if (targets.length === 0) hint("魔能祈唤：医疗术：请选择 12m 内一个可见生物（构装体、不死生物与迷宫幻影无效）。")
 for (const t of targets) {
-  heal(t, p, { power: true, attack: "魅力" })
+  heal(t, p, { power: true, mod: "魅力" })
   removeStatus(t, "目盲")
   removeStatus(t, "耳聋")
   hint("魔能祈唤：医疗术（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性，掷骰至少 19），并终止目盲、耳聋与疾病；对构装体、不死生物与迷宫幻影无效。")
@@ -771,7 +771,7 @@ for (const t of targets) {
 resource(caster, "action", -1)
 if (targets.length === 0) hint("魔能祈唤：回生术：请选择触及内一个处于濒死状态的生物。")
 for (const t of targets) {
-  heal(t, 180, { power: true, attack: "魅力" })
+  heal(t, 180, { power: true, mod: "魅力" })
   hint("魔能祈唤：回生术：触碰 " + t.name + " 使其获得 180 威力治疗（施法关键属性）；若因此脱离濒死，其不丢失动作并可立即解除倒地状态。")
 }
 `
@@ -855,7 +855,7 @@ resource(caster, "action", -1)
 if (targets.length === 0) hint("魔能祈唤：恶毒嘲笑：请选择 12m 内一个能听见你说话的目标。")
 for (const t of targets) {
   if (!save(t, "感知").ok) {
-    damage(t, 40, { type: "超能力", def: "特防", attack: "魅力", noAttackRoll: true, upcastBonus: false })
+    damage(t, 40, { type: "超能力", def: "特防", attack: "特攻", mod: "魅力", noAttackRoll: true, upcastBonus: false })
     nextAttackMod(t, { dis: 1, uses: 1, tags: ["恶毒嘲笑"] })
     hint("魔能祈唤：恶毒嘲笑：" + t.name + " 感知豁免失败 → 受到 40 威力超能力特殊伤害，且其下一回合第一次攻击获得劣势（已注入下一次攻击）；可以契约魔法施放。")
   } else {
@@ -968,7 +968,7 @@ hint("魔能祈唤：死者交谈：10 分钟内可向 2m 内一具具嘴且非�
 resource(caster, "action", -1)
 if (targets.length === 0) hint("魔能祈唤：死者复活：请选择触及内一个处于濒死状态的生物。")
 for (const t of targets) {
-  heal(t, 220, { power: true, attack: "魅力" })
+  heal(t, 220, { power: true, mod: "魅力" })
   restore(t, "高等")
   hint("魔能祈唤：死者复活：触碰 " + t.name + " 使其获得 220 威力治疗（施法关键属性），并驱散其身上所有高等复原术效应范围内的常见负面状态（已执行高等复原）；因治疗脱离濒死时不丢动作并可立即解除倒地。")
 }
@@ -996,7 +996,7 @@ let count = 0
 for (const t of targets) {
   if (count < 6) {
     count = count + 1
-    heal(t, p, { power: true, attack: "魅力" })
+    heal(t, p, { power: true, mod: "魅力" })
     hint("魔能祈唤：治疗祷言（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性；掷骰至少 " + (咏唱完成 ? "5" : "10") + "）；对不死生物、迷宫幻影与构装生物无效" + (咏唱完成 ? "；已通过咏唱完成免 PP 施放" : "；每长休 1 次") + "。")
   }
 }
@@ -1209,7 +1209,7 @@ let count = 0
 for (const t of targets) {
   if (count < 6) {
     count = count + 1
-    heal(t, p, { power: true, attack: "魅力" })
+    heal(t, p, { power: true, mod: "魅力" })
     hint("魔能祈唤：群体治愈真言（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性）；对不死生物、迷宫幻影与构装生物无效。")
   }
 }
@@ -1234,7 +1234,7 @@ let count = 0
 for (const t of targets) {
   if (count < 6) {
     count = count + 1
-    heal(t, p, { power: true, attack: "魅力" })
+    heal(t, p, { power: true, mod: "魅力" })
     hint("魔能祈唤：群体疗伤术（" + r + " 环）：" + t.name + " 获得 " + p + " 威力治疗（施法关键属性）；对构装生物、不死生物与迷宫幻影无效。")
   }
 }
@@ -1253,7 +1253,7 @@ for (const t of targets) {
 resource(caster, "action", -1)
 const r = Math.max(1, Math.floor(Number(环位) || 1))
 const p = 115 + (r - 1) * 10
-shield(caster, p, { power: true, attack: "魅力" })
+shield(caster, p, { power: true, mod: "魅力" })
 hint("魔能祈唤：虚假生命（" + r + " 环）：给予自己 " + p + " 威力护盾（施法关键属性），持续 1 小时。")
 `
   }),

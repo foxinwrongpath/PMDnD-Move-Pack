@@ -404,7 +404,7 @@ const lv = Number(等级) || 0
 const p = lv >= 110 ? 40 : lv >= 70 ? 30 : 20
 const dist = lv >= 110 ? 2 : 1.5
 for (const t of targets) {
-  damage(t, p, { type: "无属性", aspect: "穿刺", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: "无属性", aspect: "穿刺", attack: "物攻", mod: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
   if (!save(t, "力量").ok) {
     push(t, dist)
     if (lv >= 70) status(t, "倒地", 1)
@@ -439,7 +439,7 @@ if (String(模式) === "改道") {
 } else {
   if (targets.length === 0) hint("指引之风（附伤）：请选择攻击命中的目标。")
   for (const t of targets) {
-    damage(t, p, { type: "飞行", aspect: "挥砍", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+    damage(t, p, { type: "飞行", aspect: "挥砍", attack: "物攻", mod: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
     hint("指引之风：" + t.name + " 额外受到 " + p + " 威力飞行物理挥砍伤害（感知；不继承攻击动作 -1 修正）。")
   }
 }
@@ -879,7 +879,7 @@ const lv = Number(等级) || 0
 const p = lv >= 90 ? 80 : 65
 if (targets.length === 0) hint("策略：徐如林：请选择目标。")
 for (const t of targets) {
-  shield(t, p, { power: true, attack: "魅力" })
+  shield(t, p, { power: true, mod: "魅力" })
   hint("策略：徐如林：" + t.name + " 获得 " + p + " 威力护盾（任意属性，魅力）。")
 }
 `
@@ -953,7 +953,7 @@ resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("肮脏技巧：恶毒嘲笑：请选择 12m 内一个能听见你说话的目标。")
 for (const t of targets) {
   if (!save(t, "感知").ok) {
-    damage(t, 40, { type: "超能力", def: "特防", attack: "魅力", noAttackRoll: true, upcastBonus: false })
+    damage(t, 40, { type: "超能力", def: "特防", attack: "特攻", mod: "魅力", noAttackRoll: true, upcastBonus: false })
     nextAttackMod(caster, { adv: 1, uses: 1, tags: ["恶毒嘲笑"] })
     nextAttackMod(t, { dis: 1, uses: 1, tags: ["恶毒嘲笑"] })
     hint("肮脏技巧：恶毒嘲笑：" + t.name + " 感知豁免失败（须能听见你说话）→ 受到 40 威力超能力特殊伤害（魅力）；本回合内你对其下一次攻击获得优势（已注入），其下一回合第一次攻击获得劣势（已注入）。")
@@ -979,7 +979,7 @@ const lv = Number(等级) || 0
 const p = lv >= 90 ? 60 : 30
 if (targets.length === 0) hint("肮脏技巧：泼沙：请选择触及范围内一个目标。")
 for (const t of targets) {
-  damage(t, p, { type: "岩石", aspect: "钝击", def: "物防", attack: "敏捷", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: "岩石", aspect: "钝击", def: "物防", attack: "物攻", mod: "敏捷", noAttackRoll: true, upcastBonus: false })
   if (!save(t, "体质").ok) {
     status(t, "目盲", 1)
     hint("肮脏技巧：泼沙：" + t.name + " 受到 " + p + " 威力岩石物理钝击伤害（敏捷），体质豁免失败 → 目盲 1 回合。")
@@ -1075,7 +1075,7 @@ const lv = Number(等级) || 0
 const p = lv >= 110 ? 80 : lv >= 70 ? 65 : 50
 if (targets.length === 0) hint("险境求生：请选择自身周围 6m 内一名友方单位（可以是自己）。")
 for (const t of targets) {
-  heal(t, p, { power: true, attack: "感知" })
+  heal(t, p, { power: true, mod: "感知" })
   hint("险境求生：战斗中你使用猎人技巧时，可选择 6m 内友方 " + t.name + " 给予 " + p + " 威力治疗（任意属性，感知）；被你的猎人技巧攻击命中或被施加猎人印记的生物，直到其下下回合开始无法从撤离动作中获得收益。")
 }
 `

@@ -576,7 +576,7 @@ const lv = Number(等级) || 0
 const p = lv >= 110 ? 80 : 60
 if (targets.length === 0) hint("风暴之心：请选择距离你 3m 内由你选择的所有可见生物。")
 for (const t of targets) {
-  damage(t, p, { type: String(风暴属性), def: "特防", attack: "魅力", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: String(风暴属性), def: "特防", attack: "特攻", mod: "魅力", noAttackRoll: true, upcastBonus: false })
   hint("风暴之心：开始施展 1 环以上风暴属性法术 → 爆发，" + t.name + " 受到 " + p + " 威力" + String(风暴属性) + "特殊伤害（施法属性）。")
 }
 `

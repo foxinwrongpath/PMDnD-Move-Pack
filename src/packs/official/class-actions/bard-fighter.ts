@@ -235,7 +235,7 @@ zone.create({ name: "激励光环", radius: rad, center: { x: caster.x, y: caste
 for (const a of allies(caster)) {
   if (distance(caster, a) <= rad) {
     attrMod(a, "效应强度", aura)
-    shield(a, sp, { power: true, attack: "魅力" })
+    shield(a, sp, { power: true, mod: "魅力" })
     hint("激励光环：" + a.name + " 获得 " + sp + " 威力护盾（任意属性，魅力，直到长休），并在此期间效应强度 +" + aura + "（诗人激励类加成）。")
   }
 }

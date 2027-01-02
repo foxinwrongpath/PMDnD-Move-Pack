@@ -34,7 +34,7 @@ hint("圣火术：目标在本次敏捷豁免检定中无法获得掩护的增�
     cast: `
 for (const t of targets) {
   if (!save(t, "感知").ok) {
-    const mod = t.hp < t.maxHp ? 1 : 0
+    const mod = t.hp < t.maxHP ? 1 : 0
     damage(t, 50, { type: "黯蚀", def: "特防", aspect: "无性相", modifier: mod, noAttackRoll: true })
   }
 }

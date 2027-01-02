@@ -629,7 +629,7 @@ for (const t of targets) {
 const lv = Number(等级) || 0
 const p = lv >= 90 ? 165 : lv >= 50 ? 135 : 105
 for (const t of targets) {
-  damage(t, p, { type: 探测盐属性, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: 探测盐属性, attack: "特攻", mod: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
 }
 hint("属性手雷：对目标造成 " + p + " 威力" + 探测盐属性 + "属性特殊伤害（智力；消耗 30PP；手雷可保存 10 回合，可交给队友）。")
 `
@@ -691,7 +691,7 @@ if (mode !== "返回") {
   for (const t of targets) {
     const sv = save(t, "敏捷")
     const mod = (sv.ok ? 0 : 1)
-    damage(t, 200, { type: 属性, attack: "智力", def: 物理 ? "物防" : "特防", noAttackRoll: true, modifier: mod, upcastBonus: false })
+    damage(t, 200, { type: 属性, attack: 物理 ? "物攻" : "特攻", mod: "智力", def: 物理 ? "物防" : "特防", noAttackRoll: true, modifier: mod, upcastBonus: false })
     if (!sv.ok) {
       attrMod(t, "敏捷", -4)
       attrMod(t, "闪避", -4)
@@ -718,7 +718,7 @@ const lv = Number(等级) || 0
 const p = lv >= 90 ? 165 : lv >= 50 ? 135 : 105
 if (targets.length === 0) hint("战场即兴药水：请选择 12m 内可见的目标（使用有属性探测盐时成为属性手雷，造成 " + p + " 威力伤害；否则按制作药水效果）。")
 for (const t of targets) {
-  damage(t, p, { type: 探测盐属性, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: 探测盐属性, attack: "特攻", mod: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
   hint("战场即兴药水：属性手雷对 " + t.name + " 造成 " + p + " 威力" + 探测盐属性 + "属性特殊伤害（智力；消耗 30PP；可保存 10 回合、交给队友）。")
 }
 `
@@ -872,8 +872,8 @@ for (const t of targets) {
     params: [{ key: '物理', label: '物攻物理穿刺（否则特攻特殊）', type: 'bool', default: true }],
     cast: `
 for (const t of targets) {
-  if (物理) damage(t, 30, { type: "无属性", aspect: "穿刺", attack: "智力", def: "物防", noAttackRoll: true, upcastBonus: false })
-  else damage(t, 30, { type: "无属性", attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+  if (物理) damage(t, 30, { type: "无属性", aspect: "穿刺", attack: "物攻", mod: "智力", def: "物防", noAttackRoll: true, upcastBonus: false })
+  else damage(t, 30, { type: "无属性", attack: "特攻", mod: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
   hint("机械之心：辅助打击：" + t.name + " 额外受到 30 威力无属性" + (物理 ? "物理穿刺" : "特殊") + "伤害（智力；每回合最多三次；继承本次攻击的优劣势/修正/加成但用你的参数计算，请手动核对）。")
 }
 `
@@ -1038,7 +1038,7 @@ const lv = Number(等级) || 0
 const p = lv >= 90 ? 110 : lv >= 60 ? 100 : 80
 if (targets.length === 0) hint("闪电发射器：请选择 18m 射程内的目标。")
 for (const t of targets) {
-  damage(t, p, { type: "电", def: "特防", attack: "智力", upcastBonus: false })
+  damage(t, p, { type: "电", def: "特防", attack: "特攻", mod: "智力", upcastBonus: false })
   hint("闪电发射器：使用 1 攻击动作进行主手普通攻击（18m 射程，受威胁），" + t.name + " 受到 " + p + " 威力电特殊伤害（任意属性，智力）。")
 }
 `
@@ -1057,7 +1057,7 @@ resource(caster, "bonusAction", -1)
 const lv = Number(等级) || 0
 const p = lv >= 90 ? 110 : lv >= 50 ? 100 : 90
 const times = lv >= 90 ? 3 : lv >= 50 ? 2 : 1
-shield(caster, p, { power: true, attack: "智力" })
+shield(caster, p, { power: true, mod: "智力" })
 hint("防护场：消耗 1 附赠动作，给予自身 " + p + " 威力护盾（任意属性，智力）；每短休 " + times + " 次；脱下装甲将失去这部分护盾。")
 `
   }),
@@ -1138,8 +1138,8 @@ const elem = String(炮台属性)
 const p = lv >= 90 ? 105 : lv >= 50 ? 90 : 75
 if (mode === "发射") {
   for (const t of targets) {
-    if (elem === "护盾") shield(t, p, { power: true, attack: "智力" })
-    else damage(t, p, { type: elem, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+    if (elem === "护盾") shield(t, p, { power: true, mod: "智力" })
+    else damage(t, p, { type: elem, attack: "特攻", mod: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
     hint("魔能炮台（发射）：消耗炮台 1 动作，对 18m 内有路径的 " + t.name + " 造成 " + p + " 威力" + (elem === "护盾" ? "护盾（任意属性，智力）" : elem + "属性特殊伤害（智力）") + "；受你受威胁状态影响。")
   }
 } else if (mode === "光束") {
@@ -1147,8 +1147,8 @@ if (mode === "发射") {
     if (save(t, "敏捷").ok) {
       hint("魔能炮台（光束）：" + t.name + " 敏捷豁免成功，不受影响。")
     } else {
-      if (elem === "护盾") shield(t, p, { power: true, attack: "智力" })
-      else damage(t, p, { type: elem, attack: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
+      if (elem === "护盾") shield(t, p, { power: true, mod: "智力" })
+      else damage(t, p, { type: elem, attack: "特攻", mod: "智力", def: "特防", noAttackRoll: true, upcastBonus: false })
       hint("魔能炮台（光束）：消耗炮台 1 动作，1m 宽 6m 远光束内 " + t.name + " 敏捷豁免失败 → 受到 " + p + " 威力" + (elem === "护盾" ? "护盾" : elem + "属性特殊伤害") + "（智力）。")
     }
   }

@@ -41,7 +41,9 @@ const JS_GLOBALS = new Set<string>([
 ])
 
 const RESOURCE_NAMES = new Set(['action', 'bonusAction', 'bonus', 'reaction', 'attackAction', 'attack', 'mov', 'pp', 'hp'])
-const HEAL_TYPES = new Set([...damageTypeList, '治疗', '护盾'])
+const HEAL_TYPES = new Set(damageTypeList)
+const COMBAT_STAT_NAMES = new Set(['物攻', '物防', '特攻', '特防', '速度'])
+const ABILITY_MOD_NAMES = new Set(['力量', '敏捷', '体质', '智力', '感知', '魅力', '无加成'])
 
 interface CheckContext {
   declared: Set<string>
@@ -204,6 +206,12 @@ function checkCallLiterals(node: AstNode, ctx: CheckContext): void {
     case 'damage': {
       const t = objectPropLiteral(args[2], 'type')
       if (t !== null) checkLiteral(ctx, line, 'damage 的属性', t, damageTypeList.includes(t), '须为伤害属性表之一')
+      const atk = objectPropLiteral(args[2], 'attack')
+      if (atk !== null) checkLiteral(ctx, line, 'damage 的 attack', atk, COMBAT_STAT_NAMES.has(atk), '须为 物攻/物防/特攻/特防/速度（六属性加值请用 mod）')
+      const def = objectPropLiteral(args[2], 'def')
+      if (def !== null) checkLiteral(ctx, line, 'damage 的 def', def, COMBAT_STAT_NAMES.has(def), '须为 物攻/物防/特攻/特防/速度')
+      const mod = objectPropLiteral(args[2], 'mod')
+      if (mod !== null) checkLiteral(ctx, line, 'damage 的 mod', mod, ABILITY_MOD_NAMES.has(mod), '须为六属性之一或「无加成」')
       break
     }
     case 'heal':
@@ -211,6 +219,12 @@ function checkCallLiterals(node: AstNode, ctx: CheckContext): void {
     case 'statusDamage': {
       const t = objectPropLiteral(args[2], 'type')
       if (t !== null) checkLiteral(ctx, line, `${name} 的属性`, t, HEAL_TYPES.has(t), '须为伤害属性表之一')
+      const atk = objectPropLiteral(args[2], 'attack')
+      if (atk !== null) checkLiteral(ctx, line, `${name} 的 attack`, atk, COMBAT_STAT_NAMES.has(atk), '须为 物攻/物防/特攻/特防/速度（六属性加值请用 mod）')
+      const def = objectPropLiteral(args[2], 'def')
+      if (def !== null) checkLiteral(ctx, line, `${name} 的 def`, def, COMBAT_STAT_NAMES.has(def), '须为 物攻/物防/特攻/特防/速度')
+      const mod = objectPropLiteral(args[2], 'mod')
+      if (mod !== null) checkLiteral(ctx, line, `${name} 的 mod`, mod, ABILITY_MOD_NAMES.has(mod), '须为六属性之一或「无加成」')
       break
     }
     default:

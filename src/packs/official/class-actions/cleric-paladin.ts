@@ -330,7 +330,7 @@ const lv = Number(等级) || 0
 const p = lv >= 100 ? 140 : lv >= 70 ? 120 : lv >= 40 ? 100 : 80
 for (const t of targets) {
   const def = 物理 ? "物防" : "特防"
-  damage(t, p, { type: "黯蚀", aspect: "穿刺", attack: "感知", def: def, noAttackRoll: true, upcastBonus: false })
+  damage(t, p, { type: "黯蚀", aspect: "穿刺", attack: def === "物防" ? "物攻" : "特攻", mod: "感知", def: def, noAttackRoll: true, upcastBonus: false })
   hint("引导神力：死亡之触：" + t.name + " 追加 " + p + " 威力黯蚀" + (物理 ? "物理" : "特殊") + "穿刺伤害（感知；继承攻击掷骰原始值，不继承攻击动作 -1 修正）；目标最大 HP 降低等同于该伤害量（持续到下一次长休结束，请手动记录）。")
 }
 `
@@ -602,7 +602,7 @@ for (const t of targets) {
     cast: `
 const r = Math.max(1, Math.floor(Number(环位) || 1))
 const p = 20 + r * 10
-heal(caster, p, { power: true, attack: "感知" })
+heal(caster, p, { power: true, mod: "感知" })
 hint("神佑医者：你对外施展 " + r + " 环治疗招式恢复其生命时，同时给予自身一次 " + p + " 威力治疗（任意属性，感知；20 + 环位×10）；该治疗视为该次治疗招式的一部分，继承其所有相关增益与减益。")
 `
   }),

@@ -108,7 +108,7 @@ for (const t of targets) {
     psType: '物理',
     cast: `
 for (const t of targets) {
-  damage(t, 50, { type: "无属性", aspect: "钝击", attack: "力量", def: "物防", noAttackRoll: true, upcastBonus: false })
+  damage(t, 50, { type: "无属性", aspect: "钝击", attack: "物攻", mod: "力量", def: "物防", noAttackRoll: true, upcastBonus: false })
   hint("巨人之踢：" + t.name + " 受到 50 威力无属性物理钝击伤害（力量；需在巨人狂暴期间）；可尝试推撞（体重限制为推撞的两倍，请手动处理位移）。")
 }
 `
@@ -432,7 +432,7 @@ if (mode === "再次治疗") {
   if (!caster.hasStatus("狂暴")) hint("狂暴：活力之涌：需处于狂暴状态才能再次获得该治疗。")
   else {
     resource(caster, "bonusAction", -1)
-    heal(caster, hp, { power: true, attack: "体质" })
+    heal(caster, hp, { power: true, mod: "体质" })
     hint("狂暴：活力之涌：消耗 1 附赠动作与 1 次狂暴次数 → 再次获得 " + hp + " 威力治疗（任意属性，体质）。")
   }
 } else if (mode === "延长") {
@@ -445,7 +445,7 @@ if (mode === "再次治疗") {
   resource(caster, "bonusAction", -1)
   status(caster, "狂暴", 10)
   nextAttackMod(caster, { adv: 1, uses: 99 })
-  heal(caster, hp, { power: true, attack: "体质" })
+  heal(caster, hp, { power: true, mod: "体质" })
   hint("狂暴：活力之涌：消耗 1 附赠动作进入 1 分钟狂暴并立即获得 " + hp + " 威力治疗（任意属性，体质）：未着装重甲时力量动作优势（已注入下一次攻击优势）、力量技术检定与豁免优势、钝击/挥砍/穿刺 +1 抗性；不能施放智/感/魅施法属性招式与专注；整回合内对任意生物造成过治疗则不会提前结束，否则除首回合外整回合未攻击也未受伤则提前结束；每长休 " + uses + " 次狂暴；狂暴期间可用 1 附赠动作与 1 次狂暴次数再次获得该治疗。")
 }
 `
@@ -564,7 +564,7 @@ for (const t of targets) {
     psType: '物理',
     target: { mode: 'self' },
     cast: `
-shield(caster, 120, { power: true, type: "黯蚀", attack: "体质" })
+shield(caster, 120, { power: true, type: "黯蚀", mod: "体质" })
 for (const t of allCreatures()) {
   if (t.code !== caster.code && distance(caster, t) <= 6) {
     if (!save(t, "体质").ok) {
@@ -626,7 +626,7 @@ resource(caster, "bonusAction", -1)
 const lv = Number(等级) || 0
 const hp = lv >= 100 ? 105 : lv >= 60 ? 90 : 75
 const count = lv >= 100 ? 6 : lv >= 60 ? 5 : 4
-heal(caster, hp, { power: true, attack: "体质" })
+heal(caster, hp, { power: true, mod: "体质" })
 hint("神果：消耗 1 附赠动作服用 1 颗神果 → 视为给予自身一次 " + hp + " 威力治疗（任意属性，体质）；每长休获得 " + count + " 颗神果，下次长休结束时消失。")
 `
   }),
@@ -675,7 +675,7 @@ if (使用反应) resource(caster, "reaction", -1)
 else resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("赐命之源：请选择 6m 内一名友方目标（不含自己）。")
 for (const t of targets) {
-  heal(t, p, { power: true, attack: "感知" })
+  heal(t, p, { power: true, mod: "感知" })
   hint("赐命之源（" + (使用反应 ? "反应" : "附赠动作") + "）：狂暴激活期间每回合一次，对 " + t.name + " 进行一次 " + p + " 威力治疗（任意属性，感知）；冷却 1 回合。")
 }
 `
@@ -694,7 +694,7 @@ const lv = Number(等级) || 0
 const p = lv >= 100 ? 100 : lv >= 60 ? 75 : 50
 if (targets.length === 0) hint("风暴灵光：冻原：请选择自身 3m 灵光内你选择的所有生物。")
 for (const t of targets) {
-  shield(t, p, { power: true, attack: "体质" })
+  shield(t, p, { power: true, mod: "体质" })
   hint("风暴灵光：冻原：" + t.name + " 获得来自你的 " + p + " 威力护盾（任意属性，物防，体质；该护盾享受你自身某一种属性的属性一致加成）。")
 }
 `
@@ -718,7 +718,7 @@ const elem = String(属性) === "电" ? "电" : "水"
 if (targets.length === 0) hint("风暴灵光：海洋：请选择自身 3m 灵光内一个你能看到的其他生物。")
 for (const t of targets) {
   if (!save(t, "敏捷").ok) {
-    damage(t, p, { type: elem, def: "特防", attack: "体质", noAttackRoll: true, upcastBonus: false })
+    damage(t, p, { type: elem, def: "特防", attack: "特攻", mod: "体质", noAttackRoll: true, upcastBonus: false })
     hint("风暴灵光：海洋：消耗 1 附赠动作，" + t.name + " 敏捷豁免失败 → 受到来自你的 " + p + " 威力" + elem + "属性特殊伤害（物攻，体质）。")
   } else {
     hint("风暴灵光：海洋：" + t.name + " 敏捷豁免成功，不受伤害。")
@@ -746,7 +746,7 @@ if (targets.length === 0) hint("风暴灵光：荒漠：请选择自身 3m 灵�
 for (const t of targets) {
   if (t.code === caster.code) hint("风暴灵光：荒漠：不影响你自己。")
   else {
-    damage(t, p, { type: elem, def: "特防", attack: "体质", noAttackRoll: true, upcastBonus: false })
+    damage(t, p, { type: elem, def: "特防", attack: "特攻", mod: "体质", noAttackRoll: true, upcastBonus: false })
     hint("风暴灵光：荒漠：" + t.name + " 受到来自你的 " + p + " 威力" + elem + "属性特殊伤害（物攻，体质）。")
   }
 }

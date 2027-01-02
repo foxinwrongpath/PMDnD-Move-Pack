@@ -757,7 +757,7 @@ for (const t of targets) {
 if (targets.length === 0) hint("气共振：爆破：请选择 12m 内拥有气共振的目标及其附近 2m 内敌对生物。")
 for (const t of targets) {
   if (t.hasStatus("气共振")) removeStatus(t, "气共振")
-  damage(t, 90, { type: "力场", aspect: "钝击", attack: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
+  damage(t, 90, { type: "力场", aspect: "钝击", attack: "物攻", mod: "感知", def: "物防", noAttackRoll: true, upcastBonus: false })
   hint("气共振：爆破：已移除 " + t.name + " 的气共振并造成 90 威力力场物理伤害（格斗，感知）；附近 2m 内敌对生物同样受影响，若其也有气共振可触发连锁爆破（请手动处理）。")
 }
 `
@@ -797,7 +797,7 @@ if (String(模式) === "PP转气") {
     statuses: [st('混元体', { lossOnTurn: 1, tags: ['增益'] })],
     cast: `
 resource(caster, "action", -1)
-heal(caster, 150, { power: true, attack: "感知" })
+heal(caster, 150, { power: true, mod: "感知" })
 status(caster, "混元体", 3)
 hint("混元体：消耗 1 动作（每长休 1 次），获得 150 威力治疗（任意属性，感知）；恢复一半气点（向下取整，请手动调整气点）；进入 3 回合「混元体」：每回合开始获得 1 个额外附赠动作并恢复 1 点气。")
 `,
@@ -1024,7 +1024,7 @@ if (分享 && lv < 60) {
 resource(caster, "bonusAction", -1)
 if (targets.length === 0) hint("荒野领主：请选择 12m 内被协助的对象（需处于偏爱地形）。")
 for (const t of targets) {
-  shield(t, 80, { power: true, attack: "魅力" })
+  shield(t, 80, { power: true, mod: "魅力" })
   hint("荒野领主：在偏爱地形中消耗 1 附赠动作进行协助（协助范围 12m），" + t.name + " 获得 80 威力护盾（任选属性一致加成，魅力）。")
 }
 `
